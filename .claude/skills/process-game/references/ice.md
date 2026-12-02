@@ -78,6 +78,7 @@ missing a file is reported and left as it was; the rest go on and the sites are 
 | `snoqualmie2` (B) | fisheye + warp | TK Oct 25, YouTube 3824x2160 | markings 0.4 ft median, 1.4 ft 90%; their goalie at X +-83-88 |
 | `renton2` (new camera; `renton2band`, `renton2thin` are it framed lower) | fisheye + warp | TK Oct 17, YouTube 3840x1920 | markings 0.2 ft median, 0.7 ft 90%, from the boards, center line, faint blue lines and nets; the end zones are seen edge-on, so near the end boards a few px is a few feet |
 | `renton2nov` (the new camera re-aimed, from Nov 7) | fisheye + warp | TK Nov 8, YouTube 3840x1920 | markings 0.2 ft median, 0.67 ft 90%, from the same marks as `renton2`; their goalie at X +-90-91 and the nets 1.7-2.2 ft off (the end zones edge-on again). Fitting the near boards' new yellow stripe as their base (`boards_near`) instead of `boards_near_top` changed nothing |
+| `renton2nov30` (the new camera rolled 4 degrees and tipped up, from Nov 30) | fisheye + warp | Y Nov 30, YouTube 3840x1920 | markings 0.24 ft median, 0.77 ft 90%, from the same marks as `renton2`; their goalie at X +-88-89, the nets 2.0 ft off, 0.22% of our track points off the ice |
 | `renton` (old camera, to Oct 4) | fisheye + warp | BW Oct 3, YouTube 3600x1596 scaled | markings 0.16 ft median from the boards, center line, kickplate marks and nets (no other paint left); a faint ring held out lands 2.3 ft from its neutral dot |
 | `kirkland` | fisheye + warp | Y Oct 5, YouTube 3840x1536 | markings 0.2 ft median, 0.85 ft 90%; their goalie at X +-82-83 |
 

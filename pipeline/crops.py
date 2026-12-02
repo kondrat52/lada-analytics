@@ -60,6 +60,7 @@ def recrop(vid, out, fps):
     test = jersey(out)["crop"]
     d = pd.read_csv(f"{out}/dets.csv", header=None, names=["frame", "t", "x1", "y1", "x2", "y2", "conf"] + COLORS)
     d["i"] = d.groupby("frame").cumcount()
+    os.makedirs(f"{out}/crops", exist_ok=True)    # a second team's folder made by hand has none yet
     have = set(os.listdir(f"{out}/crops"))
     d["fn"] = [f"f{f:06d}_{i:02d}.jpg" for f, i in zip(d.frame, d.i)]
     keep = [wants_crop(test, cs, y2 - y1, f) and fn not in have

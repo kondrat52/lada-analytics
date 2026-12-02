@@ -2597,7 +2597,8 @@ def cmd_clip(a):
         ours = next(P for P in periods(W) if P["start"] - 30 <= tg <= P["end"] + 30)["net"]
         side = next(s for s, x in R.nets.items() if (x == ours) == (a.net == "against"))
         v = R.views[f"{side}-net"]
-        net = [f"{R.nets[side]},{getattr(R, 'NET_Y', (v[2] + v[3]) / 2)}"]
+        ny = R.net_y(R.nets[side]) if hasattr(R, "net_y") else getattr(R, "NET_Y", (v[2] + v[3]) / 2)
+        net = [f"{R.nets[side]},{ny}"]
         rest = [a.replay_from, a.shot, a.pass_, start]   # clip.py's REPLAY_FROM SHOT PASS START, "-" for none
         while rest and not rest[-1]:
             rest.pop()

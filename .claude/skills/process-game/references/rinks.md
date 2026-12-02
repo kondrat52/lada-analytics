@@ -14,6 +14,7 @@ by LADA's `rinkName` alone.
 | `renton2band` | LADA Y's Oct 12, LiveBarn 3600x1800 with a black band over the top 264 rows | `renton2`, 266 px lower | as `renton2` | as `renton2` | as `renton2` | as `renton` |
 | `renton2thin` | LADA R's Oct 19 and 26, 2560x1280 with a thin band | `renton2`, 62 px lower | as `renton2` | as `renton2` | as `renton2` | as `renton` |
 | `renton2nov` | Renton from Nov 7 (re-aimed), 3840x1920 | `renton2` re-aimed, ~65 px left; rolled about 1 degree since Nov 14 | away from the post at ~1310 to 1665, home 2080 to ~2430 | away 1665-1795, home 1950-2080 | 500, 3285 | as `renton` |
+| `renton2nov30` | Renton from Nov 30 (rolled 4 degrees and tipped up), 3840x1920 | `renton2nov` rolled clockwise: the far boards at y ~280 at center, the left net at (480, 625), the right at (3285, 810) | away from the post at ~1350 to 1722, home 2152 to ~2500 | away 1722-1860, home 2028-2152 | 480, 3285 | as `renton` |
 | `snoqualmie` | Snoqualmie A, a 3840x1536 strip (3440x1376, 3438x1374) | high at center, near side, very wide | near side at the frame edges: white left (home), light blue right (away) | home: near-left corner, bottom-left; away: just left of our bench, x 3450-3700 | 630, 3260 | as `renton` |
 | `snoqualmie2` | Snoqualmie B, the whole fisheye frame 3824x2160 (YouTube often 2548x1440) | as A, fisheye, dim and grey | as `snoqualmie` | on the near side next to each bench | 680, 3270 | as `renton` |
 | `kirkland` | Kirkland, 3840x1536 (3600x1440, 3438x1374) | fisheye, low at center, near side | behind the far boards, doors at the blue posts (x 1612, 2265); no jersey rule: fetch keeps its right side, check `bench_left.jpg`/`bench_right.jpg` | the near corners at the bottom, on each bench's side | 605, 3255 | as `renton`, and it also stops in the last minute or two of the 1st and 2nd |
@@ -105,6 +106,17 @@ A larger turn, with the center line upright, is a re-aim: TK's Nov 8 game agains
 ruler crop (`renton2nov`'s values in `rink.py` are an example), then calibrate the ice maps (`references/ice.md`).
 Under the wrong class the board crop catches only the board's edge, and the clock, the periods and `sb.jpg` with it.
 
+The third case, a large turn with the center line leaning (LADA Y's Nov 30 game against `renton2nov`: -4.23 degrees,
+the curve [847, 372, 288, 504, 1156], 32 px off across the middle and 132 at the ends after the turn), also needs a
+class of its own: `renton2nov30`, measured in about 25 minutes while the download sat finished. Fetch goes on into
+detection after the `framing` line, so stop it there. What that class needed beyond new numbers: `crop_top` (the far
+boards 85 px higher put the heads of players there above 220), `board_band` (the curve's top above the old band), a
+net height per net (`NETS_Y`, `net_y`: the roll put the nets 185 px apart in y, and the crease box and the clips' net
+point use it), `clock_tilt` 35, and the ICE polygon traced off the near boards' blue cap and yellow stripe on the
+median frame (`rinkcal.py frame`, which serves the ice-map calibration too; its landmark reader ran beside detection
+and the fit came out at 0.24 ft). Draw the class back on `frame600.png` (curve, ICE, benches, crease boxes, board
+crop) before fetching again, and move the aborted `full/` aside.
+
 ## Renton
 
 Both cameras look at the same rink: the benches behind the far boards, away left of center and home right, with the
@@ -127,6 +139,7 @@ off when it ends, with his number readable on the way.
   Nov 8 video stopped at 3970 with 20 s or more on the clock: the 3rd ends at the video's end (`--video-ends-early`).
   Views `renton2`: `rink` 0-3840 × 220-1920; `left-net` 100-1300 × 480-1080; `right-net` 2600-3800 × 470-1070;
   `renton2nov`: `left-net` 40-1240 × 480-1080, `right-net` 2540-3740 × 470-1070.
+  `renton2nov30`: `rink` 0-3840 × 140-1920; `left-net` 20-1220 × 345-945, `right-net` 2540-3740 × 520-1120.
 - **The same camera framed lower.** LiveBarn's cuts: `renton2band` (a black band and logo over the top 264 rows,
   everything 266 px lower; the scoreboard crop under `renton2` showed the ceiling) and `renton2thin` (a thin band,
   62 px; no error under `renton2`, since the size matches: compare `full/boards_poly.npy` with a `renton2` game's).

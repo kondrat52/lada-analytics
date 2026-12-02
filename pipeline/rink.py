@@ -343,11 +343,16 @@ class Renton2(Kirkland):
                 (2880, 1770), (2600, 1850), (2200, 1910), (1920, 1920), (1600, 1910), (1400, 1880), (1200, 1830),
                 (1000, 1760), (800, 1660), (600, 1540), (400, 1360), (200, 1120), (100, 1030), (0, 1000)])
 
+    def net_y(self, net_x):
+        """The y of the net at net_x: one height for both, except where the camera is rolled (Renton2Nov30)."""
+        return self.NET_Y
+
     def in_crease(self, x, rel, net_x):
         """Near the end boards the boards curve is steep, so the crease is a box in the frame around the net."""
         x = np.asarray(x, float)
         y = np.asarray(rel, float) + np.polyval(self.P, x)
-        return (np.abs(x - net_x) < 160) & (y > self.NET_Y - 50) & (y < self.NET_Y + 90)
+        ny = self.net_y(net_x)
+        return (np.abs(x - net_x) < 160) & (y > ny - 50) & (y < ny + 90)
 
 
 class Renton2Band(Renton2):
@@ -407,8 +412,49 @@ class Renton2Nov(Renton2):
                 (165, 1285), (50, 1090), (0, 1030)])
 
 
+class Renton2Nov30(Renton2):
+    """Renton's new camera as it stood from LADA R and Y's Nov 30 game (YouTube 3840x1920, no band): rolled about 4
+    degrees clockwise and tipped up against Nov 8's, so the far boards sit at y ~280 at center (372 on Nov 8-22) and
+    the two ends at different heights: the left net at (480, 625), the right one at (3285, 810), the far-boards curve
+    [847, 372, 288, 504, 1156] at REF_XS. The center line leans from x ~1937 at the far boards to ~1820 at the
+    bottom edge. Turned -4.2 degrees the curve still lies 32 px off Nov 8's across the middle and 132 at the ends,
+    so not a roll alone: measured on the Nov 30 frame (the median of 41, ~/hockey-work/cal-renton2nov30). The
+    scoreboard is Nov 8's turned 4 degrees more, at (+24, +60)."""
+    brief = (Renton2.brief[:-1] + "; the picture is rolled about 4 degrees clockwise, so the left end of the rink "
+             "sits higher in the frame than the right.")
+    crop_top = 140 / 1920         # the far boards are 85 px higher than on Nov 8: 220 would cut heads off there
+    board_band = (0.13, 0.58)
+    center_x = 1900               # the center line at mid-ice (1937 at the far boards)
+    nets = {"left": 480, "right": 3285}
+    NETS_Y = {"left": 625, "right": 810}
+    NET_Y = 720
+    # the kickplate's blue marks at x 1477 and 2365, its red one at 1937; the boxes' red posts at 1722, 1860, 2028
+    # and 2152; the away bench from the glass post (~1350) to its box, the home bench from its box to ~2500
+    BENCHES = {"left": (1350, 1790), "right": (2090, 2500)}
+    bench_where = {"left": "behind the far boards, from the glass post at x 1350 to the box's red post at 1722 (only "
+                           "heads show above the boards; the scorekeeper's window is at center)",
+                   "right": "behind the far boards, from about 2152 to 2500 (only heads show above the boards; the "
+                            "scorekeeper's window is at center)"}
+    box_where = {"left": "between the benches, just right of the left bench, x 1722-1860 (red posts)",
+                 "right": "between the benches, just left of the right bench, x 2028-2152 (red posts)"}
+    scoreboard = (3400, 668, 150, 126)
+    ref_boards = (847, 372, 288, 504, 1156)
+    shots_boxes = {"home": (37, 68, 49, 80), "guest": (51, 78, 65, 91)}
+    clock_box, clock_tilt = (51, 43, 87, 57), 35
+    views = {"rink": (0, 3840, 140, 1920), "left-net": (20, 1220, 345, 945), "right-net": (2540, 3740, 520, 1120)}
+    # the near boards' yellow stripe, traced on the median frame; the corners at (85, 1000) and (3667, 1200)
+    ICE = Path([(0, 0), (3840, 0), (3840, 1100), (3690, 1170), (3667, 1200), (3628, 1260), (3514, 1380),
+                (3384, 1500), (3218, 1620), (3034, 1740), (2800, 1860), (2680, 1920), (1280, 1920), (1119, 1860),
+                (989, 1800), (801, 1680), (629, 1560), (495, 1440), (371, 1320), (259, 1200), (147, 1080),
+                (96, 1020), (60, 985), (0, 960)])
+
+    def net_y(self, net_x):
+        return self.NETS_Y["left" if net_x < self.center_x else "right"]
+
+
 RINKS = {"renton": Renton, "snoqualmie": Snoqualmie, "snoqualmie2": Snoqualmie2, "kirkland": Kirkland,
-         "renton2": Renton2, "renton2band": Renton2Band, "renton2thin": Renton2Thin, "renton2nov": Renton2Nov}
+         "renton2": Renton2, "renton2band": Renton2Band, "renton2thin": Renton2Thin, "renton2nov": Renton2Nov,
+         "renton2nov30": Renton2Nov30}
 
 # Our jersey that game, as tests on process.py's torso colour fractions (the dets.csv columns, or a dict of them):
 # `ours` picks our players for tracking, the looser `crop` which detections get a 4K crop for OCR and review.

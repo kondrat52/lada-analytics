@@ -92,10 +92,10 @@ away gives `--jersey`); the other answers matter from step 4.
 ## 1. Fetch (background)
 
 ```sh
-$PY pipeline/run_game.py fetch "<url>" $W --team <slug> --rink <renton|renton2|renton2band|renton2thin|renton2nov|snoqualmie|snoqualmie2|kirkland> [--jersey white] [--bench left|right] > $W.fetch.log 2>&1
+$PY pipeline/run_game.py fetch "<url>" $W --team <slug> --rink <renton|renton2|renton2band|renton2thin|renton2nov|renton2nov30|snoqualmie|snoqualmie2|kirkland> [--jersey white] [--bench left|right] > $W.fetch.log 2>&1
 ```
 
-Pick `--rink` by the frame size and view (`references/rinks.md`; Renton's current camera is `renton2nov`). Home has
+Pick `--rink` by the frame size and view (`references/rinks.md`; Renton's current camera is `renton2nov30`). Home has
 worn white, away light blue; `--jersey` picks our colour test (default light blue). Fetch sets the bench from the
 jersey at Renton and Snoqualmie (Renton: light blue left, white right; Snoqualmie: white left, light blue right; every
 archived game) and keeps Kirkland's usual right bench with a line to check it; `--bench` overrides.

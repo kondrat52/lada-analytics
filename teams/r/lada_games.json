@@ -163,14 +163,16 @@
     "opponentName": "LADA Y",
     "playHome": true,
     "rinkId": 1,
-    "rinkName": "Renton"
+    "rinkName": "Renton",
+    "boxscoreLink": "https://app.sportninja.com/public/game/CtC35IDd4i37zKbD"
   },
   "33023": {
     "date": "2026-12-07T20:45:00",
     "opponentName": "Best Vibes",
     "playHome": true,
     "rinkId": 2088,
-    "rinkName": "Snoqualmie A"
+    "rinkName": "Snoqualmie A",
+    "lines": "{\"offence\":[],\"defence\":[],\"goalie\":[],\"beer\":[\"2\"]}"
   },
   "33024": {
     "date": "2026-12-14T22:15:00",

@@ -145,7 +145,10 @@
     "opponentName": "LADA R",
     "playHome": false,
     "rinkId": 2070,
-    "rinkName": "Renton"
+    "rinkName": "Renton",
+    "teamGoals": 1,
+    "opponentGoals": 6,
+    "boxscoreLink": "https://app.sportninja.com/public/game/CtC35IDd4i37zKbD"
   },
   "33001": {
     "date": "2026-12-07T22:10:00",
