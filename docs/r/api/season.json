@@ -5,8 +5,9 @@
   "short_name": "LR",
   "lada_team_id": 2
  },
- "updated": "2026-11-09",
+ "updated": "2026-11-30",
  "games": [
+  "2026-11-30-vs-y",
   "2026-11-09-vs-br",
   "2026-11-02-vs-sb",
   "2026-10-26-vs-wb",
@@ -18,6 +19,43 @@
   "2026-09-14-vs-wa"
  ],
  "players": [
+  {
+   "number": 18,
+   "name": "Bogdanov",
+   "lada_player_id": null,
+   "sub": true,
+   "games_played": 1,
+   "shifts": 13,
+   "toi": 2043,
+   "toi_per_game": 2043,
+   "play": 1570,
+   "avg_shift": 157.2,
+   "longest_shift": 279,
+   "shortest_shift": 38,
+   "plus_minus": 5,
+   "role": "D",
+   "role_share": 0.872,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 2043,
+     "shifts": 13,
+     "avg_shift": 157.2,
+     "play": 1570,
+     "plus_minus": 5
+    }
+   ]
+  },
   {
    "number": 84,
    "name": "Severtokov",
@@ -81,39 +119,65 @@
    ]
   },
   {
-   "number": 79,
-   "name": "Rabotyagov",
-   "lada_player_id": 5725,
-   "games_played": 8,
-   "shifts": 113,
-   "toi": 14428,
-   "toi_per_game": 1803.5,
-   "play": 9811,
-   "avg_shift": 127.7,
-   "longest_shift": 224,
-   "shortest_shift": 21,
-   "plus_minus": 6,
+   "number": 39,
+   "name": "Vorobyov",
+   "lada_player_id": 4436,
+   "games_played": 7,
+   "shifts": 88,
+   "toi": 12621,
+   "toi_per_game": 1803,
+   "play": 9271,
+   "avg_shift": 143.4,
+   "longest_shift": 282,
+   "shortest_shift": 24,
+   "plus_minus": 10,
    "role": "D",
-   "role_share": 0.924,
+   "role_share": 0.751,
    "role_games": {
-    "D": 8,
-    "F": 0
+    "D": 5,
+    "F": 2
    },
    "positioning": {
     "D": {
-     "games": 8,
-     "left": 0.307,
-     "left_sec": 1065.2,
-     "side": "R",
-     "side_share": 0.693,
-     "inside": 0.419,
-     "inside_sec": 2646.2,
-     "deep": 0.074,
-     "deep_sec": 2646.2
+     "games": 5,
+     "left": 0.532,
+     "left_sec": 846.6,
+     "side": "both",
+     "side_share": null,
+     "inside": 0.352,
+     "inside_sec": 1542.1,
+     "deep": 0.052,
+     "deep_sec": 1542.1
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 2003,
+     "shifts": 13,
+     "avg_shift": 154.1,
+     "play": 1498,
+     "plus_minus": 5
+    },
+    {
+     "id": "2026-11-09-vs-br",
+     "date": "2026-11-09",
+     "opponent": {
+      "code": "BR",
+      "name": "BladeRunners"
+     },
+     "toi": 1923,
+     "shifts": 13,
+     "avg_shift": 147.9,
+     "play": 1576,
+     "plus_minus": 1
+    },
     {
      "id": "2026-11-02-vs-sb",
      "date": "2026-11-02",
@@ -121,11 +185,11 @@
       "code": "SB",
       "name": "Strange Brews"
      },
-     "toi": 1668,
-     "shifts": 11,
-     "avg_shift": 151.6,
-     "play": 1257,
-     "plus_minus": 2
+     "toi": 1986,
+     "shifts": 12,
+     "avg_shift": 165.5,
+     "play": 1387,
+     "plus_minus": 3
     },
     {
      "id": "2026-10-26-vs-wb",
@@ -134,11 +198,11 @@
       "code": "WB",
       "name": "Weekday Benders"
      },
-     "toi": 1697,
+     "toi": 2258,
      "shifts": 16,
-     "avg_shift": 106.1,
-     "play": 1150,
-     "plus_minus": 1
+     "avg_shift": 141.1,
+     "play": 1603,
+     "plus_minus": 2
     },
     {
      "id": "2026-10-19-vs-tm",
@@ -147,50 +211,11 @@
       "code": "TM",
       "name": "Teamy McTeamface"
      },
-     "toi": 1739,
-     "shifts": 15,
-     "avg_shift": 115.9,
-     "play": 1047,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-10-12-vs-fl",
-     "date": "2026-10-12",
-     "opponent": {
-      "code": "FL",
-      "name": "Flounders"
-     },
-     "toi": 1938,
-     "shifts": 15,
-     "avg_shift": 129.2,
-     "play": 1305,
-     "plus_minus": -1
-    },
-    {
-     "id": "2026-10-05-vs-bv",
-     "date": "2026-10-05",
-     "opponent": {
-      "code": "BV",
-      "name": "Best Vibes"
-     },
-     "toi": 1867,
-     "shifts": 16,
-     "avg_shift": 116.7,
-     "play": 1281,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-28-vs-y",
-     "date": "2026-09-28",
-     "opponent": {
-      "code": "Y",
-      "name": "LADA Y"
-     },
-     "toi": 1769,
-     "shifts": 13,
-     "avg_shift": 136.1,
-     "play": 1316,
-     "plus_minus": 2
+     "toi": 1279,
+     "shifts": 12,
+     "avg_shift": 106.6,
+     "play": 847,
+     "plus_minus": 0
     },
     {
      "id": "2026-09-21-vs-tbd",
@@ -199,11 +224,11 @@
       "code": "TBD",
       "name": "T.B.D."
      },
-     "toi": 1935,
-     "shifts": 13,
-     "avg_shift": 148.8,
-     "play": 1201,
-     "plus_minus": 0
+     "toi": 1418,
+     "shifts": 10,
+     "avg_shift": 141.8,
+     "play": 1067,
+     "plus_minus": 1
     },
     {
      "id": "2026-09-14-vs-wa",
@@ -212,11 +237,11 @@
       "code": "WA",
       "name": "Warriors"
      },
-     "toi": 1815,
-     "shifts": 14,
-     "avg_shift": 129.6,
-     "play": 1254,
-     "plus_minus": 0
+     "toi": 1754,
+     "shifts": 12,
+     "avg_shift": 146.2,
+     "play": 1293,
+     "plus_minus": -2
     }
    ]
   },
@@ -348,316 +373,50 @@
    ]
   },
   {
-   "number": 39,
-   "name": "Vorobyov",
-   "lada_player_id": 4436,
-   "games_played": 6,
-   "shifts": 75,
-   "toi": 10618,
-   "toi_per_game": 1769.7,
-   "play": 7773,
-   "avg_shift": 141.6,
-   "longest_shift": 263,
-   "shortest_shift": 24,
-   "plus_minus": 5,
+   "number": 79,
+   "name": "Rabotyagov",
+   "lada_player_id": 5725,
+   "games_played": 9,
+   "shifts": 126,
+   "toi": 15978,
+   "toi_per_game": 1775.3,
+   "play": 10985,
+   "avg_shift": 126.8,
+   "longest_shift": 226,
+   "shortest_shift": 21,
+   "plus_minus": 6,
    "role": "D",
-   "role_share": 0.727,
+   "role_share": 0.924,
    "role_games": {
-    "D": 4,
-    "F": 2
+    "D": 9,
+    "F": 0
    },
    "positioning": {
     "D": {
-     "games": 4,
-     "left": 0.517,
-     "left_sec": 675.0,
-     "side": "both",
-     "side_share": null,
-     "inside": 0.359,
-     "inside_sec": 1238.1,
-     "deep": 0.047,
-     "deep_sec": 1238.1
+     "games": 9,
+     "left": 0.302,
+     "left_sec": 1168.4,
+     "side": "R",
+     "side_share": 0.698,
+     "inside": 0.417,
+     "inside_sec": 2950.9,
+     "deep": 0.081,
+     "deep_sec": 2950.9
     },
     "F": null
    },
    "games": [
     {
-     "id": "2026-11-09-vs-br",
-     "date": "2026-11-09",
-     "opponent": {
-      "code": "BR",
-      "name": "BladeRunners"
-     },
-     "toi": 1923,
-     "shifts": 13,
-     "avg_shift": 147.9,
-     "play": 1576,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-11-02-vs-sb",
-     "date": "2026-11-02",
-     "opponent": {
-      "code": "SB",
-      "name": "Strange Brews"
-     },
-     "toi": 1986,
-     "shifts": 12,
-     "avg_shift": 165.5,
-     "play": 1387,
-     "plus_minus": 3
-    },
-    {
-     "id": "2026-10-26-vs-wb",
-     "date": "2026-10-26",
-     "opponent": {
-      "code": "WB",
-      "name": "Weekday Benders"
-     },
-     "toi": 2258,
-     "shifts": 16,
-     "avg_shift": 141.1,
-     "play": 1603,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-19-vs-tm",
-     "date": "2026-10-19",
-     "opponent": {
-      "code": "TM",
-      "name": "Teamy McTeamface"
-     },
-     "toi": 1279,
-     "shifts": 12,
-     "avg_shift": 106.6,
-     "play": 847,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-09-21-vs-tbd",
-     "date": "2026-09-21",
-     "opponent": {
-      "code": "TBD",
-      "name": "T.B.D."
-     },
-     "toi": 1418,
-     "shifts": 10,
-     "avg_shift": 141.8,
-     "play": 1067,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-14-vs-wa",
-     "date": "2026-09-14",
-     "opponent": {
-      "code": "WA",
-      "name": "Warriors"
-     },
-     "toi": 1754,
-     "shifts": 12,
-     "avg_shift": 146.2,
-     "play": 1293,
-     "plus_minus": -2
-    }
-   ]
-  },
-  {
-   "number": 9,
-   "name": "Soubochev",
-   "lada_player_id": 3425,
-   "games_played": 8,
-   "shifts": 105,
-   "toi": 13607,
-   "toi_per_game": 1700.9,
-   "play": 9474,
-   "avg_shift": 129.6,
-   "longest_shift": 408,
-   "shortest_shift": 22,
-   "plus_minus": 5,
-   "role": "F",
-   "role_share": 0.227,
-   "role_games": {
-    "D": 0,
-    "F": 8
-   },
-   "positioning": {
-    "D": null,
-    "F": {
-     "games": 8,
-     "depth": 43.7,
-     "depth_sec": 2112.0,
-     "high": 0.541,
-     "high_sec": 1451.4,
-     "goal_side": 0.348,
-     "goal_side_sec": 200.1,
-     "lane_left": 0.484,
-     "lane_left_sec": 2061.1,
-     "lane_right": 0.121,
-     "lane_right_sec": 2061.1,
-     "low": 0.338,
-     "low_sec": 2112.0,
-     "out": 0.195,
-     "out_sec": 2112.0
-    }
-   },
-   "games": [
-    {
-     "id": "2026-11-09-vs-br",
-     "date": "2026-11-09",
-     "opponent": {
-      "code": "BR",
-      "name": "BladeRunners"
-     },
-     "toi": 1881,
-     "shifts": 14,
-     "avg_shift": 134.4,
-     "play": 1547,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-11-02-vs-sb",
-     "date": "2026-11-02",
-     "opponent": {
-      "code": "SB",
-      "name": "Strange Brews"
-     },
-     "toi": 1649,
-     "shifts": 16,
-     "avg_shift": 103.1,
-     "play": 1088,
-     "plus_minus": 4
-    },
-    {
-     "id": "2026-10-19-vs-tm",
-     "date": "2026-10-19",
-     "opponent": {
-      "code": "TM",
-      "name": "Teamy McTeamface"
-     },
-     "toi": 1488,
-     "shifts": 11,
-     "avg_shift": 135.3,
-     "play": 885,
-     "plus_minus": 3
-    },
-    {
-     "id": "2026-10-12-vs-fl",
-     "date": "2026-10-12",
-     "opponent": {
-      "code": "FL",
-      "name": "Flounders"
-     },
-     "toi": 1875,
-     "shifts": 16,
-     "avg_shift": 117.2,
-     "play": 1327,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-05-vs-bv",
-     "date": "2026-10-05",
-     "opponent": {
-      "code": "BV",
-      "name": "Best Vibes"
-     },
-     "toi": 1603,
-     "shifts": 10,
-     "avg_shift": 160.3,
-     "play": 1100,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-09-28-vs-y",
-     "date": "2026-09-28",
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
      "opponent": {
       "code": "Y",
       "name": "LADA Y"
      },
-     "toi": 1402,
-     "shifts": 11,
-     "avg_shift": 127.5,
-     "play": 1080,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-09-21-vs-tbd",
-     "date": "2026-09-21",
-     "opponent": {
-      "code": "TBD",
-      "name": "T.B.D."
-     },
-     "toi": 1843,
+     "toi": 1550,
      "shifts": 13,
-     "avg_shift": 141.8,
-     "play": 1173,
-     "plus_minus": -3
-    },
-    {
-     "id": "2026-09-14-vs-wa",
-     "date": "2026-09-14",
-     "opponent": {
-      "code": "WA",
-      "name": "Warriors"
-     },
-     "toi": 1866,
-     "shifts": 14,
-     "avg_shift": 133.3,
-     "play": 1274,
-     "plus_minus": -3
-    }
-   ]
-  },
-  {
-   "number": 12,
-   "name": "Sergeev",
-   "lada_player_id": 5761,
-   "games_played": 7,
-   "shifts": 90,
-   "toi": 11737,
-   "toi_per_game": 1676.7,
-   "play": 8120,
-   "avg_shift": 130.4,
-   "longest_shift": 252,
-   "shortest_shift": 23,
-   "plus_minus": 1,
-   "role": "F",
-   "role_share": 0.134,
-   "role_games": {
-    "D": 0,
-    "F": 7
-   },
-   "positioning": {
-    "D": null,
-    "F": {
-     "games": 7,
-     "depth": 51.9,
-     "depth_sec": 1884.4,
-     "high": 0.408,
-     "high_sec": 1235.2,
-     "goal_side": 0.284,
-     "goal_side_sec": 270.0,
-     "lane_left": 0.444,
-     "lane_left_sec": 1696.2,
-     "lane_right": 0.188,
-     "lane_right_sec": 1696.2,
-     "low": 0.247,
-     "low_sec": 1884.4,
-     "out": 0.307,
-     "out_sec": 1884.4
-    }
-   },
-   "games": [
-    {
-     "id": "2026-11-09-vs-br",
-     "date": "2026-11-09",
-     "opponent": {
-      "code": "BR",
-      "name": "BladeRunners"
-     },
-     "toi": 1879,
-     "shifts": 14,
-     "avg_shift": 134.2,
-     "play": 1541,
+     "avg_shift": 119.2,
+     "play": 1174,
      "plus_minus": 0
     },
     {
@@ -667,11 +426,11 @@
       "code": "SB",
       "name": "Strange Brews"
      },
-     "toi": 2114,
-     "shifts": 14,
-     "avg_shift": 151,
-     "play": 1548,
-     "plus_minus": -2
+     "toi": 1668,
+     "shifts": 11,
+     "avg_shift": 151.6,
+     "play": 1257,
+     "plus_minus": 2
     },
     {
      "id": "2026-10-26-vs-wb",
@@ -680,10 +439,10 @@
       "code": "WB",
       "name": "Weekday Benders"
      },
-     "toi": 2067,
+     "toi": 1697,
      "shifts": 16,
-     "avg_shift": 129.2,
-     "play": 1341,
+     "avg_shift": 106.1,
+     "play": 1150,
      "plus_minus": 1
     },
     {
@@ -693,24 +452,24 @@
       "code": "TM",
       "name": "Teamy McTeamface"
      },
-     "toi": 1179,
-     "shifts": 10,
-     "avg_shift": 117.9,
-     "play": 804,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-10-12-vs-fl",
-     "date": "2026-10-12",
-     "opponent": {
-      "code": "FL",
-      "name": "Flounders"
-     },
-     "toi": 1997,
+     "toi": 1739,
      "shifts": 15,
-     "avg_shift": 133.1,
-     "play": 1246,
-     "plus_minus": 0
+     "avg_shift": 115.9,
+     "play": 1047,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-10-12-vs-fl",
+     "date": "2026-10-12",
+     "opponent": {
+      "code": "FL",
+      "name": "Flounders"
+     },
+     "toi": 1938,
+     "shifts": 15,
+     "avg_shift": 129.2,
+     "play": 1305,
+     "plus_minus": -1
     },
     {
      "id": "2026-10-05-vs-bv",
@@ -719,11 +478,11 @@
       "code": "BV",
       "name": "Best Vibes"
      },
-     "toi": 1319,
-     "shifts": 10,
-     "avg_shift": 131.9,
-     "play": 885,
-     "plus_minus": 0
+     "toi": 1867,
+     "shifts": 16,
+     "avg_shift": 116.7,
+     "play": 1281,
+     "plus_minus": 1
     },
     {
      "id": "2026-09-28-vs-y",
@@ -732,11 +491,37 @@
       "code": "Y",
       "name": "LADA Y"
      },
-     "toi": 1182,
-     "shifts": 11,
-     "avg_shift": 107.5,
-     "play": 755,
-     "plus_minus": 1
+     "toi": 1769,
+     "shifts": 13,
+     "avg_shift": 136.1,
+     "play": 1316,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-09-21-vs-tbd",
+     "date": "2026-09-21",
+     "opponent": {
+      "code": "TBD",
+      "name": "T.B.D."
+     },
+     "toi": 1935,
+     "shifts": 13,
+     "avg_shift": 148.8,
+     "play": 1201,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-14-vs-wa",
+     "date": "2026-09-14",
+     "opponent": {
+      "code": "WA",
+      "name": "Warriors"
+     },
+     "toi": 1815,
+     "shifts": 14,
+     "avg_shift": 129.6,
+     "play": 1254,
+     "plus_minus": 0
     }
    ]
   },
@@ -744,32 +529,32 @@
    "number": 66,
    "name": "Bekker",
    "lada_player_id": 20413,
-   "games_played": 9,
-   "shifts": 103,
-   "toi": 15043,
-   "toi_per_game": 1671.4,
-   "play": 10218,
-   "avg_shift": 146.0,
+   "games_played": 10,
+   "shifts": 117,
+   "toi": 16742,
+   "toi_per_game": 1674.2,
+   "play": 11506,
+   "avg_shift": 143.1,
    "longest_shift": 455,
    "shortest_shift": 20,
    "plus_minus": -1,
-   "role": "F",
-   "role_share": 0.546,
+   "role": "D",
+   "role_share": 0.56,
    "role_games": {
-    "D": 4,
+    "D": 5,
     "F": 5
    },
    "positioning": {
     "D": {
-     "games": 4,
-     "left": 0.587,
-     "left_sec": 811.0,
+     "games": 5,
+     "left": 0.595,
+     "left_sec": 1057.6,
      "side": "L",
-     "side_share": 0.587,
-     "inside": 0.631,
-     "inside_sec": 1391.1,
-     "deep": 0.352,
-     "deep_sec": 1391.1
+     "side_share": 0.595,
+     "inside": 0.66,
+     "inside_sec": 1718.5,
+     "deep": 0.377,
+     "deep_sec": 1718.5
     },
     "F": {
      "games": 5,
@@ -790,6 +575,19 @@
     }
    },
    "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1699,
+     "shifts": 14,
+     "avg_shift": 121.4,
+     "play": 1288,
+     "plus_minus": 0
+    },
     {
      "id": "2026-11-09-vs-br",
      "date": "2026-11-09",
@@ -906,6 +704,311 @@
      "avg_shift": 134.1,
      "play": 1327,
      "plus_minus": 0
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "name": "Soubochev",
+   "lada_player_id": 3425,
+   "games_played": 9,
+   "shifts": 115,
+   "toi": 15004,
+   "toi_per_game": 1667.1,
+   "play": 10608,
+   "avg_shift": 130.5,
+   "longest_shift": 408,
+   "shortest_shift": 22,
+   "plus_minus": 5,
+   "role": "F",
+   "role_share": 0.234,
+   "role_games": {
+    "D": 0,
+    "F": 9
+   },
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 9,
+     "depth": 43.1,
+     "depth_sec": 2421.8,
+     "high": 0.535,
+     "high_sec": 1618.9,
+     "goal_side": 0.365,
+     "goal_side_sec": 221.4,
+     "lane_left": 0.501,
+     "lane_left_sec": 2248.2,
+     "lane_right": 0.117,
+     "lane_right_sec": 2248.2,
+     "low": 0.351,
+     "low_sec": 2421.8,
+     "out": 0.191,
+     "out_sec": 2421.8
+    }
+   },
+   "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1397,
+     "shifts": 10,
+     "avg_shift": 139.7,
+     "play": 1134,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-11-09-vs-br",
+     "date": "2026-11-09",
+     "opponent": {
+      "code": "BR",
+      "name": "BladeRunners"
+     },
+     "toi": 1881,
+     "shifts": 14,
+     "avg_shift": 134.4,
+     "play": 1547,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-11-02-vs-sb",
+     "date": "2026-11-02",
+     "opponent": {
+      "code": "SB",
+      "name": "Strange Brews"
+     },
+     "toi": 1649,
+     "shifts": 16,
+     "avg_shift": 103.1,
+     "play": 1088,
+     "plus_minus": 4
+    },
+    {
+     "id": "2026-10-19-vs-tm",
+     "date": "2026-10-19",
+     "opponent": {
+      "code": "TM",
+      "name": "Teamy McTeamface"
+     },
+     "toi": 1488,
+     "shifts": 11,
+     "avg_shift": 135.3,
+     "play": 885,
+     "plus_minus": 3
+    },
+    {
+     "id": "2026-10-12-vs-fl",
+     "date": "2026-10-12",
+     "opponent": {
+      "code": "FL",
+      "name": "Flounders"
+     },
+     "toi": 1875,
+     "shifts": 16,
+     "avg_shift": 117.2,
+     "play": 1327,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-05-vs-bv",
+     "date": "2026-10-05",
+     "opponent": {
+      "code": "BV",
+      "name": "Best Vibes"
+     },
+     "toi": 1603,
+     "shifts": 10,
+     "avg_shift": 160.3,
+     "play": 1100,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-09-28-vs-y",
+     "date": "2026-09-28",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1402,
+     "shifts": 11,
+     "avg_shift": 127.5,
+     "play": 1080,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-21-vs-tbd",
+     "date": "2026-09-21",
+     "opponent": {
+      "code": "TBD",
+      "name": "T.B.D."
+     },
+     "toi": 1843,
+     "shifts": 13,
+     "avg_shift": 141.8,
+     "play": 1173,
+     "plus_minus": -3
+    },
+    {
+     "id": "2026-09-14-vs-wa",
+     "date": "2026-09-14",
+     "opponent": {
+      "code": "WA",
+      "name": "Warriors"
+     },
+     "toi": 1866,
+     "shifts": 14,
+     "avg_shift": 133.3,
+     "play": 1274,
+     "plus_minus": -3
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "name": "Sergeev",
+   "lada_player_id": 5761,
+   "games_played": 8,
+   "shifts": 99,
+   "toi": 13032,
+   "toi_per_game": 1629,
+   "play": 9070,
+   "avg_shift": 131.6,
+   "longest_shift": 252,
+   "shortest_shift": 23,
+   "plus_minus": 4,
+   "role": "F",
+   "role_share": 0.149,
+   "role_games": {
+    "D": 0,
+    "F": 8
+   },
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 8,
+     "depth": 51.6,
+     "depth_sec": 2043.4,
+     "high": 0.421,
+     "high_sec": 1377.4,
+     "goal_side": 0.297,
+     "goal_side_sec": 294.1,
+     "lane_left": 0.432,
+     "lane_left_sec": 1870.2,
+     "lane_right": 0.188,
+     "lane_right_sec": 1870.2,
+     "low": 0.247,
+     "low_sec": 2043.4,
+     "out": 0.302,
+     "out_sec": 2043.4
+    }
+   },
+   "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1295,
+     "shifts": 9,
+     "avg_shift": 143.9,
+     "play": 950,
+     "plus_minus": 3
+    },
+    {
+     "id": "2026-11-09-vs-br",
+     "date": "2026-11-09",
+     "opponent": {
+      "code": "BR",
+      "name": "BladeRunners"
+     },
+     "toi": 1879,
+     "shifts": 14,
+     "avg_shift": 134.2,
+     "play": 1541,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-11-02-vs-sb",
+     "date": "2026-11-02",
+     "opponent": {
+      "code": "SB",
+      "name": "Strange Brews"
+     },
+     "toi": 2114,
+     "shifts": 14,
+     "avg_shift": 151,
+     "play": 1548,
+     "plus_minus": -2
+    },
+    {
+     "id": "2026-10-26-vs-wb",
+     "date": "2026-10-26",
+     "opponent": {
+      "code": "WB",
+      "name": "Weekday Benders"
+     },
+     "toi": 2067,
+     "shifts": 16,
+     "avg_shift": 129.2,
+     "play": 1341,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-10-19-vs-tm",
+     "date": "2026-10-19",
+     "opponent": {
+      "code": "TM",
+      "name": "Teamy McTeamface"
+     },
+     "toi": 1179,
+     "shifts": 10,
+     "avg_shift": 117.9,
+     "play": 804,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-10-12-vs-fl",
+     "date": "2026-10-12",
+     "opponent": {
+      "code": "FL",
+      "name": "Flounders"
+     },
+     "toi": 1997,
+     "shifts": 15,
+     "avg_shift": 133.1,
+     "play": 1246,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-10-05-vs-bv",
+     "date": "2026-10-05",
+     "opponent": {
+      "code": "BV",
+      "name": "Best Vibes"
+     },
+     "toi": 1319,
+     "shifts": 10,
+     "avg_shift": 131.9,
+     "play": 885,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-28-vs-y",
+     "date": "2026-09-28",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1182,
+     "shifts": 11,
+     "avg_shift": 107.5,
+     "play": 755,
+     "plus_minus": 1
     }
    ]
   },
@@ -1063,152 +1166,6 @@
    ]
   },
   {
-   "number": 57,
-   "name": "Moshchuk",
-   "lada_player_id": 196,
-   "games_played": 8,
-   "shifts": 99,
-   "toi": 11754,
-   "toi_per_game": 1469.2,
-   "play": 8078,
-   "avg_shift": 118.7,
-   "longest_shift": 340,
-   "shortest_shift": 25,
-   "plus_minus": 0,
-   "role": "F",
-   "role_share": 0.151,
-   "role_games": {
-    "D": 0,
-    "F": 8
-   },
-   "positioning": {
-    "D": null,
-    "F": {
-     "games": 8,
-     "depth": 46.0,
-     "depth_sec": 1219.4,
-     "high": 0.422,
-     "high_sec": 1161.1,
-     "goal_side": 0.323,
-     "goal_side_sec": 192.1,
-     "lane_left": 0.309,
-     "lane_left_sec": 1494.5,
-     "lane_right": 0.245,
-     "lane_right_sec": 1494.5,
-     "low": 0.324,
-     "low_sec": 1219.4,
-     "out": 0.221,
-     "out_sec": 1219.4
-    }
-   },
-   "games": [
-    {
-     "id": "2026-11-09-vs-br",
-     "date": "2026-11-09",
-     "opponent": {
-      "code": "BR",
-      "name": "BladeRunners"
-     },
-     "toi": 1720,
-     "shifts": 15,
-     "avg_shift": 114.7,
-     "play": 1508,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-11-02-vs-sb",
-     "date": "2026-11-02",
-     "opponent": {
-      "code": "SB",
-      "name": "Strange Brews"
-     },
-     "toi": 1170,
-     "shifts": 11,
-     "avg_shift": 106.4,
-     "play": 787,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-26-vs-wb",
-     "date": "2026-10-26",
-     "opponent": {
-      "code": "WB",
-      "name": "Weekday Benders"
-     },
-     "toi": 1481,
-     "shifts": 10,
-     "avg_shift": 148.1,
-     "play": 976,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-10-19-vs-tm",
-     "date": "2026-10-19",
-     "opponent": {
-      "code": "TM",
-      "name": "Teamy McTeamface"
-     },
-     "toi": 1216,
-     "shifts": 11,
-     "avg_shift": 110.5,
-     "play": 867,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-10-12-vs-fl",
-     "date": "2026-10-12",
-     "opponent": {
-      "code": "FL",
-      "name": "Flounders"
-     },
-     "toi": 1732,
-     "shifts": 14,
-     "avg_shift": 123.7,
-     "play": 1163,
-     "plus_minus": -2
-    },
-    {
-     "id": "2026-10-05-vs-bv",
-     "date": "2026-10-05",
-     "opponent": {
-      "code": "BV",
-      "name": "Best Vibes"
-     },
-     "toi": 1297,
-     "shifts": 10,
-     "avg_shift": 129.7,
-     "play": 759,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-09-28-vs-y",
-     "date": "2026-09-28",
-     "opponent": {
-      "code": "Y",
-      "name": "LADA Y"
-     },
-     "toi": 1132,
-     "shifts": 12,
-     "avg_shift": 94.3,
-     "play": 678,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-21-vs-tbd",
-     "date": "2026-09-21",
-     "opponent": {
-      "code": "TBD",
-      "name": "T.B.D."
-     },
-     "toi": 2006,
-     "shifts": 16,
-     "avg_shift": 125.4,
-     "play": 1340,
-     "plus_minus": -2
-    }
-   ]
-  },
-  {
    "number": 80,
    "name": "Fateev",
    "lada_player_id": 34,
@@ -1274,42 +1231,55 @@
    "number": 92,
    "name": "Shachak",
    "lada_player_id": 5690,
-   "games_played": 9,
-   "shifts": 107,
-   "toi": 13170,
-   "toi_per_game": 1463.3,
-   "play": 9358,
-   "avg_shift": 123.1,
+   "games_played": 10,
+   "shifts": 117,
+   "toi": 14498,
+   "toi_per_game": 1449.8,
+   "play": 10478,
+   "avg_shift": 123.9,
    "longest_shift": 215,
    "shortest_shift": 28,
    "plus_minus": 4,
    "role": "F",
-   "role_share": 0.139,
+   "role_share": 0.136,
    "role_games": {
     "D": 0,
-    "F": 9
+    "F": 10
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 9,
-     "depth": 50.8,
-     "depth_sec": 1592.2,
-     "high": 0.302,
-     "high_sec": 1000.0,
-     "goal_side": 0.232,
-     "goal_side_sec": 165.0,
-     "lane_left": 0.278,
-     "lane_left_sec": 1272.8,
-     "lane_right": 0.261,
-     "lane_right_sec": 1272.8,
-     "low": 0.268,
-     "low_sec": 1592.2,
-     "out": 0.285,
-     "out_sec": 1592.2
+     "games": 10,
+     "depth": 50.1,
+     "depth_sec": 1904.9,
+     "high": 0.299,
+     "high_sec": 1128.4,
+     "goal_side": 0.216,
+     "goal_side_sec": 187.5,
+     "lane_left": 0.288,
+     "lane_left_sec": 1413.8,
+     "lane_right": 0.246,
+     "lane_right_sec": 1413.8,
+     "low": 0.277,
+     "low_sec": 1904.9,
+     "out": 0.277,
+     "out_sec": 1904.9
     }
    },
    "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1328,
+     "shifts": 10,
+     "avg_shift": 132.8,
+     "play": 1120,
+     "plus_minus": 0
+    },
     {
      "id": "2026-11-09-vs-br",
      "date": "2026-11-09",
@@ -1430,20 +1400,20 @@
    ]
   },
   {
-   "number": 64,
-   "name": "Shtin",
-   "lada_player_id": 259,
+   "number": 57,
+   "name": "Moshchuk",
+   "lada_player_id": 196,
    "games_played": 9,
-   "shifts": 105,
-   "toi": 12020,
-   "toi_per_game": 1335.6,
-   "play": 8451,
-   "avg_shift": 114.5,
-   "longest_shift": 196,
-   "shortest_shift": 23,
+   "shifts": 108,
+   "toi": 13000,
+   "toi_per_game": 1444.4,
+   "play": 8982,
+   "avg_shift": 120.4,
+   "longest_shift": 340,
+   "shortest_shift": 25,
    "plus_minus": 3,
    "role": "F",
-   "role_share": 0.167,
+   "role_share": 0.154,
    "role_games": {
     "D": 0,
     "F": 9
@@ -1452,23 +1422,195 @@
     "D": null,
     "F": {
      "games": 9,
-     "depth": 49.5,
-     "depth_sec": 1531.5,
-     "high": 0.395,
-     "high_sec": 1274.9,
-     "goal_side": 0.354,
-     "goal_side_sec": 197.5,
-     "lane_left": 0.17,
-     "lane_left_sec": 1636.8,
-     "lane_right": 0.38,
-     "lane_right_sec": 1636.8,
-     "low": 0.31,
-     "low_sec": 1531.5,
-     "out": 0.286,
-     "out_sec": 1531.5
+     "depth": 45.6,
+     "depth_sec": 1367.6,
+     "high": 0.415,
+     "high_sec": 1255.4,
+     "goal_side": 0.331,
+     "goal_side_sec": 217.0,
+     "lane_left": 0.311,
+     "lane_left_sec": 1622.8,
+     "lane_right": 0.253,
+     "lane_right_sec": 1622.8,
+     "low": 0.329,
+     "low_sec": 1367.6,
+     "out": 0.215,
+     "out_sec": 1367.6
     }
    },
    "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1246,
+     "shifts": 9,
+     "avg_shift": 138.4,
+     "play": 904,
+     "plus_minus": 3
+    },
+    {
+     "id": "2026-11-09-vs-br",
+     "date": "2026-11-09",
+     "opponent": {
+      "code": "BR",
+      "name": "BladeRunners"
+     },
+     "toi": 1720,
+     "shifts": 15,
+     "avg_shift": 114.7,
+     "play": 1508,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-11-02-vs-sb",
+     "date": "2026-11-02",
+     "opponent": {
+      "code": "SB",
+      "name": "Strange Brews"
+     },
+     "toi": 1170,
+     "shifts": 11,
+     "avg_shift": 106.4,
+     "play": 787,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-26-vs-wb",
+     "date": "2026-10-26",
+     "opponent": {
+      "code": "WB",
+      "name": "Weekday Benders"
+     },
+     "toi": 1481,
+     "shifts": 10,
+     "avg_shift": 148.1,
+     "play": 976,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-10-19-vs-tm",
+     "date": "2026-10-19",
+     "opponent": {
+      "code": "TM",
+      "name": "Teamy McTeamface"
+     },
+     "toi": 1216,
+     "shifts": 11,
+     "avg_shift": 110.5,
+     "play": 867,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-10-12-vs-fl",
+     "date": "2026-10-12",
+     "opponent": {
+      "code": "FL",
+      "name": "Flounders"
+     },
+     "toi": 1732,
+     "shifts": 14,
+     "avg_shift": 123.7,
+     "play": 1163,
+     "plus_minus": -2
+    },
+    {
+     "id": "2026-10-05-vs-bv",
+     "date": "2026-10-05",
+     "opponent": {
+      "code": "BV",
+      "name": "Best Vibes"
+     },
+     "toi": 1297,
+     "shifts": 10,
+     "avg_shift": 129.7,
+     "play": 759,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-28-vs-y",
+     "date": "2026-09-28",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1132,
+     "shifts": 12,
+     "avg_shift": 94.3,
+     "play": 678,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-21-vs-tbd",
+     "date": "2026-09-21",
+     "opponent": {
+      "code": "TBD",
+      "name": "T.B.D."
+     },
+     "toi": 2006,
+     "shifts": 16,
+     "avg_shift": 125.4,
+     "play": 1340,
+     "plus_minus": -2
+    }
+   ]
+  },
+  {
+   "number": 64,
+   "name": "Shtin",
+   "lada_player_id": 259,
+   "games_played": 10,
+   "shifts": 115,
+   "toi": 13251,
+   "toi_per_game": 1325.1,
+   "play": 9335,
+   "avg_shift": 115.2,
+   "longest_shift": 196,
+   "shortest_shift": 22,
+   "plus_minus": 7,
+   "role": "F",
+   "role_share": 0.167,
+   "role_games": {
+    "D": 0,
+    "F": 10
+   },
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 10,
+     "depth": 49.3,
+     "depth_sec": 1700.9,
+     "high": 0.395,
+     "high_sec": 1456.1,
+     "goal_side": 0.328,
+     "goal_side_sec": 222.9,
+     "lane_left": 0.167,
+     "lane_left_sec": 1878.4,
+     "lane_right": 0.382,
+     "lane_right_sec": 1878.4,
+     "low": 0.306,
+     "low_sec": 1700.9,
+     "out": 0.281,
+     "out_sec": 1700.9
+    }
+   },
+   "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1231,
+     "shifts": 10,
+     "avg_shift": 123.1,
+     "play": 884,
+     "plus_minus": 4
+    },
     {
      "id": "2026-11-09-vs-br",
      "date": "2026-11-09",
@@ -1592,42 +1734,55 @@
    "number": 36,
    "name": "Makhalov",
    "lada_player_id": 5867,
-   "games_played": 8,
-   "shifts": 88,
-   "toi": 10482,
-   "toi_per_game": 1310.2,
-   "play": 7153,
-   "avg_shift": 119.1,
+   "games_played": 9,
+   "shifts": 98,
+   "toi": 11451,
+   "toi_per_game": 1272.3,
+   "play": 7843,
+   "avg_shift": 116.8,
    "longest_shift": 236,
    "shortest_shift": 27,
-   "plus_minus": 0,
+   "plus_minus": 2,
    "role": "F",
-   "role_share": 0.167,
+   "role_share": 0.169,
    "role_games": {
     "D": 0,
-    "F": 8
+    "F": 9
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 8,
-     "depth": 46.8,
-     "depth_sec": 1695.8,
-     "high": 0.333,
-     "high_sec": 996.1,
-     "goal_side": 0.319,
-     "goal_side_sec": 205.1,
-     "lane_left": 0.3,
-     "lane_left_sec": 1325.8,
-     "lane_right": 0.235,
-     "lane_right_sec": 1325.8,
-     "low": 0.322,
-     "low_sec": 1695.8,
-     "out": 0.253,
-     "out_sec": 1695.8
+     "games": 9,
+     "depth": 46.4,
+     "depth_sec": 1841.6,
+     "high": 0.327,
+     "high_sec": 1142.6,
+     "goal_side": 0.347,
+     "goal_side_sec": 222.6,
+     "lane_left": 0.29,
+     "lane_left_sec": 1501.4,
+     "lane_right": 0.247,
+     "lane_right_sec": 1501.4,
+     "low": 0.326,
+     "low_sec": 1841.6,
+     "out": 0.247,
+     "out_sec": 1841.6
     }
    },
    "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 969,
+     "shifts": 10,
+     "avg_shift": 96.9,
+     "play": 690,
+     "plus_minus": 2
+    },
     {
      "id": "2026-11-02-vs-sb",
      "date": "2026-11-02",
@@ -1738,42 +1893,55 @@
    "number": 8,
    "name": "Shanygin",
    "lada_player_id": 5683,
-   "games_played": 6,
-   "shifts": 64,
-   "toi": 7403,
-   "toi_per_game": 1233.8,
-   "play": 4940,
-   "avg_shift": 115.7,
+   "games_played": 7,
+   "shifts": 75,
+   "toi": 8696,
+   "toi_per_game": 1242.3,
+   "play": 5952,
+   "avg_shift": 115.9,
    "longest_shift": 209,
    "shortest_shift": 28,
    "plus_minus": 5,
    "role": "F",
-   "role_share": 0.165,
+   "role_share": 0.173,
    "role_games": {
     "D": 0,
-    "F": 6
+    "F": 7
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 6,
-     "depth": 46.2,
-     "depth_sec": 1067.5,
-     "high": 0.31,
-     "high_sec": 623.0,
-     "goal_side": 0.202,
-     "goal_side_sec": 132.4,
-     "lane_left": 0.25,
-     "lane_left_sec": 898.2,
-     "lane_right": 0.266,
-     "lane_right_sec": 898.2,
-     "low": 0.314,
-     "low_sec": 1067.5,
-     "out": 0.222,
-     "out_sec": 1067.5
+     "games": 7,
+     "depth": 45.6,
+     "depth_sec": 1343.0,
+     "high": 0.325,
+     "high_sec": 757.8,
+     "goal_side": 0.21,
+     "goal_side_sec": 143.8,
+     "lane_left": 0.249,
+     "lane_left_sec": 1057.4,
+     "lane_right": 0.283,
+     "lane_right_sec": 1057.4,
+     "low": 0.322,
+     "low_sec": 1343.0,
+     "out": 0.223,
+     "out_sec": 1343.0
     }
    },
    "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1293,
+     "shifts": 11,
+     "avg_shift": 117.5,
+     "play": 1012,
+     "plus_minus": 0
+    },
     {
      "id": "2026-11-09-vs-br",
      "date": "2026-11-09",
@@ -1858,42 +2026,55 @@
    "number": 10,
    "name": "Bogdanov",
    "lada_player_id": 2,
-   "games_played": 9,
-   "shifts": 96,
-   "toi": 10821,
-   "toi_per_game": 1202.3,
-   "play": 7564,
-   "avg_shift": 112.7,
+   "games_played": 10,
+   "shifts": 103,
+   "toi": 11667,
+   "toi_per_game": 1166.7,
+   "play": 8178,
+   "avg_shift": 113.3,
    "longest_shift": 245,
-   "shortest_shift": 32,
+   "shortest_shift": 30,
    "plus_minus": -5,
    "role": "F",
-   "role_share": 0.176,
+   "role_share": 0.18,
    "role_games": {
     "D": 0,
-    "F": 9
+    "F": 10
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 9,
-     "depth": 45.3,
-     "depth_sec": 2017.1,
-     "high": 0.4,
-     "high_sec": 1057.1,
-     "goal_side": 0.305,
-     "goal_side_sec": 197.2,
-     "lane_left": 0.164,
-     "lane_left_sec": 1433.4,
-     "lane_right": 0.331,
-     "lane_right_sec": 1433.4,
-     "low": 0.296,
-     "low_sec": 2017.1,
-     "out": 0.181,
-     "out_sec": 2017.1
+     "games": 10,
+     "depth": 45.0,
+     "depth_sec": 2152.9,
+     "high": 0.399,
+     "high_sec": 1204.8,
+     "goal_side": 0.292,
+     "goal_side_sec": 214.9,
+     "lane_left": 0.158,
+     "lane_left_sec": 1619.4,
+     "lane_right": 0.342,
+     "lane_right_sec": 1619.4,
+     "low": 0.295,
+     "low_sec": 2152.9,
+     "out": 0.177,
+     "out_sec": 2152.9
     }
    },
    "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 846,
+     "shifts": 7,
+     "avg_shift": 120.9,
+     "play": 614,
+     "plus_minus": 0
+    },
     {
      "id": "2026-11-09-vs-br",
      "date": "2026-11-09",
@@ -2010,6 +2191,43 @@
      "avg_shift": 126.8,
      "play": 789,
      "plus_minus": 0
+    }
+   ]
+  },
+  {
+   "number": 93,
+   "name": "Bogdanov",
+   "lada_player_id": null,
+   "sub": true,
+   "games_played": 1,
+   "shifts": 8,
+   "toi": 1085,
+   "toi_per_game": 1085,
+   "play": 768,
+   "avg_shift": 135.6,
+   "longest_shift": 162,
+   "shortest_shift": 103,
+   "plus_minus": 2,
+   "role": "F",
+   "role_share": 0.232,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-11-30-vs-y",
+     "date": "2026-11-30",
+     "opponent": {
+      "code": "Y",
+      "name": "LADA Y"
+     },
+     "toi": 1085,
+     "shifts": 8,
+     "avg_shift": 135.6,
+     "play": 768,
+     "plus_minus": 2
     }
    ]
   }
