@@ -36,7 +36,7 @@
     "Penalties: both theirs, #10 Bogdanov tripping at P1 14:31 (one of ours carrying the puck out of the corner by our net) and at P1 7:40 (Lisitsyn #70 along the far boards), each 3:00 on the board though the sheet says 2. No goal for us on either power play; they scored shorthanded on the first. No kill of ours.",
     "Kondratenko #12 played left wing this game (his own word), which is why he is tagged F.",
     "The lineup was checked by eye at every window the solver flagged, in three rounds: 24 on/off spans (6 in the 1st, none in the 2nd, 18 in the 3rd), most for pieces whose label carried over to another player at the bench door. None was set by hand. Left as it was: in the stoppage at 58:37-58:46 of the video two pieces carry #32's and #78's labels while the body is Barkov #97 (all three were on the ice, so no shift changes).",
-    "Clips: two rounds of the clip checker. Goal 5 and goal 7 were cut again with a trace of the scorer walked along the detections (scratch/clips/traces, in clip_args.json) and given more room, since their #64 at the far boards and their #57 coming down the boards sat in the corner of the first replays. Goal 4 was cut twice more on Dec 1: the first replay followed their #93 away from the net, the second their player at the low post, and the last their #39 from the blue line to his shot, on a trace walked back from the shot along the detections (scratch/clips/traces/goal-4_39_room.csv)."
+    "Clips: two rounds of the clip checker. Goal 5 and goal 7 were cut again with a trace of the scorer walked along the detections (scratch/clips/traces, in clip_args.json) and given more room, since their #64 at the far boards and their #57 coming down the boards sat in the corner of the first replays. Goal 4 was cut four more times on Dec 1 on Kondratenko's word: the first replay followed their #93 away from the net, the second their player at the low post, the third their #39 from the blue line to his shot, and the last opens on the pass, which he wanted seen: the camera's unit (scratch/clips/traces/goal-4_play.csv) is the passer by eye from the net to the boards (their #10, #36 a stride behind; the sheet has the goal unassisted), then the puck across to the far point, then #39 on a trace walked back from the shot along the detections."
   ],
   "video_ends_early": false,
   "fun": {
@@ -90,7 +90,7 @@
       "t": 1988.75,
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 4:16: LADA R's #39 Vorobyov, unassisted, picks the puck up at the far boards, walks in and scores from the top of the far circle through a screen in front of our goalie, 0-4"
+      "note": "2nd period, clock 4:16: LADA R's #39 Vorobyov, takes a pass from the boards beside our net at the far point, walks in and scores from the top of the far circle through a screen in front of our goalie (the sheet has it unassisted), 0-4"
     },
     {
       "type": "goal",
