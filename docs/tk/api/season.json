@@ -5,8 +5,9 @@
   "short_name": "LTK",
   "lada_team_id": 24
  },
- "updated": "2026-11-22",
+ "updated": "2026-12-06",
  "games": [
+  "2026-12-06-vs-so",
   "2026-11-22-vs-h",
   "2026-11-15-vs-so",
   "2026-11-08-vs-h",
@@ -24,36 +25,49 @@
    "number": 13,
    "name": "Belousenko",
    "lada_player_id": 20412,
-   "games_played": 8,
-   "shifts": 114,
-   "toi": 15976,
-   "toi_per_game": 1997,
-   "play": 11305,
-   "avg_shift": 140.1,
+   "games_played": 9,
+   "shifts": 128,
+   "toi": 18024,
+   "toi_per_game": 2002.7,
+   "play": 12726,
+   "avg_shift": 140.8,
    "longest_shift": 307,
    "shortest_shift": 20,
-   "plus_minus": 9,
+   "plus_minus": 11,
    "role": "D",
-   "role_share": 0.862,
+   "role_share": 0.869,
    "role_games": {
-    "D": 5,
+    "D": 6,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 5,
-     "left": 0.505,
-     "left_sec": 731.5,
+     "games": 6,
+     "left": 0.509,
+     "left_sec": 870.5,
      "side": "both",
      "side_share": null,
-     "inside": 0.555,
-     "inside_sec": 1932.9,
-     "deep": 0.187,
-     "deep_sec": 1932.9
+     "inside": 0.562,
+     "inside_sec": 2405.5,
+     "deep": 0.179,
+     "deep_sec": 2405.5
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 2048,
+     "shifts": 14,
+     "avg_shift": 146.3,
+     "play": 1421,
+     "plus_minus": 2
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -198,36 +212,49 @@
    "number": 61,
    "name": "Prozhogin",
    "lada_player_id": 11138,
-   "games_played": 10,
-   "shifts": 153,
-   "toi": 17375,
-   "toi_per_game": 1737.5,
-   "play": 12539,
-   "avg_shift": 113.6,
+   "games_played": 11,
+   "shifts": 168,
+   "toi": 19273,
+   "toi_per_game": 1752.1,
+   "play": 13887,
+   "avg_shift": 114.7,
    "longest_shift": 254,
    "shortest_shift": 22,
-   "plus_minus": 8,
+   "plus_minus": 10,
    "role": "D",
-   "role_share": 0.864,
+   "role_share": 0.868,
    "role_games": {
-    "D": 6,
+    "D": 7,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 6,
-     "left": 0.704,
-     "left_sec": 828.5,
+     "games": 7,
+     "left": 0.718,
+     "left_sec": 917.2,
      "side": "L",
-     "side_share": 0.704,
-     "inside": 0.496,
-     "inside_sec": 2086.4,
-     "deep": 0.201,
-     "deep_sec": 2086.4
+     "side_share": 0.718,
+     "inside": 0.497,
+     "inside_sec": 2459.0,
+     "deep": 0.212,
+     "deep_sec": 2459.0
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1898,
+     "shifts": 15,
+     "avg_shift": 126.5,
+     "play": 1348,
+     "plus_minus": 2
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -364,36 +391,49 @@
    "number": 78,
    "name": "Shakhov",
    "lada_player_id": 12161,
-   "games_played": 8,
-   "shifts": 115,
-   "toi": 13322,
-   "toi_per_game": 1665.2,
-   "play": 9650,
-   "avg_shift": 115.8,
+   "games_played": 9,
+   "shifts": 130,
+   "toi": 15134,
+   "toi_per_game": 1681.6,
+   "play": 10982,
+   "avg_shift": 116.4,
    "longest_shift": 259,
    "shortest_shift": 25,
-   "plus_minus": 6,
+   "plus_minus": 9,
    "role": "D",
-   "role_share": 0.839,
+   "role_share": 0.835,
    "role_games": {
-    "D": 4,
+    "D": 5,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 4,
-     "left": 0.414,
-     "left_sec": 705.9,
+     "games": 5,
+     "left": 0.399,
+     "left_sec": 907.2,
      "side": "R",
-     "side_share": 0.586,
-     "inside": 0.625,
-     "inside_sec": 1245.6,
-     "deep": 0.275,
-     "deep_sec": 1245.6
+     "side_share": 0.601,
+     "inside": 0.623,
+     "inside_sec": 1590.5,
+     "deep": 0.282,
+     "deep_sec": 1590.5
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1812,
+     "shifts": 15,
+     "avg_shift": 120.8,
+     "play": 1332,
+     "plus_minus": 3
+    },
     {
      "id": "2026-11-15-vs-so",
      "date": "2026-11-15",
@@ -566,36 +606,49 @@
    "number": 12,
    "name": "Kondratenko",
    "lada_player_id": 14209,
-   "games_played": 10,
-   "shifts": 148,
-   "toi": 15686,
-   "toi_per_game": 1568.6,
-   "play": 11639,
-   "avg_shift": 106.0,
+   "games_played": 11,
+   "shifts": 163,
+   "toi": 17432,
+   "toi_per_game": 1584.7,
+   "play": 12977,
+   "avg_shift": 106.9,
    "longest_shift": 240,
    "shortest_shift": 30,
-   "plus_minus": 3,
+   "plus_minus": 6,
    "role": "D",
-   "role_share": 0.878,
+   "role_share": 0.889,
    "role_games": {
-    "D": 5,
+    "D": 6,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 5,
-     "left": 0.726,
-     "left_sec": 756.2,
+     "games": 6,
+     "left": 0.714,
+     "left_sec": 920.1,
      "side": "L",
-     "side_share": 0.726,
-     "inside": 0.484,
-     "inside_sec": 1618.2,
-     "deep": 0.197,
-     "deep_sec": 1618.2
+     "side_share": 0.714,
+     "inside": 0.468,
+     "inside_sec": 1968.8,
+     "deep": 0.175,
+     "deep_sec": 1968.8
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1746,
+     "shifts": 15,
+     "avg_shift": 116.4,
+     "play": 1338,
+     "plus_minus": 3
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -732,23 +785,55 @@
    "number": 82,
    "name": "Podkorytov",
    "lada_player_id": 19315,
-   "games_played": 9,
-   "shifts": 111,
-   "toi": 13812,
-   "toi_per_game": 1534.7,
-   "play": 9976,
-   "avg_shift": 124.4,
+   "games_played": 10,
+   "shifts": 123,
+   "toi": 15444,
+   "toi_per_game": 1544.4,
+   "play": 11192,
+   "avg_shift": 125.6,
    "longest_shift": 289,
    "shortest_shift": 26,
-   "plus_minus": 1,
+   "plus_minus": 4,
    "role": "F",
-   "role_share": 0.37,
+   "role_share": 0.347,
    "role_games": {
     "D": 1,
-    "F": 3
+    "F": 4
    },
-   "positioning": null,
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 4,
+     "depth": 40.2,
+     "depth_sec": 668.2,
+     "high": 0.37,
+     "high_sec": 595.5,
+     "goal_side": 0.268,
+     "goal_side_sec": 102.5,
+     "lane_left": 0.294,
+     "lane_left_sec": 764.5,
+     "lane_right": 0.261,
+     "lane_right_sec": 764.5,
+     "low": 0.432,
+     "low_sec": 668.2,
+     "out": 0.164,
+     "out_sec": 668.2
+    }
+   },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1632,
+     "shifts": 12,
+     "avg_shift": 136,
+     "play": 1216,
+     "plus_minus": 3
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -869,63 +954,58 @@
    ]
   },
   {
-   "number": 37,
-   "name": "Akulov",
-   "lada_player_id": null,
-   "sub": true,
-   "games_played": 1,
-   "shifts": 12,
-   "toi": 1534,
-   "toi_per_game": 1534,
-   "play": 972,
-   "avg_shift": 127.8,
-   "longest_shift": 237,
-   "shortest_shift": 69,
-   "plus_minus": 0,
+   "number": 18,
+   "name": "Petrov",
+   "lada_player_id": 12165,
+   "games_played": 11,
+   "shifts": 141,
+   "toi": 16891,
+   "toi_per_game": 1535.5,
+   "play": 12697,
+   "avg_shift": 119.8,
+   "longest_shift": 216,
+   "shortest_shift": 23,
+   "plus_minus": -3,
    "role": "F",
-   "role_share": 0.17,
+   "role_share": 0.445,
    "role_games": {
-    "D": 0,
-    "F": 1
+    "D": 2,
+    "F": 4
    },
-   "positioning": null,
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 4,
+     "depth": 45.1,
+     "depth_sec": 928.9,
+     "high": 0.534,
+     "high_sec": 802.2,
+     "goal_side": 0.423,
+     "goal_side_sec": 114.5,
+     "lane_left": 0.552,
+     "lane_left_sec": 1118.5,
+     "lane_right": 0.074,
+     "lane_right_sec": 1118.5,
+     "low": 0.231,
+     "low_sec": 928.9,
+     "out": 0.112,
+     "out_sec": 928.9
+    }
+   },
    "games": [
     {
-     "id": "2026-11-15-vs-so",
-     "date": "2026-11-15",
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
      "opponent": {
       "code": "SO",
       "name": "SEA Otters"
      },
-     "toi": 1534,
+     "toi": 1563,
      "shifts": 12,
-     "avg_shift": 127.8,
-     "play": 972,
-     "plus_minus": 0
-    }
-   ]
-  },
-  {
-   "number": 18,
-   "name": "Petrov",
-   "lada_player_id": 12165,
-   "games_played": 10,
-   "shifts": 129,
-   "toi": 15328,
-   "toi_per_game": 1532.8,
-   "play": 11555,
-   "avg_shift": 118.8,
-   "longest_shift": 206,
-   "shortest_shift": 25,
-   "plus_minus": -5,
-   "role": "F",
-   "role_share": 0.498,
-   "role_games": {
-    "D": 2,
-    "F": 3
-   },
-   "positioning": null,
-   "games": [
+     "avg_shift": 130.2,
+     "play": 1142,
+     "plus_minus": 2
+    },
     {
      "id": "2026-11-15-vs-so",
      "date": "2026-11-15",
@@ -1059,45 +1139,95 @@
    ]
   },
   {
+   "number": 37,
+   "name": "Akulov",
+   "lada_player_id": null,
+   "sub": true,
+   "games_played": 1,
+   "shifts": 12,
+   "toi": 1534,
+   "toi_per_game": 1534,
+   "play": 972,
+   "avg_shift": 127.8,
+   "longest_shift": 237,
+   "shortest_shift": 69,
+   "plus_minus": 0,
+   "role": "F",
+   "role_share": 0.17,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-11-15-vs-so",
+     "date": "2026-11-15",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1534,
+     "shifts": 12,
+     "avg_shift": 127.8,
+     "play": 972,
+     "plus_minus": 0
+    }
+   ]
+  },
+  {
    "number": 74,
    "name": "Bronnikov",
    "lada_player_id": 20411,
-   "games_played": 7,
-   "shifts": 86,
-   "toi": 10651,
-   "toi_per_game": 1521.6,
-   "play": 7559,
-   "avg_shift": 123.8,
+   "games_played": 8,
+   "shifts": 96,
+   "toi": 11902,
+   "toi_per_game": 1487.8,
+   "play": 8442,
+   "avg_shift": 124.0,
    "longest_shift": 237,
    "shortest_shift": 20,
-   "plus_minus": 4,
+   "plus_minus": 6,
    "role": "F",
-   "role_share": 0.168,
+   "role_share": 0.161,
    "role_games": {
     "D": 0,
-    "F": 4
+    "F": 5
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 4,
-     "depth": 48.0,
-     "depth_sec": 658.2,
-     "high": 0.277,
-     "high_sec": 366.8,
-     "goal_side": 0.472,
-     "goal_side_sec": 63.5,
-     "lane_left": 0.425,
-     "lane_left_sec": 488.6,
-     "lane_right": 0.157,
-     "lane_right_sec": 488.6,
-     "low": 0.298,
-     "low_sec": 658.2,
-     "out": 0.245,
-     "out_sec": 658.2
+     "games": 5,
+     "depth": 49.8,
+     "depth_sec": 791.0,
+     "high": 0.292,
+     "high_sec": 532.6,
+     "goal_side": 0.445,
+     "goal_side_sec": 81.8,
+     "lane_left": 0.394,
+     "lane_left_sec": 758.6,
+     "lane_right": 0.163,
+     "lane_right_sec": 758.6,
+     "low": 0.285,
+     "low_sec": 791.0,
+     "out": 0.273,
+     "out_sec": 791.0
     }
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1251,
+     "shifts": 10,
+     "avg_shift": 125.1,
+     "play": 883,
+     "plus_minus": 2
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -1195,42 +1325,55 @@
    "number": 90,
    "name": "Ivanov",
    "lada_player_id": 11144,
-   "games_played": 11,
-   "shifts": 134,
-   "toi": 16351,
-   "toi_per_game": 1486.5,
-   "play": 11603,
-   "avg_shift": 122.0,
+   "games_played": 12,
+   "shifts": 145,
+   "toi": 17817,
+   "toi_per_game": 1484.8,
+   "play": 12575,
+   "avg_shift": 122.9,
    "longest_shift": 250,
    "shortest_shift": 21,
-   "plus_minus": 4,
+   "plus_minus": 6,
    "role": "F",
-   "role_share": 0.137,
+   "role_share": 0.128,
    "role_games": {
     "D": 0,
-    "F": 6
+    "F": 7
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 6,
-     "depth": 53.2,
-     "depth_sec": 1135.1,
-     "high": 0.415,
-     "high_sec": 815.0,
-     "goal_side": 0.208,
-     "goal_side_sec": 154.9,
-     "lane_left": 0.059,
-     "lane_left_sec": 1226.2,
-     "lane_right": 0.452,
-     "lane_right_sec": 1226.2,
-     "low": 0.157,
-     "low_sec": 1135.1,
-     "out": 0.26,
-     "out_sec": 1135.1
+     "games": 7,
+     "depth": 53.3,
+     "depth_sec": 1306.4,
+     "high": 0.402,
+     "high_sec": 933.9,
+     "goal_side": 0.193,
+     "goal_side_sec": 178.0,
+     "lane_left": 0.054,
+     "lane_left_sec": 1390.5,
+     "lane_right": 0.461,
+     "lane_right_sec": 1390.5,
+     "low": 0.173,
+     "low_sec": 1306.4,
+     "out": 0.272,
+     "out_sec": 1306.4
     }
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1466,
+     "shifts": 11,
+     "avg_shift": 133.3,
+     "play": 972,
+     "plus_minus": 2
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -1377,204 +1520,58 @@
    ]
   },
   {
-   "number": 14,
-   "name": "Radutskiy",
-   "lada_player_id": 11145,
-   "games_played": 9,
-   "shifts": 113,
-   "toi": 12877,
-   "toi_per_game": 1430.8,
-   "play": 9460,
-   "avg_shift": 114.0,
-   "longest_shift": 217,
-   "shortest_shift": 32,
-   "plus_minus": 6,
-   "role": "F",
-   "role_share": 0.134,
-   "role_games": {
-    "D": 0,
-    "F": 5
-   },
-   "positioning": {
-    "D": null,
-    "F": {
-     "games": 5,
-     "depth": 51.1,
-     "depth_sec": 1212.9,
-     "high": 0.47,
-     "high_sec": 715.4,
-     "goal_side": 0.211,
-     "goal_side_sec": 147.1,
-     "lane_left": 0.049,
-     "lane_left_sec": 1047.4,
-     "lane_right": 0.566,
-     "lane_right_sec": 1047.4,
-     "low": 0.195,
-     "low_sec": 1212.9,
-     "out": 0.222,
-     "out_sec": 1212.9
-    }
-   },
-   "games": [
-    {
-     "id": "2026-11-22-vs-h",
-     "date": "2026-11-22",
-     "opponent": {
-      "code": "H",
-      "name": "Hosers"
-     },
-     "toi": 1352,
-     "shifts": 12,
-     "avg_shift": 112.7,
-     "play": 1092,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-11-08-vs-h",
-     "date": "2026-11-08",
-     "opponent": {
-      "code": "H",
-      "name": "Hosers"
-     },
-     "toi": 1709,
-     "shifts": 14,
-     "avg_shift": 122.1,
-     "play": 1305,
-     "plus_minus": -2
-    },
-    {
-     "id": "2026-11-01-vs-cv",
-     "date": "2026-11-01",
-     "opponent": {
-      "code": "CV",
-      "name": "Chill Vibes"
-     },
-     "toi": 939,
-     "shifts": 9,
-     "avg_shift": 104.3,
-     "play": 627,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-10-25-vs-so",
-     "date": "2026-10-25",
-     "opponent": {
-      "code": "SO",
-      "name": "SEA Otters"
-     },
-     "toi": 1167,
-     "shifts": 12,
-     "avg_shift": 97.2,
-     "play": 833,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-17-vs-rr",
-     "date": "2026-10-17",
-     "opponent": {
-      "code": "RR",
-      "name": "Roadrunners"
-     },
-     "toi": 1666,
-     "shifts": 15,
-     "avg_shift": 111.1,
-     "play": 1073,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-10-vs-ttt",
-     "date": "2026-10-10",
-     "opponent": {
-      "code": "TTT",
-      "name": "Tic-Tac-Toes"
-     },
-     "toi": 1266,
-     "shifts": 12,
-     "avg_shift": 105.5,
-     "play": 887,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-04-vs-cv",
-     "date": "2026-10-04",
-     "opponent": {
-      "code": "CV",
-      "name": "Chill Vibes"
-     },
-     "toi": 1963,
-     "shifts": 15,
-     "avg_shift": 130.9,
-     "play": 1505,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-20-vs-so",
-     "date": "2026-09-20",
-     "opponent": {
-      "code": "SO",
-      "name": "SEA Otters"
-     },
-     "toi": 1717,
-     "shifts": 14,
-     "avg_shift": 122.6,
-     "play": 1287,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-09-13-vs-ttt",
-     "date": "2026-09-13",
-     "opponent": {
-      "code": "TTT",
-      "name": "Tic-Tac-Toes"
-     },
-     "toi": 1098,
-     "shifts": 10,
-     "avg_shift": 109.8,
-     "play": 851,
-     "plus_minus": 1
-    }
-   ]
-  },
-  {
    "number": 89,
    "name": "Olyanich",
    "lada_player_id": 11140,
-   "games_played": 9,
-   "shifts": 110,
-   "toi": 12771,
-   "toi_per_game": 1419,
-   "play": 9513,
-   "avg_shift": 116.1,
-   "longest_shift": 261,
+   "games_played": 10,
+   "shifts": 123,
+   "toi": 14750,
+   "toi_per_game": 1475,
+   "play": 10952,
+   "avg_shift": 119.9,
+   "longest_shift": 271,
    "shortest_shift": 23,
-   "plus_minus": 14,
+   "plus_minus": 17,
    "role": "F",
-   "role_share": 0.135,
+   "role_share": 0.139,
    "role_games": {
     "D": 0,
-    "F": 5
+    "F": 6
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 5,
-     "depth": 56.3,
-     "depth_sec": 801.1,
-     "high": 0.33,
-     "high_sec": 764.8,
-     "goal_side": 0.171,
-     "goal_side_sec": 97.0,
-     "lane_left": 0.474,
-     "lane_left_sec": 987.6,
+     "games": 6,
+     "depth": 55.6,
+     "depth_sec": 1036.1,
+     "high": 0.313,
+     "high_sec": 871.2,
+     "goal_side": 0.211,
+     "goal_side_sec": 120.6,
+     "lane_left": 0.459,
+     "lane_left_sec": 1118.1,
      "lane_right": 0.087,
-     "lane_right_sec": 987.6,
-     "low": 0.203,
-     "low_sec": 801.1,
-     "out": 0.369,
-     "out_sec": 801.1
+     "lane_right_sec": 1118.1,
+     "low": 0.212,
+     "low_sec": 1036.1,
+     "out": 0.364,
+     "out_sec": 1036.1
     }
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1979,
+     "shifts": 13,
+     "avg_shift": 152.2,
+     "play": 1439,
+     "plus_minus": 3
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -1691,6 +1688,178 @@
      "avg_shift": 105.1,
      "play": 769,
      "plus_minus": 2
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "name": "Radutskiy",
+   "lada_player_id": 11145,
+   "games_played": 10,
+   "shifts": 125,
+   "toi": 14201,
+   "toi_per_game": 1420.1,
+   "play": 10456,
+   "avg_shift": 113.6,
+   "longest_shift": 217,
+   "shortest_shift": 32,
+   "plus_minus": 7,
+   "role": "F",
+   "role_share": 0.127,
+   "role_games": {
+    "D": 0,
+    "F": 6
+   },
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 6,
+     "depth": 52.3,
+     "depth_sec": 1412.0,
+     "high": 0.461,
+     "high_sec": 903.5,
+     "goal_side": 0.202,
+     "goal_side_sec": 175.0,
+     "lane_left": 0.043,
+     "lane_left_sec": 1287.5,
+     "lane_right": 0.58,
+     "lane_right_sec": 1287.5,
+     "low": 0.177,
+     "low_sec": 1412.0,
+     "out": 0.237,
+     "out_sec": 1412.0
+    }
+   },
+   "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1324,
+     "shifts": 12,
+     "avg_shift": 110.3,
+     "play": 996,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-11-22-vs-h",
+     "date": "2026-11-22",
+     "opponent": {
+      "code": "H",
+      "name": "Hosers"
+     },
+     "toi": 1352,
+     "shifts": 12,
+     "avg_shift": 112.7,
+     "play": 1092,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-11-08-vs-h",
+     "date": "2026-11-08",
+     "opponent": {
+      "code": "H",
+      "name": "Hosers"
+     },
+     "toi": 1709,
+     "shifts": 14,
+     "avg_shift": 122.1,
+     "play": 1305,
+     "plus_minus": -2
+    },
+    {
+     "id": "2026-11-01-vs-cv",
+     "date": "2026-11-01",
+     "opponent": {
+      "code": "CV",
+      "name": "Chill Vibes"
+     },
+     "toi": 939,
+     "shifts": 9,
+     "avg_shift": 104.3,
+     "play": 627,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-10-25-vs-so",
+     "date": "2026-10-25",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1167,
+     "shifts": 12,
+     "avg_shift": 97.2,
+     "play": 833,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-17-vs-rr",
+     "date": "2026-10-17",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1666,
+     "shifts": 15,
+     "avg_shift": 111.1,
+     "play": 1073,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-10-vs-ttt",
+     "date": "2026-10-10",
+     "opponent": {
+      "code": "TTT",
+      "name": "Tic-Tac-Toes"
+     },
+     "toi": 1266,
+     "shifts": 12,
+     "avg_shift": 105.5,
+     "play": 887,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-04-vs-cv",
+     "date": "2026-10-04",
+     "opponent": {
+      "code": "CV",
+      "name": "Chill Vibes"
+     },
+     "toi": 1963,
+     "shifts": 15,
+     "avg_shift": 130.9,
+     "play": 1505,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-20-vs-so",
+     "date": "2026-09-20",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1717,
+     "shifts": 14,
+     "avg_shift": 122.6,
+     "play": 1287,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-13-vs-ttt",
+     "date": "2026-09-13",
+     "opponent": {
+      "code": "TTT",
+      "name": "Tic-Tac-Toes"
+     },
+     "toi": 1098,
+     "shifts": 10,
+     "avg_shift": 109.8,
+     "play": 851,
+     "plus_minus": 1
     }
    ]
   },
@@ -1942,45 +2111,159 @@
    ]
   },
   {
+   "number": 26,
+   "name": "Babkin",
+   "lada_player_id": 19314,
+   "games_played": 6,
+   "shifts": 69,
+   "toi": 8001,
+   "toi_per_game": 1333.5,
+   "play": 5803,
+   "avg_shift": 116.0,
+   "longest_shift": 218,
+   "shortest_shift": 23,
+   "plus_minus": 1,
+   "role": "F",
+   "role_share": 0.153,
+   "role_games": {
+    "D": 0,
+    "F": 3
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-11-01-vs-cv",
+     "date": "2026-11-01",
+     "opponent": {
+      "code": "CV",
+      "name": "Chill Vibes"
+     },
+     "toi": 1339,
+     "shifts": 11,
+     "avg_shift": 121.7,
+     "play": 946,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-25-vs-so",
+     "date": "2026-10-25",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1155,
+     "shifts": 13,
+     "avg_shift": 88.8,
+     "play": 775,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-10-17-vs-rr",
+     "date": "2026-10-17",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1658,
+     "shifts": 13,
+     "avg_shift": 127.5,
+     "play": 1183,
+     "plus_minus": -1
+    },
+    {
+     "id": "2026-10-10-vs-ttt",
+     "date": "2026-10-10",
+     "opponent": {
+      "code": "TTT",
+      "name": "Tic-Tac-Toes"
+     },
+     "toi": 1346,
+     "shifts": 8,
+     "avg_shift": 168.2,
+     "play": 993,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-27-vs-rr",
+     "date": "2026-09-27",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1264,
+     "shifts": 13,
+     "avg_shift": 97.2,
+     "play": 948,
+     "plus_minus": -2
+    },
+    {
+     "id": "2026-09-13-vs-ttt",
+     "date": "2026-09-13",
+     "opponent": {
+      "code": "TTT",
+      "name": "Tic-Tac-Toes"
+     },
+     "toi": 1239,
+     "shifts": 11,
+     "avg_shift": 112.6,
+     "play": 958,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
    "number": 33,
    "name": "Nizamutdinov",
    "lada_player_id": 20394,
-   "games_played": 8,
-   "shifts": 98,
-   "toi": 10698,
-   "toi_per_game": 1337.2,
-   "play": 7848,
-   "avg_shift": 109.2,
+   "games_played": 9,
+   "shifts": 109,
+   "toi": 11876,
+   "toi_per_game": 1319.6,
+   "play": 8685,
+   "avg_shift": 109.0,
    "longest_shift": 238,
    "shortest_shift": 38,
-   "plus_minus": 8,
+   "plus_minus": 10,
    "role": "F",
-   "role_share": 0.254,
+   "role_share": 0.252,
    "role_games": {
     "D": 0,
-    "F": 5
+    "F": 6
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 5,
-     "depth": 48.8,
-     "depth_sec": 687.0,
-     "high": 0.5,
-     "high_sec": 787.9,
-     "goal_side": 0.504,
-     "goal_side_sec": 120.9,
-     "lane_left": 0.266,
-     "lane_left_sec": 1098.1,
-     "lane_right": 0.275,
-     "lane_right_sec": 1098.1,
-     "low": 0.298,
-     "low_sec": 687.0,
-     "out": 0.276,
-     "out_sec": 687.0
+     "games": 6,
+     "depth": 47.4,
+     "depth_sec": 846.5,
+     "high": 0.502,
+     "high_sec": 931.6,
+     "goal_side": 0.499,
+     "goal_side_sec": 142.8,
+     "lane_left": 0.264,
+     "lane_left_sec": 1306.9,
+     "lane_right": 0.256,
+     "lane_right_sec": 1306.9,
+     "low": 0.316,
+     "low_sec": 846.5,
+     "out": 0.257,
+     "out_sec": 846.5
     }
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1178,
+     "shifts": 11,
+     "avg_shift": 107.1,
+     "play": 837,
+     "plus_minus": 2
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -2088,107 +2371,6 @@
    ]
   },
   {
-   "number": 26,
-   "name": "Babkin",
-   "lada_player_id": 19314,
-   "games_played": 6,
-   "shifts": 69,
-   "toi": 8001,
-   "toi_per_game": 1333.5,
-   "play": 5803,
-   "avg_shift": 116.0,
-   "longest_shift": 218,
-   "shortest_shift": 23,
-   "plus_minus": 1,
-   "role": "F",
-   "role_share": 0.153,
-   "role_games": {
-    "D": 0,
-    "F": 3
-   },
-   "positioning": null,
-   "games": [
-    {
-     "id": "2026-11-01-vs-cv",
-     "date": "2026-11-01",
-     "opponent": {
-      "code": "CV",
-      "name": "Chill Vibes"
-     },
-     "toi": 1339,
-     "shifts": 11,
-     "avg_shift": 121.7,
-     "play": 946,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-25-vs-so",
-     "date": "2026-10-25",
-     "opponent": {
-      "code": "SO",
-      "name": "SEA Otters"
-     },
-     "toi": 1155,
-     "shifts": 13,
-     "avg_shift": 88.8,
-     "play": 775,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-10-17-vs-rr",
-     "date": "2026-10-17",
-     "opponent": {
-      "code": "RR",
-      "name": "Roadrunners"
-     },
-     "toi": 1658,
-     "shifts": 13,
-     "avg_shift": 127.5,
-     "play": 1183,
-     "plus_minus": -1
-    },
-    {
-     "id": "2026-10-10-vs-ttt",
-     "date": "2026-10-10",
-     "opponent": {
-      "code": "TTT",
-      "name": "Tic-Tac-Toes"
-     },
-     "toi": 1346,
-     "shifts": 8,
-     "avg_shift": 168.2,
-     "play": 993,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-27-vs-rr",
-     "date": "2026-09-27",
-     "opponent": {
-      "code": "RR",
-      "name": "Roadrunners"
-     },
-     "toi": 1264,
-     "shifts": 13,
-     "avg_shift": 97.2,
-     "play": 948,
-     "plus_minus": -2
-    },
-    {
-     "id": "2026-09-13-vs-ttt",
-     "date": "2026-09-13",
-     "opponent": {
-      "code": "TTT",
-      "name": "Tic-Tac-Toes"
-     },
-     "toi": 1239,
-     "shifts": 11,
-     "avg_shift": 112.6,
-     "play": 958,
-     "plus_minus": 1
-    }
-   ]
-  },
-  {
    "number": 10,
    "name": "Bogdanov",
    "lada_player_id": 11152,
@@ -2229,42 +2411,55 @@
    "number": 64,
    "name": "Belov",
    "lada_player_id": 14208,
-   "games_played": 9,
-   "shifts": 107,
-   "toi": 9957,
-   "toi_per_game": 1106.3,
-   "play": 7129,
-   "avg_shift": 93.1,
+   "games_played": 10,
+   "shifts": 120,
+   "toi": 11085,
+   "toi_per_game": 1108.5,
+   "play": 7974,
+   "avg_shift": 92.4,
    "longest_shift": 162,
    "shortest_shift": 20,
    "plus_minus": 7,
    "role": "F",
-   "role_share": 0.193,
+   "role_share": 0.191,
    "role_games": {
     "D": 0,
-    "F": 5
+    "F": 6
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 5,
-     "depth": 48.4,
-     "depth_sec": 575.4,
-     "high": 0.314,
-     "high_sec": 414.4,
-     "goal_side": 0.277,
-     "goal_side_sec": 65.8,
-     "lane_left": 0.372,
-     "lane_left_sec": 524.2,
-     "lane_right": 0.232,
-     "lane_right_sec": 524.2,
-     "low": 0.308,
-     "low_sec": 575.4,
-     "out": 0.299,
-     "out_sec": 575.4
+     "games": 6,
+     "depth": 48.8,
+     "depth_sec": 668.6,
+     "high": 0.347,
+     "high_sec": 495.8,
+     "goal_side": 0.304,
+     "goal_side_sec": 73.8,
+     "lane_left": 0.333,
+     "lane_left_sec": 626.9,
+     "lane_right": 0.257,
+     "lane_right_sec": 626.9,
+     "low": 0.293,
+     "low_sec": 668.6,
+     "out": 0.288,
+     "out_sec": 668.6
     }
    },
    "games": [
+    {
+     "id": "2026-12-06-vs-so",
+     "date": "2026-12-06",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1128,
+     "shifts": 13,
+     "avg_shift": 86.8,
+     "play": 845,
+     "plus_minus": 0
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",

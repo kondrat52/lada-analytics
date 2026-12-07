@@ -106,5 +106,28 @@
     "rinkId": 2083,
     "rinkName": "Renton",
     "boxscoreLink": "https://app.sportninja.com/public/game/vqiLlZ6DX9o3qk51"
+  },
+  "33046": {
+    "date": "2026-12-06T19:20:00",
+    "opponentName": "SEA Otters",
+    "boxscoreLink": "https://app.sportninja.com/public/game/olc2MQcncPxATyrM",
+    "playHome": true,
+    "rinkId": 2084,
+    "lines": "{\"offence\":[[\"11140\",\"14208\",\"11145\"],[\"12165\",\"19315\",\"11144\"],[null,\"20394\",\"20411\"]],\"defence\":[[\"14209\",\"12161\"],[\"11138\",\"20412\"]],\"goalie\":[[\"17285\"]],\"beer\":[\"20394\"]}",
+    "rinkName": "Snoqualmie A"
+  },
+  "33047": {
+    "date": "2026-12-13T19:50:00",
+    "opponentName": "Roadrunners",
+    "playHome": false,
+    "rinkId": 2083,
+    "rinkName": "Renton"
+  },
+  "33048": {
+    "date": "2026-12-20T22:10:00",
+    "opponentName": "Thunderbeers: Stout",
+    "playHome": false,
+    "rinkId": 2084,
+    "rinkName": "Snoqualmie A"
   }
 }
