@@ -93,6 +93,31 @@
     "opponentName": "Gnomies",
     "playHome": true,
     "rinkId": 33,
+    "rinkName": "Renton",
+    "teamGoals": 2,
+    "opponentGoals": 1,
+    "boxscoreLink": "https://app.sportninja.com/public/game/syoYYbqt6vbdTi1P"
+  },
+  "33052": {
+    "date": "2026-12-06T22:40:00",
+    "opponentName": "Night Owls",
+    "playHome": true,
+    "rinkId": 33,
+    "rinkName": "Renton",
+    "lines": "{\"offence\":[[\"20351\",\"20354\",\"20408\"],[\"20403\",\"20407\",\"20406\"]],\"defence\":[[\"3424\",\"20424\"],[\"20404\",\"20344\"]],\"goalie\":[],\"beer\":[\"20407\"]}"
+  },
+  "33053": {
+    "date": "2026-12-12T22:40:00",
+    "opponentName": "Shaved Ice: Tiger's Blood",
+    "playHome": false,
+    "rinkId": 33,
     "rinkName": "Renton"
+  },
+  "33054": {
+    "date": "2026-12-20T16:30:00",
+    "opponentName": "Ugly Pucklings",
+    "playHome": true,
+    "rinkId": 2080,
+    "rinkName": "Snoqualmie A"
   }
 }

@@ -1,0 +1,829 @@
+{
+  "id": "2026-11-22-vs-gn",
+  "date": "2026-11-22",
+  "title": "LADA Blue Wings vs Gnomies, Nov 22",
+  "eyebrow": "Sun Nov 22, 2026 · 6:25 PM · Renton",
+  "opponent": "GN",
+  "video": "https://youtu.be/O68dgj82t_o",
+  "periods": [
+    {
+      "label": "P1",
+      "start": 1,
+      "end": 1081
+    },
+    {
+      "label": "P2",
+      "start": 1181,
+      "end": 2262
+    },
+    {
+      "label": "P3",
+      "start": 2357,
+      "end": 3716
+    }
+  ],
+  "nets": {
+    "P1": 3285,
+    "P2": 500,
+    "P3": 3285
+  },
+  "penalty_kills": [
+    {
+      "period": "P1",
+      "start": 548,
+      "end": 740,
+      "player": 50
+    },
+    {
+      "period": "P2",
+      "start": 2201,
+      "end": 2262,
+      "player": 35
+    },
+    {
+      "period": "P3",
+      "start": 2357,
+      "end": 2456,
+      "player": 35
+    }
+  ],
+  "notes": [
+    "The first game taken from Igor's video pipeline (its ready list named the video and the SportNinja id; `run_game.py ready`). Its cut is tight: the video opens at the opening faceoff and ends at 3716 s with the board frozen at 0:45.3 of the 3rd, right after the Gnomies' goal, so the last 45 seconds and the final horn are not on it (published with --video-ends-early). The list called the video \"2048p\"; YouTube offered 3840x1920 by download time. Renton, the November camera with a roll of about 1.1 degrees, run as class renton2nov. We were home in white, bench on the right; the nets by the rule, the opening faceoff and the creases, all agreeing.",
+    "Played (10 skaters, the sheet's list): Zhuk #2, Ilinskaya #3, Potepalov #15, Skitsko #16, Trunov #35, Miroshnichenko #43, Dukhno #50, Gareev #53, Lisenko #55, Antonov #95. In goal a sub, Fisenko, number 0 on the sheet; goalies are not in Blue Wings' roster.json, so he has no row. Zhuk #2 played in a plain white jersey without our blue trim and Dukhno #50 in a borrowed jersey whose nameplate reads DERKACHEV. Absent: #11, #26, #31, #36, #37, #44, #46, #51, #54, #61, #71, #74, #77, #82, #88.",
+    "The Gnomies wore mixed jerseys: most in red with maroon and yellow, their #31 in black with light-blue and white stripes, and one in white with teal socks (a number like 76 or 78). The black #31 was first taken for our sub Sourov #31 (he is not on the sheet): a tracer then saw him change at the Gnomies' bench (2462 and 2648), the main session confirmed it on frames, the tracers were stopped and #31 was marked absent again. Review rows that showed him were answered \"?\" or noise.",
+    "Periods from the board's clock: P1 1-1081, P2 1181-2262, P3 2357-3716 (the video's end, not the horn). The score, shots (20-23) and the scorers are the game sheet's. Goal times and spots are the goal checkers': goal 1 (Trunov #35, P2 14:32) at 1388.4, medium confidence: his shot from the far half-boards went through traffic and the puck is seen on the line inside the far post, then loose in front, so it either went in and out or went in during the scramble right after; the clip covers both. Goal 2 (Skitsko #16 from Lisenko #55 and Gareev #53, P2 5:25) at 1926.9; the board showed 5:35 when it went in. Goal 3 against (their #78 Todd from #91, P3 0:45) at 3694, a jam at our post; on the ice for it Ilinskaya #3, Potepalov #15, Trunov #35, Miroshnichenko #43, Dukhno #50 (the first lineup checker had Gareev #53 in Trunov's place; the second found the change at the bench door at 3677-3682, which agrees with the goal checker).",
+    "Penalties from the penalty checker. The board ran the minors of the 1st and 2nd as 3:00 (the sheet says 2). Dukhno #50, tripping, P1 8:41: a delayed call, the infraction at about 515, the whistle at about 523, and he stood on the ice through the stoppage until he stepped into the box at about 548; the kill is 548-740, its start moved by hand from the whistle after the fourth lineup round (the faceoff is at about 560). Who tripped was not read on the video; #50 is the sheet's. Trunov #35, elbowing, P2 0:33: kill 2201-2262 and 2357-2456 across the intermission, about 2:10 on the board in all. Theirs: #78 at 931.5, #30 at 1498.5, #3 at about 2450 (low confidence: the trip in our crease scramble was not picked out, so its clip follows the main group).",
+    "Lineup: four rounds of checkers added 47 spans; the loop was stopped with one lead open, the kill's start above, settled by hand. Ilinskaya #3's shift of about five minutes at 1586-1893 is real (a checker followed her through it). Goal 2's clip follows a hand-joined trace of Skitsko (track 562 to 1926.0, track 577 from 1926.25), since his labeled track began only at the net.",
+    "Clips: three rounds of the clip checker. Round 1 passed five and asked for goal-3 and the Gnomies' #78 and #30 penalties again. Goal-3 now follows a trace of their #78 walked along the detections from the checker's start spot (it ends 47 px from the shot spot), with a walk back for the replay's opening. The two penalty clips had the camera's height taken from everyone at the player's x, which dropped #78's onto empty ice for a second: clip.py's follow mode now takes the followed track's own skates (changed during this game). #30's clip follows a hand-placed path on him and Skitsko #16 at the near boards after his track ends at 1499. Left for the team: on the Gnomies' #3 penalty no number can be read in the crease scramble, so who tripped whom is the sheet's word."
+  ],
+  "video_ends_early": true,
+  "fun": {
+    "name_reads": {
+      "15": 503,
+      "3": 307,
+      "53": 246,
+      "16": 125,
+      "55": 69,
+      "95": 64,
+      "35": 52,
+      "43": 23
+    }
+  },
+  "pipeline": {
+    "detections": 790789,
+    "crops": 147084,
+    "reads": 4166,
+    "reviewed": 1117
+  },
+  "lada_game_id": 33031,
+  "stoppages": [
+    [
+      1,
+      3
+    ],
+    [
+      71,
+      109
+    ],
+    [
+      175,
+      185
+    ],
+    [
+      267,
+      285
+    ],
+    [
+      332,
+      369
+    ],
+    [
+      413,
+      468
+    ],
+    [
+      511,
+      561
+    ],
+    [
+      589,
+      616
+    ],
+    [
+      781,
+      798
+    ],
+    [
+      867,
+      902
+    ],
+    [
+      933,
+      979
+    ],
+    [
+      1181,
+      1184
+    ],
+    [
+      1390,
+      1421
+    ],
+    [
+      1491,
+      1539
+    ],
+    [
+      1547,
+      1591
+    ],
+    [
+      1591,
+      1629
+    ],
+    [
+      1662,
+      1688
+    ],
+    [
+      1889,
+      1914
+    ],
+    [
+      1930,
+      1955
+    ],
+    [
+      2153,
+      2230
+    ],
+    [
+      2357,
+      2359
+    ],
+    [
+      2561,
+      2590
+    ],
+    [
+      2698,
+      2722
+    ],
+    [
+      2954,
+      2968
+    ],
+    [
+      3167,
+      3232
+    ],
+    [
+      3284,
+      3309
+    ],
+    [
+      3318,
+      3339
+    ],
+    [
+      3446,
+      3468
+    ]
+  ],
+  "stoppages_raw": [
+    [
+      1,
+      3
+    ],
+    [
+      71,
+      109
+    ],
+    [
+      175,
+      185
+    ],
+    [
+      267,
+      285
+    ],
+    [
+      332,
+      369
+    ],
+    [
+      413,
+      468
+    ],
+    [
+      511,
+      561
+    ],
+    [
+      589,
+      616
+    ],
+    [
+      781,
+      798
+    ],
+    [
+      867,
+      902
+    ],
+    [
+      933,
+      979
+    ],
+    [
+      1181,
+      1184
+    ],
+    [
+      1390,
+      1421
+    ],
+    [
+      1491,
+      1539
+    ],
+    [
+      1547,
+      1591
+    ],
+    [
+      1591,
+      1629
+    ],
+    [
+      1662,
+      1688
+    ],
+    [
+      1889,
+      1914
+    ],
+    [
+      1930,
+      1955
+    ],
+    [
+      2153,
+      2230
+    ],
+    [
+      2357,
+      2359
+    ],
+    [
+      2561,
+      2590
+    ],
+    [
+      2698,
+      2722
+    ],
+    [
+      2954,
+      2968
+    ],
+    [
+      3167,
+      3232
+    ],
+    [
+      3284,
+      3309
+    ],
+    [
+      3318,
+      3339
+    ],
+    [
+      3446,
+      3468
+    ]
+  ],
+  "highlights": [
+    {
+      "type": "goal",
+      "team": "for",
+      "t": 1388.38,
+      "scorer": 35,
+      "assists": [],
+      "clip": "clips/goal-1.mp4",
+      "poster": "clips/goal-1.jpg",
+      "note": "2nd period, clock 14:32: Trunov #35 wins it on the far half-boards and his shot through traffic beats the goalie low, 1-0"
+    },
+    {
+      "type": "goal",
+      "team": "for",
+      "t": 1926.88,
+      "scorer": 16,
+      "assists": [
+        55,
+        53
+      ],
+      "clip": "clips/goal-2.mp4",
+      "poster": "clips/goal-2.jpg",
+      "note": "2nd period, clock 5:25: Skitsko #16 from Lisenko #55 and Gareev #53, carries it through the neutral zone, drives the slot past two checkers and beats the sprawling goalie low, 2-0"
+    },
+    {
+      "type": "goal",
+      "team": "against",
+      "t": 3694,
+      "clip": "clips/goal-3.mp4",
+      "poster": "clips/goal-3.jpg",
+      "note": "3rd period, clock 0:45: Gnomies' #78 Todd from #91 Bicknese, carries it through the neutral zone and in past Potepalov #15 down the near boards, then follows it to the post and jams it in with our goalie down, 2-1"
+    },
+    {
+      "type": "penalty",
+      "player": 50,
+      "t": 515,
+      "clip": "clips/penalty-50.mp4",
+      "poster": "clips/penalty-50.jpg",
+      "note": "1st period, clock 8:41: tripping along the far boards inside our blue line, 3 minutes on the board (the sheet says 2), killed off"
+    },
+    {
+      "type": "penalty",
+      "team": "theirs",
+      "t": 931.5,
+      "clip": "clips/penalty-opp-78.mp4",
+      "poster": "clips/penalty-opp-78.jpg",
+      "note": "1st period, clock 1:41: Gnomies' #78 Todd, tripped Skitsko #16 at the top of their zone, 3 minutes on the board (the sheet says 2), our power play carried 1:18 into the 2nd"
+    },
+    {
+      "type": "penalty",
+      "team": "theirs",
+      "t": 1498.5,
+      "clip": "clips/penalty-opp-30.mp4",
+      "poster": "clips/penalty-opp-30.jpg",
+      "note": "2nd period, clock 12:03: Gnomies' #30 Woodward, roughing with Skitsko #16 along the boards in our corner, 3 minutes on the board (the sheet says 2), our power play"
+    },
+    {
+      "type": "penalty",
+      "player": 35,
+      "t": 2197.5,
+      "clip": "clips/penalty-35.mp4",
+      "poster": "clips/penalty-35.jpg",
+      "note": "2nd period, clock 0:33: elbowing a Gnomie along the boards beside our net, about 2:10 on the board in all (the sheet says 2), killed off across the intermission"
+    },
+    {
+      "type": "penalty",
+      "team": "theirs",
+      "t": 2450,
+      "clip": "clips/penalty-opp-3.mp4",
+      "poster": "clips/penalty-opp-3.jpg",
+      "note": "3rd period, clock 16:14: Gnomies' #3 Protasiewicz, tripping in our crease scramble, 2 minutes, our power play"
+    }
+  ],
+  "shots": {
+    "P1": [
+      5,
+      9
+    ],
+    "P2": [
+      6,
+      5
+    ],
+    "P3": [
+      9,
+      9
+    ]
+  },
+  "shots_source": "sheet",
+  "sheet_score": {
+    "for": 2,
+    "against": 1
+  },
+  "sportninja_id": "syoYYbqt6vbdTi1P",
+  "zones": {
+    "offence": 0.2149,
+    "defence": 0.3991,
+    "basis": "ft"
+  },
+  "ice": {
+    "cell": 2,
+    "cols": 42,
+    "rows": 100,
+    "team": {
+      "sec": 12659.4,
+      "zones": [
+        0.216,
+        0.374,
+        0.41
+      ],
+      "grid": "000000111223345442110000000111111000000000000011122334455543210000001112211100000000000112344555667653210000011223332211000000001235678888888754211000012344554321100000112468bccbbaaa98653211101234567765421100001246adghgfedccba86432111124679aa97542100003469dillkigffedb976432222468abccba75321000569chlopoljihhfeb9765323469bdefedb9743110089cfkorsqomlkjigdb98654469cfghhhfdb8642100cdfjmqtutsqpomkhfcb986679dhjklkjhfc9743110gikmpsvwwvusrpmjfdba988aejmooonljheb863211lnoqsvyABAywurojgdcbabcglqstsqpomkhea75321rstuwyCFGFDAxtpkgdccdfiouzAyvtsrqolhd96432uvxyzCHKMLHDzupkhedegkryFJIEzwuuutplgc9643wxyzBFKOQPKFAvqlhgfhlrAJPSPJDzyyzxupkfb865vwxzCFLPRPLGBvqlihilqyIRXXTMGCBBCAxsnieb87stvxADIMONKFAvpljjlpvEOVZYTNHDDDDBxtokgda8pqtvxADHJJHDzupljknsAIQWXVQLGDDCBzwsolheb9mortuwzCEFEBytolkmqwDKQTTRMIFCBAzwtqnlifcalnqstuwyACCAxsollouAGMPQPMJFDBAywurpnkifcalnqsttuwyzAzwsomosyEKNPOMJGECAzxvtqomkifdbnoqsttuvwyzzwsppsxDJNOONKIFDCBAywtrpnljgdbpqstuuuvwyzzwtstxCIMPPONKIGEDDCAyvtqomkhecstuuvvvwxzAzxvvxCHLOPPONLKIGFFEDByvsqolifevvwwwwxyzABAzyzCHLOPPPONMLKIHGGFDByvtqnkhfyyxxxyzABCCCCCEIMOPPONNNNMLJIHHGFDAywtqmjhAzyyyzBCDEEEEGJMPRRPONNNNNMKIHGGGEDBzxuqmkzzyyzACDEFFFHJNQSSRPNMNNOPNLIHGGHGFEDByuqoxxxyzBDEFFGHJMPSTTSQONNPQRPNKIHHIIIIHGDzvsuuwyACDFFGHIKNQTTTSQPOOQSTSQMKJJKKLLLKIEAxrsuxADEFGGHJMPSTUTSRQPQRUVVTQNMMMNNNONLIEBpruxBDFGGHIKNQSUUTSRQQQSUWXWTRPPPPPPOOMKHFpqtxBDFGHIJMORTUTTSRRQRSVXYXWUSRRRQPOOMKIHprtxADFGHJLNPRTTTRQQQQRSVXYYXVUTTSRPONMKJIqsuxACEGIKMOQSTTRQPPPQRTUWXXWWVUUSRPNMLKJIrsuxACEGJLOQSTTSQONNOQRTUVVVVVVVUSQPNMLKJJrtvyADFHKMPRTUUSQOMNOQSUUUUTTUUUUSQPONMLKKrtvyBEGIKMPRTVVTQONOPRUVVUTSSSTUTSQPONNNMMrtwzCFHJKMORTUUTRPPPRTVWWVTSRRSTSRPOOOOOOOstwADGIJKMNPRTTSRQQRTVXXXVTRRRRRQPONNOOPPQsuxAEGIJKLMOPQQQQQRSUWXXXVTSRQQQONMLMNOPQQsuxBEGHJKLLMMMMNOPQSTVWXWVTSRQPOMKJJKLMOPQsuxBDFGHJKKLKKJKLNOQSTVVVUTSRQPNKIGGHJLNPQrtxBEFGHIJKKJIHIJKMOPRSTTSSRRQOMJGEEFHJMOPpsxCFGGHIKLLKIHGHIKLNOPQQQQQQPNLIFDCDFIKMNosxDGIJJKMNNLJGFFGIJLMMMMMNNOOMKHEBABCFHIIorxEILMMNOPPNKHFFFHIKKKJJJKLMMLJGCAyyABCDCoryFLOPQQRSRPMIGFFGIJJIHHHIJKKJHEAywwwxxwvoszGMQSTTTTSQNJHFGHIIIHGFFGHIIHFBywuttsrqpquBIOSTUUTTSQMJHGHHHHGEDDDEFFFDByvtsrqpnlktxDJPSTTTSRQOLJHHHHGFDBAAABCCBAxvtrqpnmkigxAGMQSSSRQPNLJIHHHHFCAyxwxzAAzxvtrqonmkigfCFKORRRQPOMKIHGGHHFDAxvuuvwyyxvtrqpomljhfeHJNQRRQONLJHGFFFFFECzwutstvxxwvtrponlkigedLNPQQPONMKIGEEDDDDDBzxusssuwwwutrpomljhfdcOOPPONNMLJHFDDCCCDDDByvtrstvvvusqpnmkigedcOONMMLMMLKHFDCBBCDEEDAxtsstuuutsqonlkigeccMMLKKKLMMLIFDBAABCEGFCyussstutsrponlkigecbJKKJJJLMMLIFCAzzzBEFFCyusssttsrqponmljhfdcHHIIIIJKLJHEBzxxyACDDBxusstttsrqpoonnljhedEFGHGGHHHGEBzxwvwyzBAyvtssttttsrqqpponligfBDEFFEEEEDBywvuuuwxxxvtsrsttttsrrrrqpomkihABDEEDCBAzxvtssstuuutsrqqrstttsrrrrrqonlkjABEFFDBzyxvtrqqrsssrqppppqrssrrqqqqqponmllACFHGEBzxvtrpppqqqqponnoopqqqpoooopponnmmmADGIIFCzwusponoppponmmmmnooonmlkllmnnmmnnmzBEHHEByvtrpnnnooomlkkllmnnmljihijkllmnnnnyzBDDByvtsqonmnnnmlkjjkklmlljhgffghjkmnoppvwxyywusrqpommmmmlkjjjjkklkjigeddefhjlopqqssttsrqppoonmlllllkjiijjkkkjhfedddegilnqqqpppoonmmnnnmlllllkjjiijjkkkkigedccdegjmopqmmlllkkklllllkkkkkjjjjjjklmmljgedccdehknopjjjjjiijjkkkkkkkkjjjjjkklmooomjgdcbcdgjmopiiiihhhhiijjjjjjjjjjkkklmnprrplhecbbcfilophhhhgggghhhhiiiiiijkkllmnoqssqmjfdcbcehknphhggffffgggghhhhhijklmnnnoprrpmjgdcbcegjlnihgfeeefgggggggghhjkmoooooooomkigedccdfhjkjigfeefghhhgfffgghjloqqqponmlkjhgfdccdegijkjhfeegijkjhgfffghjmprssqomkjiiihgedddegijkihfefhkmnljhfffghjmqsuuspnkiiijjigedefhjkjigffgjmppnkigfgghjmpsuvtqnkjikmnmjhffhjmoihgffhkoqqnkiggghhjlosuvuroljjmprqnjhgimpshgfffhknpomjhggghhiknqtutrnljknrttplihknsugffffgjlmljhgfggghhjloqrrpmkjknqttqmjiknruffeeefgiihgffffgggghjlnoomljijloqqolihiloqfeeddeeeeeddeefgfffghikkkkjihijlmmljhgghjkeeddccccccccdefffeeefghhhhggggghiihgfeeeeedcccbbaaaaabcdeeedccdeffffeeeeeeeeedddcba9aaaaa999999abcddccbbbcddddcccccbbbbbccba87888998888899abbbba99aabbbbaaaaa99999aaa876556777888888899998888899998888888888898765334556777777778777667777777777777667776543122344566666666665555666666666666555554432111223445555555544445555555555555444433221001112233444444444444444444444444333222111000011122222233333333333444444333322111100000000111112222222222223333333322211110000000000001111111122111222223322221111000000000000000001111111111112222222111100000000000000000000011111111111122211111000000000"
+    },
+    "players": {
+      "2": {
+        "sec": 1015.9,
+        "zones": [
+          0.164,
+          0.375,
+          0.461
+        ],
+        "grid": "000000000000111110000000000000000000000000000001111001111111000000000000000000000000000111221111111111000000000000000000000000001123333222222111000000000000000000000000011235554332222211000000000000000000000000112357876543332211000000001111100000000000123468987654433211000000011221110000000000224578887655443221000000112222211000000000234677877666655321100001123333221000000000346777766777776432111111123443321100000000457888767788887532111111233444322110000000689aa9877899998642222222334444432211100000abcccb9999aaa98643233344444445544322110000efgfecbaaabba98643344555554455665543211000ijjigecbbcccb97544456777765556788764321000klljgedcddddb97544467899876567999875421100jkkigecdeffdb965445689aa9866689aa976421100gghgeccdeffeb86445679aba987678999865321100cdeedbbceffeb8544579abba9877788876532110009accbaabdffeb865579bccba98777776543211000089aba99acefeb97679bdddca98877775432110000089aaa99acefeca88acefedcba98887654211000000abbba99abdeedbaadfggfdcbba9887654211000000dddcbaaaceffeccdfhhgfddccba987754321000000gggedcbbdfghfedfgihgeddddcba88765321000000jjihfdddegijiggghihfdcdeeeca97765421100000lkkihfeegikkjihhihgeccdegfeb98765432100000kkkjhggghjllljjiihfdcbdfiihda8776532110000iiihhghijklllkjjihfdbbdhkmkgc9876543211001fffffghikklllkkjigedbbdhmomieb977654221111cccdefhjkkklllkjhfecbbdhlnmjfb987765322222aaabcegijkklmmljhfedbbcfikkheb988776543333999aceghjklnoonkifedbbbdfggeca988887654445899abdfhjlopqqpmjgecbaaabccba98888887666668889acfhknqtutrokgecba999998888888888777787778acfilpsvxwuqlgdba9877666677788998888996678acfilptwyywrlgdb9876655566778999a999995668adfikoswyzxsmgdb98765555566789abbaa9995679begijmquxywrmgda98766544556789bccba988678acfhijloruvuqlgca98776544556789bcba987788aceghhijmpssqnjfca987765444556789a987665abdfghhhhjloqpnkgdba9877655444555677765444degiiihghilnonlheba98877655444433444433333fhjlljhghjlnnmjfca988777654433222222222233gilnnkihikmonlieb9988776554322211111112233fimppnlklmoonlieca987765543221111000011223fimqsrqpopoonlifdb987654432211110000011222finsvwvusrponljgeca86543322111100000001122hkpuyAAzwspnmkjheca75432221111100000001111jmrvzCCBxspmkjigec974321111111100000000111lorvyABzwroljihgec964211111111100000000111noqsuvwvspmkihgfdb863211111111100000000111oopppqppnmkjhgfeca853211111111100000001122pppnmlkjihhhgffdca753211111111100000001123rqpmkigfeeeeeeecb9753211111111000000001233rqoligecbbbcdddca8643211112211000000001233qpnkhfca99aabccba8653211112211000000011233nmljgeb9889abbba98654321112211000000011233kkjhfda9889abbba98764322122211000000011223iiihfda989aabbaa99765432222211000000111122iijjheb99abbbbbba9876432222211000000111111jlmnlhecbcccccbbba976543222211100000111111mpsusojgffeddcccba976543322211110001111100qvAEDysnkigeddddba865443332211111111111100uAIPQKCuplifeddcb9764444433221111111111000vCNWZTJzsmifedcb98654344443321111111110000uBMWZUKzrmhfdba986543345555322111111000000rxGPRMEvojgdba8765433345676432111100000000nrxDEAuojgeca86544333346777532100000000000ikoqqokhedba865433333345676532100000000000cdfgfdcaaa98754333333334565431100000000000788887666776543332333233344321000000000000344433334554433333332222222211000000000000111111122333322223332211111100000000000000000000011122111222332211000000000000000000000000000111111122232211000000000000000000000000000000000112222210000000000000000000000000000000000011222110000000000000000000000000000000000011222110000000000000000000000000000000000011221110000000000000000000000000000000000011221100000000000000000000000000000000000111111100000000000000000000000000000000000111111000000000000000000000000000000000001111111000000000000000000000000000000000001111111000000000000000000000000000000000001111110000000000000000000000000000000000001111110000000000000000000000000000000000001111110000000000000000000000000000000000001111100000000000000000000000000000000000000111100000000000000000000000000000000000000011100000000000000000000000000000000000000011100000000000000000000000000000000000000001100000000000000000000000000000000000000001110000000000000000000000000000000000000011111000000000000000000000000000000000000011111000000000000000000000000000000000000111111000000000000000000000000000000000000111111000000000000000000000000000000000000111110000000000000000000000000000000000000111100000000000000000000000"
+      },
+      "3": {
+        "sec": 1583.9,
+        "zones": [
+          0.262,
+          0.465,
+          0.273
+        ],
+        "grid": "00000001111100000000000000000000000000000000000011111111000000000000000000000000000000001112332211000000000000000111000000000000011233444321100000000000001111100000000000112345555421110000000000011111110000000011224566665432111111000000011222111000000022345777776532211211110000112332211000000044567888776543222222111001123444321000000077778998877643323332211001246776421100000099998888887654333332221111358a985311000000dcba988889887543322221111236acb96321000000hhfca8789aa98653222211111247abb96321000000mljfb988abcba86422111111123689975321100000qpnjeb99bdedc96422111111123467654321100000rrplhdbbceffda7432222222222344443221100000qqpnkgedefffda7432223443333333333222110000noooligffffec96432234555443333222222111000kmoomkhgfedca86432345676654332222222211000jlopoljgfdcb975322345777765432222222211100kmpqpnkhfdba875333346777766533222222221100moqsrpmjgecb975433456677766543222222211100oqsttrolhfdca86545566677666543222222111100qrtuutrnkhfeca8666677766666543222211111000qrtvvvtqnkigeca988877766666654322211110000pqsuvwvtqnkigedcba987766666654332221100000nprtvwxvtqnljhgfedb97665566665433222110000moqtvxyxwtqomlkjhfca8655556665544332110000moruwyyyxvtqponmkheb8655555655544433211000mptwyzzzyxusrqqomifc9755455555555444321000orvyABBAzxvtsrrpnjgda865555555555554321100qtxACDDCAzwutsrqolheb976666666555554321100tvyBDFFECAxvtssrpmjgda87777777766654321000vwzBDFFFDByvtssrpnkheb99899999887654321000wxzBDEFFEBzwussrpnkhecbaaaaaaaa97643211000xyABCEEFECAxvusrpnkifdcbbbbbbba98643211100xzBCDEFFEDBAywuspnkihgfedccbbbba8654322111zACEFGHHFEDDCByuromlkkkjigeccbba9765433222CDFGIJJIHFFGGFCxurqppqrrplifeddcb976554443GHIIJKLKHGGHJIFBywvvvxyywrnjhgfedb98766655LKKJJKKKIGGIJJHEBAAAACEEBwrmkihgfdca998888MLJIHIIIHGGGHHGEDDCCDEGGDytomlkjigeddcbbbbIHGEDEEFFEEFFEEDDDCCCEGGDytpnmmlkihhgfffffBBAzzzABCDDDCBBBBBAAACEEBxsponnmlkjjjjiiijuuuvvvwyzBBBAzzzzyxwxzAAyurponnmllkkkkkkkkoprsttuwyABBAzyyxvtsstuutqpnnmmlkkkkkjjiiimnprstuwyACCBAzxvsponoonnmllllkjjjjjihfeedlmpruvwxzCEFEDAxtqnkjjiihiijjihhghhgfdba98kmpswyyzBEHJIFBxsoljhgfeefggggeedeedba8654jlotyABCDGKLKHBwrnkifecccdefedcbaaaa875322ikpuzCDDEHKMKGAvqmjhecbaabdddb988777653211ilpvADEEFGIJIDytolifdba99accba866555432110jmrxCEEEEFGGEAvqmjhfdb9889bbb9754433322110lpuzDFFEEDDCAwsoljhfdb9889aaa8643322221110nqvBEFFEDCBzxuqnkjigec98789997643222211100orwBEGGFDCAyvspmlkjigda8888887542211111000qtyCFGHGECAxvspnmllkifc9888876532111110000vyCFHHIIGDAyvsqonnnnkheb988776432110000000EHKLLKKJHEByvtqooopomjfca88766432100000000PRTSQNMLIEByvsqoooppokgda98765432100000000WYZXSPMKHEAxuspnnoppnkgda98765432100000000XZZWRMKHFByvtqomlmnnmjfca87765432110000000STTQMHFDAxusqomlkklkjgdb987665433211000000MMLJFBzywtrpomljiiihgeb9876655443221100000GGFCzwutsqonmkjiggfedb98766655443332110000DCAxusrqpnmkkjhgfedcb987666655443333211000Azxurpponmkjihgfdcba9876666654433333221100ywtqonmnmkjhggfdcba98766566654333333321110utqnlklllkigffedba998765566654322233322111rpmkiijkkjigffedba998765566654322233322111onkihhjkkjihggfdba988765666664322223322111nljihijkkkjihhfeca987766667764322223322111mlkjijkkkkjiihgeca987666667765432222222111nmlkjjkkkjjiihgeca876665566765432222221110nmlkkkjjjihhhgfeca876555556665433222211110nnlkkjjiihggfffdb9766555556665433222211100onmkjiiihgffeeecb9766555566655433222111100pomljihhhgffeedcb9877666666654333222111000rqnljihhhggffeecba988888887654332222111100sromkihhhggfffedcba999aaba9754322222111111tspmkihhhhggfffeedcbbbcdddb964333332211111tsqnljiiiihggfggfedccdegggea75444443211222usqolkjjkkjhggghgfeddegijigc85455654322222utqomkklllkjhhhihgeddegikjgc85557765322222tsqolkklmnmkjijjigedddfhiifb85567875321112tspnlkklmnmlkkkkjhecbcdeffd965457775321111srpmkjijklllllmmkhebaaabbb9754456664321111qpoljhghijjklmnnlhda8778876543345544322111nnmjhfeefghikmnnlhc97655544333344433222111jjihedcccdegikmmjfb75443332223333332222111deedba99abcegijjhd9643322112223333222221118998877789bcefgfda75432111111223322222111145555556789abccca8643221111112222222211110222233456789999876543221100111222222111100111112345677877654433221111111122221111100000011234456665443333222111111122211111000000001122344444333222222211111111111100000000000111223333322222222221111111111000000000000001112222221112222221111111100000000000000000011111111111122221111111000000000000000000001111111111122221111110000000000"
+      },
+      "15": {
+        "sec": 1459.9,
+        "zones": [
+          0.133,
+          0.299,
+          0.568
+        ],
+        "grid": "0000011123356899853100000000000000000000000000112345578abb8531000000000100000000000000012346799abddca63100000011111111100000000112468bdeeffggeb742100001112222221100000011247adgijkjjjifb74211001122333443210000002357bfjmoooonmkhd9642111123445566432100000568bglpstsrqqpnjfb86432123456778754210000089cgkquwwutssrplieb97432356788987632100000cegkpuyzywuttsqnkhfc96445789a9987531100000hikoswzBzxvtttrpmkheb86679bbb9875321000000lmoquxABAxvuuutqnlifc9889bddb9754311000000ppqsuyBCBzwvvvusolifca9acefec9753221100000ssssvzDFFCzxxxwtplhfdccdfggeb9654322111000utssvAGKKHCAzzyuqligffghiiheb8654332211100vussvBJOOLGDCBzvqmjhhikllkhea8654433321100vtrruAINPMIFECAwrnlkkmnonlhda7544443322100usqprwDIKKHGFEBwspnmoprqplhd96544443321100uspnoswBEFGHHFCxtrpqrttsqmhd96443333221100trpnmoruyBEHIGCyutttvwvtqmhd96433332211000tromllnquyDHIGCywvwxyyxuqmhd97543322111000tromkklnrwBFGFByxyzBBAxuplgc97643321110000usplkjkmquzCEDAzzACDCBxsojfc98654321111000wuqmkklmptxACCBBBCDDCzvrmieb98765322111111yvromlmnqtwzBDEEFEECAxtpkgda98875432221111zxtponoprtwzDGIJJHEBxurnjfca98876543322222zxtrqpqrstwAEJNPOKFAwspmieb987766544433333xvtsrssstuwBGMQSRNHBvrolieb976665555554443vutstuuuuvxBHNSUTPJDxsomifb865544555666555tstuwxxwwxzDINSUTQLFzuqnkgc965444455677776rstwzAAzzACFJNQSSQMGBwtqmiea75444456788999pruyCEEDCDFIKNPQQPMHCyusokgb8655556789aabbnquAEHHGFGIKMNOPPNLHCywtqmhda87767789abcddmpuAFHIHHIKMOPPONLJGCzwtqnieb9988899abcdeelotyDGHHHJMOQQPNLJHECzwtqmiecaa99999abbcddkmrwADFGHKNPQQOMJGDCAyvsokgdbaa999999aabccilotxACEGJMOPPMJFCAyxwtplhecaa98877778999agimrvyACEHKMMMJGCywuutqnifca98877666677777ehlqvxzACFHIIHGDAwtrqqnkgda877766555566666dgkqvxzABDEEEDCAxurponlifb9766665555555555cfkqvyzABCCBAzyxvspnlkjgda8665565555544444cflrwzABBBAywvuusqnkjhfdb97655566655443333cglsxABCBBzwtsrrpnkhfeca876655566654433333dhnuzCDDCAyvrpoomkheca97655555665544332222eipwCFGFDByuqnmlkheb9865444455555433222222gksAGJIGEByuqmkjhfc97654333455554322111111jnvEKMLIFCyuqmjhfda86543333445543211111111lqyHNONJGDzvqmigeca76443333444443211000000nsAJOPNKHEBxsmifdb975443344444332211000000ouCJNOMJIGDztnifcb975444444333332111000000qwELONLJIIGBvoiecb975444444333322111100000uAIPRPMKKJHCunhdba976544444443322111110000AGOUVSOLLKHBtlfca9876544445554322111111000FLTZZVQNLJFyqjea98776554555655421111111000INUZZVQMKGBunhca88765555556665321111111100HLQUURNKHCwqkfb987765555556654321111111100DGJMMLJGDysmheb988766555555543211001111110yACEFFEDzuojgdba98776665544332110000111111stvxzBBAwsmifca998877665433211100000011111noqtvyzyvqlheba888877654322110000000011111jkmptwxxtplhda8766666653221100000000011111fhknruvusokgc97655555543211000000000001111dfilpstspmjgc97544444432110000000000001111cehknpponlifc97543333322110000000000001111dehjlmmlkjhec97654333222110000000000001111efhjkjjiihgeb97654333322110000000000001111ghjkjihhhhfda87655433332110000000000011111hikkjhggggfda76555544443211000000000111111jklljhfffgfc975555555554321111100001111111jklljgeeefec965445566765433222111111111111kklljgedddca864444567887766665421111111100jklkjgecccba7544455678999acdcb853211111000hjkkjgedcbb975444567889bcgknnkf95211100000fhjjjhfdccb97654456778acfltzBwoe7311000000dehiigfedcb976544556789chpAJMHwka421000000aceggfeddcb976544456789bhpBMQLAmc5210000009acdddccccb976544445678afmwGKHxlb521000000789aaaaabba8754333456679chovywpg94211000006788988999876443334456789dhklkfa632111000056777777777654333344566789bccb964211110000556666655554432223345556678886532211111000445555444433322222344455566665432221111100344444433222221112233444555654333222221110233333332222111111223334445554333322222111122233332211111111122233344444333333322211111223332211111111112233333333333233332211011123333221111111112233332222222222222111001122333222222111122333322222221222221110000122333222222221223333221111111111111100000122333222222222223333211111111111110000000112333221222222223333211001000000000000000112332211122221122222110000000000000000000112222111112211111111100000000000000000000011222111111111111111000000000000000000000001111100111111000000000000000000000000000000111000011110000000000000000000000000000000000000001100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "16": {
+        "sec": 1263.2,
+        "zones": [
+          0.256,
+          0.386,
+          0.358
+        ],
+        "grid": "000000001112222211000000000000000000000000000000011122222211000000000000000000000000000000011222222211000000000001111000000000000000112233222111000000000011111111000000000011122333221111000000000111122221100000001111223333221111000000001112223332210000111122233333322111000000011112234554211000112223333444333221100000111223345665421000122333334445544321100001122334467886421000223444445566665432100011234556789a985310002334567777788765321001124567889bcdc9631100344679bbbaaa987532111123579aabdghhfb7421114457adghgedba9753211123579bcdfimonke9532224568cgklkifdb975332334568acdgjotwupib643334569chmonjgdb97543456789acdfjovBECuld854554468bgknmjgda86545689bccdefinuCIKGxne966783457adhjjhfc9754568acegggghkpxGMMHxme9789a34568adggfda875557acfhjjjijlqxFJJCtkd988ab345578accca9766679behjklkjjlpuACBvohb988aa44556789998877679bdgikllkjijlpstsnida878994555667777777789begjklmmkjiijkmmlieb876678566666666667789behjlmnnmkjhhhiiiheca86556777777766666789bdgjmnnnnmkjhhghhhfec9865556cba9876656789abehkmoonmlkjhhhhhgfeca865556kheb976556789abehkmnnnmlkjihhhhhgfdb865555tpjea76556789abegjlnnmmlkjihhhhhgfdb975555Bwnfa75556789abegjlnnnmmlkjiihhhgfeb976555Exof954556789acegilnnonnmllkjjihhfeca87666Auld74445789acdfhjlnooonnnnmmkjihgeca98888rnga6434679aceghijlmooooooooonljigedba99aaigc7544568acfhjkkklmnooooopqqonkigfdcbbbcdca86444679cehkmmmlllmnnnnopqqqomjhgeeddefg876545579bdgjmoonmllllmmnopqqqpnljhggfggii66555579bdfhkmooomlkkkllmnopqqqonlkjiijjkl7666668aceghjmnoonlkkkkllmnpqrrqponmmmmmnn8777779bdfghjlnoonmlkkkllmnprsssrqpppppooo998888acefhijlnpponmllkklmnprtuuutsrrrrqqqaa9999aceghikmoqqpommlkkklmortvwvutssssrrraaa99abdfgijloqrrqonmlkjjklnpruvvusrrrsstuaa99abceghjkmoqrrqonlkjiiijkmorssrpooprtvwaa99abdfhijklnpqqpomljihhhiijlnoonmllnpswya9889bdgijjjjkmnooomljihhhhgghjkkjiijlotxz98778adfhihhhhjkmnonlkihhhgfffghhhgghlqvAD776679ceggggffgikmoonlkjiihfeefggfffhmtBHL555568bdfggffefgjmoqqonlkjigffghhgfgjpyIQU344579ceghhggffgjmpsttrpnmkihhiiihghkrCNVZ22358begiiiihgghjnrvxywurpmkjjjjjhhhkrBLTW12358cgjkkkjiiiikotyBDByurpmlkkjihghjpxEKM11359dhkllkjjjjkmpuzDFDAwtqnlkjihfffhlqvyz11258cgjkjiijjklnqtyCDByvspnljhgfeddehknoo11247beghhhhjkmnoqsvxxwtrpnmjigedccbceghhh11247adefffhjmopppqrsrqonmlkihfedcbabcdeed12357acddefilnpqpoooonlkjjjjihgedcaaabcdcc33468acddegjmpqqponnmljihhiiihgfdca99abbbb45679bcdefhknqrqponnnljhghhiihgfdca999aaaa6678acdfgikmpqqpooopomjhgghhhgfedba99999887789acfilmopqrqonnopoljgfggggfedcb998888777889bdhlqsssrqpnlmnnmkhfeeffedcbba99988765889abeiotvutrpnljjkkjhfddddddcbaa999998654889abeiosutrpnlihhhhgfdcccccccbaa999998653889abdhloqpnlkihffffedbbbcccccbaaaaaa98643789abcehjkkjihgfeeedcbbbbcdddccbaaaaa986437789abceffffeeeeeeddcbabbcdddcbaa999988654667789abbbccccddeedcbbabbccccbba998888765455667899999aabcdeedccbbbbbcbbaa988877776555567788877789abddedcbbbbbbbaa99888776665556788888776679abcddcbbbbbbaa99888887665555489aa9887766789bcccbbaabbba99888888765444449abba988777789abbbbaaaabbba98899886544444489aaa9998777789abbba9aabbbba99998765444445667889999876678abbba99abccbaa99987654445563456689998766679abba99abbcbba99987655556892234578998655578abbba99abbbbaa9988766679ce1223468997655568abbba999aaaaaaa99877779cgj22234689886555679aba9988999aaaa9988778bfko22234689997655578aaa98888899aaaa988789chnq222347accb97655689a9988888999aaa987779dios322358cghheb8666789999999999aaaaa87779dios33346bhmqplgb866788889aabaaaaabba98779dinq33348envAztle97677778abcdcbbbbcccb9779chln3335aitDIHzpga7677778adeedcbbcdffdb989cfik3346bkwGLIzofa7677779bdfedcbbdfiiheb99begh4447ckvDHDukd86667779bdedcbabehkmliebacdff4457cjqwxtme965667778accba99beimonkgdccdee4457bfknmje96555566789aa9889beimnnkgeddeed44579cefeb865555555678988778behklkigfeeedc3456899987655554445567776668begiihgfffffdc3356777655455554434456665567adeffeddfhhgec23467765444555443334555544568bcdcccdfijifd234677654444444322334554434578aaaabcfikkhe1246776544344332222344443334567899abehjigd12356654333332221122333332233456789aceffca1124444322222111111222332222234567789aaa87011233221111111111111222222223345666666544001111111000001111111122232223344554443222000000000000000000001112233333334433221111000000000000000000000112233333333322111000000000000000000000000111233322222211100000000000000000000000000011222222211111000000000000000000000000000011122221111100000000"
+      },
+      "35": {
+        "sec": 1101.6,
+        "zones": [
+          0.153,
+          0.309,
+          0.537
+        ],
+        "grid": "00000000011222221100000000111222110000000000000001111223221100000000122333211000000000000111222233322110000001234555432100000000001223333333332111000011346788753210000000012345544444433211110112458abca86321000000123567765554443322111123579cefeb842100000012468998666655433321112469behigd95311000011358aba987776654443222468bdgijhea6321000012468abba9888776555432358bdfhjjhea6421100112469abba999987666654347aegijkjhda7432110113579aaaa999887667765569dgjkkkjhea864321112468aabaa99877666777668bfjlllkjhec97642112469bcccbba876555677789bfilmmlkjigeb975321359dggfedba8654445678acfimoonlkjjigeb8643257cgjkigec9754334568adgknpqpnlkkkkigda753358dikkifdb975433457adhmpstsqomllmmkieb854368cgiigeca865434569chmrvwwuspnmmmnmjfc865467adeecbb986444468bfkqwzzyvsqonmnnmjgc9755568aaaaaa98654457adintyAAyvsqonnnmljgda86556788889997654468cglquyAzwtrpoonnmkigdb8765667777888765456aejosvxywurppoponmjhfdb9765566666677765458chnruwxwvsqpppqqomjhfdb9874566655556665569ekptwxxwutrqqqrrqnkhfdba88445554444556668bgmrvxyxxvutsssttspmjgedb98344554434455679dinsvxyyxwvuttttutromjhfda933444444445678aejosvwxxwwvutsstuutrpnlifca23344444445679cfkosuvvvvuutrqqrtvvvtspmiec2233344445568adgknqstttsssrpooqtwyyyxvrnif1223334455679behkmprssrrqqponoquyBCDCAxsmj122333445678acfhkmoqrsrqqppooprvADFFFEBvqm122333445679bdfikmoqrssrqqqqqruxCEGGFEBwro122333445679bdgiknoqstttssssstvzCEEECByuqn222334456789bdgikmoqstuuuuuuuuxACEDBywtqnm222345566789acehjlnpruvwwwwvvvxzCDCzvspmkk2223456667789acfhkmorvxyyxwwvvwzBCBytpmjih12234556666678bdgiloswzzyxwvuuvxABAwsokigg112344555545579cehknsxAAzwutttuvxxwuqmjhgf112234444434468bdgjnsxAByvtsrrrrssrpmkhgff111233444333468adfjnsxAAyusqponnmmmkjhgfee1112333433334579beinsxzzxtqonljihhggfedccb1122333433334568adhnswyywtqnljgedddccbba9911223344444444579chmswxxvtqolifcbaaaaa986611233344444444569chmswxxvtroliecaa9998765411233344455555568chmsvwwusqomifcba9988653312233344566666668cgmruvusqpnljgdba9988643212223345678887779bfkpstsqonmljhfdbba9864321222334689aa99889beimpqpomlkkjigedcba86421122334579bbcbbaabcdgjmnnmkjjjkjigfecb8642122344578acddddddeffghjklkjiijkkjhgfdb963212345678abcdeefgijkjihhiiiihijkkjigfdb85321456789abbccdegjmqrpligggggghiiiihfeca753116789aabbbabbdfkpuwtojgeeeeefghggfedb974211aaabbbaa9888adiouwtoiedcccdefffedcba864211eedcba9876567bflqrpkgdbbbccdeeedcba9764211ihfc9865433458cgjkjgdbaaabcdeeedca98754211ljfb8643322347acefeca999abcdeeedba98754211khd964322112368abbaa9999abdefffdca98764321fda74321111235788999aaaabceghhgecba9865322a8642211111234677789abcccdfhjihfdcbba8654355322111112234566789bcddefhjkkjhffffeca87633211111112234566789bceefghjlllkjkkljhecaa2221111111234567889abceefghiklmnoqrrpmjged22211111112345789aabbcdeffghikmoruxxuqmigf222111111112468abcccbcddeeefgikoswzzwrnjgf222111111112469cdedcbbccdddddfhlquyyvrmife21111111111247adefdcaaabbccbbcehmqtvtqnkhf11111111011358bdffdb98889aaaaacehlorsssqom11111110012368befec976567888889bdgkosxACBz22111100012369bdeda7544455666778adhmtCJOPO22111100011358acdb964323334445568aektEPWYY222111000012469aba8532222223333457bgpBNVZZ22211100001235789865321112221223358dkvGPTT222211000001234666542211111111112359gpyGKL222211000000122344332111111111111236cjryBC1222110000000112222221111111110011249flqtt1122110000000011122211111111100001136bgjkk11111100000000011111111111111000001247bcdc111111000000000111111111111100000001346777111111100000000111111111111100000001123444111211100000001111111110111100000000112222111221100000001111111100111110000000011111111221110111111111111000111110000000011111111221111111111111110000111111000000001111111221111222221111110000111111000000000000111222112222221111100000111110000000000000112222222222221110000000111110000000000000112222222222211100000000111110000000000000111233222222111000000000111110000000000000011233322221110000000000111110000000000000011223322211110000000001111111000000000000001222222111100000000001111111000000000000001112221111000000001001111111000000000000000111111110000000011111111111000000000000000001110000000000111111111111000000000000000000000000000000111110111111000000000000000000000000000000011100111111000000000000000000000000000000000000011111100000000000000000000000000000000000011111100000000000000000000000000000000000011111100000000000000000000000000000000000001111100000000000"
+      },
+      "43": {
+        "sec": 1260.9,
+        "zones": [
+          0.225,
+          0.378,
+          0.397
+        ],
+        "grid": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000000000001111110000000000001111111111100000000000011111111000000000111222222221110000000000111222221100000001122343322222111000000001112333332111000011223455433322211000000011223444433221100012234565443332211000000123345555443321100023345666544433211000001235667766544432110034566776554544321000012468aa98776554322100568888766566543210001247befeca97665543211079aba987666665421101248dimmkgca877654432119accb98766666542111137dltxwrkfb987765543219accb9766666553211125bkwGLIAqida987766543278aa97654445443211137eqFRWSHvlfba987776543567765433334432111138huJVZUJxngca988888765444443322223332111148htGQTPGvnhdb98899a976333332222222322111248foyFHEysmheca999aba97222222222222222111247cjptvurnkifdba9abbb98222222222222221112357bfjlmmlkjigfdbaabcb98222222222333222223468beghijjjjjihfdcbbba98111122222333322234579ceghhijjkkkjhgedcba9811111112234443334578bdfgiijkkllllkigfdcb9800011111234444445679bdfhikklmmlmmlkjhfeca900000011233444455679bdfhjklmmmllmmllkigeba00000001123344556678acehiklmmlkklmmnmljgdc00000001122344566778acegiklllkjjjlnopomjfd00000001112344566789abdfhjklkjiijknprqolif00000001112344567889abdfhjklkjihjlnqssqnjh0000000111234456789aabcegiklkjiijloqssrnki000000001122345689aaabcegikllkjjkmorstrolj000000001122345789aabbcdfiklmlkklmprstromk000000001112345789abbccdfhklmllllmoqssrpnl000000000112245789abcccdfhjlmmlllmoprssqpn000000001111235689abccddfhjlmmmllmnpqsssrq000000011111235678abccdegiklmmmmmmnoqsuuut0000011111123456789bcdefhjlmnnnmmmnprtvwxx0001111111223456789bcefgikmnnnnnnnpqtwyzAA001111111223356678acdfgikmnnnnnooprtwzBCDD011111112223456789bcefhikmnnnoooprtwzCEFFF011111112223456789bdefgikmnnnoopqsvyBEGGGG11111111222345678acdefghjkmmnopqrtvzCEGGGG11122222223345679acdeefghjkmnoqrrtvyACEFFF11222222233455679bddeddefhjlnpqrrstvxzBCCC1122222233445678abddddcdegikmopqrrrsuwxyxx1122222233456789bcdddcccdfhjlmnopppqrtuuts112222223345678abcddccbbdegijkklmmnoprsrpn111222233445679abccccbbbcefgghhijkkmopqomk1111223334456789abbbbaaabcdeeefghijlnoonkj111122334455678899999999abcccddfgijlmnnljh1111223445566778888887789abbbcdfhikmnnmkhg11112234455566777776666789aabcdfhkmnnmkigf22112234455566666665566789aabcdfilnonmjhfe32211233445556665555566789aabcdgjlnonliged3322223344455666555556789aabbcegjlnonkifdc3222223334455665555567789bbbccegilnnmkhfdc322222333445666555567789abcccddfhjlmljhfdc222222333445666655667889bcdddddegijllkhfdb32222333344567766667789abdeeedddfgiklkifdb33333333345667776677788abdeeedddefijlkjgdc444333334456677777777889bceeedccdfhikkigec554443334456667777777788abdddccccdfhiihfdc6665443344555667777777789abccbbabcdeffeedc8876544344555567887777789abbba99aabccccccca987654444555567888877789aaaa98899aabbbbbbba986554455445678888877899aa98778899aaaaa9aa9876555554456788888778899988777889999998988776555554556788877777889987666788999987776666555555556777666667788876656678899877555555544444556665555566777776555667788876444444444444555554444556677765545556778877333333344444455443334455666655444455678899333233344444444433333445556554444444578abb332223334433444432233444555544433334579bde43322233433334433222334444444333333457acef54332233333334443323334444433332223457acef654332333433344443333444444333222234679bde765433344554444554444444444332222345689abc765433456776555665544444444332223346789aab665434579aa976667765555554332222345789abcc55443469cddb9778887666665433222234679acegh3333346adeeca989999877665433222335689cfjmo22222469cddba9aabaa98776643322234568adiotx111123579aa999abcbb98876543222233457aekryC11111235677789abccba88765432222334569djqxC000112344555689bccba87765433222333458bgmsv000011233444568abbb9876665433333334569cgjl0000112333334579bba97666554433333334568acd0000123344333568aa986555555444333334456677000112344433345789865444454443333333344444000112345443345677654333444433322223333333000112345443334455433223333332222222222222000112344433333333222222222222211111122211000012233332222222111112222222111111111111000011122222221111111111111111111000111110000001111111111111000111111111110000000000000000011110000000000000111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "50": {
+        "sec": 1527.8,
+        "zones": [
+          0.248,
+          0.352,
+          0.4
+        ],
+        "grid": "000000000000112221110000000000000000000000000000000000112222111000000011110000000000000111111101122222111100000111111100000000001123332111122322221100001122222110000000011346654322223333222110011233332211000000112579a975433333333321111123445432211000001247adedb9755444333322111234566543211000001248chjjheb97654433321112345676643321100001259ekopnkheb975433222123467887654321100002359gnsvurnjfc9754332223467898776543211000235ahpxBCzupkfb86443334578aaa98877653211002359hqAHJHCvoic865444568acccbaaaaa975321002359grDMQPJAskd9655568acfggedccdeeda7421002358grEQWVOEule965578beikljhfeegijie9531102348frFSZYRGvle96568bfjnppnkhghkmomhc742112358fqEQXVOEtkd9667adinrtsqnkjknpqojd852113358eoAKPOIzqjc8779cglqtuuspnmmoqrpke953213358dluCFEztmgb878adinrtutsqponoppnje963213358cipuwvrnida878bfjorssrqpponnmlkhd964223357bglopolifc9789dhloqqpoonnnmkjigeb864323357aeiklkigdb989bfjmnonmllllkjihfeca8654333579cgijigfdb99adhlnnmljiiiiihgfedca9754334579cfhiigfdbaacfjmonmkihhhgggffedcb9765445579cfhiihfdcbcehlopomkjhhgffeffeecb9865455679cfijjihfdddgjmpppnlkjhgfeeefeedb9865566789cgikkkigffgiloqqqpnmkjhgfeeffedb9865577789cgikllkihhikmpqrqqponljhgfeffedb9865587789cfiklllkjjjlnpqrrrrqpnljhffffedca876587779behjllmmlllmopqrrssrqpnligffffedb976577678aegiklmnnmmnopqrrssssqomjgfffffeca86576667adfhjkmnooooppqrrsttsrpmjhffffffdb965665579cegijlnppqppqqrrstttsqnkhgffgggfca75665579cefhiknpqqqqqrrrstuutrnkigggghhgeb87876679cefghjloqqqqqrrsstvvurolihhhhhihfca8b98779cdffghkmoqqqqrrstuvvuspmkiiiiijihecbfda889bdeeegiknppqqrrstuvvutqomlkkjkkjihgfifb889bcdddegjlnppqrrsstuvutrqponmmllllkkkheb878abcccdfhkmopqrrsstuuuttssrrpommmnoppec97789abcccegjlnoqrssttuuuuuuuutrpnmnpsuv9866679abcccdfikmoqsttuuuuuuuvvvtromlnquyA5444568abcccdfgiknprtuvwvvuuuuutrpmkjlpuzC22234679bcccdefhjloqsuwxxwvuutsqomjiijnsxA11123579abbccdegikmprtvxxxwutrpnljihhilosu00123468abbbccdfhjlnpruwxxwvtqoljhhgghikmo001234689abbccdehjlmnqsvxxxwtqnjhggggggghi001234689abbbccehjlmnpsuwxxwurnjgfgggfeddd001234689abbccdfilnopqsuwxyxvrnjgffffecbaa011234689abcccdfjmpqrstvwxyxvsnjgeeedcb988011234689bcccdehkoqstuvwxyyxvrnjgedcba987611223568abccdegimprtuvwxyyxvtqmjfdba99876511234679abcddfhknqsuvwxxxxvtrolifca87776541124579accddegjmprsuvwxxwvtrpnkheb97666544223468acdeefgilnqstuuvwwvtsqomkheb97555433334579bdfhhhikmprstuuvvvusqpnmkifc9755433255678acfikkkklmprttuuuvutrponmljgeb865432277778adhlnnmlkloqsstttutsqonnmlkifc9764332ba989aejoqqnlkkmoqrrrsssrponmmlkjheb875433dca99bfkpsqnkiiklnopqqrrqpnmlllkkifca86543edb99aekoqpmjhhijlmnopqqqpnlkjkkkigdb97654edb989chkmljhgghijlmnoppppnljijjjigdb98766dcb988adfgggfffghijklmnooomkihhiiigdba9877dcba8889bccccdefghijjkklmmlkihghhhfdba9988ccba8777889aabdefghhhhijjkkjhgggggfdbaa998dcba876667789abdefffffgghiiihgfggfedbaaa99ccb98766677889acdeeeeeeffghihgffffedcbaaaabaa98777777889abcddddddefghihgfeeeedcbaaaa88888777888899abcddccddefgiiigedddddcbaa996667888889999abccddcddeefhijigedccddcb99884457899999999abcdeeddeffghiihfdcccccba8776234689a999899abdeffffggghhihgfdcccccb976551246899988889aceghhiiiiihhhgfedccbbba864331135678888889bcegijkkkkjihggfeddcbba975422012356667789abdfhiklmmmlkigfeeedccba865321011234556789acdfhikmnoonljhfeeeeedba865321001123445678acdfghjlnpppnligfffffedb9753210011223455689bdefgiknpqqpnkhgfghhgfca764220011223345678abcdegjmpqrqomjhghjkjheb86432001122334456789abcfilprsrqnkiijlmmjfb8643201122333444556789adhlorsrqomkkmpqplgc96533011223344444555679cgkoqrrqommnrvxvqjd96543112234444444444457aeimpqqpnmnqwCGDwme975441123445554443333468cgjmnonnmotBJOLCqga75441224566654333333357adgiklmlmotCMRPFshb754412346776543222223468acfhjkkknszINLCrha7544123567765322222233568acegijjlotzDBume9654312346776432222222345689ceghhikmprplfa7543211234555432222222334568acefgggghhgda754322112233443332222222233568bdeeddccba865322110111223333332221111223579bccba99875432211100111223333322111111224579aaa9876543221100000111223332211110111234578998766543211000000011223332211000011123456888765432210000000011123332110000011112345777765432110000000001122322110000111112245677654322100000000001112222110000111111234565543321100000000000112222110000111111233444433211000000000000011111100000001111122333222110000000000000001111000000000001111111111100000000000000000000000000000000011111110000000000000000000000000000000000000000000000000000"
+      },
+      "53": {
+        "sec": 915.4,
+        "zones": [
+          0.098,
+          0.382,
+          0.52
+        ],
+        "grid": "00000000000011122110000000000000000000000000000000000111222210000000000000000000000000000000111112333211000000001111000000000000000001111223454321100000011111111100000000000001122345676532110000111222222111000000000011223457998653221101122333333221100000000011234579bba86543211122344455543211000000001123468bddca8654211223456677765321100000001124579cdeca976432234556788987643211000001123468bdedca9865434456789aaa9875422100000112468acdddb987655567899aabcbba86432100001123579bdddba87776678abbbbccdddca854220001123469bcdcba8777789acdddccdefggfda74220001123579bccba876678acefggfedefgijigd85320011234679aba98765679cfijjigeeefhjkkiea63211122356789987655568bfjmnmkhfdefgijkjfb74211223456777776544569dinpqolifdddeghiigc8531123445566665544457bglpssrnjgedcdefghgda641223455555544433458chnrtusplifedddeghhfc861223444443443323469ejorttsqnkigfeefhjjiea81123443333333222469ejorttsqomlkjihijlmlhdb112233222222222246aejnqstsrqqqqpnmmnpqolhe111222211122222346adimqstutuuwwwusrstusokh011121111122223357adhlptvwxyACEDByxxyywrnk001111111122233468adgkpswyABEHJJHECCCCzvqo000111111223345679bdgkoswzBDGJLMKIGGGFCyus00001111222345689bdfhknrvzBDFHKLLKJJJJHDzx000001112223468abdfgiknrvyABCEHJKKKMNNMIEB110001111223579bdfgikmorvyzzABEHJLMPRSRNIE11100011122458acegilnprtwzAAABEHKMOSVXVQKG11110001123468acegjnqsuwyBCCDEGKNPRUXZXRKG11110001123579bcehlptvxyBEGHIJMORSTVXYVPIE1111000112468abdehlqvyACFILMNPRUVVUUUTQLEA1110001123579acdfhlqvzCFJNPQRSVXYWURPNKFAw0000111224679bcdehkpuzEINRSSSUXZYVROLHEAvt000111123568abccegjntyEJOSTSSTWYXTOKHEAxtr0011112346789aabcfimrwBHNQRQQSUVUQLHECzwts011112345788999aceimquyDIMOOOQSSQMIECBzxut1111223567887789cgjnqswAEILMNOPOLHECAAzyvt1112234577876679dimprsuxBGJMNONLHDAzyzyxus122223467776667afkorsstwAFJMOOMJEAxvwwwuro222234567776668cglpststvzEILNOMHCxutttsqmk222334667666679dhlpstssuxCGKMNLHBwsqqqpmig22334566665668adhlpstsstvzEHKKJGAvroonmjfd33345666555568acgkorsssstwADGHHEAupmlljgdb333456665455679beinrttsrrtvyBDEDzuoljjhfb9334567765445568adhmrttsqppruxABBytokjigda83456777654455568bhnsuurpnnoquxzzxtpljhfc974568887654444557bhotvtqnlkmoruxxwtpmjhfb866689987654444568cjquvsokiiknqsuvuspmkheb757899987544444569flrutplhfgilorstsqoljhd964899997654444557bgmrsplgedehkoqrrqomkifc854aaa987654444457bglonkgcaacgkoqrrpmkigeb753bba9876544444569dhihfb989bfkostrpmjhfda743ccba8765444333469bcca8767aekptutqmjgec9643ccba9765543332346787765679ejptvtqmjgdb8532aaa98765443322233455555569diosutqmigda743288887765433322222344556679dhmqrrpligda74225666665443333322334566778adgknppoljgea75324456665444444333345678889behkmoonmkifc965433456654444444444568899acehjmooonmlkigda87334555554444444456789abdfiloqrqpnmmmlkhfed334444455554444456789bdgjmprttspmlmooommll333344445554333345689beiloqtutqmkjlnpqrstu333333334443322234579cfilnpqrpmigfhkoruxAB222222233433221123468bfiklllljgdbbdgkouzDF111111122333211112357beghhggfdb9778bfkqwBE1111111122332111112469cdddcba9754457aflqvy00000001122321100113579aa987665332246aejnp000000011223211000123567665544322112358bef000000011223211000012344433322211111134678000000011233211000011222222211110000112334000000011233211000001122221111100000001122000000011232211000001112221111000000000111000000011222211000001112221111000000000000000000111222111000001112221111000000000000000000112222111110001112221111000000000000000001122222222111001112211111000000000000000001122322222211000111111111000000000000000001122333332211000111111111100000000000000001122223332211000011111111100000000000000001111222222110000011111111100000000000000000011111111100000011111111110000000000000000000011110000000011122222110000000000000000000000000000000011122222110000000000000000000000000000000011122222211000000000000000000000000000000001112222211000000000000000000000000000000000111222221100000000000000000000000000000000011222221100000000000000000000000000000000011222221100000000000000000000000000000000111222221100000000000000000000000000000001111222211000000000000000000000000000000011111122111000000000000000000000000000000011111111111000000000000000000000000000000111111111110000000000000000000000000000000111111111100000000000000000000000000000000111110000000000000000000000000000000000000111100000000000000000000000000000000000000011000000000000000000000000000000000000000011000000000000000000"
+      },
+      "55": {
+        "sec": 1495.9,
+        "zones": [
+          0.317,
+          0.369,
+          0.314
+        ],
+        "grid": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111100000000000000001111100000000000000011222110000000000000011221111110000000000112333211111111110000112332221111100000000113344322111112211111123443333332211000000123455433222233322212234554444544321000001123455543333344443323456666666665421100011123455554444555554445678877778876432110111123456655555566655568abbba99998765432111112235666656666666668adfhhfecbba976654422122234567766677777778bfjnonkifecb9877876532222346777777788999abfkqtuspligedbaabcca752233456677777789accdfjpuxyvrmjhfedddfggea72333456666777789bdefimrvxxuqmjhgggghjkjgb82334555666666678bdfhknruvurolihghijklmkgc923445555555555579cehkoqsrqpmkihhiklmnmjfb823455555545555568behknppponmkihijlnnnljfa822455554445555567aehkmnooonmljiikmnonliea822345544445555568behjllmnoonmkjjklmnmkhea822445544445666679cfhjkklnoponmlkklllljhea82345554444566779begijjklnppponmmllkkjigda8234554444456789adfijkkkmopqqpponmlkjihfda823445444445679acehjkkllnpqrrrrrqomkjihgdb92344444344568abdfhijklmoqstttuutrpmkjihfdc2334444344678acefghijlnpsuvwxyyxvspnmlljig2233433345679acdeefgilnqtwyABCCBzvsqqqqppo2233333445679abcdddfhkorvzBDFFFEByvuuvwxxy2333333445679abbccdehknrwAEHIIHGDAyxxzBEGH23333334557899abccdehjmqvBFJKKJHECAzACGKNP33344444567899abcddfhjlptzFJLMKIFDBBBEINRT3344555556789abbcdefgikmrwCHKMLJGECBCFINRU3345665566789abcdeffghilotyDHJJIGECCCEHLPR345677766789abcddeffggikmpuyCFGGFDCBBCEHKL34567777789abccdeefffgijknptxACDDCBAABCDEF3456788889abcdddeeffghijjkmpsvyABBAAAzzzAA445678899abcdedddefghijjjklmprvyzAAzzyxxww55667899aacdeeeddefhjkkkkkkmnqtwyzzyyxvvuu87778899aacdffeedegiklmmllmnoqsvxxxwvutssraa99999aaacefffeeegikmnnnnopqrtvvvutssrqqpcbbaaaaaaaceggffeefhkmnoopqrstuuutrqppppoobbbbbaaaabdfhhgfeefgjlnopprsuvvvusqonnnooo9aabbbaaacehihgeddefhkmnoprtvxyxvspnmmmnoo789bbbbbcdgijhfdccdegiklnoruyBCBytpnllmmnn678abcccdfijjhecbbceghikmorwBGIGBvqnlkllll468abcdeghjkjgdbaabdfghjlptzFKMJDwqmkkjjjj4579bdfghjjjifdbaabcefhjmqvAHLNJDvqmjiiihg457aceghijjihfcbaabcefhjnrvAFIIFztoljihgff568bdfhijjihgedbaabdfgilorvyBCByuqnkihhged79bdfgijjjihgfdccceghjlmoruwxxvsqomkihgfedcdfghijkkkihgffeefhkmnnopqsuusqommlkjhgfedjkkkkjkklkjihhgghjmprrqpoprssqnlkkkkihgfddrqqomkjkkkjiiiikmptxyxuqoopqqoljjjjiihgedcwvtpmjiijjiijjlnrwCHIEysonooomjihiihggfedcxvsolihghhhijlnrwDLRRMDvpmmnmljhhhggfffedduspmjhgfgghikmpuAJRYYSHxqnmmlkihgggfffffedonljhgfgghijlnrwCKTZZSHxqnmmlkihhggfffggfejihgfffhijkklnqvBIQVVOFwqnnmmlkihgfffggggfffeeeefhijkkkmosxDKOOIAtonnnnmlkigfeefggggcccddefhiiiiijkosxCGGCwqnmmnoonljheddefgggbbbbccefghgfffgjmqvzzwrnlllnooomjgdcbcefffbaaaabcdeeedcccehlpssqnkjjkmnoomjgdbabceffaa9899accccbaaabehjmmmkiiijkmnmlifca9abdefa987789abbaa999acegiiihgghhjkkkjgeca9abdefba8767899999989acdffggffffgghihgedba9abdeedb9777788899999acdeeeeeeeeeefffedcaa9abdeegeb97777788999abcdeeeeeedddddeddcbaaaacdeekhda877677899aabcdeeeeeeddddddddcbaaabcdffmjfc97666789aaabcdeffffeeeeeeeeedcbaabdfghnlhda7656789aaabcdfghhhggffggggfedcbbcehjlnlhea8655689aabbdeghjjjjiiiiiihgfedccegjnpnliea86555789abcdfhjlnnmmlkjjjihgfeddfhlprnliea86555679abdehjnprsrpnmkkkjihgfeefiloqpmiea86555678abdfimquxxwtpnlkkkjihggfgikmoroiea765556789bcfjpvADDAvqnkkkkkjihhghijlmtpjd9755455679acglryEIHCwqmjjjkkjiihhijlnouqjd9654455678adglsAGJHCvpkiijkkjjiijkmpsttpid8644445678adhmsyEGEysmjhhijkkjjjknqvADrnhc8643345679behlpuyzxtokihhijkkkkkmpvCJOolhc8643334579behjmqssrolkjiijklmmmmoryHRXnkgc8643334578bdfhjlnnmlkkkkkklmnoppqsyHRYmkgc86432335679bcegijkkjklmmmmmnprssrsvCKQnlhc9643233456789bdfhijjklnoonnoqtuusrruyColhc85432234556678adfhijklnonnnoqtvuspnmnnnlhc853222344455679behijjklllllmorttrokhfdljfb743222344445567adgiiihhhhhhiknpqpmiea8hgc95322223444445579cfhhgfeddddegiklkifb75cb964222223444555569beggfca9999acdfffeb85376542211233455555568bdffdb8766789aaaa9753233221111233455666678acddc97555677777654211111111112234566667789bbcb965445666543221100000000112334566777889aa986544555543211000000000001122345566677788876544444432110000000000000112234455555666665444433321100000000000000011122334444444544443332211000000000000000000111222222233333333221110000000000000000000011111111222222222111100000000000000000000001111111112222221110000000000"
+      },
+      "95": {
+        "sec": 1035.0,
+        "zones": [
+          0.226,
+          0.42,
+          0.354
+        ],
+        "grid": "000000001122211100000000000000000000000000000000011122221100000000000111111000000000000000011222221110000000001112211100000000000011112233322110000000011223322110000000001112222333332211000000012233332110000000111223444333333321000000112334432211000000222345555443444321100000112334433221110000344566776544444431100000112233433332211000777778887654455432100000112234444443321000ccba99887654555432110001122345555554321000kkifca987655566532111111123455666655421100tspkgdb98766777543221111234566666655321000zyvqlhedba99aa9865433222345666666654321000AAyupmkihfeeeedb98654333456666555544321000xxxvtrqponllkjifdb975544567766555443221100qstuvvwwwvtsrpmjgdb97656678766554433221110jmptvyACDCBzxuplheb98767788766544332211111ehmrvzDGIIHGDyrlgca98777888765443322111111bekqvAEILMNMIBskeba99988888754332211111111aekqwAEIMPQPKCsjdbabbbaa998653321111111111bfmtyCFJNQSQLBrjecdeffecb98643221100000111dipwBEHKORSPIzqkhgijkjifca8654321100000000glszEHJMPSRNFwpllmnopoliea8654432110000000jnuBGKMPSTRLCuqpqsttsrnjea8665543210000000lpvCIMQTVVRJAusuxyywusojea7666653210000000lpvCJOTXYWQHAvwADECzvsojea7667664321000000lovCJQVZZVOGAyAFJJFAvrniea7666765321000000jnuCKSXZYTMFAAEJMLGAvqmid97556765431100000hmuDMTXYVQJDABGLNLGAuplhda7555665432100000hmuENUXWSNGCACGKMKFztplhea8655555432100000hmvGOUVTOJEAzAEIJHCxsolifca765455432110000joxHPSSPKGCyxyBEECyuqnljhfca75444443210000mrzIOQOKGDAxvvxyywtpnlkjjhfd97544443210000quCJNNKGECzxutuutromkjkkkkifc8654444211000tyFLNLIFEDBzwutsroljiijlmnlhd9755554321000vzHMOLIGGGFCzxvtrolihhjnpqnjea766655421000uzHNPNKKLLKIEBywtpmjiilpstqlfb876665432100syHORQOOPQPNJGDzwspljknswwtngb977776542211rxHPTTSRRSSPMJGDzvrommquyyuoida98877654333rxHQVWUSSSSQMJHEBxtqopswzzvqlhdba998877777szJSWXUSRRQOLIGECzvsrsvyAzwsplifdbbaabbceeuBKSWWUSRRQOKHFEDAxvuvxABAywtqnkhfedefhkmoxDLSVVTRRRQOKHGFECzxwxACCCBzwurnkihhikoswyyDKQTTSRRRRPMJHGFDAyxyACDDCAyvspmkjjknsxCFyCINRSRRRRSQNKHGECAxwxzBBBAywtqomkjjlotzEHxAFLPRRQQRRQOKHFDAxvuuwxxxwurpmljihhjmrwBDwzDJORRQPQQQOKHDAxusrrstsrqoljhgffefgjnrvxwyCINQQPOOPQOLHCyurqppppomkigedcbbbcdfilnpxzCHMPPNLMNOOLGBwspooonlkhfeca988889abdfhiyzCGKNNKIIJLLJEysommmmligecb9876656678abcdzABFILKHFEFGFDztokjjjjhfdba98754433445789azABEIJIFCAAAzxtojgffgfeca88776432222346788zACFJKIEByxvusokgdcccca8766665432111235677zADHLMKGCywuspmjfcaaa986555665432111235677zBEINPOKFByvspmjfca98764444565432111234666zBEJOSSPKFBwsoljgda98653334566532111234555yzDIOTUSOJDxrnkigdb97543223456543212234444wxBGMRUTQKDwpligeca86543223455554322344433tuyDJPSSPKDvoifedb976433222345554333444332pruAGLOPNICumhdcba865433322334554444444322kmqwCHKLKGAtmgdba9765443322233444444444322gimrxCGHGEzsmgcb98654433322222333344444332dfintyCDDAwrlgcb98654433322222222334544333cdgkpuyzzxtojfcb98654333322221111234544433cceimruwwurmifdba8654333332211111234544333ddegkosttsqmifdca9754333332211111234443333ddefimpstsqnjgedb9865433332211011244443333eddegjnqstrolhfeca865433332111011344433322ddcdfilpstsqmjgfdb975433322110012344433322ccccehkortsqnkhgeb975433322110112344433222bbbcegjmprsqoljheb9654433321111123444332229abcefhjmpqqpmkifc86555554332222344444322289acefghjmpqqpnkgc96556777653333445544332278aceeffhloqrrplhd9766789a976444555544333268acdddegjnqssqmida76679bcba86555554443333679bcccdfimprrqmhda8778acdcba8765543333444678aabcdfilnppokgdb9889bcddcb98765433334456789abcegiklmmlifcbabcdfggfecb9865433334457789acefhijklkigdcbdfilnmkhfdba97654333444889abdfhijjkkjhecbcflrxywrlgdba9875443334489abceghijjjjigdbbdirBIKGxohdaa9986543333389abcdfhiiijkjgdbbelwIRTNCqhc9999865433333789abdegghijjjheccfnyLUVOCqgb99998754322226789abdeffgijjhfeehoyJQRKynfa889986533221156789abcddegijigeeiowEJICtlea8888764322111456789aabbcfhihfeehmsyAzvoiea98776543211104578899999bdfgfdccfjostrolheb97665433211005678988888acdedbaadhknnmkigdb976543332110056899988789abba989behjjihgfdb86544443321005689a98877789987679ceffffedca864444554321046899988777666555679bccdddca8654345666421034688887766554433467889aaa9875433457775310234567776654332223455667777654322357775310122345565543221122334444555443222346664210011223444432111112222222333332211234443210000112233221111111222111122222211122322100000011112111111111111111111222211111111000000000111110011111111000011111111001110000000000000000001111100000001111110000000000000000000000001111100000000111100000000000"
+      }
+    }
+  },
+  "positions": {
+    "players": {
+      "2": {
+        "role": "D",
+        "role_share": 0.83,
+        "role_sec": 654.125,
+        "left": [
+          [
+            18.5,
+            21.375
+          ],
+          [
+            87.875,
+            120.875
+          ]
+        ],
+        "inside": [
+          151.0,
+          291.75
+        ],
+        "deep": [
+          17.125,
+          291.75
+        ]
+      },
+      "3": {
+        "role": "F",
+        "role_share": 0.108,
+        "role_sec": 930.125,
+        "depth": [
+          -38.3,
+          374.5
+        ],
+        "high": [
+          56.5,
+          262.5
+        ],
+        "goal_side": [
+          3.25,
+          20.25
+        ],
+        "lane": [
+          [
+            58.0,
+            12.75,
+            109.125
+          ],
+          [
+            112.625,
+            11.125,
+            173.125
+          ]
+        ],
+        "low": [
+          84.625,
+          374.5
+        ],
+        "out": [
+          103.875,
+          374.5
+        ]
+      },
+      "15": {
+        "role": "D",
+        "role_share": 0.847,
+        "role_sec": 715.375,
+        "left": [
+          [
+            65.625,
+            75.75
+          ],
+          [
+            160.25,
+            203.25
+          ]
+        ],
+        "inside": [
+          79.25,
+          251.75
+        ],
+        "deep": [
+          55.75,
+          251.75
+        ]
+      },
+      "16": {
+        "role": "F",
+        "role_share": 0.254,
+        "role_sec": 677.375,
+        "depth": [
+          -44.6,
+          188.375
+        ],
+        "high": [
+          116.125,
+          233.875
+        ],
+        "goal_side": [
+          8.0,
+          13.0
+        ],
+        "lane": [
+          [
+            19.875,
+            76.125,
+            130.25
+          ],
+          [
+            50.75,
+            35.5,
+            133.875
+          ]
+        ],
+        "low": [
+          64.0,
+          188.375
+        ],
+        "out": [
+          39.375,
+          188.375
+        ]
+      },
+      "35": {
+        "role": "D",
+        "role_share": 0.894,
+        "role_sec": 593.5,
+        "left": [
+          [
+            35.0,
+            53.25
+          ],
+          [
+            29.25,
+            96.0
+          ]
+        ],
+        "inside": [
+          81.5,
+          219.75
+        ],
+        "deep": [
+          23.875,
+          219.75
+        ]
+      },
+      "43": {
+        "role": "F",
+        "role_share": 0.151,
+        "role_sec": 496.125,
+        "depth": [
+          -42.1,
+          388.625
+        ],
+        "high": [
+          36.625,
+          110.0
+        ],
+        "goal_side": [
+          2.875,
+          19.75
+        ],
+        "lane": [
+          [
+            25.75,
+            8.0,
+            61.5
+          ],
+          [
+            16.375,
+            23.875,
+            80.5
+          ]
+        ],
+        "low": [
+          114.375,
+          388.625
+        ],
+        "out": [
+          85.375,
+          388.625
+        ]
+      },
+      "50": {
+        "role": "F",
+        "role_share": 0.296,
+        "role_sec": 741.625,
+        "depth": [
+          -48.8,
+          419.75
+        ],
+        "high": [
+          99.25,
+          164.75
+        ],
+        "goal_side": [
+          6.375,
+          18.75
+        ],
+        "lane": [
+          [
+            17.0,
+            22.5,
+            69.375
+          ],
+          [
+            15.875,
+            44.75,
+            138.75
+          ]
+        ],
+        "low": [
+          176.625,
+          419.75
+        ],
+        "out": [
+          47.375,
+          419.75
+        ]
+      },
+      "53": {
+        "role": "D",
+        "role_share": 0.931,
+        "role_sec": 579.375,
+        "left": [
+          [
+            13.875,
+            31.5
+          ],
+          [
+            19.25,
+            63.875
+          ]
+        ],
+        "inside": [
+          74.375,
+          233.625
+        ],
+        "deep": [
+          6.5,
+          233.625
+        ]
+      },
+      "55": {
+        "role": "F",
+        "role_share": 0.149,
+        "role_sec": 797.75,
+        "depth": [
+          -38.0,
+          336.0
+        ],
+        "high": [
+          104.125,
+          264.5
+        ],
+        "goal_side": [
+          2.625,
+          11.875
+        ],
+        "lane": [
+          [
+            4.625,
+            77.5,
+            159.5
+          ],
+          [
+            33.625,
+            51.0,
+            139.5
+          ]
+        ],
+        "low": [
+          79.75,
+          336.0
+        ],
+        "out": [
+          72.25,
+          336.0
+        ]
+      },
+      "95": {
+        "role": "F",
+        "role_share": 0.065,
+        "role_sec": 373.625,
+        "depth": [
+          -38.5,
+          370.25
+        ],
+        "high": [
+          19.0,
+          80.5
+        ],
+        "goal_side": [
+          0.0,
+          12.875
+        ],
+        "lane": [
+          [
+            18.5,
+            4.125,
+            37.75
+          ],
+          [
+            34.0,
+            4.5,
+            63.25
+          ]
+        ],
+        "low": [
+          84.125,
+          370.25
+        ],
+        "out": [
+          111.375,
+          370.25
+        ]
+      }
+    }
+  }
+}
