@@ -31,6 +31,7 @@ h2 small{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:upperca
 h3{font:700 19px/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0}
 p{margin:0;max-width:65ch}
 .lead{font-weight:600;font-size:18px}
+.ask{color:var(--muted)}
 .label{font:600 12px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 table.mini{max-width:520px}
 .caveat{color:var(--muted);font-size:15px}
@@ -66,11 +67,13 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 </header>
 
 <section>
-<h2>Long shifts</h2>
+<h2>Late in a shift</h2>
+<p class="ask">Do things get worse the longer you stay out?</p>
 <div class="team"><h3>LADA Turbo Kings</h3>
-<p class="lead">Nothing stands out late in your shifts.</p>
-<div class="scroll"><table class="mini"><tr><th>Time spent in our zone</th><th class=r>First 90 seconds</th><th class=r>After 90 seconds</th></tr><tr class=me><td>You</td><td class="r">25%</td><td class="r">25%</td></tr><tr><td>Other forwards</td><td class="r">27%</td><td class="r">26%</td></tr></table></div><div class="legend"><span><i style="background:var(--s1)"></i>Your ice time</span><span><i style="background:var(--s2)"></i>Goals against (4)</span><span><i style="background:var(--s3)"></i>Goals for (11)</span></div>
+<p class="lead">No: you spend the same share of your time in our zone early and late in a shift (25% and 25%).</p>
+<div class="scroll"><table class="mini"><tr><th>Share of your ice time spent in our zone</th><th class=r>First 90 seconds of a shift</th><th class=r>After 90 seconds</th></tr><tr class=me><td>You</td><td class="r">25%</td><td class="r">25%</td></tr><tr><td>Other forwards</td><td class="r">27%</td><td class="r">26%</td></tr></table></div><div class="legend"><span><i style="background:var(--s1)"></i>Your ice time</span><span><i style="background:var(--s2)"></i>Goals against (4)</span><span><i style="background:var(--s3)"></i>Goals for (11)</span></div>
 <div class="chart"><svg id="chart-tk" viewBox="0 0 740 260" role="img" aria-label="LADA Turbo Kings: share of ice time, goals against and goals for by how long the shift had run"></svg><div class="tip"></div></div>
+<p class="caveat">Orange taller than blue means more goals against than your time there would explain.</p>
 <p class="caveat">Only 4 goals against with you on the ice, too few to say when they come; 52% of your shifts ran longer than 90 seconds.</p>
 <details><summary>The chart as a table</summary><div class="scroll"><table><tr><th>Shift had run</th><th class="r">Ice time</th><th class="r">Goals against</th><th class="r">Goals for</th></tr>
 <tr><td>0–30 s</td><td class="r">32.1%</td><td class="r">1</td><td class="r">3</td></tr><tr><td>30–60 s</td><td class="r">29.0%</td><td class="r">2</td><td class="r">4</td></tr><tr><td>60–90 s</td><td class="r">22.4%</td><td class="r">0</td><td class="r">1</td></tr><tr><td>90–120 s</td><td class="r">12.0%</td><td class="r">0</td><td class="r">2</td></tr><tr><td>over 120 s</td><td class="r">4.6%</td><td class="r">1</td><td class="r">1</td></tr></table></div></details></div>
