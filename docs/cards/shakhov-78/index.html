@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shakhov #78 player card</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* layout: one reading column; each section is one question, answered once per team under the team's name */
+:root{--bg:#f3f6f8;--surface:#ffffff;--ink:#16202a;--muted:#586472;--line:#dde4ea;--accent:#1f5fbf;--mark:#fff3d6;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--grid:#e7e7e7;--axis:#c2c2c2;
+ --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1217;--surface:#161c23;--ink:#e8edf2;--muted:#9aa6b2;--line:#28313b;--accent:#74aef6;--mark:#3a3216;
+ --s1:#338ced;--s2:#e76624;--s3:#00a888;--grid:#303030;--axis:#474747}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1217;--surface:#161c23;--ink:#e8edf2;--muted:#9aa6b2;--line:#28313b;--accent:#74aef6;--mark:#3a3216;
+ --s1:#338ced;--s2:#e76624;--s3:#00a888;--grid:#303030;--axis:#474747}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
+main{max-width:792px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font:600 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 44px/1 var(--display);margin:0;text-wrap:balance}
+h1 span{color:var(--muted);font-weight:600}
+.sub{color:var(--muted);margin:0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:18px}
+h2{font:700 26px/1.1 var(--display);margin:0;text-wrap:balance}
+h2 small{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.team{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+h3{font:700 19px/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0}
+p{margin:0;max-width:65ch}
+.lead{font-weight:600;font-size:18px}
+.label{font:600 12px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.mini{max-width:520px}
+.caveat{color:var(--muted);font-size:15px}
+b.n{font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.chart{position:relative}
+svg{display:block;width:100%;height:auto}
+svg text{font:500 12px var(--body);fill:var(--muted)}
+svg .val{fill:var(--ink);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.3;padding:6px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);display:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 12px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.r,th.r{text-align:right}
+table.wrap th{white-space:normal;vertical-align:bottom}
+tr.me td{background:var(--mark);font-weight:600}
+tr.me td:first-child{box-shadow:inset 3px 0 0 var(--accent);padding-left:8px}
+.pill{display:inline-block;font:600 12px/1 var(--body);padding:4px 7px;border-radius:999px;border:1px solid var(--s2);color:var(--ink)}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details summary{cursor:pointer;color:var(--muted);font-size:14px}
+@media (max-width:480px){h1{font-size:36px}section{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Player card</div>
+<h1>Shakhov <span>#78 · defense</span></h1>
+<p class="sub">9 games for LADA Turbo Kings and 7 games for LADA Y, Sep 13 to Dec 6, 2026, all from the game video.</p>
+</header>
+
+<section>
+<h2>Long shifts</h2>
+<div class="team"><h3>LADA Turbo Kings</h3>
+<p class="lead">Nothing stands out late in your shifts.</p>
+<div class="scroll"><table class="mini"><tr><th>Time spent in our zone</th><th class=r>First 90 seconds</th><th class=r>After 90 seconds</th></tr><tr class=me><td>You</td><td class="r">46%</td><td class="r">46%</td></tr><tr><td>Other defensemen</td><td class="r">41%</td><td class="r">46%</td></tr></table></div><div class="legend"><span><i style="background:var(--s1)"></i>Your ice time</span><span><i style="background:var(--s2)"></i>Goals against (7)</span><span><i style="background:var(--s3)"></i>Goals for (16)</span></div>
+<div class="chart"><svg id="chart-tk" viewBox="0 0 740 260" role="img" aria-label="LADA Turbo Kings: share of ice time, goals against and goals for by how long the shift had run"></svg><div class="tip"></div></div>
+<p class="caveat">Only 7 goals against with you on the ice, too few to say when they come; 72% of your shifts ran longer than 90 seconds.</p>
+<details><summary>The chart as a table</summary><div class="scroll"><table><tr><th>Shift had run</th><th class="r">Ice time</th><th class="r">Goals against</th><th class="r">Goals for</th></tr>
+<tr><td>0–30 s</td><td class="r">25.7%</td><td class="r">0</td><td class="r">6</td></tr><tr><td>30–60 s</td><td class="r">24.9%</td><td class="r">1</td><td class="r">4</td></tr><tr><td>60–90 s</td><td class="r">21.6%</td><td class="r">2</td><td class="r">4</td></tr><tr><td>90–120 s</td><td class="r">15.6%</td><td class="r">3</td><td class="r">0</td></tr><tr><td>over 120 s</td><td class="r">12.2%</td><td class="r">1</td><td class="r">2</td></tr></table></div></details></div>
+<div class="team"><h3>LADA Y</h3>
+<p class="lead">Nothing stands out late in your shifts.</p>
+<div class="scroll"><table class="mini"><tr><th>Time spent in our zone</th><th class=r>First 90 seconds</th><th class=r>After 90 seconds</th></tr><tr class=me><td>You</td><td class="r">43%</td><td class="r">43%</td></tr><tr><td>Other defensemen</td><td class="r">46%</td><td class="r">48%</td></tr></table></div><div class="legend"><span><i style="background:var(--s1)"></i>Your ice time</span><span><i style="background:var(--s2)"></i>Goals against (23)</span><span><i style="background:var(--s3)"></i>Goals for (11)</span></div>
+<div class="chart"><svg id="chart-y" viewBox="0 0 740 260" role="img" aria-label="LADA Y: share of ice time, goals against and goals for by how long the shift had run"></svg><div class="tip"></div></div>
+<p class="caveat">10 of your 23 goals against came after 90 seconds; for the whole team it is 39%; 80% of your shifts ran longer than 90 seconds.</p>
+<details><summary>The chart as a table</summary><div class="scroll"><table><tr><th>Shift had run</th><th class="r">Ice time</th><th class="r">Goals against</th><th class="r">Goals for</th></tr>
+<tr><td>0–30 s</td><td class="r">24.9%</td><td class="r">1</td><td class="r">1</td></tr><tr><td>30–60 s</td><td class="r">24.5%</td><td class="r">8</td><td class="r">5</td></tr><tr><td>60–90 s</td><td class="r">21.6%</td><td class="r">4</td><td class="r">1</td></tr><tr><td>90–120 s</td><td class="r">15.9%</td><td class="r">4</td><td class="r">2</td></tr><tr><td>over 120 s</td><td class="r">13.1%</td><td class="r">6</td><td class="r">2</td></tr></table></div></details></div>
+</section>
+
+<section>
+<h2>Shift length and rest</h2>
+<div class="team"><h3>LADA Turbo Kings</h3>
+<p class="lead">Your shifts get longer every period.</p>
+<div class="scroll"><table class="mini"><tr><th>Typical shift</th><th class=r>1st period</th><th class=r>2nd period</th><th class=r>3rd period</th></tr><tr class=me><td>You</td><td class="r">1:52</td><td class="r">1:54</td><td class="r">2:06</td></tr><tr><td>Other defensemen</td><td class="r">1:46</td><td class="r">2:05</td><td class="r">2:03</td></tr></table></div><p class="label">Average shift, game by game</p>
+<div class="chart"><svg id="trend-tk" viewBox="0 0 740 200" role="img" aria-label="LADA Turbo Kings: your average shift in each game"></svg><div class="tip"></div></div>
+<p class="lead">Your typical shift is about the same as the other defensemen’s, and your rest between shifts is about the same as theirs.</p>
+<div class="scroll"><table class="mini"><tr><th></th><th class=r>Typical shift</th><th class=r>Typical rest</th></tr><tr class=me><td>You</td><td class="r">1:57</td><td class="r">2:18</td></tr><tr><td>Other defensemen</td><td class="r">1:57</td><td class="r">2:19</td></tr></table></div></div>
+<div class="team"><h3>LADA Y</h3>
+<p class="lead">Your shifts get longer every period.</p>
+<div class="scroll"><table class="mini"><tr><th>Typical shift</th><th class=r>1st period</th><th class=r>2nd period</th><th class=r>3rd period</th></tr><tr class=me><td>You</td><td class="r">1:43</td><td class="r">2:07</td><td class="r">2:14</td></tr><tr><td>Other defensemen</td><td class="r">1:38</td><td class="r">2:02</td><td class="r">1:51</td></tr></table></div><p class="label">Average shift, game by game</p>
+<div class="chart"><svg id="trend-y" viewBox="0 0 740 200" role="img" aria-label="LADA Y: your average shift in each game"></svg><div class="tip"></div></div>
+<p class="lead">Your typical shift is 12 seconds longer than the other defensemen’s, and your rest between shifts is about the same as theirs.</p>
+<div class="scroll"><table class="mini"><tr><th></th><th class=r>Typical shift</th><th class=r>Typical rest</th></tr><tr class=me><td>You</td><td class="r">2:02</td><td class="r">2:00</td></tr><tr><td>Other defensemen</td><td class="r">1:50</td><td class="r">2:01</td></tr></table></div></div>
+</section>
+
+<section>
+<h2>Position</h2>
+<div class="team"><h3>LADA Turbo Kings</h3>
+<p class="lead">In their zone you go in more than any other defenseman.</p>
+<div class="scroll"><table><tr><th>Defenseman</th><th class="r">Inside their blue line</th><th class="r">Deep in their zone</th><th class="r">Left side of our zone</th><th class="r">Average shift</th></tr><tr class=me><td>Shakhov #78</td><td class="r">62%</td><td class="r">28%</td><td class="r">40%</td><td class="r">1:56</td></tr><tr><td>Belousenko #13</td><td class="r">56%</td><td class="r">18%</td><td class="r">51%</td><td class="r">2:21</td></tr><tr><td>Prozhogin #61</td><td class="r">50%</td><td class="r">21%</td><td class="r">72%</td><td class="r">1:55</td></tr><tr><td>Kondratenko #12</td><td class="r">47%</td><td class="r">18%</td><td class="r">71%</td><td class="r">1:47</td></tr></table></div>
+<p class="lead">The score does not change how far you go into their zone.</p>
+<div class="scroll"><table class="mini"><tr><th>Inside their blue line</th><th class=r>Leading</th><th class=r>Tied</th><th class=r>Trailing</th></tr><tr class=me><td>You</td><td class="r">62%</td><td class="r">56%</td><td class="r">69%</td></tr><tr><td>Other defensemen</td><td class="r">48%</td><td class="r">55%</td><td class="r">48%</td></tr></table></div></div>
+<div class="team"><h3>LADA Y</h3>
+<p class="lead">In their zone you stay back about as much as the other defensemen.</p>
+<div class="scroll"><table><tr><th>Defenseman</th><th class="r">Inside their blue line</th><th class="r">Deep in their zone</th><th class="r">Left side of our zone</th><th class="r">Average shift</th></tr><tr><td>Yafunyaev #29</td><td class="r">54%</td><td class="r">20%</td><td class="r">57%</td><td class="r">1:57</td></tr><tr class=me><td>Shakhov #78</td><td class="r">50%</td><td class="r">15%</td><td class="r">61%</td><td class="r">2:00</td></tr><tr><td>Lisitsyn #83</td><td class="r">48%</td><td class="r">14%</td><td class="r">44%</td><td class="r">2:05</td></tr><tr><td>Kondratenko #12</td><td class="r">47%</td><td class="r">15%</td><td class="r">71%</td><td class="r">1:57</td></tr><tr><td>Petrov #18</td><td class="r">45%</td><td class="r">6%</td><td class="r">67%</td><td class="r">1:54</td></tr><tr><td>Unuchek #49</td><td class="r">35%</td><td class="r">4%</td><td class="r">36%</td><td class="r">1:44</td></tr></table></div>
+<p class="lead">With a lead you go in more: inside their blue line 54% of the time, against 46% when tied.</p>
+<div class="scroll"><table class="mini"><tr><th>Inside their blue line</th><th class=r>Leading</th><th class=r>Tied</th><th class=r>Trailing</th></tr><tr class=me><td>You</td><td class="r">54%</td><td class="r">46%</td><td class="r">50%</td></tr><tr><td>Other defensemen</td><td class="r">49%</td><td class="r">47%</td><td class="r">48%</td></tr></table></div><p class="caveat">It held in 2 of the 3 games that had both, so read it as a maybe.</p></div>
+<p class="caveat">The first two columns are with the puck in their zone; deep means 15 feet or more past their blue line.</p>
+</section>
+
+<section>
+<h2>Pace</h2>
+<div class="team"><h3>LADA Turbo Kings</h3>
+<p class="lead">Your typical pace is the highest of the four defensemen, and no slower late in a shift.</p></div>
+<div class="team"><h3>LADA Y</h3>
+<p class="lead">Your typical pace is the highest of the six defensemen, and no slower late in a shift.</p></div>
+<p class="caveat">Typical pace is how fast you usually move in live play, compared between players; it is not a top speed.</p>
+</section>
+
+<section>
+<h2>Your points and penalties</h2>
+<div class="team"><h3>LADA Turbo Kings</h3>
+<div class="scroll"><table><tr><th>Date</th><th>Against</th><th>When</th><th>What</th><th>Clip</th></tr><tr><td>12-06</td><td>SEA Otters</td><td>3rd 15:52</td><td>Goal</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-12-06-vs-so/clips/goal-5.mp4">Watch</a></td></tr><tr><td>12-06</td><td>SEA Otters</td><td>1st 3:36</td><td>Penalty, roughing</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-12-06-vs-so/clips/penalty-78.mp4">Watch</a></td></tr><tr><td>11-15</td><td>SEA Otters</td><td>3rd 10:40</td><td>Assist</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-15-vs-so/clips/goal-4.mp4">Watch</a></td></tr><tr><td>11-01</td><td>Chill Vibes</td><td>1st 1:55</td><td>Assist</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-01-vs-cv/clips/goal-1.mp4">Watch</a></td></tr><tr><td>10-10</td><td>Tic-Tac-Toes</td><td>1st 6:05</td><td>Goal</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-10-vs-ttt/clips/goal-2.mp4">Watch</a></td></tr><tr><td>10-04</td><td>Chill Vibes</td><td>2nd :28</td><td>Penalty, tripping</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-04-vs-cv/clips/penalty-78.mp4">Watch</a></td></tr><tr><td>09-27</td><td>Roadrunners</td><td>3rd :44</td><td>Goal</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-09-27-vs-rr/clips/goal-3.mp4">Watch</a></td></tr></table></div></div>
+<div class="team"><h3>LADA Y</h3>
+<div class="scroll"><table><tr><th>Date</th><th>Against</th><th>When</th><th>What</th><th>Clip</th></tr><tr><td>11-30</td><td>LADA R</td><td>3rd 15:24</td><td>Assist</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-30-vs-r/clips/goal-6.mp4">Watch</a></td></tr><tr><td>10-26</td><td>Strange Brews</td><td>1st 3:31</td><td>Goal</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-26-vs-sb/clips/goal-2.mp4">Watch</a></td></tr><tr><td>10-26</td><td>Strange Brews</td><td>3rd 14:46</td><td>Goal</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-26-vs-sb/clips/goal-9.mp4">Watch</a></td></tr><tr><td>10-05</td><td>BladeRunners</td><td>3rd 14:44</td><td>Assist</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-05-vs-br/clips/goal-11.mp4">Watch</a></td></tr><tr><td>09-28</td><td>LADA R</td><td>2nd 16:16</td><td>Penalty, tripping</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-09-28-vs-r/clips/penalty-78.mp4">Watch</a></td></tr></table></div></div>
+</section>
+
+<section>
+<h2>Goals for with you on the ice</h2>
+<div class="team"><h3>LADA Turbo Kings · 16 goals for</h3>
+<div class="scroll"><table><tr><th>Date</th><th>Against</th><th>When</th><th class="r">Shift had run</th><th>Clip</th></tr><tr><td>12-06</td><td>SEA Otters</td><td>3rd 2:39</td><td class="r">1:29</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-12-06-vs-so/clips/goal-7.mp4">Watch</a></td></tr><tr><td>12-06</td><td>SEA Otters</td><td>3rd 15:52</td><td class="r">0:21</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-12-06-vs-so/clips/goal-5.mp4">Watch</a></td></tr><tr><td>12-06</td><td>SEA Otters</td><td>2nd 6:31</td><td class="r">0:29</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-12-06-vs-so/clips/goal-2.mp4">Watch</a></td></tr><tr><td>12-06</td><td>SEA Otters</td><td>1st 8:53</td><td class="r">1:26</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-12-06-vs-so/clips/goal-1.mp4">Watch</a></td></tr><tr><td>11-15</td><td>SEA Otters</td><td>3rd 10:40</td><td class="r">2:58</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-15-vs-so/clips/goal-4.mp4">Watch</a></td></tr><tr><td>11-08</td><td>Hosers</td><td>1st 16:02</td><td class="r">0:14</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-08-vs-h/clips/goal-1.mp4">Watch</a></td></tr><tr><td>11-01</td><td>Chill Vibes</td><td>3rd 4:05</td><td class="r">0:49</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-01-vs-cv/clips/goal-3.mp4">Watch</a></td></tr><tr><td>11-01</td><td>Chill Vibes</td><td>3rd 14:49</td><td class="r">0:42</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-01-vs-cv/clips/goal-2.mp4">Watch</a></td></tr><tr><td>11-01</td><td>Chill Vibes</td><td></td><td class="r">0:31</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-01-vs-cv/clips/goal-1.mp4">Watch</a></td></tr><tr><td>10-10</td><td>Tic-Tac-Toes</td><td></td><td class="r">1:28</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-10-vs-ttt/clips/goal-7.mp4">Watch</a></td></tr><tr><td>10-10</td><td>Tic-Tac-Toes</td><td></td><td class="r">0:29</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-10-vs-ttt/clips/goal-5.mp4">Watch</a></td></tr><tr><td>10-10</td><td>Tic-Tac-Toes</td><td></td><td class="r">0:37</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-10-vs-ttt/clips/goal-4.mp4">Watch</a></td></tr><tr><td>10-10</td><td>Tic-Tac-Toes</td><td></td><td class="r">1:05</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-10-vs-ttt/clips/goal-2.mp4">Watch</a></td></tr><tr><td>10-04</td><td>Chill Vibes</td><td></td><td class="r">0:06</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-04-vs-cv/clips/goal-3.mp4">Watch</a></td></tr><tr><td>10-04</td><td>Chill Vibes</td><td></td><td class="r">0:29</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-04-vs-cv/clips/goal-1.mp4">Watch</a></td></tr><tr><td>09-27</td><td>Roadrunners</td><td></td><td class="r">2:30</td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-09-27-vs-rr/clips/goal-3.mp4">Watch</a></td></tr></table></div></div>
+<div class="team"><h3>LADA Y · 11 goals for</h3>
+<div class="scroll"><table><tr><th>Date</th><th>Against</th><th>When</th><th class="r">Shift had run</th><th>Clip</th></tr><tr><td>11-30</td><td>LADA R</td><td>3rd 15:25</td><td class="r">0:51</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-30-vs-r/clips/goal-6.mp4">Watch</a></td></tr><tr><td>11-16</td><td>Warriors</td><td>2nd 1:00</td><td class="r">1:02</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-16-vs-wa/clips/goal-4.mp4">Watch</a></td></tr><tr><td>10-26</td><td>Strange Brews</td><td>3rd 14:46</td><td class="r">0:52</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-26-vs-sb/clips/goal-9.mp4">Watch</a></td></tr><tr><td>10-26</td><td>Strange Brews</td><td>2nd 15:15</td><td class="r">0:52</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-26-vs-sb/clips/goal-3.mp4">Watch</a></td></tr><tr><td>10-26</td><td>Strange Brews</td><td>1st 3:31</td><td class="r">2:15</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-26-vs-sb/clips/goal-2.mp4">Watch</a></td></tr><tr><td>10-19</td><td>Flounders</td><td>2nd 17:20</td><td class="r">0:40</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-19-vs-fl/clips/goal-2.mp4">Watch</a></td></tr><tr><td>10-05</td><td>BladeRunners</td><td>3rd 14:44</td><td class="r">1:36</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-05-vs-br/clips/goal-11.mp4">Watch</a></td></tr><tr><td>10-05</td><td>BladeRunners</td><td>2nd 13:19</td><td class="r">2:24</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-05-vs-br/clips/goal-7.mp4">Watch</a></td></tr><tr><td>09-28</td><td>LADA R</td><td>1st 13:05</td><td class="r">0:52</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-09-28-vs-r/clips/goal-1.mp4">Watch</a></td></tr><tr><td>09-14</td><td>Teamy McTeamface</td><td>2nd 13:20</td><td class="r">1:36</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-09-14-vs-tm/clips/goal-4.mp4">Watch</a></td></tr><tr><td>09-14</td><td>Teamy McTeamface</td><td>1st 17:32</td><td class="r">0:28</td><td><a href="https://analytics.ladaseattle.com/y/games/2026-09-14-vs-tm/clips/goal-1.mp4">Watch</a></td></tr></table></div></div>
+</section>
+
+<section>
+<h2>Goals against with you on the ice</h2>
+<div class="team"><h3>LADA Turbo Kings · 7 goals against</h3>
+<div class="scroll"><table><tr><th>Date</th><th>Against</th><th>When</th><th class="r">Shift had run</th><th></th><th>Clip</th></tr><tr><td>12-06</td><td>SEA Otters</td><td>2nd 5:29</td><td class="r">1:31</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-12-06-vs-so/clips/goal-3.mp4">Watch</a></td></tr><tr><td>11-15</td><td>SEA Otters</td><td>2nd 0:24</td><td class="r">1:41</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-15-vs-so/clips/goal-3.mp4">Watch</a></td></tr><tr><td>11-15</td><td>SEA Otters</td><td>2nd 4:38</td><td class="r">2:42</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-15-vs-so/clips/goal-2.mp4">Watch</a></td></tr><tr><td>11-15</td><td>SEA Otters</td><td>1st 14:17</td><td class="r">0:41</td><td></td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-11-15-vs-so/clips/goal-1.mp4">Watch</a></td></tr><tr><td>10-10</td><td>Tic-Tac-Toes</td><td></td><td class="r">1:05</td><td></td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-10-vs-ttt/clips/goal-6.mp4">Watch</a></td></tr><tr><td>10-04</td><td>Chill Vibes</td><td></td><td class="r">1:26</td><td></td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-10-04-vs-cv/clips/goal-2.mp4">Watch</a></td></tr><tr><td>09-27</td><td>Roadrunners</td><td></td><td class="r">1:51</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/tk/games/2026-09-27-vs-rr/clips/goal-2.mp4">Watch</a></td></tr></table></div></div>
+<div class="team"><h3>LADA Y · 23 goals against</h3>
+<div class="scroll"><table><tr><th>Date</th><th>Against</th><th>When</th><th class="r">Shift had run</th><th></th><th>Clip</th></tr><tr><td>11-30</td><td>LADA R</td><td>3rd 14:14</td><td class="r">0:50</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-30-vs-r/clips/goal-7.mp4">Watch</a></td></tr><tr><td>11-30</td><td>LADA R</td><td>2nd 2:59</td><td class="r">2:10</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-30-vs-r/clips/goal-5.mp4">Watch</a></td></tr><tr><td>11-30</td><td>LADA R</td><td>2nd 4:16</td><td class="r">0:54</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-30-vs-r/clips/goal-4.mp4">Watch</a></td></tr><tr><td>11-30</td><td>LADA R</td><td>2nd 9:09</td><td class="r">0:56</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-30-vs-r/clips/goal-3.mp4">Watch</a></td></tr><tr><td>11-30</td><td>LADA R</td><td>2nd 17:13</td><td class="r">0:43</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-30-vs-r/clips/goal-2.mp4">Watch</a></td></tr><tr><td>11-30</td><td>LADA R</td><td>1st 13:08</td><td class="r">1:27</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-30-vs-r/clips/goal-1.mp4">Watch</a></td></tr><tr><td>11-16</td><td>Warriors</td><td>3rd 6:40</td><td class="r">0:47</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-16-vs-wa/clips/goal-7.mp4">Watch</a></td></tr><tr><td>11-16</td><td>Warriors</td><td>3rd 8:49</td><td class="r">1:49</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-16-vs-wa/clips/goal-6.mp4">Watch</a></td></tr><tr><td>11-16</td><td>Warriors</td><td>3rd 16:56</td><td class="r">1:19</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-16-vs-wa/clips/goal-5.mp4">Watch</a></td></tr><tr><td>11-16</td><td>Warriors</td><td>2nd 7:00</td><td class="r">2:00</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-11-16-vs-wa/clips/goal-3.mp4">Watch</a></td></tr><tr><td>10-26</td><td>Strange Brews</td><td>3rd 11:18</td><td class="r">1:27</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-26-vs-sb/clips/goal-11.mp4">Watch</a></td></tr><tr><td>10-26</td><td>Strange Brews</td><td>2nd 1:57</td><td class="r">2:54</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-26-vs-sb/clips/goal-7.mp4">Watch</a></td></tr><tr><td>10-26</td><td>Strange Brews</td><td>1st 10:49</td><td class="r">0:58</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-26-vs-sb/clips/goal-1.mp4">Watch</a></td></tr><tr><td>10-19</td><td>Flounders</td><td>1st 10:05</td><td class="r">1:47</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-19-vs-fl/clips/goal-1.mp4">Watch</a></td></tr><tr><td>10-05</td><td>BladeRunners</td><td>3rd 11:11</td><td class="r">2:26</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-05-vs-br/clips/goal-12.mp4">Watch</a></td></tr><tr><td>10-05</td><td>BladeRunners</td><td>2nd 2:42</td><td class="r">2:18</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-05-vs-br/clips/goal-10.mp4">Watch</a></td></tr><tr><td>10-05</td><td>BladeRunners</td><td>1st 0:04</td><td class="r">1:46</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-05-vs-br/clips/goal-6.mp4">Watch</a></td></tr><tr><td>10-05</td><td>BladeRunners</td><td>1st 0:38</td><td class="r">0:53</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-05-vs-br/clips/goal-5.mp4">Watch</a></td></tr><tr><td>10-05</td><td>BladeRunners</td><td>1st 8:22</td><td class="r">1:39</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-10-05-vs-br/clips/goal-4.mp4">Watch</a></td></tr><tr><td>09-28</td><td>LADA R</td><td>3rd 12:28</td><td class="r">0:56</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-09-28-vs-r/clips/goal-4.mp4">Watch</a></td></tr><tr><td>09-14</td><td>Teamy McTeamface</td><td>3rd 8:36</td><td class="r">0:03</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-09-14-vs-tm/clips/goal-8.mp4">Watch</a></td></tr><tr><td>09-14</td><td>Teamy McTeamface</td><td>2nd 4:48</td><td class="r">1:08</td><td></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-09-14-vs-tm/clips/goal-6.mp4">Watch</a></td></tr><tr><td>09-14</td><td>Teamy McTeamface</td><td>1st 0:38</td><td class="r">2:40</td><td><span class=pill>after 90 s</span></td><td><a href="https://analytics.ladaseattle.com/y/games/2026-09-14-vs-tm/clips/goal-3.mp4">Watch</a></td></tr></table></div></div>
+</section>
+</main>
+<script type="application/json" id="data">{"labels": ["0–30 s", "30–60 s", "60–90 s", "90–120 s", "over 120 s"], "max": 50, "charts": [{"id": "chart-tk", "time": [25.7, 24.9, 21.6, 15.6, 12.2], "ga": [0, 1, 2, 3, 1], "gf": [6, 4, 4, 0, 2]}, {"id": "chart-y", "time": [24.9, 24.5, 21.6, 15.9, 13.1], "ga": [1, 8, 4, 4, 6], "gf": [1, 5, 1, 2, 2]}], "trends": [{"id": "trend-tk", "pts": [{"date": "2026-09-13", "opp": "Tic-Tac-Toes", "shift": 114}, {"date": "2026-09-27", "opp": "Roadrunners", "shift": 123}, {"date": "2026-10-04", "opp": "Chill Vibes", "shift": 116}, {"date": "2026-10-10", "opp": "Tic-Tac-Toes", "shift": 118}, {"date": "2026-10-25", "opp": "SEA Otters", "shift": 114}, {"date": "2026-11-01", "opp": "Chill Vibes", "shift": 103}, {"date": "2026-11-08", "opp": "Hosers", "shift": 131}, {"date": "2026-11-15", "opp": "SEA Otters", "shift": 109}, {"date": "2026-12-06", "opp": "SEA Otters", "shift": 121}]}, {"id": "trend-y", "pts": [{"date": "2026-09-14", "opp": "Teamy McTeamface", "shift": 123}, {"date": "2026-09-28", "opp": "LADA R", "shift": 130}, {"date": "2026-10-05", "opp": "BladeRunners", "shift": 140}, {"date": "2026-10-19", "opp": "Flounders", "shift": 106}, {"date": "2026-10-26", "opp": "Strange Brews", "shift": 117}, {"date": "2026-11-16", "opp": "Warriors", "shift": 114}, {"date": "2026-11-30", "opp": "LADA R", "shift": 118}]}]}</script>
+<script>
+const C = JSON.parse(document.getElementById('data').textContent);
+const sum = a => a.reduce((x, y) => x + y, 0);
+for (const c of C.charts) {
+  const svg = document.getElementById(c.id), tip = svg.parentNode.querySelector('.tip');
+  const GA = sum(c.ga), GF = sum(c.gf);
+  const series = [
+    {color:'var(--s1)', v:c.time, tip:i => c.time[i] + '% of your ice time'},
+    {color:'var(--s2)', v:c.ga.map(x => x / GA * 100), tip:i => c.ga[i] + ' of ' + GA + ' goals against'},
+    {color:'var(--s3)', v:c.gf.map(x => x / GF * 100), tip:i => c.gf[i] + ' of ' + GF + ' goals for'}];
+  const W = 740, Hh = 260, L = 44, Rr = 10, T = 22, B = 44, max = C.max;
+  const y = v => T + (Hh - T - B) * (1 - v / max), gw = (W - L - Rr) / 5, bw = 30, gap = 2;
+  let s = '';
+  for (let t = 0; t <= max; t += (max > 60 ? 20 : 10)) {
+    s += `<line x1="${L}" x2="${W - Rr}" y1="${y(t)}" y2="${y(t)}" stroke="${t ? 'var(--grid)' : 'var(--axis)'}" stroke-width="1"/>`;
+    s += `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`;
+  }
+  C.labels.forEach((lab, i) => {
+    const x0 = L + gw * i + (gw - (3 * bw + 2 * gap)) / 2;
+    series.forEach((se, k) => {
+      const v = se.v[i], x = x0 + k * (bw + gap), yy = y(v), r = Math.min(4, (y(0) - yy) / 2);
+      if (v > 0) s += `<path d="M${x},${y(0)} V${yy + r} q0,${-r} ${r},${-r} H${x + bw - r} q${r},0 ${r},${r} V${y(0)} Z" fill="${se.color}" data-t="${lab + ': ' + se.tip(i)}"/>`;
+      if (k === 1 && c.ga[i]) s += `<text class="val" x="${x + bw / 2}" y="${yy - 6}" text-anchor="middle">${c.ga[i]}</text>`;
+    });
+    s += `<text x="${L + gw * i + gw / 2}" y="${Hh - B + 18}" text-anchor="middle">${lab}</text>`;
+  });
+  s += `<text x="${L + (W - L - Rr) / 2}" y="${Hh - 6}" text-anchor="middle">How long the shift had run</text>`;
+  svg.innerHTML = s;
+  svg.addEventListener('pointermove', e => {
+    const t = e.target.getAttribute && e.target.getAttribute('data-t');
+    if (!t) { tip.style.display = 'none'; return; }
+    const r = svg.getBoundingClientRect();
+    tip.textContent = t; tip.style.display = 'block';
+    tip.style.left = Math.min(Math.max(e.clientX - r.left, 90), r.width - 90) + 'px'; tip.style.top = (e.clientY - r.top - 10) + 'px';
+  });
+  svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+}
+const mmss = v => Math.floor(v / 60) + ':' + String(Math.round(v) % 60).padStart(2, '0');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+for (const c of C.trends) {
+  const svg = document.getElementById(c.id), tip = svg.parentNode.querySelector('.tip');
+  const W = 740, Hh = 200, L = 44, Rr = 34, T = 16, B = 30, lo = 60, hi = 165, n = c.pts.length;
+  const y = v => T + (Hh - T - B) * (1 - (v - lo) / (hi - lo)), x = i => L + 16 + (W - L - Rr - 16) * (n > 1 ? i / (n - 1) : 0.5);
+  let s = '';
+  for (const t of [60, 90, 120, 150]) {
+    s += `<line x1="${L}" x2="${W - Rr + 20}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${mmss(t)}</text>`;
+  }
+  s += `<path d="${c.pts.map((p, i) => (i ? 'L' : 'M') + x(i) + ',' + y(p.shift)).join(' ')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>`;
+  c.pts.forEach((p, i) => {
+    const day = MON[+p.date.slice(5, 7) - 1] + ' ' + +p.date.slice(8);
+    s += `<circle cx="${x(i)}" cy="${y(p.shift)}" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>`;
+    s += `<text x="${x(i)}" y="${Hh - 8}" text-anchor="middle">${day}</text>`;
+    if (i === n - 1) s += `<text class="val" x="${x(i)}" y="${y(p.shift) - 10}" text-anchor="middle">${mmss(p.shift)}</text>`;
+    s += `<circle cx="${x(i)}" cy="${y(p.shift)}" r="16" fill="transparent" data-t="${day + ' vs ' + p.opp.replace(/"/g, '') + ': ' + mmss(p.shift)}"/>`;
+  });
+  svg.innerHTML = s;
+  svg.addEventListener('pointermove', e => {
+    const t = e.target.getAttribute && e.target.getAttribute('data-t');
+    if (!t) { tip.style.display = 'none'; return; }
+    const r = svg.getBoundingClientRect();
+    tip.textContent = t; tip.style.display = 'block';
+    tip.style.left = Math.min(Math.max(e.clientX - r.left, 110), r.width - 110) + 'px'; tip.style.top = (e.clientY - r.top - 10) + 'px';
+  });
+  svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+}
+</script>
+</body>
+</html>
