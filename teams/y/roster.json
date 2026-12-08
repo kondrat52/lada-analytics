@@ -8,8 +8,8 @@
     "31": "Hilfer"
   },
   "skaters": {
-    "8": "Zorchenko",
     "4": "Sokolov",
+    "8": "Zorchenko",
     "11": "Belousenko",
     "12": "Kondratenko",
     "14": "Ber",
@@ -35,6 +35,7 @@
   },
   "lada_player_ids": {
     "4": 20414,
+    "8": 11107,
     "11": 5928,
     "12": 20415,
     "14": 11166,
