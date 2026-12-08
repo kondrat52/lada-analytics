@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "team": {
+  "name": "Sno-King Black Sheep",
+  "short_name": "BS",
+  "lada_team_id": null
+ },
+ "skaters": [
+  {
+   "number": 4,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 6,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 7,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 9,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 11,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 13,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 14,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 15,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 16,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 17,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 20,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 22,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 25,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 33,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 40,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 61,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 72,
+   "name": "",
+   "lada_player_id": null
+  }
+ ],
+ "subs": [],
+ "goalies": [
+  {
+   "number": 51,
+   "name": "",
+   "lada_player_id": null
+  },
+  {
+   "number": 96,
+   "name": "",
+   "lada_player_id": null
+  }
+ ]
+}

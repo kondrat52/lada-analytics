@@ -1,0 +1,626 @@
+{
+ "schema": 1,
+ "team": {
+  "name": "Sno-King Black Sheep",
+  "short_name": "BS",
+  "lada_team_id": null
+ },
+ "updated": "2026-12-04",
+ "games": [
+  "2026-12-04-vs-sc"
+ ],
+ "players": [
+  {
+   "number": 11,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 13,
+   "toi": 1378,
+   "toi_per_game": 1378,
+   "play": 813,
+   "avg_shift": 106,
+   "longest_shift": 222,
+   "shortest_shift": 31,
+   "plus_minus": 3,
+   "role": "F",
+   "role_share": 0.309,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1378,
+     "shifts": 13,
+     "avg_shift": 106,
+     "play": 813,
+     "plus_minus": 3
+    }
+   ]
+  },
+  {
+   "number": 33,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 12,
+   "toi": 1340,
+   "toi_per_game": 1340,
+   "play": 780,
+   "avg_shift": 111.7,
+   "longest_shift": 221,
+   "shortest_shift": 23,
+   "plus_minus": 1,
+   "role": "D",
+   "role_share": 0.852,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1340,
+     "shifts": 12,
+     "avg_shift": 111.7,
+     "play": 780,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
+   "number": 15,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 11,
+   "toi": 1301,
+   "toi_per_game": 1301,
+   "play": 908,
+   "avg_shift": 118.3,
+   "longest_shift": 189,
+   "shortest_shift": 20,
+   "plus_minus": 2,
+   "role": "D",
+   "role_share": 0.96,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1301,
+     "shifts": 11,
+     "avg_shift": 118.3,
+     "play": 908,
+     "plus_minus": 2
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 10,
+   "toi": 1192,
+   "toi_per_game": 1192,
+   "play": 749,
+   "avg_shift": 119.2,
+   "longest_shift": 165,
+   "shortest_shift": 62,
+   "plus_minus": 1,
+   "role": "D",
+   "role_share": 0.837,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1192,
+     "shifts": 10,
+     "avg_shift": 119.2,
+     "play": 749,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 12,
+   "toi": 1126,
+   "toi_per_game": 1126,
+   "play": 671,
+   "avg_shift": 93.8,
+   "longest_shift": 169,
+   "shortest_shift": 39,
+   "plus_minus": 1,
+   "role": "F",
+   "role_share": 0.418,
+   "role_games": {
+    "D": 0,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1126,
+     "shifts": 12,
+     "avg_shift": 93.8,
+     "play": 671,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 11,
+   "toi": 1103,
+   "toi_per_game": 1103,
+   "play": 736,
+   "avg_shift": 100.3,
+   "longest_shift": 158,
+   "shortest_shift": 23,
+   "plus_minus": 1,
+   "role": "F",
+   "role_share": 0.093,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1103,
+     "shifts": 11,
+     "avg_shift": 100.3,
+     "play": 736,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 14,
+   "toi": 1102,
+   "toi_per_game": 1102,
+   "play": 632,
+   "avg_shift": 78.7,
+   "longest_shift": 161,
+   "shortest_shift": 25,
+   "plus_minus": 2,
+   "role": "D",
+   "role_share": 0.844,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1102,
+     "shifts": 14,
+     "avg_shift": 78.7,
+     "play": 632,
+     "plus_minus": 2
+    }
+   ]
+  },
+  {
+   "number": 13,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 12,
+   "toi": 1072,
+   "toi_per_game": 1072,
+   "play": 794,
+   "avg_shift": 89.3,
+   "longest_shift": 158,
+   "shortest_shift": 31,
+   "plus_minus": 1,
+   "role": "D",
+   "role_share": 0.883,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1072,
+     "shifts": 12,
+     "avg_shift": 89.3,
+     "play": 794,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
+   "number": 22,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 14,
+   "toi": 1045,
+   "toi_per_game": 1045,
+   "play": 535,
+   "avg_shift": 74.6,
+   "longest_shift": 219,
+   "shortest_shift": 22,
+   "plus_minus": 2,
+   "role": "D",
+   "role_share": 0.72,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 1045,
+     "shifts": 14,
+     "avg_shift": 74.6,
+     "play": 535,
+     "plus_minus": 2
+    }
+   ]
+  },
+  {
+   "number": 40,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 10,
+   "toi": 905,
+   "toi_per_game": 905,
+   "play": 538,
+   "avg_shift": 90.5,
+   "longest_shift": 150,
+   "shortest_shift": 40,
+   "plus_minus": 2,
+   "role": "F",
+   "role_share": 0.218,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 905,
+     "shifts": 10,
+     "avg_shift": 90.5,
+     "play": 538,
+     "plus_minus": 2
+    }
+   ]
+  },
+  {
+   "number": 61,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 11,
+   "toi": 877,
+   "toi_per_game": 877,
+   "play": 511,
+   "avg_shift": 79.7,
+   "longest_shift": 135,
+   "shortest_shift": 23,
+   "plus_minus": 1,
+   "role": "F",
+   "role_share": 0.213,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 877,
+     "shifts": 11,
+     "avg_shift": 79.7,
+     "play": 511,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
+   "number": 16,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 8,
+   "toi": 869,
+   "toi_per_game": 869,
+   "play": 566,
+   "avg_shift": 108.6,
+   "longest_shift": 201,
+   "shortest_shift": 26,
+   "plus_minus": 3,
+   "role": "F",
+   "role_share": 0.124,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 869,
+     "shifts": 8,
+     "avg_shift": 108.6,
+     "play": 566,
+     "plus_minus": 3
+    }
+   ]
+  },
+  {
+   "number": 72,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 8,
+   "toi": 815,
+   "toi_per_game": 815,
+   "play": 503,
+   "avg_shift": 101.9,
+   "longest_shift": 152,
+   "shortest_shift": 46,
+   "plus_minus": 0,
+   "role": "F",
+   "role_share": 0.163,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 815,
+     "shifts": 8,
+     "avg_shift": 101.9,
+     "play": 503,
+     "plus_minus": 0
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 8,
+   "toi": 791,
+   "toi_per_game": 791,
+   "play": 476,
+   "avg_shift": 98.9,
+   "longest_shift": 190,
+   "shortest_shift": 33,
+   "plus_minus": 1,
+   "role": "F",
+   "role_share": 0.4,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 791,
+     "shifts": 8,
+     "avg_shift": 98.9,
+     "play": 476,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
+   "number": 20,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 8,
+   "toi": 765,
+   "toi_per_game": 765,
+   "play": 637,
+   "avg_shift": 95.6,
+   "longest_shift": 170,
+   "shortest_shift": 28,
+   "plus_minus": 3,
+   "role": "F",
+   "role_share": 0.241,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 765,
+     "shifts": 8,
+     "avg_shift": 95.6,
+     "play": 637,
+     "plus_minus": 3
+    }
+   ]
+  },
+  {
+   "number": 25,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 8,
+   "toi": 746,
+   "toi_per_game": 746,
+   "play": 463,
+   "avg_shift": 93.2,
+   "longest_shift": 154,
+   "shortest_shift": 23,
+   "plus_minus": 1,
+   "role": "F",
+   "role_share": 0.133,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 746,
+     "shifts": 8,
+     "avg_shift": 93.2,
+     "play": 463,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
+   "number": 17,
+   "name": "",
+   "lada_player_id": null,
+   "games_played": 1,
+   "shifts": 8,
+   "toi": 671,
+   "toi_per_game": 671,
+   "play": 366,
+   "avg_shift": 83.9,
+   "longest_shift": 129,
+   "shortest_shift": 24,
+   "plus_minus": 0,
+   "role": "F",
+   "role_share": 0.046,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-04-vs-sc",
+     "date": "2026-12-04",
+     "opponent": {
+      "code": "SC",
+      "name": "Spokane Chiefs B"
+     },
+     "toi": 671,
+     "shifts": 8,
+     "avg_shift": 83.9,
+     "play": 366,
+     "plus_minus": 0
+    }
+   ]
+  }
+ ]
+}
