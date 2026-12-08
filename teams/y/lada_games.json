@@ -155,7 +155,8 @@
     "opponentName": "BladeRunners",
     "playHome": true,
     "rinkId": 2071,
-    "rinkName": "Snoqualmie A"
+    "rinkName": "Snoqualmie A",
+    "boxscoreLink": "https://app.sportninja.com/public/game/r1G02rgpKs9S6cBs"
   },
   "33002": {
     "date": "2026-12-14T20:45:00",
@@ -163,5 +164,12 @@
     "playHome": false,
     "rinkId": 2071,
     "rinkName": "Snoqualmie A"
+  },
+  "33003": {
+    "date": "2027-01-04T20:45:00",
+    "opponentName": "Strange Brews",
+    "playHome": true,
+    "rinkId": 2070,
+    "rinkName": "Renton"
   }
 }

@@ -6,11 +6,42 @@
   "lada_team_id": 20
  },
  "site_url": "https://kondrat52.github.io/lada-analytics/y/",
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "season_url": "https://kondrat52.github.io/lada-analytics/y/api/season.json",
  "roster_url": "https://kondrat52.github.io/lada-analytics/y/api/roster.json",
  "trends_url": "https://kondrat52.github.io/lada-analytics/y/api/trends.json",
  "games": [
+  {
+   "id": "2026-12-07-vs-br",
+   "date": "2026-12-07",
+   "title": "LADA Y vs BladeRunners, Dec 7",
+   "subtitle": "Mon Dec 7, 2026 · 10:10 PM · Snoqualmie A",
+   "time": "10:10 PM",
+   "rink": "Snoqualmie A",
+   "opponent": {
+    "code": "BR",
+    "name": "BladeRunners"
+   },
+   "lada_game_id": 33001,
+   "goals_on_video": {
+    "for": 3,
+    "against": 4
+   },
+   "score": {
+    "for": 3,
+    "against": 4,
+    "result": "L",
+    "official": true,
+    "source": "sheet"
+   },
+   "shots": {
+    "for": 31,
+    "against": 33
+   },
+   "highlights": 8,
+   "page_url": "https://kondrat52.github.io/lada-analytics/y/games/2026-12-07-vs-br/",
+   "json_url": "https://kondrat52.github.io/lada-analytics/y/api/games/2026-12-07-vs-br.json"
+  },
   {
    "id": "2026-11-30-vs-r",
    "date": "2026-11-30",
