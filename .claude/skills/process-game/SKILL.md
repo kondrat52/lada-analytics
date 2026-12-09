@@ -379,6 +379,22 @@ $PY pipeline/run_game.py archive $W                 # drops the video, crops and
 ```
 
 Offer it once the user is happy. It keeps what a re-solve or a re-cut needs, `hand_spans.txt`, `clip_args.json`,
+Until analytics.ladaseattle.com is switched to AWS the site lives in two places, and a publish goes to both: after
+the push, also
+
+```sh
+$PY pipeline/load_db.py game <slug> <id>              # the game into the API's table (api/CONTRACT.md)
+$PY pipeline/deploy.py --check <slug>/games/<id>/     # upload what changed, refresh CloudFront, compare the live page
+```
+
+`load_db.py` first: the deploy's refresh also clears the API's cached answers. It prints the persons it made or
+changed (a new player, a renamed one: tell the user) and one line for the game, or why the game can't be loaded;
+`--dry-run` shows the same without writing. `deploy.py` ends with `deployed`, or says which page isn't live; the same
+go-ahead covers both and the push. It uploads all of
+`docs/` but what `infra/deploy-ignore.txt` lists: put a draft cut into a game's `clips/` there until it is approved.
+The AWS side is `infra/site.yml` and `infra/api.yml` (the CLI profile `lada-deploy` holds the PC's upload-only key;
+never print it). A republished game (a corrected score, a new clip) is loaded the same way.
+
 `clips_check.json` and the text files anywhere under `scratch/` (`.md`, `.json`, `.csv` and `.txt` up to 10 MB: the
 briefs and answers, traces, a hand-named folder's notes), and prints what it kept.
 Never `rm -rf` a work folder: `$PY pipeline/regress.py` re-solves every archived game and diffs each against its
