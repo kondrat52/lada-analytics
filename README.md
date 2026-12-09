@@ -4,12 +4,12 @@ Game analytics for LADA's rec hockey teams: scores, shifts, ice time and average
 
 | Team | Folder | Site |
 |---|---|---|
-| LADA Turbo Kings (LADA team 24) | `teams/tk/` | https://kondrat52.github.io/lada-analytics/tk/ |
-| LADA Blue Wings (LADA team 10) | `teams/bw/` | https://kondrat52.github.io/lada-analytics/bw/ |
-| LADA Beerteam (LADA team 5) | `teams/bt/` | https://kondrat52.github.io/lada-analytics/bt/ |
-| LADA Doofers (LADA team 17) | `teams/df/` | https://kondrat52.github.io/lada-analytics/df/ |
-| LADA Y (LADA team 20) | `teams/y/` | https://kondrat52.github.io/lada-analytics/y/ |
-| LADA R (LADA team 2) | `teams/r/` | https://kondrat52.github.io/lada-analytics/r/ |
+| LADA Turbo Kings (LADA team 24) | `teams/tk/` | https://analytics.ladaseattle.com/tk/ |
+| LADA Blue Wings (LADA team 10) | `teams/bw/` | https://analytics.ladaseattle.com/bw/ |
+| LADA Beerteam (LADA team 5) | `teams/bt/` | https://analytics.ladaseattle.com/bt/ |
+| LADA Doofers (LADA team 17) | `teams/df/` | https://analytics.ladaseattle.com/df/ |
+| LADA Y (LADA team 20) | `teams/y/` | https://analytics.ladaseattle.com/y/ |
+| LADA R (LADA team 2) | `teams/r/` | https://analytics.ladaseattle.com/r/ |
 
 ## What's here
 
@@ -80,7 +80,7 @@ python pipeline/build_site.py
 
 1. `teams/<slug>/roster.json`: copy another team's, empty its `skaters`, `subs`, `goalies` and `lada_player_ids`
    (`{}`), and change the team name, `team_short`, `lada_team_id` (LADA's public `https://api.ladaseattle.com/api/v1/Team/<id>` gives a team's name)
-   and `site_url` (`https://kondrat52.github.io/lada-analytics/<slug>/`). `teams/<slug>/opponents.json`: `{}`.
+   and `site_url` (`https://analytics.ladaseattle.com/<slug>/`). `teams/<slug>/opponents.json`: `{}`.
 2. Players and LADA player ids: `python pipeline/lada_ids.py --write <slug>` (several slugs at once is fine). It signs
    in to LADA as you (LADA has to show you the team's roster) and fills in `skaters`, `subs` (LADA's Sub status),
    `goalies` (LADA's Goalie position) and `lada_player_ids`; the surname is the last word of LADA's name, so check

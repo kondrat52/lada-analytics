@@ -5,11 +5,11 @@
   "short_name": "BS",
   "lada_team_id": null
  },
- "site_url": "/",
+ "site_url": "https://analytics.ladaseattle.com/mlhzpvuv/",
  "updated": "2026-12-04",
- "season_url": "/api/season.json",
- "roster_url": "/api/roster.json",
- "trends_url": "/api/trends.json",
+ "season_url": "https://analytics.ladaseattle.com/mlhzpvuv/api/season.json",
+ "roster_url": "https://analytics.ladaseattle.com/mlhzpvuv/api/roster.json",
+ "trends_url": "https://analytics.ladaseattle.com/mlhzpvuv/api/trends.json",
  "games": [
   {
    "id": "2026-12-04-vs-sc",
@@ -39,8 +39,8 @@
     "against": 14
    },
    "highlights": 14,
-   "page_url": "/games/2026-12-04-vs-sc/",
-   "json_url": "/api/games/2026-12-04-vs-sc.json"
+   "page_url": "https://analytics.ladaseattle.com/mlhzpvuv/games/2026-12-04-vs-sc/",
+   "json_url": "https://analytics.ladaseattle.com/mlhzpvuv/api/games/2026-12-04-vs-sc.json"
   }
  ]
 }

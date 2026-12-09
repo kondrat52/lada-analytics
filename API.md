@@ -7,12 +7,12 @@ Base URL, one feed per team (each `index.json` says whose it is in `team`, with 
 
 | Team | LADA team id | Base URL |
 |---|---|---|
-| LADA Turbo Kings | 24 | `https://kondrat52.github.io/lada-analytics/tk/api/` |
-| LADA Blue Wings | 10 | `https://kondrat52.github.io/lada-analytics/bw/api/` |
-| LADA Beerteam | 5 | `https://kondrat52.github.io/lada-analytics/bt/api/` |
-| LADA Doofers | 17 | `https://kondrat52.github.io/lada-analytics/df/api/` |
-| LADA Y | 20 | `https://kondrat52.github.io/lada-analytics/y/api/` |
-| LADA R | 2 | `https://kondrat52.github.io/lada-analytics/r/api/` |
+| LADA Turbo Kings | 24 | `https://analytics.ladaseattle.com/tk/api/` |
+| LADA Blue Wings | 10 | `https://analytics.ladaseattle.com/bw/api/` |
+| LADA Beerteam | 5 | `https://analytics.ladaseattle.com/bt/api/` |
+| LADA Doofers | 17 | `https://analytics.ladaseattle.com/df/api/` |
+| LADA Y | 20 | `https://analytics.ladaseattle.com/y/api/` |
+| LADA R | 2 | `https://analytics.ladaseattle.com/r/api/` |
 
 A team's feed is there from the day it's added, before its first filmed game: `games` and `players` are then empty
 and `updated` is `null`.
@@ -61,7 +61,7 @@ once those versions are gone; don't use the old URLs.
 {
   "schema": 1,
   "team": {"name": "LADA Turbo Kings", "short_name": "Lada TK", "lada_team_id": 24},
-  "site_url": "https://kondrat52.github.io/lada-analytics/tk/",
+  "site_url": "https://analytics.ladaseattle.com/tk/",
   "updated": "2026-09-27",
   "season_url": ".../api/season.json",
   "roster_url": ".../api/roster.json",

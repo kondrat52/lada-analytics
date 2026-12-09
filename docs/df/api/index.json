@@ -5,11 +5,11 @@
   "short_name": "LDF",
   "lada_team_id": 17
  },
- "site_url": "https://kondrat52.github.io/lada-analytics/df/",
+ "site_url": "https://analytics.ladaseattle.com/df/",
  "updated": "2026-11-15",
- "season_url": "https://kondrat52.github.io/lada-analytics/df/api/season.json",
- "roster_url": "https://kondrat52.github.io/lada-analytics/df/api/roster.json",
- "trends_url": "https://kondrat52.github.io/lada-analytics/df/api/trends.json",
+ "season_url": "https://analytics.ladaseattle.com/df/api/season.json",
+ "roster_url": "https://analytics.ladaseattle.com/df/api/roster.json",
+ "trends_url": "https://analytics.ladaseattle.com/df/api/trends.json",
  "games": [
   {
    "id": "2026-11-15-vs-jp",
@@ -39,8 +39,8 @@
     "against": 26
    },
    "highlights": 7,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-11-15-vs-jp/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-11-15-vs-jp.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-11-15-vs-jp/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-11-15-vs-jp.json"
   },
   {
    "id": "2026-11-08-vs-rn",
@@ -70,8 +70,8 @@
     "against": 32
    },
    "highlights": 7,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-11-08-vs-rn/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-11-08-vs-rn.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-11-08-vs-rn/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-11-08-vs-rn.json"
   },
   {
    "id": "2026-10-25-vs-se",
@@ -101,8 +101,8 @@
     "against": 37
    },
    "highlights": 7,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-10-25-vs-se/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-10-25-vs-se.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-10-25-vs-se/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-10-25-vs-se.json"
   },
   {
    "id": "2026-10-18-vs-rn",
@@ -132,8 +132,8 @@
     "against": 38
    },
    "highlights": 9,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-10-18-vs-rn/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-10-18-vs-rn.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-10-18-vs-rn/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-10-18-vs-rn.json"
   },
   {
    "id": "2026-10-10-vs-fg",
@@ -163,8 +163,8 @@
     "against": 36
    },
    "highlights": 8,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-10-10-vs-fg/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-10-10-vs-fg.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-10-10-vs-fg/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-10-10-vs-fg.json"
   },
   {
    "id": "2026-10-04-vs-fg",
@@ -194,8 +194,8 @@
     "against": 12
    },
    "highlights": 7,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-10-04-vs-fg/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-10-04-vs-fg.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-10-04-vs-fg/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-10-04-vs-fg.json"
   },
   {
    "id": "2026-09-27-vs-rn",
@@ -225,8 +225,8 @@
     "against": 32
    },
    "highlights": 11,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-09-27-vs-rn/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-09-27-vs-rn.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-09-27-vs-rn/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-09-27-vs-rn.json"
   },
   {
    "id": "2026-09-19-vs-se",
@@ -256,8 +256,8 @@
     "against": 12
    },
    "highlights": 11,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-09-19-vs-se/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-09-19-vs-se.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-09-19-vs-se/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-09-19-vs-se.json"
   },
   {
    "id": "2026-09-13-vs-jp",
@@ -287,8 +287,8 @@
     "against": 51
    },
    "highlights": 5,
-   "page_url": "https://kondrat52.github.io/lada-analytics/df/games/2026-09-13-vs-jp/",
-   "json_url": "https://kondrat52.github.io/lada-analytics/df/api/games/2026-09-13-vs-jp.json"
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-09-13-vs-jp/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-09-13-vs-jp.json"
   }
  ]
 }
