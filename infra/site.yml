@@ -213,6 +213,39 @@ Resources:
           QueryStringsConfig:
             QueryStringBehavior: all
 
+  PrivateHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          /api/v1/me answers about the signed-in caller (api/auth.py), from the token in the Authorization
+          header: a browser sends that header across origins only when it is named here, which a "*" does not
+          do, and no cache time is added to what the API marks no-store.
+        must:
+          - The /api/v1/me* behaviour keeps caching off and plain HTTP refused; a token is in every request.
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${AWS::StackName}-private"
+        Comment: CORS that lets the Authorization header through, nosniff, HSTS; no cache time
+        CorsConfig:
+          AccessControlAllowCredentials: false
+          AccessControlAllowHeaders:
+            Items: [Authorization, Content-Type]
+          AccessControlAllowMethods:
+            Items: [GET, HEAD, OPTIONS]
+          AccessControlAllowOrigins:
+            Items: ["*"]
+          AccessControlMaxAgeSec: 86400
+          OriginOverride: true
+        SecurityHeadersConfig:
+          ContentTypeOptions:
+            Override: true
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 2592000
+            IncludeSubdomains: false
+            Preload: false
+            Override: false
+
   Distribution:
     Type: AWS::CloudFront::Distribution
     Metadata:
@@ -259,7 +292,19 @@ Resources:
             - !Ref "AWS::NoValue"
         CacheBehaviors: !If
           - HasApi
-          - - PathPattern: /api/*
+          # Before /api/*: the first pattern that matches wins.
+          - - PathPattern: /api/v1/me*
+              TargetOriginId: api
+              ViewerProtocolPolicy: https-only
+              AllowedMethods: [GET, HEAD, OPTIONS]
+              CachedMethods: [GET, HEAD]
+              Compress: true
+              # AWS's managed CachingDisabled and AllViewerExceptHostHeader: nothing kept at the edge, and every
+              # viewer header but Host goes to the API, the Authorization header among them.
+              CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+              OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+              ResponseHeadersPolicyId: !Ref PrivateHeaders
+            - PathPattern: /api/*
               TargetOriginId: api
               ViewerProtocolPolicy: redirect-to-https
               AllowedMethods: [GET, HEAD, OPTIONS]

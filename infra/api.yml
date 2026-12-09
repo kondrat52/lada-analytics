@@ -62,7 +62,9 @@ Resources:
     Type: AWS::IAM::Role
     Metadata:
       com.aws.cloudformation.Context:
-        why: The API only reads; nothing a request does can change the table.
+        why: >-
+          The API only reads; nothing a request does can change the table. It needs no permission to check
+          a sign-in: that is a plain HTTPS call to LADA's API (api/auth.py).
     Properties:
       AssumeRolePolicyDocument:
         Version: "2012-10-17"
@@ -109,11 +111,12 @@ Resources:
       Runtime: python3.13
       Architectures: [arm64]
       Handler: app.handler
-      # pipeline/deploy_api.py copies api/app.py, api/store.py and api/openapi.json here before packaging.
+      # pipeline/deploy_api.py copies the files the function runs (its CODE list) here before packaging.
       Code: ../build/api
       Role: !GetAtt FunctionRole.Arn
       MemorySize: 1024
-      Timeout: 10
+      # /me asks LADA about the caller's token, up to three calls of 3 s (api/auth.py)
+      Timeout: 15
       LoggingConfig:
         LogGroup: !Ref FunctionLogs
       Environment:

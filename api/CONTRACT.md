@@ -98,6 +98,7 @@ without `pk`, `sk`, `g1pk`, `g1sk`, `g2pk`, `g2sk` and `kind`.
 | `/leaderboards` | `stat` (required), `team`, `season` (default: the latest), `from`, `to`, `opponent`, `rink`, `role` (D/F: only games played in that role), `min_games`, `limit` (default 25) | `{stat, season, rows: [{rank, player: {id, name, first_name, numbers, teams}, value, games}]}` |
 | `/opponents/{code}` | `team` (required) | `{team, opponent {code, name}, record {w, l, t}, goals {for, against}, games: [game summary], clips: [highlight, goals only]}` |
 | `/search` | `q` (required, 2+ characters) | `{players: [person summary], teams: [team], games: [game summary]}`: games whose date starts with `q`, or whose opponent code equals it or opponent name contains it, without case; at most 20 of each |
+| `/me` | | the signed-in caller (below): `{player: person or null, teams: [{lada_team_id, lada_player_id, team, person, captain}], expires}` |
 | `/openapi.json` | | the OpenAPI 3.1 description of all of the above |
 
 **totals** (a player's, over the player-games chosen): `games`, `shifts`, `toi`, `play`, `toi_per_game`,
@@ -125,6 +126,23 @@ Settled while building (the tests in `api/tests/` hold each):
   sides' goals, newest first.
 - `/search` finds a team by its slug, or by a part of its name or short name.
 - `include` takes a comma-separated list; `shifts` is the one value so far.
+
+## Sign-in
+
+Paths under `/me` are about the caller and take the LADA sign-in token the LADA app already holds, in the
+`Authorization` header, raw or after `Bearer `. No password comes here and no token is stored (`api/auth.py`).
+
+- The token is a JWT signed with a secret only LADA has, so it is believed only after LADA accepts it:
+  `GET Team/{team}/Player/{player}` on LADA's API with the same token, the pair taken from the token's `tpd` claim
+  (LADA team id -> the caller's player id on it); up to three teams are tried, a `404` meaning "no longer on that
+  one". `200` is yes and is remembered for 10 minutes in the function's memory, by the token's hash.
+- `401` `unauthorized`: no token, not a LADA token, expired, refused by LADA, or on none of LADA's teams. `503`
+  `lada_unavailable`: LADA couldn't be reached or said neither yes nor no (it answers `500` to a forged token): try
+  again, don't sign out. Never `403`.
+- The caller is placed by LADA's ids: a team by its `lada_team_id`, the person by the jersey with that team and
+  `lada_player_id`; `player` is the person most of the token's teams agree on, or null for someone on no roster here.
+- Answers under `/me` carry `Cache-Control: no-store`, and the distribution keeps nothing of them and refuses plain
+  HTTP there (`infra/site.yml`).
 
 An unlisted team answers `/teams/{team}`, `/teams/{team}/games`, `/games/{team}/{game}` and `/opponents/{code}` by
 its slug and nothing else; its persons answer `/players/{id}` paths by id.

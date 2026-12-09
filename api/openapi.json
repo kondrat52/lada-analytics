@@ -31,6 +31,10 @@
   },
   {
    "name": "meta"
+  },
+  {
+   "name": "me",
+   "description": "The signed-in caller."
   }
  ],
  "paths": {
@@ -955,6 +959,38 @@
         }
        }
       }
+     }
+    }
+   }
+  },
+  "/me": {
+   "get": {
+    "operationId": "getMe",
+    "summary": "The signed-in caller: who the LADA token belongs to in our data.",
+    "tags": [
+     "me"
+    ],
+    "security": [
+     {
+      "ladaToken": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The caller; never cached.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Me"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "503": {
+      "$ref": "#/components/responses/LadaUnavailable"
      }
     }
    }
@@ -2098,6 +2134,82 @@
      "games"
     ],
     "description": "One person's place on a leaderboard."
+   },
+   "MeTeam": {
+    "type": "object",
+    "description": "One team of the caller's token, placed in our data by LADA's ids.",
+    "properties": {
+     "lada_team_id": {
+      "type": "integer",
+      "description": "LADA's id of the team."
+     },
+     "lada_player_id": {
+      "type": "integer",
+      "description": "LADA's id of the caller on that team."
+     },
+     "team": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Our slug of the team, or null for a team we do not film."
+     },
+     "person": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The person holding that jersey here, or null."
+     },
+     "captain": {
+      "type": "boolean",
+      "description": "Whether the token says the caller captains the team."
+     }
+    },
+    "required": [
+     "lada_team_id",
+     "lada_player_id",
+     "team",
+     "person",
+     "captain"
+    ]
+   },
+   "Me": {
+    "type": "object",
+    "description": "The signed-in caller.",
+    "properties": {
+     "player": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Person"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The caller's person, or null for someone on no roster here."
+     },
+     "teams": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/MeTeam"
+      },
+      "description": "The token's teams, in its order."
+     },
+     "expires": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When the token expires (UTC)."
+     }
+    },
+    "required": [
+     "player",
+     "teams",
+     "expires"
+    ]
    }
   },
   "parameters": {
@@ -2158,6 +2270,34 @@
       }
      }
     }
+   },
+   "Unauthorized": {
+    "description": "Not signed in: no token, an expired one, or one LADA refused.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "LadaUnavailable": {
+    "description": "LADA could not confirm the token just now; try again, do not sign out.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   }
+  },
+  "securitySchemes": {
+   "ladaToken": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "The LADA sign-in token as the LADA app holds it, raw or after \"Bearer \"; the API checks it with LADA."
    }
   }
  }

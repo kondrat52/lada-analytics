@@ -3,7 +3,7 @@
     deploy_api.py [--profile NAME] [--site]
 
 Needs an administrator's sign-in (`aws login --profile lada-admin`), not the PC's upload key: it creates the table,
-the function, its role and the HTTP API. Only the three files the function runs go into the package (app.py,
+the function, its role and the HTTP API. Only the files the function runs go into the package (app.py, auth.py,
 store.py, openapi.json), copied to build/api, which `aws cloudformation package` zips and puts in the artifacts
 bucket of the site's stack. `--site` then updates the site's stack with the API's address, so the distribution
 serves /api/ from it (once, or after the API has been replaced); the site's other parameters stay as they are.
@@ -19,7 +19,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGION, SITE_STACK, API_STACK = "us-east-2", "lada-analytics-site", "lada-analytics-api"
-CODE = ["app.py", "store.py", "openapi.json"]
+CODE = ["app.py", "auth.py", "store.py", "openapi.json"]
 
 
 def aws_exe():

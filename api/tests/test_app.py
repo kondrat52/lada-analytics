@@ -799,7 +799,7 @@ def test_openapi_refs_resolve(spec):
 def test_openapi_has_every_contract_path_and_schema(spec):
     with open(os.path.join(API, "CONTRACT.md"), encoding="utf-8") as f:
         contract = set(re.findall(r"^\| `(/[^`]*)` \|", f.read(), re.M))
-    assert len(contract) == 13 and set(spec["paths"]) == contract
+    assert len(contract) == 14 and set(spec["paths"]) == contract
     assert {"Team", "Person", "PersonRef", "Game", "GameSummary", "PlayerGame", "Highlight", "PersonClip", "Totals",
             "LeaderboardRow", "Error"} <= set(spec["components"]["schemas"])
     for path, ops in spec["paths"].items():

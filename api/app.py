@@ -14,12 +14,14 @@ import re
 import traceback
 import urllib.parse
 
+import auth
 import store
 
 PREFIX = "/api/v1"
 JSON_TYPE = "application/json; charset=utf-8"
 OK_HEADERS = {"Content-Type": JSON_TYPE, "Cache-Control": "public, max-age=300"}
 ERROR_HEADERS = {"Content-Type": JSON_TYPE, "Cache-Control": "no-store"}   # a 404 can turn into a game at the next load
+PRIVATE_HEADERS = ERROR_HEADERS                                           # an answer about the caller is nobody else's
 KEY_ATTRS = ("pk", "sk", "g1pk", "g1sk", "g2pk", "g2sk", "kind")         # never served
 SUMMARY_DROPS = ("periods", "penalty_kills", "stoppages")                # a game summary is the game without these
 
@@ -418,7 +420,31 @@ def search(table, query):
     return {"players": found_players[:SEARCH_MAX], "teams": found_teams[:SEARCH_MAX], "games": found_games}
 
 
+def me(table, query, who):
+    """The signed-in caller in our data. `who` is the token's claims, already accepted by LADA (auth.identify). Each
+    of the token's teams is looked up by LADA's ids: the team by `lada_team_id`, the person by the jersey with that
+    team and `lada_player_id`. `player` is the person most of them agree on, or null for someone on no roster here."""
+    slug_of = {t.get("lada_team_id"): t["team"] for t in table.query(TEAMS_PK) if t.get("lada_team_id") is not None}
+    holder = {(j.get("team"), j.get("lada_player_id")): p for p in table.query(PERSONS_PK)
+              for j in p.get("jerseys") or [] if j.get("lada_player_id") is not None}
+    teams, found = [], {}
+    for team_id, player_id in who["teams"]:
+        slug = slug_of.get(team_id)
+        person = holder.get((slug, player_id)) if slug else None
+        if person:
+            found.setdefault(person["id"], [person, 0])[1] += 1
+        teams.append({"lada_team_id": team_id, "lada_player_id": player_id, "team": slug,
+                      "person": person["id"] if person else None, "captain": team_id in who["captain_of"]})
+    best = max(found.values(), key=lambda pn: (pn[1], pn[0]["id"]), default=None)
+    expires = (datetime.datetime.fromtimestamp(who["exp"], datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+               if who["exp"] else None)
+    return {"player": _serve(best[0]) if best else None, "teams": teams, "expires": expires}
+
+
+SIGNED_IN = (me,)                  # endpoints for the caller only: they get the token's checked claims as `who`
+
 ROUTES = (                         # None: a path value, passed to the endpoint in order
+    (("me",), me),
     (("teams",), teams),
     (("teams", None), team),
     (("teams", None, "games"), team_games),
@@ -450,17 +476,28 @@ def _segments(path):
     return [urllib.parse.unquote(s) for s in path.split("/")] if path else []
 
 
-def route(table, path, query):
-    """(status, body) for a GET of `path` (with or without /api/v1) with these query parameters."""
+def is_private(path):
+    """Whether the path is under /me: about the caller, so never cached by anyone."""
+    return _segments(path)[:1] == ["me"]
+
+
+def route(table, path, query, authorization=None):
+    """(status, body) for a GET of `path` (with or without /api/v1) with these query parameters; `authorization` is
+    the request's Authorization header, read only by the endpoints under /me."""
     parts = _segments(path)
     if parts == ["openapi.json"]:
         return 200, openapi()
     for pattern, endpoint in ROUTES:
         if len(pattern) == len(parts) and all(p == s if p else s for p, s in zip(pattern, parts)):
             try:
-                return 200, endpoint(table, query or {}, *(s for p, s in zip(pattern, parts) if p is None))
+                extra = {"who": auth.identify(authorization)} if endpoint in SIGNED_IN else {}
+                return 200, endpoint(table, query or {}, *(s for p, s in zip(pattern, parts) if p is None), **extra)
             except Problem as e:
                 return e.status, _error(e.code, e.message)
+            except auth.Refused as e:          # 401, never 403: the distribution turns a 403 into the not-found page
+                return 401, _error("unauthorized", str(e))
+            except auth.Unavailable as e:
+                return 503, _error("lada_unavailable", str(e))
     return 404, _error("not_found", f"no such path: {path}")
 
 
@@ -471,8 +508,9 @@ def _table():
     return store.Table(os.environ["TABLE_NAME"])
 
 
-def _response(status, body, head=False, headers=None):
-    return {"statusCode": status, "headers": {**(OK_HEADERS if status == 200 else ERROR_HEADERS), **(headers or {})},
+def _response(status, body, head=False, headers=None, private=False):
+    base = PRIVATE_HEADERS if private else OK_HEADERS if status == 200 else ERROR_HEADERS
+    return {"statusCode": status, "headers": {**base, **(headers or {})},
             "body": "" if head else json.dumps(body, ensure_ascii=False, separators=(",", ":")),
             "isBase64Encoded": False}
 
@@ -488,10 +526,11 @@ def handler(event, context):
     if method not in ("GET", "HEAD"):
         return _response(405, _error("method_not_allowed", f"{method} is not allowed: only GET and HEAD"),
                          headers={"Allow": "GET, HEAD, OPTIONS"})
+    path = event.get("rawPath") or http.get("path") or "/"
     try:
-        status, body = route(_table(), event.get("rawPath") or http.get("path") or "/",
-                             event.get("queryStringParameters") or {})
+        status, body = route(_table(), path, event.get("queryStringParameters") or {},
+                             (event.get("headers") or {}).get("authorization"))    # header names arrive in lower case
     except Exception:
         traceback.print_exc()
         status, body = 500, _error("internal_error", "the API could not answer; try again later")
-    return _response(status, body, head=method == "HEAD")
+    return _response(status, body, head=method == "HEAD", private=is_private(path))
