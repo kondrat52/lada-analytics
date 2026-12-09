@@ -232,7 +232,7 @@ Resources:
           AccessControlAllowHeaders:
             Items: [Authorization, Content-Type]
           AccessControlAllowMethods:
-            Items: [GET, HEAD, OPTIONS]
+            Items: [GET, HEAD, OPTIONS, PUT, DELETE]
           AccessControlAllowOrigins:
             Items: ["*"]
           AccessControlMaxAgeSec: 86400
@@ -296,7 +296,8 @@ Resources:
           - - PathPattern: /api/v1/me*
               TargetOriginId: api
               ViewerProtocolPolicy: https-only
-              AllowedMethods: [GET, HEAD, OPTIONS]
+              # every method: a vote is a PUT or a DELETE (api/CONTRACT.md, "Votes")
+              AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
               CachedMethods: [GET, HEAD]
               Compress: true
               # AWS's managed CachingDisabled and AllViewerExceptHostHeader: nothing kept at the edge, and every

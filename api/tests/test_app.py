@@ -798,16 +798,19 @@ def test_openapi_refs_resolve(spec):
 
 def test_openapi_has_every_contract_path_and_schema(spec):
     with open(os.path.join(API, "CONTRACT.md"), encoding="utf-8") as f:
-        contract = set(re.findall(r"^\| `(/[^`]*)` \|", f.read(), re.M))
-    assert len(contract) == 14 and set(spec["paths"]) == contract
+        text = f.read()
+    contract = {p: {"get"} for p in re.findall(r"^\| `(/[^`]*)` \|", text, re.M)}     # the GET table: path only
+    for method, p in re.findall(r"^\| `(GET|PUT|DELETE) (/[^`]*)` \|", text, re.M):   # the Votes table: method, path
+        contract.setdefault(p, set()).add(method.lower())
+    assert len(contract) == 17 and {p: set(ops) for p, ops in spec["paths"].items()} == contract
     assert {"Team", "Person", "PersonRef", "Game", "GameSummary", "PlayerGame", "Highlight", "PersonClip", "Totals",
-            "LeaderboardRow", "Error"} <= set(spec["components"]["schemas"])
+            "LeaderboardRow", "Error", "Votes", "Vote"} <= set(spec["components"]["schemas"])
     for path, ops in spec["paths"].items():
-        assert set(ops) == {"get"}
         names = re.findall(r"{(\w+)}", path)
-        params = [p if "$ref" not in p else spec["components"]["parameters"][p["$ref"].rsplit("/", 1)[1]]
-                  for p in ops["get"].get("parameters", [])]
-        assert sorted(p["name"] for p in params if p["in"] == "path") == sorted(names), path
+        for op in ops.values():
+            params = [p if "$ref" not in p else spec["components"]["parameters"][p["$ref"].rsplit("/", 1)[1]]
+                      for p in op.get("parameters", [])]
+            assert sorted(p["name"] for p in params if p["in"] == "path") == sorted(names), path
 
 
 def test_openapi_enums_match_the_app(spec):

@@ -3,7 +3,7 @@
  "info": {
   "title": "LADA Analytics API",
   "version": "1",
-  "description": "Read-only JSON about LADA teams' filmed games, players, clips and leaderboards."
+  "description": "JSON about LADA teams' filmed games, players, clips and leaderboards; a signed-in caller can like or dislike a clip."
  },
  "servers": [
   {
@@ -646,6 +646,79 @@
     ]
    }
   },
+  "/clips/top": {
+   "get": {
+    "operationId": "listTopClips",
+    "summary": "The season's listed clips with a vote: by likes minus dislikes, then likes, then newest.",
+    "tags": [
+     "clips"
+    ],
+    "responses": {
+     "200": {
+      "description": "The clips.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "season": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "The season chosen; null before the first game."
+          },
+          "clips": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Highlight"
+           }
+          }
+         },
+         "required": [
+          "season",
+          "clips"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     }
+    },
+    "parameters": [
+     {
+      "name": "team",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only this team's slug."
+     },
+     {
+      "name": "season",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}$"
+      },
+      "description": "The season, by default the latest."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 20,
+       "maximum": 100
+      },
+      "description": "At most this many clips; more than 100 counts as 100."
+     }
+    ]
+   }
+  },
   "/leaderboards": {
    "get": {
     "operationId": "getLeaderboard",
@@ -994,6 +1067,176 @@
      }
     }
    }
+  },
+  "/me/votes": {
+   "get": {
+    "operationId": "listMyVotes",
+    "summary": "The caller's votes, newest first.",
+    "tags": [
+     "me"
+    ],
+    "security": [
+     {
+      "ladaToken": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The votes; never cached.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "votes": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Vote"
+           }
+          }
+         },
+         "required": [
+          "votes"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "503": {
+      "$ref": "#/components/responses/LadaUnavailable"
+     }
+    },
+    "parameters": [
+     {
+      "name": "team",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only votes on this team's clips."
+     },
+     {
+      "name": "game",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only votes on this game's clips (with team: that team's game)."
+     }
+    ]
+   }
+  },
+  "/me/votes/{team}/{game}/{clip}": {
+   "put": {
+    "operationId": "putMyVote",
+    "summary": "Like (1) or dislike (-1) a clip of a listed team; the same value again changes nothing.",
+    "tags": [
+     "me"
+    ],
+    "security": [
+     {
+      "ladaToken": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VoteValue"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The caller's vote and the clip's counts as they are now; never cached.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VoteAnswer"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "409": {
+      "$ref": "#/components/responses/Conflict"
+     },
+     "503": {
+      "$ref": "#/components/responses/LadaUnavailable"
+     }
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/team"
+     },
+     {
+      "$ref": "#/components/parameters/game"
+     },
+     {
+      "$ref": "#/components/parameters/clip"
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "deleteMyVote",
+    "summary": "Take the caller's vote on a clip back; also fine when there is none.",
+    "tags": [
+     "me"
+    ],
+    "security": [
+     {
+      "ladaToken": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "vote null and the clip's counts as they are now; never cached.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VoteAnswer"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "409": {
+      "$ref": "#/components/responses/Conflict"
+     },
+     "503": {
+      "$ref": "#/components/responses/LadaUnavailable"
+     }
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/team"
+     },
+     {
+      "$ref": "#/components/parameters/game"
+     },
+     {
+      "$ref": "#/components/parameters/clip"
+     }
+    ]
+   }
   }
  },
  "components": {
@@ -1008,9 +1251,12 @@
         "type": "string",
         "enum": [
          "bad_request",
+         "unauthorized",
          "not_found",
          "method_not_allowed",
-         "internal_error"
+         "conflict",
+         "internal_error",
+         "lada_unavailable"
         ],
         "description": "What went wrong, for programs."
        },
@@ -1028,7 +1274,7 @@
     "required": [
      "error"
     ],
-    "description": "A failure: 400 for an unknown parameter value, 404 for something that is not there."
+    "description": "A failure: 400 for an unknown parameter value or a body that is no vote, 401 for no sign-in, 404 for something that is not there, 409 for a vote that kept losing a race, 503 when LADA could not confirm a sign-in."
    },
    "Record": {
     "type": "object",
@@ -1866,6 +2112,16 @@
        "$ref": "#/components/schemas/PersonRef"
       },
       "description": "Our skaters on the ice."
+     },
+     "clip": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The clip's name within its game, the file name of clip_url without the extension; votes hang on it."
+     },
+     "votes": {
+      "$ref": "#/components/schemas/Votes"
      }
     },
     "required": [
@@ -1874,7 +2130,9 @@
      "game",
      "date",
      "type",
-     "clip_url"
+     "clip_url",
+     "clip",
+     "votes"
     ],
     "description": "A clip of a goal, a penalty or a moment."
    },
@@ -1954,6 +2212,16 @@
        "string",
        "null"
       ]
+     },
+     "clip": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The clip's name within its game, the file name of clip_url without the extension; votes hang on it."
+     },
+     "votes": {
+      "$ref": "#/components/schemas/Votes"
      }
     },
     "required": [
@@ -1962,7 +2230,9 @@
      "team",
      "game",
      "date",
-     "type"
+     "type",
+     "clip",
+     "votes"
     ],
     "description": "A highlight that one person is in."
    },
@@ -2210,6 +2480,103 @@
      "teams",
      "expires"
     ]
+   },
+   "Votes": {
+    "type": "object",
+    "properties": {
+     "likes": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "dislikes": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "likes",
+     "dislikes"
+    ],
+    "description": "A clip's counts, zeros without votes; who voted is never served."
+   },
+   "Vote": {
+    "type": "object",
+    "properties": {
+     "team": {
+      "type": "string",
+      "description": "The team's slug."
+     },
+     "game": {
+      "type": "string",
+      "description": "The game's id."
+     },
+     "clip": {
+      "type": "string",
+      "description": "The clip's name within the game."
+     },
+     "value": {
+      "type": "integer",
+      "enum": [
+       1,
+       -1
+      ],
+      "description": "1 likes, -1 dislikes."
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it was cast or last changed (UTC)."
+     }
+    },
+    "required": [
+     "team",
+     "game",
+     "clip",
+     "value",
+     "at"
+    ],
+    "description": "One of the caller's votes."
+   },
+   "VoteValue": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "integer",
+      "enum": [
+       1,
+       -1
+      ],
+      "description": "1 to like, -1 to dislike: a JSON integer, not true or \"1\"."
+     }
+    },
+    "required": [
+     "value"
+    ],
+    "description": "The body of a vote."
+   },
+   "VoteAnswer": {
+    "type": "object",
+    "properties": {
+     "vote": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Vote"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The caller's vote on the clip now, or null after a DELETE."
+     },
+     "votes": {
+      "$ref": "#/components/schemas/Votes"
+     }
+    },
+    "required": [
+     "vote",
+     "votes"
+    ],
+    "description": "The caller's vote and the clip's counts after the change."
    }
   },
   "parameters": {
@@ -2248,11 +2615,29 @@
      "format": "date"
     },
     "description": "Only games on or before this date."
+   },
+   "game": {
+    "name": "game",
+    "in": "path",
+    "required": true,
+    "schema": {
+     "type": "string"
+    },
+    "description": "The game's id, <date>-vs-<opponent code>."
+   },
+   "clip": {
+    "name": "clip",
+    "in": "path",
+    "required": true,
+    "schema": {
+     "type": "string"
+    },
+    "description": "The clip's name within the game: the file name of its clip_url without the extension."
    }
   },
   "responses": {
    "BadRequest": {
-    "description": "A parameter has an unknown value.",
+    "description": "A parameter has an unknown value, or a vote's body is neither of the two.",
     "content": {
      "application/json": {
       "schema": {
@@ -2262,7 +2647,7 @@
     }
    },
    "NotFound": {
-    "description": "There is no such team, game, person or opponent.",
+    "description": "There is no such team, game, person, opponent or clip.",
     "content": {
      "application/json": {
       "schema": {
@@ -2283,6 +2668,16 @@
    },
    "LadaUnavailable": {
     "description": "LADA could not confirm the token just now; try again, do not sign out.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Conflict": {
+    "description": "The vote was changed by other requests while this one was written, three times; try again.",
     "content": {
      "application/json": {
       "schema": {

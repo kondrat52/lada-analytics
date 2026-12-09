@@ -1,7 +1,8 @@
 # The analytics API: what is stored and what is served
 
 `https://analytics.ladaseattle.com/api/v1/...`: JSON over one DynamoDB table. The loader (`pipeline/load_db.py`)
-writes the items after a publish; the API (`api/app.py`, one Lambda function) only reads. Key formats live in
+writes the items after a publish; the API (`api/app.py`, one Lambda function) reads them, and writes one thing of
+its own: votes. Key formats live in
 `api/store.py` and nowhere else. The files under `<team>/api/` (`API.md`) stay as they are; this is beside them.
 
 ## Words
@@ -76,10 +77,11 @@ either stops that game's load with a message.
 
 ## Endpoints
 
-All `GET` (and `HEAD`), under `/api/v1`. Success: `200`, `Content-Type: application/json; charset=utf-8`,
+All `GET` (and `HEAD`) but a vote's `PUT` and `DELETE`, under `/api/v1`. Success: `200`, `Content-Type: application/json; charset=utf-8`,
 `Cache-Control: public, max-age=300`. Failure: `{"error": {"code", "message"}}` with `Cache-Control: no-store` and
 `400` (`bad_request`: a wrong parameter value, named in the message), `404` (`not_found`), `405`
-(`method_not_allowed`) or `500` (`internal_error`); never `403`, which the site's distribution turns into its
+(`method_not_allowed`, with `Allow`) or `500` (`internal_error`), and under `/me` also `401`, `409` and `503`
+(below); never `403`, which the site's distribution turns into its
 not-found page. `OPTIONS` answers an empty `204`; CloudFront adds `Access-Control-Allow-Origin: *` to everything.
 Unknown query parameters are ignored; an empty value counts as absent; the fixed vocabularies are case-sensitive. Lists are newest first unless said. Items are served
 without `pk`, `sk`, `g1pk`, `g1sk`, `g2pk`, `g2sk` and `kind`.
@@ -143,6 +145,39 @@ Paths under `/me` are about the caller and take the LADA sign-in token the LADA 
   `lada_player_id`; `player` is the person most of the token's teams agree on, or null for someone on no roster here.
 - Answers under `/me` carry `Cache-Control: no-store`, and the distribution keeps nothing of them and refuses plain
   HTTP there (`infra/site.yml`).
+
+## Votes
+
+A signed-in caller likes or dislikes a clip; the counts are public, who voted never is. The first thing the API
+writes: the function may write the two kinds of item below and nothing else (`infra/api.yml`).
+
+- **actor**: who a vote is by, from the checked token: its `sid` (LADA's player id), else `g:` + its `gid`. Any LADA
+  account votes, on a roster here or not. Never served to anyone.
+- **clip**: a clip's name within its game, the file name of its `clip_url` without the extension (`goal-3`,
+  `penalty-1`, `moment-2`). A vote hangs on that, not on the highlight's place in the list (`nn`), so it stays with
+  its clip when a game is loaded again with one more highlight. Every highlight and person clip is served with
+  `clip` and `votes: {likes, dislikes}` (zeros without votes).
+
+| kind | pk, sk | index keys | attributes |
+|---|---|---|---|
+| `vote` | `VOTER#<actor>`, `V#<team>#<game>#<clip>` | | `actor`, `team`, `game`, `clip`, `value` (1 or -1), `at` (UTC, `YYYY-MM-DDTHH:MM:SSZ`) |
+| `votes` | `VOTES#<team>#<game>`, `<clip>` | g2: `VOTES`, `<team>#<game>#<clip>` | `team`, `game`, `clip`, `likes`, `dislikes` |
+
+A vote and its clip's counts change in one transaction, conditional on what the vote was before, so the counts are
+always the sum of the votes; a change that loses a race is read and written again, three writes in all, then `409`
+`conflict`. Loading a game touches neither kind. A clip whose votes were all taken back keeps its counts item at
+zero and is in no top list.
+
+| Method, path | Body or query | Answer |
+|---|---|---|
+| `PUT /me/votes/{team}/{game}/{clip}` | `{"value": 1}` or `{"value": -1}` | `{vote: {team, game, clip, value, at}, votes: {likes, dislikes}}`; the same value again changes nothing |
+| `DELETE /me/votes/{team}/{game}/{clip}` | | `{vote: null, votes: {likes, dislikes}}`, also when there was no vote |
+| `GET /me/votes` | `team`, `game` | `{votes: [{team, game, clip, value, at}]}`, newest first |
+| `GET /clips/top` | `team`, `season` (default: the latest), `limit` (default 20; over 100 is 100) | `{season, clips: [highlight]}`: listed clips with a vote, by likes minus dislikes, then likes, then newest |
+
+`404` for a clip that isn't in that game, and for any clip of an unlisted team; `400` for a body that isn't one of the
+two; `401` / `503` as in Sign-in. The public lists are kept 5 minutes at the edge, so a new vote shows there within
+5 minutes; the answer to the vote itself has the counts as they are.
 
 An unlisted team answers `/teams/{team}`, `/teams/{team}/games`, `/games/{team}/{game}` and `/opponents/{code}` by
 its slug and nothing else; its persons answer `/players/{id}` paths by id.

@@ -63,8 +63,12 @@ Resources:
     Metadata:
       com.aws.cloudformation.Context:
         why: >-
-          The API only reads; nothing a request does can change the table. It needs no permission to check
-          a sign-in: that is a plain HTTPS call to LADA's API (api/auth.py).
+          The API reads the table and writes one thing: votes (api/CONTRACT.md, "Votes"). Nothing a request
+          does can change a game, a person or a team. It needs no permission to check a sign-in: that is a
+          plain HTTPS call to LADA's API (api/auth.py).
+        must:
+          - Writes stay limited by partition key to the vote items (VOTER#..., VOTES#...); the loader's key is
+            what writes everything else.
     Properties:
       AssumeRolePolicyDocument:
         Version: "2012-10-17"
@@ -88,6 +92,18 @@ Resources:
                 Resource:
                   - !GetAtt Table.Arn
                   - !Sub "${Table.Arn}/index/*"
+              - Sid: WriteVotes
+                Effect: Allow
+                Action:
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                Resource: !GetAtt Table.Arn
+                Condition:
+                  ForAllValues:StringLike:
+                    dynamodb:LeadingKeys:
+                      - "VOTER#*"
+                      - "VOTES#*"
               - Sid: WriteLogs
                 Effect: Allow
                 Action:

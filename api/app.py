@@ -1,15 +1,18 @@
-"""The analytics API: every GET under /api/v1, answered from the one DynamoDB table by one Lambda function.
+"""The analytics API: every endpoint under /api/v1, answered from the one DynamoDB table by one Lambda function.
 
 API Gateway (HTTP API, payload format 2.0) calls handler(); CloudFront forwards the viewer's path unchanged, so it
 arrives with /api/v1 in front. route() is the pure core (table, path, query -> status, body), so the tests run it on a
 store.FakeTable. api/CONTRACT.md says what each path answers and api/store.py builds every key. Filters the keys don't
 cover are done here in Python: the whole dataset is a few thousand small items. Standard library and boto3 only (through
-store), so it runs on Lambda's Python as it is.
+store), so it runs on Lambda's Python as it is. Everything is GET except a signed-in caller's vote on a clip (PUT and
+DELETE under /me/votes), the one thing a request writes.
 """
+import base64
 import datetime
 import functools
 import json
 import os
+import posixpath
 import re
 import traceback
 import urllib.parse
@@ -39,6 +42,11 @@ BOARD_FIELDS = ("person", "team", "date", "opponent", "rink", "role", "number", 
 ROSTER_ORDER = {"skater": 0, "goalie": 1, "sub": 2}
 CLIPS_MAX = 200
 SEARCH_MAX = 20
+VALUES = (1, -1)              # a vote: like, dislike
+VOTE_FIELDS = ("team", "game", "clip", "value", "at")                   # a vote as served: never its actor
+VOTE_TRIES = 3                # writes of one vote, in all, before a race lost each time is answered 409
+TOP_LIMIT, TOP_MAX = 20, 100  # /clips/top: the default limit and the most it takes
+METHODS = ("GET", "HEAD", "PUT", "DELETE", "OPTIONS")                   # in the order an Allow header lists them
 TOP = "\uffff"                # above any character of a key: the inclusive end of a range of dates
 
 _CUT = "\x00"
@@ -219,6 +227,50 @@ def _latest_season(table):
     return _season_of(newest[0]) if newest else None
 
 
+def _season_dates(season):
+    """The first and last date of a season, "2026-27": August 1 to July 31, as store.season_of counts."""
+    y = int(season[:4])
+    return f"{y}-08-01", f"{y + 1}-07-31"
+
+
+# ---- votes ------------------------------------------------------------------------------------------------------
+def clip_of(url):
+    """A clip's name within its game, which its votes hang on: the file name of its clip_url without the extension
+    ("goal-3"), percent-decoded as path values are; None without one."""
+    name = posixpath.splitext(posixpath.basename(urllib.parse.urlsplit(url or "").path))[0]
+    return urllib.parse.unquote(name) or None
+
+
+def _clip_key(item):
+    """(team, game, clip) of a highlight or person clip: what its counts are found by."""
+    return item.get("team"), item.get("game"), clip_of(item.get("clip_url"))
+
+
+def _counts(item):
+    """{likes, dislikes} of a clip's counts item, zeros without one."""
+    return {"likes": (item or {}).get("likes") or 0, "dislikes": (item or {}).get("dislikes") or 0}
+
+
+def _voted(item, counts):
+    """A highlight or person clip as served: without its keys, with its `clip` and its `votes` from `counts`, which
+    maps (team, game, clip) to a counts item."""
+    team_slug, game_id, clip = _clip_key(item)
+    return {**_serve(item), "clip": clip, "votes": _counts(counts.get((team_slug, game_id, clip)))}
+
+
+def _votes_by_clip(table, slug=None):
+    """Every voted clip's counts by (team, game, clip), from the one g2 partition that holds them all (a team's part
+    of it with slug): one query for a list that spans games."""
+    prefix = _head(store.votes_index(slug, _CUT, "")["g2sk"]) if slug else None
+    return {(v.get("team"), v.get("game"), v.get("clip")): v
+            for v in table.query(store.VOTES_BY_CLIP, index="g2", sk_prefix=prefix)}
+
+
+def _game_votes(table, slug, game_id):
+    """One game's counts by (team, game, clip): one query of the game's own counts partition."""
+    return {(v.get("team"), v.get("game"), v.get("clip")): v for v in table.query(store.votes_pk(slug, game_id))}
+
+
 def totals(pgs):
     """A player's totals over the player-games given (CONTRACT.md "totals"). `play` sums the games that have it (null
     when none does); the averages are rounded to 0.1 s as in the feed; `role` is null on a tie."""
@@ -278,8 +330,9 @@ def game(table, query, slug, game_id):
     for i in table.query(store.game_pk(slug, game_id)):
         kinds.get(i.get("kind"), []).append(i)
     players = sorted(kinds["player_game"], key=lambda p: (-(p.get("toi") or 0), p.get("number") or 0))
+    counts = _game_votes(table, slug, game_id) if kinds["highlight"] else {}
     body = {"game": _serve(item), "players": [_serve(p) for p in players],
-            "highlights": [_serve(h) for h in sorted(kinds["highlight"], key=lambda h: h["sk"])]}
+            "highlights": [_voted(h, counts) for h in sorted(kinds["highlight"], key=lambda h: h["sk"])]}
     if "shifts" in include:
         order = {p["person"]: n for n, p in enumerate(players)}
         rows = sorted(kinds["shifts"], key=lambda s: order.get(s.get("person"), len(order)))
@@ -325,7 +378,9 @@ def player_clips(table, query, pid):
     found = [c for c in table.query(store.person_pk(pid), sk_prefix=PERSON_CLIPS, reverse=True)
              if (part is None or part in (c.get("parts") or [])) and (kind is None or c.get("type") == kind)
              and (team_slug is None or c.get("team") == team_slug)]
-    return {"clips": [_serve(c) for c in found[:limit]]}
+    page = found[:limit]
+    counts = _votes_by_clip(table, team_slug) if page else {}
+    return {"clips": [_voted(c, counts) for c in page]}
 
 
 def clips(table, query):
@@ -340,7 +395,28 @@ def clips(table, query):
     rows = [h for h in rows if (team_slug is None or h.get("team") == team_slug)
             and (kind is None or h.get("type") == kind) and (side is None or h.get("side") == side)]
     page = rows[:limit]
-    return {"clips": [_serve(h) for h in page], "next": page[-1]["g2sk"] if len(rows) > limit else None}
+    counts = _votes_by_clip(table, team_slug) if page else {}
+    return {"clips": [_voted(h, counts) for h in page], "next": page[-1]["g2sk"] if len(rows) > limit else None}
+
+
+def top_clips(table, query):
+    """The season's listed clips with a vote, best first: likes minus dislikes, then likes, then newest. The counts
+    come from the one g2 partition of every voted clip, the highlights from the season's dates in CLIPS (which holds
+    listed teams' only), joined by clip; a clip whose votes were all taken back has zero counts and is left out."""
+    team_slug, season = _arg(query, "team"), _season(query)
+    limit = min(_positive(query, "limit", TOP_LIMIT), TOP_MAX)
+    season = season or _latest_season(table)
+    counts = {k: v for k, v in _votes_by_clip(table, team_slug).items()
+              if v.get("likes") or v.get("dislikes")} if season else {}
+    found = []
+    if counts:
+        lo, hi = _season_dates(season)
+        for h in table.query(store.CLIPS_BY_DATE, index="g2", reverse=True, sk_from=lo, sk_to=hi + TOP):
+            c = counts.get(_clip_key(h))
+            if c and (team_slug is None or h.get("team") == team_slug):
+                found.append((h, (c.get("likes") or 0) - (c.get("dislikes") or 0), c.get("likes") or 0))
+    found.sort(key=lambda f: (-f[1], -f[2]))                 # a stable sort: newest first among equals, as read
+    return {"season": season, "clips": [_voted(h, counts) for h, _, _ in found[:limit]]}
 
 
 def leaderboards(table, query):
@@ -392,10 +468,11 @@ def opponent(table, query, code):
     for g in games:                                          # newest first, and so is each game's list
         hs = [h for h in table.query(store.game_pk(slug, g["id"])) if h.get("kind") == "highlight"]
         goals += sorted((h for h in hs if h.get("type") == "goal"), key=lambda h: h["sk"], reverse=True)
+    counts = _votes_by_clip(table, slug) if goals else {}
     return {"team": _serve(item), "opponent": games[0].get("opponent"),
             "record": {"w": results.count("W"), "l": results.count("L"), "t": results.count("T")},
             "goals": {side: sum((g.get("score") or {}).get(side) or 0 for g in games) for side in ("for", "against")},
-            "games": [_summary(g) for g in games], "clips": [_serve(h) for h in goals]}
+            "games": [_summary(g) for g in games], "clips": [_voted(h, counts) for h in goals]}
 
 
 def search(table, query):
@@ -441,23 +518,87 @@ def me(table, query, who):
     return {"player": _serve(best[0]) if best else None, "teams": teams, "expires": expires}
 
 
-SIGNED_IN = (me,)                  # endpoints for the caller only: they get the token's checked claims as `who`
+def _actor(who):
+    """Who a vote is by: the checked token's `sid` (LADA's player id), else "g:" and its `gid`. Never served, never
+    logged."""
+    return who["sid"] if who.get("sid") else f"g:{who['gid']}"
 
-ROUTES = (                         # None: a path value, passed to the endpoint in order
-    (("me",), me),
-    (("teams",), teams),
-    (("teams", None), team),
-    (("teams", None, "games"), team_games),
-    (("games", None, None), game),
-    (("players",), players),
-    (("players", None), player),
-    (("players", None, "games"), player_games),
-    (("players", None, "clips"), player_clips),
-    (("clips",), clips),
-    (("leaderboards",), leaderboards),
-    (("opponents", None), opponent),
-    (("search",), search),
-)
+
+def _now():
+    """The time of a write as a vote's `at` gives it: UTC, to the second. The tests replace it."""
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _vote_value(body):
+    """The value in a vote's body, {"value": 1} or {"value": -1}: a JSON integer, so not true, 1.0 or "1". Other keys
+    are ignored, as unknown query parameters are."""
+    try:
+        data = json.loads(body) if body else None
+    except ValueError:                                       # not JSON, or not UTF-8
+        data = None
+    value = data.get("value") if isinstance(data, dict) else None
+    if type(value) is not int or value not in VALUES:
+        raise _bad("body", 'send {"value": 1} to like or {"value": -1} to dislike')
+    return value
+
+
+def _votable(table, slug, game_id, clip):
+    """404 unless `clip` names a highlight of that game (the file name of its clip_url without the extension) and
+    the team is listed: a clip of an unlisted team takes no vote."""
+    item = table.get(**store.team_key(slug))
+    if item and item.get("listed"):
+        rows = table.query(store.game_pk(slug, game_id), fields=("kind", "clip_url"))
+        if any(r.get("kind") == "highlight" and clip_of(r.get("clip_url")) == clip for r in rows):
+            return
+    raise _not_found(f"no clip {clip!r} in {slug}/{game_id}")
+
+
+def _set_vote(table, who, slug, game_id, clip, value):
+    """Make the caller's vote on a clip `value` (1, -1, or None for none) and change the clip's counts by as much, in
+    one transaction conditional on the vote as read just before, so the counts stay the sum of the votes. A race lost
+    to another request (the vote changed between the read and the write, or another write held one of the two items)
+    is tried again from the read, VOTE_TRIES writes in all, then 409. Answers the vote and the clip's counts as they
+    are: both reads are strongly consistent, so they see the write just made."""
+    _votable(table, slug, game_id, clip)
+    actor = _actor(who)
+    key, counter = store.vote_key(actor, slug, game_id, clip), store.votes_key(slug, game_id, clip)
+    fields = {"kind": "votes", "team": slug, "game": game_id, "clip": clip, **store.votes_index(slug, game_id, clip)}
+    for _ in range(VOTE_TRIES):
+        old = table.get(**key, consistent=True)
+        before = old.get("value") if old else None
+        vote = old
+        changes = old is not None if value is None else before != value      # else the answer is what is there
+        if changes:
+            vote = None if value is None else {**key, "kind": "vote", "actor": actor, "team": slug, "game": game_id,
+                                                "clip": clip, "value": value, "at": _now()}
+            add = {"likes": (value == 1) - (before == 1), "dislikes": (value == -1) - (before == -1)}
+            try:
+                table.write_and_count(key, vote, None if old is None else {"value": before}, counter, add, fields)
+            except store.Conflict:
+                continue
+        return {"vote": {k: vote.get(k) for k in VOTE_FIELDS} if vote else None,
+                "votes": _counts(table.get(**counter, consistent=True))}
+    raise Problem(409, "conflict", "the vote was changed by another request while this one was written: try again")
+
+
+def put_vote(table, query, slug, game_id, clip, who, body):
+    """The caller likes (1) or dislikes (-1) a clip, or changes his mind; the same value again changes nothing."""
+    return _set_vote(table, who, slug, game_id, clip, _vote_value(body))
+
+
+def delete_vote(table, query, slug, game_id, clip, who):
+    """The caller takes his vote on a clip back; with none, nothing changes."""
+    return _set_vote(table, who, slug, game_id, clip, None)
+
+
+def my_votes(table, query, who):
+    """The caller's votes, newest first; `team` and `game` narrow them (a game id is unique only within its team, so
+    `game` alone is matched here)."""
+    team_slug, game_id = _arg(query, "team"), _arg(query, "game")
+    rows = [v for v in table.query(store.voter_pk(_actor(who)), sk_prefix=store.vote_prefix(team_slug, game_id))
+            if (team_slug is None or v.get("team") == team_slug) and (game_id is None or v.get("game") == game_id)]
+    rows.sort(key=lambda v: (v.get("at") or "", v["sk"]), reverse=True)
+    return {"votes": [{k: v.get(k) for k in VOTE_FIELDS} for v in rows]}
 
 
 @functools.cache
@@ -465,6 +606,36 @@ def openapi():
     """The OpenAPI description beside this file, read once per container."""
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "openapi.json"), encoding="utf-8") as f:
         return json.load(f)
+
+
+def openapi_doc(table, query):
+    """/openapi.json: the description, as an endpoint."""
+    return openapi()
+
+
+SIGNED_IN = (me, my_votes, put_vote, delete_vote)   # for the caller only: they get the token's checked claims, `who`
+WITH_BODY = (put_vote,)                              # they read the request's body, `body`
+
+ROUTES = (                         # (method, path, endpoint); None in a path: a value, passed to the endpoint in order
+    ("GET", ("me",), me),
+    ("GET", ("me", "votes"), my_votes),
+    ("PUT", ("me", "votes", None, None, None), put_vote),
+    ("DELETE", ("me", "votes", None, None, None), delete_vote),
+    ("GET", ("teams",), teams),
+    ("GET", ("teams", None), team),
+    ("GET", ("teams", None, "games"), team_games),
+    ("GET", ("games", None, None), game),
+    ("GET", ("players",), players),
+    ("GET", ("players", None), player),
+    ("GET", ("players", None, "games"), player_games),
+    ("GET", ("players", None, "clips"), player_clips),
+    ("GET", ("clips",), clips),
+    ("GET", ("clips", "top"), top_clips),
+    ("GET", ("leaderboards",), leaderboards),
+    ("GET", ("opponents", None), opponent),
+    ("GET", ("search",), search),
+    ("GET", ("openapi.json",), openapi_doc),
+)
 
 
 def _segments(path):
@@ -481,24 +652,45 @@ def is_private(path):
     return _segments(path)[:1] == ["me"]
 
 
-def route(table, path, query, authorization=None):
-    """(status, body) for a GET of `path` (with or without /api/v1) with these query parameters; `authorization` is
-    the request's Authorization header, read only by the endpoints under /me."""
-    parts = _segments(path)
-    if parts == ["openapi.json"]:
-        return 200, openapi()
-    for pattern, endpoint in ROUTES:
-        if len(pattern) == len(parts) and all(p == s if p else s for p, s in zip(pattern, parts)):
-            try:
-                extra = {"who": auth.identify(authorization)} if endpoint in SIGNED_IN else {}
-                return 200, endpoint(table, query or {}, *(s for p, s in zip(pattern, parts) if p is None), **extra)
-            except Problem as e:
-                return e.status, _error(e.code, e.message)
-            except auth.Refused as e:          # 401, never 403: the distribution turns a 403 into the not-found page
-                return 401, _error("unauthorized", str(e))
-            except auth.Unavailable as e:
-                return 503, _error("lada_unavailable", str(e))
-    return 404, _error("not_found", f"no such path: {path}")
+def _matches(parts):
+    """The routes whose path fits these parts: [(method, endpoint, path values)]."""
+    return [(method, endpoint, [s for p, s in zip(pattern, parts) if p is None]) for method, pattern, endpoint in ROUTES
+            if len(pattern) == len(parts) and all(p == s if p else s for p, s in zip(pattern, parts))]
+
+
+def allowed(path):
+    """The Allow header for a path: the methods of its routes, HEAD with GET, and OPTIONS; a path no route takes
+    lists GET, HEAD, OPTIONS."""
+    methods = {m for m, _, _ in _matches(_segments(path))} or {"GET"}
+    methods |= {"OPTIONS", "HEAD"} if "GET" in methods else {"OPTIONS"}
+    return ", ".join(m for m in METHODS if m in methods)
+
+
+def route(table, path, query, authorization=None, method="GET", body=None):
+    """(status, body) for `method` (HEAD counts as GET) on `path` (with or without /api/v1) with these query
+    parameters. `authorization` is the request's Authorization header, read only by the endpoints under /me; `body` is
+    the request's body (text or bytes), read only by the endpoints in WITH_BODY. A path no route takes is 404, one
+    whose routes take other methods 405 (handler adds the Allow header)."""
+    method = (method or "GET").upper()
+    method = "GET" if method == "HEAD" else method
+    found = _matches(_segments(path))
+    if not found:
+        return 404, _error("not_found", f"no such path: {path}")
+    hit = next(((endpoint, values) for m, endpoint, values in found if m == method), None)
+    if hit is None:
+        return 405, _error("method_not_allowed", f"{method} is not allowed here, only {allowed(path)}")
+    endpoint, values = hit
+    try:
+        extra = {"who": auth.identify(authorization)} if endpoint in SIGNED_IN else {}
+        if endpoint in WITH_BODY:
+            extra["body"] = body
+        return 200, endpoint(table, query or {}, *values, **extra)
+    except Problem as e:
+        return e.status, _error(e.code, e.message)
+    except auth.Refused as e:          # 401, never 403: the distribution turns a 403 into the not-found page
+        return 401, _error("unauthorized", str(e))
+    except auth.Unavailable as e:
+        return 503, _error("lada_unavailable", str(e))
 
 
 # ---- Lambda -----------------------------------------------------------------------------------------------------
@@ -515,22 +707,34 @@ def _response(status, body, head=False, headers=None, private=False):
             "isBase64Encoded": False}
 
 
+def _body(event):
+    """The request's body: text, or bytes when API Gateway sent it base64-encoded; None without one, or when its
+    base64 is broken (which is then no vote: 400)."""
+    body = event.get("body")
+    if body is None or not event.get("isBase64Encoded"):
+        return body
+    try:
+        return base64.b64decode(body)
+    except ValueError:
+        return None
+
+
 def handler(event, context):
     """The Lambda entry point: an API Gateway HTTP API event (payload format 2.0) in, its response out. HEAD is
-    answered as GET without the body, OPTIONS with an empty 204; other methods get 405. A failure is logged and answered 500 in the error shape."""
+    answered as GET without the body, OPTIONS with an empty 204; a method the path doesn't take gets 405. Both list
+    the path's methods in Allow. A failure is logged and answered 500 in the error shape."""
     http = (event.get("requestContext") or {}).get("http") or {}
     method = (http.get("method") or "GET").upper()
-    if method == "OPTIONS":         # a browser's preflight; CloudFront adds the CORS headers to whatever comes back
-        return {"statusCode": 204, "headers": {"Allow": "GET, HEAD, OPTIONS", "Cache-Control": "no-store"}, "body": "",
-                "isBase64Encoded": False}
-    if method not in ("GET", "HEAD"):
-        return _response(405, _error("method_not_allowed", f"{method} is not allowed: only GET and HEAD"),
-                         headers={"Allow": "GET, HEAD, OPTIONS"})
     path = event.get("rawPath") or http.get("path") or "/"
+    if method == "OPTIONS":         # a browser's preflight; CloudFront adds the CORS headers to whatever comes back
+        return {"statusCode": 204, "headers": {"Allow": allowed(path), "Cache-Control": "no-store"}, "body": "",
+                "isBase64Encoded": False}
     try:
         status, body = route(_table(), path, event.get("queryStringParameters") or {},
-                             (event.get("headers") or {}).get("authorization"))    # header names arrive in lower case
+                             (event.get("headers") or {}).get("authorization"),     # header names arrive in lower case
+                             method, _body(event))
     except Exception:
         traceback.print_exc()
         status, body = 500, _error("internal_error", "the API could not answer; try again later")
-    return _response(status, body, head=method == "HEAD", private=is_private(path))
+    return _response(status, body, head=method == "HEAD", headers={"Allow": allowed(path)} if status == 405 else None,
+                     private=is_private(path))
