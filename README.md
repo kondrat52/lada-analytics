@@ -15,13 +15,16 @@ Game analytics for LADA's rec hockey teams: scores, shifts, ice time and average
 
 | Path | What it is |
 |---|---|
-| `docs/` | The published sites (GitHub Pages): each team's in `docs/<slug>/`, with game pages, a trends page (`trends.html`) and a JSON feed in `api/`, and a list of the teams at the root. Generated; don't edit by hand. |
+| `docs/` | The published sites (GitHub Pages today, moving to S3 + CloudFront: `infra/site.yml`): each team's in `docs/<slug>/`, with game pages, a trends page (`trends.html`) and a JSON feed in `api/`, and a list of the teams at the root. Generated; don't edit by hand. |
 | `API.md` | The JSON feed for apps (e.g. the LADA app): URLs, fields, conventions. |
+| `api/` | The API beside the feed, `https://analytics.ladaseattle.com/api/v1/` once the site has moved: one player across teams, his clips, leaderboards, a team against one opponent, search. `CONTRACT.md` is its specification, `openapi.json` its description for clients, `app.py` the Lambda function, `store.py` the DynamoDB table's keys; tests in `api/tests/` (`python -m pytest api/tests -q`). |
+| `infra/` | The AWS side as CloudFormation: `site.yml` (the bucket and the CloudFront distribution the site is served from), `api.yml` (the table, the function, the HTTP API), `deploy-ignore.txt` (drafts in `docs/` that a deploy leaves off the site). |
 | `teams/<slug>/games/<date>-vs-<opp>/` | One folder per game: `game.json` (periods, penalty kills, video link, notes) and `shifts.csv` (one row per shift). |
 | `teams/<slug>/roster.json` | Jersey number → surname, LADA player ids, team name, LADA team id and where its site goes. Add new players here. |
 | `teams/<slug>/opponents.json` | Opponent code → full name. |
 | `teams/<slug>/lada_games.json` | The team's games as LADA's API has shown them (ids, home/away, rink, lines, scores); the pipeline keeps it current and takes each game's LADA id from it. |
 | `pipeline/` | The scripts that turn a game video into `shifts.csv`, and `build_site.py`, which renders `docs/`. They work on one team at a time, picked by `TEAM` (`tk` unless set). `regress.py` re-solves every archived game and diffs the published sheets, for checking a pipeline change; `backfill.py` brings every published game up to what publish now writes (stoppages after goals, time in offence and defence, roles and positioning) from its archived work folder, and rebuilds the sites. |
+| `pipeline/deploy.py`, `load_db.py`, `deploy_api.py` | Publishing to AWS: upload `docs/` and check the live page; load a game into the API's table; create or update the API itself (an administrator's sign-in). |
 | `RUNBOOK.md` | The manual steps behind the skill, for debugging or running by hand. |
 | `WINDOWS.md`, `setup_windows.ps1` | Setting up a Windows PC with an NVIDIA GPU to run the pipeline (one command). |
 | `.claude/skills/process-game/` | The Claude Code skill for the weekly run. |
