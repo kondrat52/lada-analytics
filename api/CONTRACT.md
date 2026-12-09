@@ -1,0 +1,130 @@
+# The analytics API: what is stored and what is served
+
+`https://analytics.ladaseattle.com/api/v1/...`: JSON over one DynamoDB table. The loader (`pipeline/load_db.py`)
+writes the items after a publish; the API (`api/app.py`, one Lambda function) only reads. Key formats live in
+`api/store.py` and nowhere else. The files under `<team>/api/` (`API.md`) stay as they are; this is beside them.
+
+## Words
+
+- **team**: a team's slug (`tk`, `bw`, `bt`, `df`, `y`, `r`). A team with `"unlisted": true` in its roster
+  (`mlhzpvuv`) is stored and served by direct address only: it is in no list, search or leaderboard, and its persons
+  have no names.
+- **game**: a game as one team filmed it, `<date>-vs-<opponent code>`, unique within its team. A game between two
+  LADA teams is two games, one per team; they share `sportninja_id`.
+- **person**: one human, `p` + five characters, the same on every team. In LADA a player owns one jersey and wears it
+  on every team, so number + surname finds the person; the exceptions are data, not rules (a second number, a guest in
+  someone else's number).
+- **person ref**: `{"id", "number", "name"}`: the person, the number worn in that game, the surname.
+- **season**: `"2026-27"`, August to July (`store.season_of`).
+- **side** of a highlight: `"for"` / `"against"` (goals), `"theirs"` (an opponents' penalty), `null` (our penalty, a
+  moment). The feed calls this `team`; here `team` is always a slug.
+
+## Items
+
+Every item has `kind`. Index keys (`g1pk`/`g1sk`, `g2pk`/`g2sk`) are set as listed; an unlisted team's items have no
+`g2` keys. In the table the indexes are named `by-person` (g1) and `by-date` (g2): DynamoDB wants three characters.
+
+| kind | pk, sk | index keys | attributes |
+|---|---|---|---|
+| `team` | `TEAM`, `<team>` | | `team`, `name`, `short_name`, `lada_team_id`, `listed`, `games` (count), `record {w, l, t}`, `updated` (latest game date or null) |
+| `person` | `PERSON`, `<id>` | | `id`, `name` (surname, `""` on an unlisted team), `first_name` (or null), `listed`, `jerseys [{team, number, role: skater/sub/goalie, lada_player_id}]` |
+| `game` | `TEAM#<team>`, `GAME#<game>` | g2: `GAMES`, `<date>#<team>#<game>` | `team`, `id`, `date`, `season`, `title`, `subtitle`, `time`, `rink`, `opponent {code, name}`, `lada_game_id`, `sportninja_id`, `goals_on_video`, `score`, `shots`, `periods`, `penalty_kills [{period, start, end, player: person ref or null}]`, `stoppages`, `video_url`, `video_ends_early`, `page_url`, `feed_url` (the game's file in the old feed, which holds the ice maps), `highlights` (count) |
+| `player_game` | `GAME#<team>#<game>`, `P#<id>` | g1: `PERSON#<id>`, `G#<date>#<team>#<game>`; g2: `PG#<season>`, `<date>#<team>#<game>#<id>` | `person`, `team`, `game`, `date`, `season`, `opponent {code, name}`, `rink`, `result` (W/L/T, the game's `score.result`), `number`, `name`, `sub`, `lada_player_id`, `shifts` (count), `toi`, `play`, `avg_shift`, `median_shift`, `longest_shift`, `shortest_shift`, `plus_minus`, `role`, `role_share`, `periods`, `goals`, `assists`, `penalties` (counts in this game), `positioning` (the game's parts for this player, or null) |
+| `shifts` | `GAME#<team>#<game>`, `S#<id>` | | `person`, `number`, `shifts [{period, start, end, duration, play, start_in_period}]` |
+| `highlight` | `GAME#<team>#<game>`, `H#<nn>` | g2: `CLIPS`, `<date>#<team>#<game>#<nn>` | `id` (`<team>/<game>/<nn>`), `team`, `game`, `date`, `season`, `opponent`, `n`, `type` (goal/penalty/moment), `side`, `title`, `t`, `period`, `t_in_period`, `clip_url`, `poster_url`, `note`, `scorer` (person ref or null), `assists [person ref]`, `player` (person ref or null: ours in the box), `on_ice [person ref]` |
+| `person_clip` | `PERSON#<id>`, `C#<date>#<team>#<game>#<nn>` | | `parts` (of `scored`, `assisted`, `penalised`, `on_ice`), and the highlight's `id`, `team`, `game`, `date`, `opponent`, `type`, `side`, `title`, `period`, `t_in_period`, `clip_url`, `poster_url`, `note` |
+
+`nn` is the highlight's place in the game's list, from 01, two digits. Times and durations are seconds as in the
+feed. Numbers are stored as DynamoDB numbers (`store.to_db`) and served as JSON numbers (`store.from_db`).
+
+## Where the loader takes each thing
+
+For a game of team `<team>`, after `build_site.py` has run:
+
+- the feed's game file `docs/<team>/api/games/<game>.json`: everything it has (header, `players[]`, `shifts[]`,
+  `highlights[]` with `on_ice`), so the API's numbers are the site's;
+- `teams/<team>/games/<game>/game.json`: `sportninja_id`; each goal's `scorer` and `assists` (jersey numbers; ours
+  only on a `for` goal: an `against` goal's are the opponents' and are dropped); `positions.players[<number>]` as
+  `positioning`; `guests`;
+- the highlights of the two files pair up by position (same order, same count; a mismatch stops the load of that game
+  with a message);
+- `teams/<team>/roster.json`: the team item and `listed`.
+
+Persons: the `person` items are the record. The loader reads them all, maps `(team, number)` to an id through
+`jerseys`, and resolves each of the feed's players by team, number and surname: the jersey's holder if the surname is
+his (or the team is unlisted); else a guest, who is the one person of that surname with a jersey on this team, else
+the one person of that surname anywhere, else a new person with no jersey. A roster row no person holds yet gets the
+person with the same number and surname on another listed team, else a new person; every person made or changed is
+printed. Roster `aliases` (a second number) are jerseys of the same person. The loader never deletes a person.
+
+What follows from "the person items are the record":
+
+- A jersey stays with its holder when the roster's surname for it changes (a spelling fix), and the person takes the
+  new surname; so a number handed to a different player keeps the old player's id until someone moves it. The loader
+  prints every such change (`changed <id> ...: name 'A' -> 'B'`): read it.
+- A guest no rule can place is a person without a jersey; added to a roster later under a number, he becomes a second
+  person. Join the two with an override.
+- Overrides (`load_db.py people|all --overrides FILE`, kept outside the repo) say what the rosters can't:
+  `same_person` (rows that are one person although the numbers differ) and `first_names`. They are needed once: a
+  later load without them undoes nothing.
+- A load of one game brings every roster into the persons first, so a guest from another team is found, not made.
+
+Loading a game replaces it: the new items are written over the old, the old ones the new don't replace (and their
+`person_clip` items) go, then the `game` item is written, then the `team` item's `games`, `record` and `updated`.
+The two files' highlights must agree in count, type, side and time, and two numbers of one game can't be one person:
+either stops that game's load with a message.
+
+## Endpoints
+
+All `GET` (and `HEAD`), under `/api/v1`. Success: `200`, `Content-Type: application/json; charset=utf-8`,
+`Cache-Control: public, max-age=300`. Failure: `{"error": {"code", "message"}}` with `Cache-Control: no-store` and
+`400` (`bad_request`: a wrong parameter value, named in the message), `404` (`not_found`), `405`
+(`method_not_allowed`) or `500` (`internal_error`); never `403`, which the site's distribution turns into its
+not-found page. `OPTIONS` answers an empty `204`; CloudFront adds `Access-Control-Allow-Origin: *` to everything.
+Unknown query parameters are ignored; an empty value counts as absent; the fixed vocabularies are case-sensitive. Lists are newest first unless said. Items are served
+without `pk`, `sk`, `g1pk`, `g1sk`, `g2pk`, `g2sk` and `kind`.
+
+| Path | Query | Answer |
+|---|---|---|
+| `/teams` | | `{teams: [team]}`, listed teams, by name |
+| `/teams/{team}` | | `{team, roster: [{id, name, first_name, number, role, lada_player_id}]}`: persons with a jersey on it, skaters, then goalies, then subs, each by number |
+| `/teams/{team}/games` | `opponent` (code), `rink`, `from`, `to` (dates, inclusive), `result` (W/L/T) | `{games: [game summary]}`; a summary is the game item without `periods`, `penalty_kills`, `stoppages` |
+| `/games/{team}/{game}` | `include=shifts` | `{game, players: [player_game], highlights: [highlight]}`, players by `toi` descending, highlights in game order; with `include=shifts` also `shifts: {<person id>: [...]}` |
+| `/players` | `q` | `{players: [person summary]}`: listed persons, by name; `q` matches the start of `name` or `first_name` without case, or a jersey number exactly; a summary is `{id, name, first_name, jerseys}` |
+| `/players/{id}` | `season` (default: the latest with a game) | `{player: person, season, totals, teams: [{team, ...totals}], recent: [player_game, the last 5]}` |
+| `/players/{id}/games` | `team`, `season`, `from`, `to` | `{games: [player_game]}` |
+| `/players/{id}/clips` | `part`, `type`, `team`, `limit` (default 100) | `{clips: [person_clip]}` |
+| `/clips` | `team`, `type`, `side`, `limit` (default 50, at most 200), `before` (a `next` from an earlier answer) | `{clips: [highlight], next}`; `next` is null at the end |
+| `/leaderboards` | `stat` (required), `team`, `season` (default: the latest), `from`, `to`, `opponent`, `rink`, `role` (D/F: only games played in that role), `min_games`, `limit` (default 25) | `{stat, season, rows: [{rank, player: {id, name, first_name, numbers, teams}, value, games}]}` |
+| `/opponents/{code}` | `team` (required) | `{team, opponent {code, name}, record {w, l, t}, goals {for, against}, games: [game summary], clips: [highlight, goals only]}` |
+| `/search` | `q` (required, 2+ characters) | `{players: [person summary], teams: [team], games: [game summary]}`: games whose date starts with `q`, or whose opponent code equals it or opponent name contains it, without case; at most 20 of each |
+| `/openapi.json` | | the OpenAPI 3.1 description of all of the above |
+
+**totals** (a player's, over the player-games chosen): `games`, `shifts`, `toi`, `play`, `toi_per_game`,
+`avg_shift` (toi / shifts), `plus_minus`, `goals`, `assists`, `points`, `penalties`, `role` (`D` or `F` by the more
+games, null with none), `role_games {D, F}`.
+
+**leaderboard stats**: `goals`, `assists`, `points`, `penalties`, `plus_minus`, `games`, `shifts`, `toi`: sums;
+`toi_per_game`, `avg_shift`: from the sums, and only players with `min_games` games (default 3 for these two, 1
+for the others). Descending; ties share a rank and sort by name. One row per person across teams unless `team` is
+given. `numbers` and `teams` are those of the games counted.
+
+Settled while building (the tests in `api/tests/` hold each):
+
+- `/teams/{team}` and `/opponents/{code}` answer the whole team item under `team`; a roster has one row per person,
+  under the first of his jerseys on the team.
+- `/players/{id}`: `recent` and `teams` are of the season chosen, `teams` latest played first; a person without
+  games has `season: null` and zero totals.
+- totals: `play` sums the games that have it (null when none does); `toi_per_game` and `avg_shift` are rounded to
+  0.1 s; `role` is null on a tie.
+- leaderboards: ranks go 1, 2, 2, 4 on the rounded value; ties sort by surname, first name, id; `limit` cuts after
+  ranking; `min_games` applies to every stat.
+- `opponent` and `rink` filters match the whole value without case.
+- `/clips`: a `limit` over 200 is 200; `next` is null exactly when nothing more matches.
+- `/opponents/{code}`: `404` when the team never played that code; `goals` are the final scores'; `clips` are both
+  sides' goals, newest first.
+- `/search` finds a team by its slug, or by a part of its name or short name.
+- `include` takes a comma-separated list; `shifts` is the one value so far.
+
+An unlisted team answers `/teams/{team}`, `/teams/{team}/games`, `/games/{team}/{game}` and `/opponents/{code}` by
+its slug and nothing else; its persons answer `/players/{id}` paths by id.

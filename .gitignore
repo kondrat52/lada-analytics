@@ -7,3 +7,6 @@ work/
 *.pt
 __pycache__/
 .DS_Store
+# the API code as packaged for Lambda (pipeline/deploy_api.py)
+build/
+.pytest_cache/

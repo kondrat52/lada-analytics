@@ -1,0 +1,385 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  analytics.ladaseattle.com as static files: a private S3 bucket holding what the pipeline publishes
+  (team pages, game pages, clips, the JSON feed the LADA app reads) and a CloudFront distribution serving
+  it over HTTPS with the folder-style addresses, open CORS and 10-minute browser caching the site had on
+  GitHub Pages, plus /api/ from the API of infra/api.yml once ApiOrigin names it. Deploy to us-east-2 (the
+  account's home region); the certificate lives in us-east-1.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: ""
+    AllowedPattern: "^$|^[a-z0-9.-]+$"
+    Description: >-
+      The site's public address (analytics.ladaseattle.com). Leave empty until the certificate is issued:
+      the site then answers only on its cloudfront.net address.
+  CertificateArn:
+    Type: String
+    Default: ""
+    AllowedPattern: "^$|^arn:aws:acm:us-east-1:[0-9]{12}:certificate/[a-f0-9-]+$"
+    Description: An issued ACM certificate for DomainName, in us-east-1 (CloudFront reads certificates only there).
+  ApiOrigin:
+    Type: String
+    Default: ""
+    AllowedPattern: "^$|^[a-z0-9]+\\.execute-api\\.[a-z0-9-]+\\.amazonaws\\.com$"
+    Description: >-
+      The API's own address (the ApiOrigin output of the stack from infra/api.yml). Empty: the site has no /api/.
+
+Conditions:
+  HasDomain: !And
+    - !Not [!Equals [!Ref DomainName, ""]]
+    - !Not [!Equals [!Ref CertificateArn, ""]]
+  HasApi: !Not [!Equals [!Ref ApiOrigin, ""]]
+
+Resources:
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          The only copy of the published site outside the PC that built it; clips are not in git any more.
+        must:
+          - Stay private; CloudFront is the only reader.
+          - Keep versioning on; it is the protection against a bad upload or delete.
+    Properties:
+      BucketName: !Sub "${AWS::StackName}-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: old-versions
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 90
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: CloudFrontReads
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${SiteBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+          # No list permission on purpose: S3 then answers 403 for a missing file, which the distribution
+          # turns into the not-found page. An error page set for 404 would also replace the API's JSON 404s.
+          - Sid: HttpsOnly
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt SiteBucket.Arn
+              - !Sub "${SiteBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  OriginAccess:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-s3"
+        Description: CloudFront signs its requests to the site bucket
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  IndexFunction:
+    Type: AWS::CloudFront::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          GitHub Pages served /y/games/<id>/ from its index.html and redirected /y to /y/; every link on
+          the site and in the LADA app relies on that, and S3 behind CloudFront does neither.
+    Properties:
+      Name: !Sub "${AWS::StackName}-index"
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Folder addresses, as GitHub Pages served them
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var uri = request.uri;
+          if (uri.endsWith('/')) {
+            request.uri = uri + 'index.html';
+            return request;
+          }
+          var last = uri.substring(uri.lastIndexOf('/') + 1);
+          if (last.indexOf('.') === -1) {
+            var parts = [];
+            var qs = request.querystring;
+            for (var key in qs) {
+              var values = qs[key].multiValue || [qs[key]];
+              for (var i = 0; i < values.length; i++) {
+                parts.push(values[i].value === '' ? key : key + '=' + values[i].value);
+              }
+            }
+            return {
+              statusCode: 301,
+              statusDescription: 'Moved Permanently',
+              headers: { location: { value: uri + '/' + (parts.length ? '?' + parts.join('&') : '') } }
+            };
+          }
+          return request;
+        }
+
+  ResponseHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          The LADA app fetches the JSON feed from another origin, so every answer carries open CORS as it
+          did on GitHub Pages; browsers keep a file 10 minutes, also as before.
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${AWS::StackName}-headers"
+        Comment: Open CORS, 10-minute browser cache, nosniff, HSTS
+        CorsConfig:
+          AccessControlAllowCredentials: false
+          AccessControlAllowHeaders:
+            Items: ["*"]
+          AccessControlAllowMethods:
+            Items: [GET, HEAD, OPTIONS]
+          AccessControlAllowOrigins:
+            Items: ["*"]
+          AccessControlMaxAgeSec: 86400
+          OriginOverride: true
+        CustomHeadersConfig:
+          Items:
+            - Header: Cache-Control
+              Value: max-age=600
+              Override: false
+        SecurityHeadersConfig:
+          ContentTypeOptions:
+            Override: true
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 2592000
+            IncludeSubdomains: false
+            Preload: false
+            Override: false
+
+  ApiCache:
+    Type: AWS::CloudFront::CachePolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          The API's answers depend on the query string, and it says itself how long one may be kept
+          (Cache-Control: max-age=300); a deploy's invalidation of /* clears them after a new game is loaded.
+        must:
+          - No header in the cache key: a forwarded Host header makes API Gateway refuse the request.
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub "${AWS::StackName}-api"
+        Comment: Keyed on the query string; the API's own Cache-Control decides, 5 minutes without one
+        MinTTL: 0
+        DefaultTTL: 300
+        MaxTTL: 3600
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingGzip: true
+          EnableAcceptEncodingBrotli: true
+          HeadersConfig:
+            HeaderBehavior: none
+          CookiesConfig:
+            CookieBehavior: none
+          QueryStringsConfig:
+            QueryStringBehavior: all
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: The one public door to the site; the bucket has none of its own.
+        must:
+          - Keep the addresses GitHub Pages served; the LADA app and old links point at them.
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub "${AWS::StackName}: analytics.ladaseattle.com"
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        Aliases: !If [HasDomain, [!Ref DomainName], !Ref "AWS::NoValue"]
+        ViewerCertificate: !If
+          - HasDomain
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+        # A missing address shows the site's own page (docs/404.html, written by build_site.py) as a 404: S3
+        # says 403 for a missing file (see the bucket policy). Error pages apply to every origin, so the API
+        # must never answer 403 itself; its 404s are JSON and pass untouched.
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+        Origins:
+          - Id: site
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt OriginAccess.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+          - !If
+            - HasApi
+            - Id: api
+              DomainName: !Ref ApiOrigin
+              CustomOriginConfig:
+                OriginProtocolPolicy: https-only
+                OriginSSLProtocols: [TLSv1.2]
+            - !Ref "AWS::NoValue"
+        CacheBehaviors: !If
+          - HasApi
+          - - PathPattern: /api/*
+              TargetOriginId: api
+              ViewerProtocolPolicy: redirect-to-https
+              AllowedMethods: [GET, HEAD, OPTIONS]
+              CachedMethods: [GET, HEAD]
+              Compress: true
+              CachePolicyId: !Ref ApiCache
+              ResponseHeadersPolicyId: !Ref ResponseHeaders
+          - !Ref "AWS::NoValue"
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          # AWS's managed CachingOptimized policy: a day at the edge; a deploy invalidates what it changed.
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref ResponseHeaders
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt IndexFunction.FunctionMetadata.FunctionARN
+
+  ArtifactsBucket:
+    Type: AWS::S3::Bucket
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          Where `aws cloudformation package` puts the API's code for infra/api.yml; CloudFormation takes a
+          function's code only from S3. Nothing reads it after a deploy except a rollback.
+        must:
+          - Stay private; nothing public is ever served from it.
+    Properties:
+      BucketName: !Sub "${AWS::StackName}-artifacts-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: abort-uploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+
+  ArtifactsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ArtifactsBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: HttpsOnly
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt ArtifactsBucket.Arn
+              - !Sub "${ArtifactsBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  DeployUser:
+    Type: AWS::IAM::User
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          The PC publishes games unattended, so it holds a long-lived key; this user is all that key can be:
+          upload to this bucket, refresh this distribution, read this stack's outputs.
+        must:
+          - No console password and no permission beyond the three above.
+    Properties:
+      UserName: !Sub "${AWS::StackName}-deploy"
+      Policies:
+        - PolicyName: deploy-site
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ListSite
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt SiteBucket.Arn
+              - Sid: WriteSite
+                Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:DeleteObject
+                  - s3:AbortMultipartUpload
+                Resource: !Sub "${SiteBucket.Arn}/*"
+              - Sid: RefreshSite
+                Effect: Allow
+                Action:
+                  - cloudfront:CreateInvalidation
+                  - cloudfront:GetInvalidation
+                Resource: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+              - Sid: ReadOutputs
+                Effect: Allow
+                Action: cloudformation:DescribeStacks
+                Resource: !Ref "AWS::StackId"
+
+Outputs:
+  DeployUserName:
+    Description: The IAM user whose access key the PC deploys with
+    Value: !Ref DeployUser
+  BucketName:
+    Description: Where a deploy uploads the site
+    Value: !Ref SiteBucket
+  DistributionId:
+    Description: The distribution a deploy invalidates
+    Value: !Ref Distribution
+  ArtifactsBucketName:
+    Description: Where the API's packaged code goes (aws cloudformation package --s3-bucket)
+    Value: !Ref ArtifactsBucket
+  DistributionDomainName:
+    Description: The site's cloudfront.net address; the analytics DNS record points here after the switch
+    Value: !GetAtt Distribution.DomainName

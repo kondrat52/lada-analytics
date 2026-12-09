@@ -1,0 +1,215 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  The analytics API (api/CONTRACT.md): one DynamoDB table holding persons, games, shifts and highlights, one
+  Lambda function that reads it, and an HTTP API in front. The site's CloudFront distribution (infra/site.yml)
+  serves it as analytics.ladaseattle.com/api/. Deploy to us-east-2 with pipeline/deploy_api.py, which
+  packages the code first.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  DeployUserName:
+    Type: String
+    Default: lada-analytics-site-deploy
+    Description: The IAM user the PC publishes with (the DeployUserName output of infra/site.yml); it loads games into the table.
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          Everything the API answers from. Games and persons can be loaded again from the repo
+          (pipeline/load_db.py all); person ids cannot: they are made here once and the app keeps them.
+        must:
+          - Key names and the two indexes are api/store.py's; change them there and here together.
+          - Keep point-in-time recovery on.
+    Properties:
+      TableName: !Ref AWS::StackName
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: pk, AttributeType: S}
+        - {AttributeName: sk, AttributeType: S}
+        - {AttributeName: g1pk, AttributeType: S}
+        - {AttributeName: g1sk, AttributeType: S}
+        - {AttributeName: g2pk, AttributeType: S}
+        - {AttributeName: g2sk, AttributeType: S}
+      KeySchema:
+        - {AttributeName: pk, KeyType: HASH}
+        - {AttributeName: sk, KeyType: RANGE}
+      GlobalSecondaryIndexes:
+        - IndexName: by-person
+          KeySchema:
+            - {AttributeName: g1pk, KeyType: HASH}
+            - {AttributeName: g1sk, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+        - IndexName: by-date
+          KeySchema:
+            - {AttributeName: g2pk, KeyType: HASH}
+            - {AttributeName: g2sk, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+      DeletionProtectionEnabled: true
+
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: The API only reads; nothing a request does can change the table.
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: read-table-write-logs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ReadTable
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:Query
+                Resource:
+                  - !GetAtt Table.Arn
+                  - !Sub "${Table.Arn}/index/*"
+              - Sid: WriteLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt FunctionLogs.Arn
+
+  FunctionLogs:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}"
+      RetentionInDays: 30
+
+  Function:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Description: The analytics API, read side (api/app.py)
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: app.handler
+      # pipeline/deploy_api.py copies api/app.py, api/store.py and api/openapi.json here before packaging.
+      Code: ../build/api
+      Role: !GetAtt FunctionRole.Arn
+      MemorySize: 1024
+      Timeout: 10
+      LoggingConfig:
+        LogGroup: !Ref FunctionLogs
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Table
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          Every path goes to the one function, which does its own routing (api/app.py), so a new endpoint
+          is a code change only.
+        must:
+          - Never answer 403 from the function: the distribution turns every 403 into the site's not-found page.
+    Properties:
+      Name: !Ref AWS::StackName
+      Description: analytics.ladaseattle.com/api/
+      ProtocolType: HTTP
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Function.Arn
+      PayloadFormatVersion: "2.0"
+
+  Route:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: $default
+      Target: !Sub "integrations/${Integration}"
+
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          The throttle is the spending cap: the address is public and unauthenticated, and CloudFront's
+          cache absorbs ordinary traffic before it gets here.
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 20
+        ThrottlingBurstLimit: 40
+
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*"
+
+  LoaderPolicy:
+    Type: AWS::IAM::Policy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          The PC loads a game into the table when it publishes it (pipeline/load_db.py), with the same
+          narrow key it uploads the site with.
+        must:
+          - This table only; no table management, no scan.
+    Properties:
+      PolicyName: load-analytics-table
+      Users: [!Ref DeployUserName]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: LoadTable
+            Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:Query
+              - dynamodb:PutItem
+              - dynamodb:DeleteItem
+              - dynamodb:BatchWriteItem
+            Resource:
+              - !GetAtt Table.Arn
+              - !Sub "${Table.Arn}/index/*"
+          - Sid: ReadOutputs
+            Effect: Allow
+            Action: cloudformation:DescribeStacks
+            Resource: !Ref AWS::StackId
+
+Outputs:
+  TableName:
+    Description: The table pipeline/load_db.py writes and the API reads
+    Value: !Ref Table
+  FunctionName:
+    Description: The function behind the API
+    Value: !Ref Function
+  ApiOrigin:
+    Description: The API's own address; give it to infra/site.yml as ApiOrigin
+    Value: !Sub "${Api}.execute-api.${AWS::Region}.amazonaws.com"

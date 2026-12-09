@@ -1,0 +1,2164 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "LADA Analytics API",
+  "version": "1",
+  "description": "Read-only JSON about LADA teams' filmed games, players, clips and leaderboards."
+ },
+ "servers": [
+  {
+   "url": "https://analytics.ladaseattle.com/api/v1"
+  }
+ ],
+ "tags": [
+  {
+   "name": "teams"
+  },
+  {
+   "name": "games"
+  },
+  {
+   "name": "players"
+  },
+  {
+   "name": "clips"
+  },
+  {
+   "name": "leaderboards"
+  },
+  {
+   "name": "search"
+  },
+  {
+   "name": "meta"
+  }
+ ],
+ "paths": {
+  "/teams": {
+   "get": {
+    "operationId": "listTeams",
+    "summary": "The listed teams, by name.",
+    "tags": [
+     "teams"
+    ],
+    "responses": {
+     "200": {
+      "description": "The teams.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "teams": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Team"
+           }
+          }
+         },
+         "required": [
+          "teams"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/teams/{team}": {
+   "get": {
+    "operationId": "getTeam",
+    "summary": "A team and its roster: skaters, then goalies, then subs, each by number.",
+    "tags": [
+     "teams"
+    ],
+    "responses": {
+     "200": {
+      "description": "The team.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "team": {
+           "$ref": "#/components/schemas/Team"
+          },
+          "roster": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/RosterEntry"
+           }
+          }
+         },
+         "required": [
+          "team",
+          "roster"
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/team"
+     }
+    ]
+   }
+  },
+  "/teams/{team}/games": {
+   "get": {
+    "operationId": "listTeamGames",
+    "summary": "A team's games, newest first.",
+    "tags": [
+     "teams"
+    ],
+    "responses": {
+     "200": {
+      "description": "The games.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "games": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/GameSummary"
+           }
+          }
+         },
+         "required": [
+          "games"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/team"
+     },
+     {
+      "name": "opponent",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only games against this opponent code, without case."
+     },
+     {
+      "name": "rink",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only games at this rink, without case."
+     },
+     {
+      "$ref": "#/components/parameters/from"
+     },
+     {
+      "$ref": "#/components/parameters/to"
+     },
+     {
+      "name": "result",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "W",
+        "L",
+        "T"
+       ]
+      },
+      "description": "Only games with this result."
+     }
+    ]
+   }
+  },
+  "/games/{team}/{game}": {
+   "get": {
+    "operationId": "getGame",
+    "summary": "One game with its players by ice time and its highlights in game order.",
+    "tags": [
+     "games"
+    ],
+    "responses": {
+     "200": {
+      "description": "The game.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "game": {
+           "$ref": "#/components/schemas/Game"
+          },
+          "players": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/PlayerGame"
+           }
+          },
+          "highlights": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Highlight"
+           }
+          },
+          "shifts": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "array",
+            "items": {
+             "$ref": "#/components/schemas/Shift"
+            }
+           },
+           "description": "Each player's shifts by person id, with include=shifts."
+          }
+         },
+         "required": [
+          "game",
+          "players",
+          "highlights"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/team"
+     },
+     {
+      "name": "game",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The game's id, <date>-vs-<opponent code>."
+     },
+     {
+      "name": "include",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "shifts"
+       ]
+      },
+      "description": "shifts adds every shift of every player."
+     }
+    ]
+   }
+  },
+  "/players": {
+   "get": {
+    "operationId": "listPlayers",
+    "summary": "The listed persons, by name.",
+    "tags": [
+     "players"
+    ],
+    "responses": {
+     "200": {
+      "description": "The persons.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "players": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/PersonSummary"
+           }
+          }
+         },
+         "required": [
+          "players"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Matches the start of the surname or first name without case, or a jersey number exactly."
+     }
+    ]
+   }
+  },
+  "/players/{id}": {
+   "get": {
+    "operationId": "getPlayer",
+    "summary": "A person with a season's totals, totals per team and the last 5 games.",
+    "tags": [
+     "players"
+    ],
+    "responses": {
+     "200": {
+      "description": "The person.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "player": {
+           "$ref": "#/components/schemas/Person"
+          },
+          "season": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "totals": {
+           "$ref": "#/components/schemas/Totals"
+          },
+          "teams": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/TeamTotals"
+           },
+           "description": "Per team, the latest played first."
+          },
+          "recent": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/PlayerGame"
+           },
+           "description": "The last 5 games of the season, newest first."
+          }
+         },
+         "required": [
+          "player",
+          "season",
+          "totals",
+          "teams",
+          "recent"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/id"
+     },
+     {
+      "name": "season",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}$"
+      },
+      "description": "The season, by default the latest in which he has a game."
+     }
+    ]
+   }
+  },
+  "/players/{id}/games": {
+   "get": {
+    "operationId": "listPlayerGames",
+    "summary": "A person's games on every team, newest first.",
+    "tags": [
+     "players"
+    ],
+    "responses": {
+     "200": {
+      "description": "The games.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "games": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/PlayerGame"
+           }
+          }
+         },
+         "required": [
+          "games"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/id"
+     },
+     {
+      "name": "team",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only games for this team's slug."
+     },
+     {
+      "name": "season",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}$"
+      },
+      "description": "Only games of this season."
+     },
+     {
+      "$ref": "#/components/parameters/from"
+     },
+     {
+      "$ref": "#/components/parameters/to"
+     }
+    ]
+   }
+  },
+  "/players/{id}/clips": {
+   "get": {
+    "operationId": "listPlayerClips",
+    "summary": "The highlights a person is in, newest first.",
+    "tags": [
+     "players"
+    ],
+    "responses": {
+     "200": {
+      "description": "The clips.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "clips": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/PersonClip"
+           }
+          }
+         },
+         "required": [
+          "clips"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/id"
+     },
+     {
+      "name": "part",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "scored",
+        "assisted",
+        "penalised",
+        "on_ice"
+       ]
+      },
+      "description": "Only clips where he did this."
+     },
+     {
+      "name": "type",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "goal",
+        "penalty",
+        "moment"
+       ]
+      },
+      "description": "Only clips of this type."
+     },
+     {
+      "name": "team",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only clips of this team's slug."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 100
+      },
+      "description": "At most this many clips."
+     }
+    ]
+   }
+  },
+  "/clips": {
+   "get": {
+    "operationId": "listClips",
+    "summary": "Every listed team's highlights, newest first, a page at a time.",
+    "tags": [
+     "clips"
+    ],
+    "responses": {
+     "200": {
+      "description": "A page of clips.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "clips": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Highlight"
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Pass as before for the next page; null at the end."
+          }
+         },
+         "required": [
+          "clips",
+          "next"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     }
+    },
+    "parameters": [
+     {
+      "name": "team",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only this team's slug."
+     },
+     {
+      "name": "type",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "goal",
+        "penalty",
+        "moment"
+       ]
+      },
+      "description": "Only this type."
+     },
+     {
+      "name": "side",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "for",
+        "against",
+        "theirs"
+       ]
+      },
+      "description": "Only this side."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 50,
+       "maximum": 200
+      },
+      "description": "At most this many clips; more than 200 counts as 200."
+     },
+     {
+      "name": "before",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A next from an earlier answer: the page after it."
+     }
+    ]
+   }
+  },
+  "/leaderboards": {
+   "get": {
+    "operationId": "getLeaderboard",
+    "summary": "The listed persons ranked by one stat over a season's games.",
+    "tags": [
+     "leaderboards"
+    ],
+    "responses": {
+     "200": {
+      "description": "The leaderboard.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "stat": {
+           "type": "string"
+          },
+          "season": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "rows": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/LeaderboardRow"
+           }
+          }
+         },
+         "required": [
+          "stat",
+          "season",
+          "rows"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     }
+    },
+    "parameters": [
+     {
+      "name": "stat",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "goals",
+        "assists",
+        "points",
+        "penalties",
+        "plus_minus",
+        "games",
+        "shifts",
+        "toi",
+        "toi_per_game",
+        "avg_shift"
+       ]
+      },
+      "description": "What to rank by: sums, or toi_per_game and avg_shift from the sums.",
+      "required": true
+     },
+     {
+      "name": "team",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only this team's games; without it a person's teams are summed in one row."
+     },
+     {
+      "name": "season",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}$"
+      },
+      "description": "The season, by default the latest."
+     },
+     {
+      "$ref": "#/components/parameters/from"
+     },
+     {
+      "$ref": "#/components/parameters/to"
+     },
+     {
+      "name": "opponent",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only games against this opponent code, without case."
+     },
+     {
+      "name": "rink",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only games at this rink, without case."
+     },
+     {
+      "name": "role",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "D",
+        "F"
+       ]
+      },
+      "description": "Only games played in this role."
+     },
+     {
+      "name": "min_games",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Only persons with this many games: by default 3 for toi_per_game and avg_shift, else 1."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 25
+      },
+      "description": "At most this many rows."
+     }
+    ]
+   }
+  },
+  "/opponents/{code}": {
+   "get": {
+    "operationId": "getOpponent",
+    "summary": "One team's record, goals, games and goal clips against one opponent.",
+    "tags": [
+     "teams"
+    ],
+    "responses": {
+     "200": {
+      "description": "The team against the opponent.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "team": {
+           "$ref": "#/components/schemas/Team"
+          },
+          "opponent": {
+           "$ref": "#/components/schemas/Opponent"
+          },
+          "record": {
+           "$ref": "#/components/schemas/Record"
+          },
+          "goals": {
+           "type": "object",
+           "properties": {
+            "for": {
+             "type": "integer"
+            },
+            "against": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "for",
+            "against"
+           ],
+           "description": "Summed from the final scores."
+          },
+          "games": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/GameSummary"
+           },
+           "description": "Newest first."
+          },
+          "clips": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Highlight"
+           },
+           "description": "The goals of those games, newest first."
+          }
+         },
+         "required": [
+          "team",
+          "opponent",
+          "record",
+          "goals",
+          "games",
+          "clips"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    },
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The opponent's code, without case."
+     },
+     {
+      "name": "team",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "The team's slug.",
+      "required": true
+     }
+    ]
+   }
+  },
+  "/search": {
+   "get": {
+    "operationId": "search",
+    "summary": "Listed persons, teams and games that match a text, at most 20 of each.",
+    "tags": [
+     "search"
+    ],
+    "responses": {
+     "200": {
+      "description": "What matched.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "players": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/PersonSummary"
+           }
+          },
+          "teams": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Team"
+           }
+          },
+          "games": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/GameSummary"
+           }
+          }
+         },
+         "required": [
+          "players",
+          "teams",
+          "games"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     }
+    },
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "minLength": 2
+      },
+      "description": "At least 2 characters: a name or number for persons, a slug or name for teams, a date start or an opponent for games.",
+      "required": true
+     }
+    ]
+   }
+  },
+  "/openapi.json": {
+   "get": {
+    "operationId": "getOpenApi",
+    "summary": "This description of the API.",
+    "tags": [
+     "meta"
+    ],
+    "responses": {
+     "200": {
+      "description": "The OpenAPI 3.1 document.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string",
+        "enum": [
+         "bad_request",
+         "not_found",
+         "method_not_allowed",
+         "internal_error"
+        ],
+        "description": "What went wrong, for programs."
+       },
+       "message": {
+        "type": "string",
+        "description": "What went wrong, for people."
+       }
+      },
+      "required": [
+       "code",
+       "message"
+      ]
+     }
+    },
+    "required": [
+     "error"
+    ],
+    "description": "A failure: 400 for an unknown parameter value, 404 for something that is not there."
+   },
+   "Record": {
+    "type": "object",
+    "properties": {
+     "w": {
+      "type": "integer"
+     },
+     "l": {
+      "type": "integer"
+     },
+     "t": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "w",
+     "l",
+     "t"
+    ],
+    "description": "Wins, losses and ties."
+   },
+   "Opponent": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "The opponent's code, as in the game id."
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The opponent's name, or null when not known."
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "description": "The other team of a game."
+   },
+   "Score": {
+    "type": "object",
+    "properties": {
+     "for": {
+      "type": "integer"
+     },
+     "against": {
+      "type": "integer"
+     },
+     "result": {
+      "type": "string",
+      "enum": [
+       "W",
+       "L",
+       "T"
+      ]
+     },
+     "official": {
+      "type": "boolean",
+      "description": "True for the game sheet's or LADA's score, false for the goals on video."
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "sheet",
+       "lada",
+       "video"
+      ]
+     }
+    },
+    "required": [
+     "for",
+     "against",
+     "result"
+    ],
+    "description": "The final score: the game sheet's, else LADA's, else the goals on video."
+   },
+   "PersonRef": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The person's id."
+     },
+     "number": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The jersey number worn in that game."
+     },
+     "name": {
+      "type": "string",
+      "description": "The surname, empty on an unlisted team."
+     }
+    },
+    "required": [
+     "id",
+     "number",
+     "name"
+    ],
+    "description": "A person as he appeared in one game."
+   },
+   "Jersey": {
+    "type": "object",
+    "properties": {
+     "team": {
+      "type": "string",
+      "description": "The team's slug."
+     },
+     "number": {
+      "type": "integer"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "skater",
+       "sub",
+       "goalie"
+      ]
+     },
+     "lada_player_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The player's id on that LADA team roster, or null."
+     }
+    },
+    "required": [
+     "team",
+     "number",
+     "role"
+    ],
+    "description": "A jersey a person wears on a team."
+   },
+   "Team": {
+    "type": "object",
+    "properties": {
+     "team": {
+      "type": "string",
+      "description": "The team's slug."
+     },
+     "name": {
+      "type": "string"
+     },
+     "short_name": {
+      "type": "string"
+     },
+     "lada_team_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The team's id in the LADA app."
+     },
+     "listed": {
+      "type": "boolean",
+      "description": "False for a team served by direct address only."
+     },
+     "games": {
+      "type": "integer",
+      "description": "Games filmed and published."
+     },
+     "record": {
+      "$ref": "#/components/schemas/Record"
+     },
+     "updated": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date",
+      "description": "The latest game's date, or null."
+     }
+    },
+    "required": [
+     "team",
+     "name",
+     "listed",
+     "games",
+     "record",
+     "updated"
+    ],
+    "description": "A LADA team."
+   },
+   "RosterEntry": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "first_name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "number": {
+      "type": "integer"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "skater",
+       "sub",
+       "goalie"
+      ]
+     },
+     "lada_player_id": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "number",
+     "role"
+    ],
+    "description": "A person with a jersey on the team, under that jersey."
+   },
+   "Person": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "p and five characters, the same on every team."
+     },
+     "name": {
+      "type": "string",
+      "description": "The surname, empty for a person of an unlisted team."
+     },
+     "first_name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "listed": {
+      "type": "boolean",
+      "description": "False for a person of an unlisted team."
+     },
+     "jerseys": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Jersey"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "listed",
+     "jerseys"
+    ],
+    "description": "One human, on every team."
+   },
+   "PersonSummary": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "first_name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "jerseys": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Jersey"
+      },
+      "description": "The jerseys on listed teams."
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "jerseys"
+    ],
+    "description": "A person in a list."
+   },
+   "Period": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "length": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "label",
+     "start",
+     "end"
+    ],
+    "description": "A period, in seconds of the game video."
+   },
+   "PenaltyKill": {
+    "type": "object",
+    "properties": {
+     "period": {
+      "type": "string"
+     },
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "player": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PersonRef"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "period",
+     "start",
+     "end"
+    ],
+    "description": "A window with our skater in the box."
+   },
+   "Shots": {
+    "anyOf": [
+     {
+      "type": "object",
+      "properties": {
+       "for": {
+        "type": "integer"
+       },
+       "against": {
+        "type": "integer"
+       },
+       "periods": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "for": {
+           "type": "integer"
+          },
+          "against": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      },
+      "description": "Shots on goal from the arena scoreboard."
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "GameSummary": {
+    "type": "object",
+    "properties": {
+     "team": {
+      "type": "string",
+      "description": "The slug of the team that filmed the game."
+     },
+     "id": {
+      "type": "string",
+      "description": "<date>-vs-<opponent code>, unique within the team."
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "season": {
+      "type": "string",
+      "description": "August to July, as 2026-27."
+     },
+     "title": {
+      "type": "string"
+     },
+     "subtitle": {
+      "type": "string"
+     },
+     "time": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "rink": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "opponent": {
+      "$ref": "#/components/schemas/Opponent"
+     },
+     "lada_game_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The game's id in the LADA app, or null."
+     },
+     "sportninja_id": {
+      "type": [
+       "integer",
+       "string",
+       "null"
+      ],
+      "description": "The game's SportNinja id, shared by the two games of a game between two LADA teams."
+     },
+     "goals_on_video": {
+      "type": "object",
+      "properties": {
+       "for": {
+        "type": "integer"
+       },
+       "against": {
+        "type": "integer"
+       }
+      },
+      "description": "Goals found in the recording."
+     },
+     "score": {
+      "$ref": "#/components/schemas/Score"
+     },
+     "shots": {
+      "$ref": "#/components/schemas/Shots"
+     },
+     "video_url": {
+      "type": "string",
+      "description": "The full game on YouTube."
+     },
+     "video_ends_early": {
+      "type": "boolean",
+      "description": "True when the recording ends before the final horn."
+     },
+     "page_url": {
+      "type": "string",
+      "description": "The game's analytics page."
+     },
+     "feed_url": {
+      "type": "string",
+      "description": "The game's file in the old feed, which holds the ice maps."
+     },
+     "highlights": {
+      "type": "integer",
+      "description": "How many highlights the game has."
+     }
+    },
+    "required": [
+     "team",
+     "id",
+     "date",
+     "season",
+     "opponent",
+     "score"
+    ],
+    "description": "A game without its periods, penalty kills and stoppages."
+   },
+   "Game": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/GameSummary"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "periods": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/Period"
+        }
+       },
+       "penalty_kills": {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/PenaltyKill"
+        }
+       },
+       "stoppages": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "description": "Estimated stoppages as [start, end] pairs of video seconds."
+       }
+      }
+     }
+    ],
+    "description": "A game as one team filmed it."
+   },
+   "PlayerGame": {
+    "type": "object",
+    "properties": {
+     "person": {
+      "type": "string",
+      "description": "The person's id."
+     },
+     "team": {
+      "type": "string"
+     },
+     "game": {
+      "type": "string",
+      "description": "The game's id."
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "season": {
+      "type": "string"
+     },
+     "opponent": {
+      "$ref": "#/components/schemas/Opponent"
+     },
+     "rink": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "result": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "W",
+       "L",
+       "T",
+       null
+      ]
+     },
+     "number": {
+      "type": "integer",
+      "description": "The jersey number worn in this game."
+     },
+     "name": {
+      "type": "string"
+     },
+     "sub": {
+      "type": "boolean",
+      "description": "True for a skater who subbed in without being on the team."
+     },
+     "lada_player_id": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "shifts": {
+      "type": "integer"
+     },
+     "toi": {
+      "type": "number",
+      "description": "Ice time in seconds, stoppages included."
+     },
+     "play": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Live play in seconds, estimated from the video."
+     },
+     "avg_shift": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "median_shift": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "longest_shift": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "shortest_shift": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "The shortest shift not cut off by the recording ending."
+     },
+     "plus_minus": {
+      "type": "integer",
+      "description": "Goals for minus goals against while on the ice, from the goals on video."
+     },
+     "role": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "D",
+       "F",
+       null
+      ],
+      "description": "Where he played, from the tracking."
+     },
+     "role_share": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "The share of tracked play in which he was one of our two deepest."
+     },
+     "periods": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "shifts": {
+         "type": "integer"
+        },
+        "toi": {
+         "type": "number"
+        },
+        "avg_shift": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      }
+     },
+     "goals": {
+      "type": "integer"
+     },
+     "assists": {
+      "type": "integer"
+     },
+     "penalties": {
+      "type": "integer"
+     },
+     "positioning": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "The game's positioning numbers for this player, or null."
+     }
+    },
+    "required": [
+     "person",
+     "team",
+     "game",
+     "date",
+     "season",
+     "number",
+     "toi"
+    ],
+    "description": "A person's numbers in one game."
+   },
+   "Shift": {
+    "type": "object",
+    "properties": {
+     "period": {
+      "type": "string"
+     },
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "duration": {
+      "type": "number"
+     },
+     "play": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "start_in_period": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "period",
+     "start",
+     "end",
+     "duration"
+    ],
+    "description": "One shift, in seconds of the game video."
+   },
+   "Highlight": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "<team>/<game>/<nn>."
+     },
+     "team": {
+      "type": "string"
+     },
+     "game": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "season": {
+      "type": "string"
+     },
+     "opponent": {
+      "$ref": "#/components/schemas/Opponent"
+     },
+     "n": {
+      "type": "integer",
+      "description": "The highlight's place in the game's list, from 1."
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "goal",
+       "penalty",
+       "moment"
+      ]
+     },
+     "side": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "for",
+       "against",
+       "theirs",
+       null
+      ],
+      "description": "for or against a goal, theirs for an opponents' penalty, null for ours or a moment."
+     },
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A moment's title."
+     },
+     "t": {
+      "type": "number",
+      "description": "Seconds into the game video."
+     },
+     "period": {
+      "type": "string"
+     },
+     "t_in_period": {
+      "type": "number"
+     },
+     "clip_url": {
+      "type": "string"
+     },
+     "poster_url": {
+      "type": "string"
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "scorer": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PersonRef"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "assists": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/PersonRef"
+      }
+     },
+     "player": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PersonRef"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Our player in the box, for our penalty."
+     },
+     "on_ice": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/PersonRef"
+      },
+      "description": "Our skaters on the ice."
+     }
+    },
+    "required": [
+     "id",
+     "team",
+     "game",
+     "date",
+     "type",
+     "clip_url"
+    ],
+    "description": "A clip of a goal, a penalty or a moment."
+   },
+   "PersonClip": {
+    "type": "object",
+    "properties": {
+     "parts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "scored",
+        "assisted",
+        "penalised",
+        "on_ice"
+       ]
+      },
+      "description": "What the person did in the clip."
+     },
+     "id": {
+      "type": "string",
+      "description": "The highlight's id."
+     },
+     "team": {
+      "type": "string"
+     },
+     "game": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "opponent": {
+      "$ref": "#/components/schemas/Opponent"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "goal",
+       "penalty",
+       "moment"
+      ]
+     },
+     "side": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "for",
+       "against",
+       "theirs",
+       null
+      ]
+     },
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "period": {
+      "type": "string"
+     },
+     "t_in_period": {
+      "type": "number"
+     },
+     "clip_url": {
+      "type": "string"
+     },
+     "poster_url": {
+      "type": "string"
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "parts",
+     "id",
+     "team",
+     "game",
+     "date",
+     "type"
+    ],
+    "description": "A highlight that one person is in."
+   },
+   "Totals": {
+    "type": "object",
+    "properties": {
+     "games": {
+      "type": "integer"
+     },
+     "shifts": {
+      "type": "integer"
+     },
+     "toi": {
+      "type": "number"
+     },
+     "play": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Summed over the games that have it."
+     },
+     "toi_per_game": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "avg_shift": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "toi / shifts."
+     },
+     "plus_minus": {
+      "type": "integer"
+     },
+     "goals": {
+      "type": "integer"
+     },
+     "assists": {
+      "type": "integer"
+     },
+     "points": {
+      "type": "integer"
+     },
+     "penalties": {
+      "type": "integer"
+     },
+     "role": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "D",
+       "F",
+       null
+      ],
+      "description": "The role of the more games, null with none."
+     },
+     "role_games": {
+      "type": "object",
+      "properties": {
+       "D": {
+        "type": "integer"
+       },
+       "F": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "D",
+       "F"
+      ]
+     }
+    },
+    "required": [
+     "games",
+     "shifts",
+     "toi",
+     "plus_minus",
+     "goals",
+     "assists",
+     "points",
+     "penalties",
+     "role",
+     "role_games"
+    ],
+    "description": "A player's totals over the player-games chosen."
+   },
+   "TeamTotals": {
+    "allOf": [
+     {
+      "type": "object",
+      "properties": {
+       "team": {
+        "type": "string",
+        "description": "The team's slug."
+       }
+      },
+      "required": [
+       "team"
+      ]
+     },
+     {
+      "$ref": "#/components/schemas/Totals"
+     }
+    ],
+    "description": "A player's totals on one team."
+   },
+   "LeaderboardRow": {
+    "type": "object",
+    "properties": {
+     "rank": {
+      "type": "integer",
+      "description": "Ties share a rank."
+     },
+     "player": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "first_name": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "numbers": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "description": "The numbers worn in the games counted."
+       },
+       "teams": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "The teams of the games counted."
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "numbers",
+       "teams"
+      ]
+     },
+     "value": {
+      "type": "number"
+     },
+     "games": {
+      "type": "integer",
+      "description": "The games counted."
+     }
+    },
+    "required": [
+     "rank",
+     "player",
+     "value",
+     "games"
+    ],
+    "description": "One person's place on a leaderboard."
+   }
+  },
+  "parameters": {
+   "team": {
+    "name": "team",
+    "in": "path",
+    "required": true,
+    "schema": {
+     "type": "string"
+    },
+    "description": "The team's slug."
+   },
+   "id": {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "schema": {
+     "type": "string"
+    },
+    "description": "The person's id."
+   },
+   "from": {
+    "name": "from",
+    "in": "query",
+    "schema": {
+     "type": "string",
+     "format": "date"
+    },
+    "description": "Only games on or after this date."
+   },
+   "to": {
+    "name": "to",
+    "in": "query",
+    "schema": {
+     "type": "string",
+     "format": "date"
+    },
+    "description": "Only games on or before this date."
+   }
+  },
+  "responses": {
+   "BadRequest": {
+    "description": "A parameter has an unknown value.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "NotFound": {
+    "description": "There is no such team, game, person or opponent.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   }
+  }
+ }
+}

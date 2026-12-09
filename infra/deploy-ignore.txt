@@ -1,0 +1,3 @@
+# What in docs/ a deploy leaves off the site: one pattern a line, relative to docs/.
+# Olyanich's post highlight (TK, Dec 6): drafts, not approved.
+tk/games/2026-12-06-vs-so/clips/moment-*
