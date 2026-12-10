@@ -853,5 +853,11 @@
         ]
       }
     }
-  }
+  },
+  "goalies": [
+    {
+      "num": null,
+      "name": "Toth"
+    }
+  ]
 }

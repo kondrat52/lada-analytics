@@ -933,5 +933,11 @@
         ]
       }
     }
-  }
+  },
+  "goalies": [
+    {
+      "num": null,
+      "name": "Dmitriyev"
+    }
+  ]
 }

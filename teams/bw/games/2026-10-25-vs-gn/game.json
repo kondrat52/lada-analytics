@@ -888,5 +888,11 @@
         ]
       }
     }
-  }
+  },
+  "goalies": [
+    {
+      "num": null,
+      "name": "Paplinski"
+    }
+  ]
 }

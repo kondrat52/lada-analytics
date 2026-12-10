@@ -31,9 +31,10 @@ if not os.environ.get("TEAM"):   # each team in its own process: roster.py holds
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <style>
-:root {{ --ice:#f4f8fb; --board:#fff; --ink:#13243a; --muted:#5b6b7e; --rule:#d6e0ea; --team:#3d8fd6; --redline:#c8323c;
+/* the colours are the game page's (report_template.html): the LADA jersey's */
+:root {{ --ice:#f2f6fc; --board:#fff; --ink:#0b2452; --muted:#566a8c; --rule:#d2deef; --team:#2466b8; --redline:#c8323c;
   --display:"Big Shoulders Display","Arial Narrow",sans-serif; --body:"Barlow","Helvetica Neue",Arial,sans-serif; --data:"Barlow Condensed","Arial Narrow",sans-serif; }}
-@media (prefers-color-scheme: dark) {{ :root {{ --ice:#0d1826; --board:#13233a; --ink:#e6eef7; --muted:#93a6bb; --rule:#243a55; --team:#6cb3f0; --redline:#ef6a72; color-scheme:dark; }} }}
+@media (prefers-color-scheme: dark) {{ :root {{ --ice:#07122a; --board:#0d1f42; --ink:#e8effa; --muted:#93a7c6; --rule:#1f3a66; --team:#7db2f2; --redline:#ef6a72; color-scheme:dark; }} }}
 * {{ box-sizing:border-box; }} body {{ margin:0; background:var(--ice); color:var(--ink); font:400 16px/1.5 var(--body); }}
 .wrap {{ max-width:960px; margin:0 auto; padding-inline:20px; padding-block:28px 56px; display:grid; gap:28px; }}
 header {{ border-bottom:3px solid var(--redline); padding-bottom:14px; display:grid; gap:6px; }}
@@ -143,14 +144,17 @@ page = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <style>
-:root {{ --ice:#f4f8fb; --board:#fff; --ink:#13243a; --muted:#5b6b7e; --rule:#d6e0ea; --team:#3d8fd6; --redline:#c8323c; --blueline:#1f4fa3;
+/* the colours are the game page's (report_template.html): the LADA jersey's */
+:root {{ --ice:#f2f6fc; --board:#fff; --ink:#0b2452; --muted:#566a8c; --rule:#d2deef; --team:#2466b8; --redline:#c8323c; --blueline:#1f4fa3; --fade-top:#4a88d8; --fade-bottom:#174f9f;
   --display:"Big Shoulders Display","Arial Narrow",sans-serif; --body:"Barlow","Helvetica Neue",Arial,sans-serif; --data:"Barlow Condensed","Arial Narrow",sans-serif; }}
-@media (prefers-color-scheme: dark) {{ :root {{ --ice:#0d1826; --board:#13233a; --ink:#e6eef7; --muted:#93a6bb; --rule:#243a55; --team:#6cb3f0; --redline:#ef6a72; --blueline:#7fa6ea; color-scheme:dark; }} }}
+@media (prefers-color-scheme: dark) {{ :root {{ --ice:#07122a; --board:#0d1f42; --ink:#e8effa; --muted:#93a7c6; --rule:#1f3a66; --team:#7db2f2; --redline:#ef6a72; --blueline:#7fa6ea; --fade-top:#a5cbfa; --fade-bottom:#5e9ae6; color-scheme:dark; }} }}
 * {{ box-sizing:border-box; }} body {{ margin:0; background:var(--ice); color:var(--ink); font:400 16px/1.5 var(--body); }}
 .wrap {{ max-width:960px; margin:0 auto; padding-inline:20px; padding-block:28px 56px; display:grid; gap:28px; }}
 header {{ border-bottom:3px solid var(--redline); padding-bottom:14px; display:grid; gap:6px; }}
 .eyebrow {{ font:600 13px/1.2 var(--data); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }}
 h1 {{ font:800 clamp(34px,6vw,56px)/.95 var(--display); margin:0; }} h1 span {{ color:var(--team); }}
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {{ h1 span {{ background:linear-gradient(180deg, var(--fade-top) 15%, var(--fade-bottom) 85%); -webkit-background-clip:text; background-clip:text; color:transparent; }} }}
+@media (forced-colors: active) {{ h1 span {{ background:none; color:CanvasText; }} }}
 h2 {{ font:700 26px/1.1 var(--display); letter-spacing:.02em; text-transform:uppercase; margin:0; }}
 section {{ display:grid; gap:12px; min-width:0; }}
 ul.games {{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }}

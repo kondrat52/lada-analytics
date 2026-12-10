@@ -455,5 +455,11 @@
     "for": 5,
     "against": 2
   },
-  "sportninja_id": "UzpxWpQ8AfLYDq57"
+  "sportninja_id": "UzpxWpQ8AfLYDq57",
+  "goalies": [
+    {
+      "num": null,
+      "name": "Joye"
+    }
+  ]
 }

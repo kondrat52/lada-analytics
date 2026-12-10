@@ -1,9 +1,9 @@
 """build_report.py GAMEDIR OUT.html : GAMEDIR/game.json + GAMEDIR/shifts.csv -> one game's report page."""
-import sys, os, json
+import sys, os, json, re, glob
 from itertools import combinations
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from roster import TEAM, opponent_name, guest_key, name_of, is_sub, final_score
+from roster import TEAM, GAMES_DIR, opponent_name, guest_key, name_of, is_sub, final_score
 
 RESULT = {"W": "Win", "L": "Loss", "T": "Tie"}
 
@@ -88,14 +88,69 @@ def highlights(A, game):
     return out
 
 
+ORDINAL = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def in_goal(game, hl):
+    """The page's "In goal" section, or None without shots per period. Shots faced are the opponents' shots
+    (game.json's shots, the game sheet's), goals against the final score's; who was in goal is game.json's "goalies"
+    ([{num, name}], from the game sheet: publish and `run_game.py scores` write it). The numbers are the team's in goal
+    that game, whoever shared it. Each period's goals against are the goals on video, None for every period when one
+    of the score's goals isn't on the video. A kill an intermission split counts once; a goal against is "on our
+    penalty kill" inside a kill (2 s of grace). `hl` is highlights()'s list: each goal against names its place there,
+    its clock ("5:29", as the note starts "2nd period, clock 5:29: ...") and the rest of the note. A goal into our
+    empty net (the note says "empty net") is listed and marked, and is neither a goal against nor a shot faced in the
+    numbers: no goalie was there to stop it. A shutout carries which of the team's season it is ("3rd")."""
+    shots = game.get("shots") or {}
+    Ps = [p for p in game["periods"] if p["label"] in shots]
+    if not Ps:
+        return None
+    against = [(i, h) for i, h in enumerate(hl) if h["type"] == "goal" and h.get("team") == "against"]
+    empty = lambda h: bool(re.search(r"empty[- ]net", h.get("note") or "", re.I))
+    known = len(against) == final_score(game)["ga"]
+    en = {p["label"]: sum(h["period"] == p["label"] and empty(h) for _, h in against) for p in Ps}
+    ga = final_score(game)["ga"] - sum(en.values())
+    per = [dict(label=p["label"], faced=int(shots[p["label"]][1]) - en[p["label"]],
+                ga=sum(h["period"] == p["label"] and not empty(h) for _, h in against) if known else None) for p in Ps]
+    kills = []   # [period label, start, end], one per penalty
+    for k in game.get("penalty_kills", []):
+        P = {p["label"]: p for p in game["periods"]}
+        last = kills[-1] if kills else None
+        if (last and last[0] != k["period"] and last[3] == k.get("player") and abs(last[2] - P[last[0]]["end"]) < 5
+                and abs(k["start"] - P[k["period"]]["start"]) < 5):
+            last[0], last[2] = k["period"], k["end"]   # the same penalty, carried over the intermission
+            last[4].append((k["start"], k["end"]))
+        else:
+            kills.append([k["period"], k["start"], k["end"], k.get("player"), [(k["start"], k["end"])]])
+    on_pk = lambda t: next((i for i, k in enumerate(kills) if any(a <= t <= b + 2 for a, b in k[4])), None)
+    goals = []
+    for i, h in against:
+        m = re.match(r"\d\w\w period, clock (?:about )?(\d+:\d\d)(?:\.\d)?(?: \([^)]*\))?: (.*)", h.get("note") or "", re.S)
+        text = m.group(2) if m else h.get("note") or ""
+        goals.append(dict(hl=i, period=h["period"], clock=m.group(1) if m else None,
+                          note=text[:1].upper() + text[1:], pk=on_pk(h["t"]) is not None, en=empty(h)))
+    out = dict(goalies=game.get("goalies") or [], faced=sum(p["faced"] for p in per), ga=ga, per=per, goals=goals,
+               kills=len(kills), kills_clean=len(kills) - len({on_pk(h["t"]) for _, h in against if not empty(h)} - {None}),
+               shutout=None)
+    out["def"] = (game.get("zones") or {}).get("defence")
+    if final_score(game)["ga"] == 0 and out["faced"]:
+        n = 0
+        for f in glob.glob(f"{GAMES_DIR}/*/game.json"):
+            g = json.load(open(f, encoding="utf-8"))
+            n += g["date"] <= game["date"] and bool(g.get("shots")) and final_score(g)["ga"] == 0
+        out["shutout"] = ORDINAL(n)
+    return out
+
+
 def page_data(gamedir):
     """GAMEDIR/game.json + shifts.csv -> (game, shifts, the data the page draws); publish prints its table from it."""
     game = json.load(open(f"{gamedir}/game.json"))
     A = pd.read_csv(f"{gamedir}/shifts.csv")
     periods = game["periods"]
     cut = periods[-1]["end"] if game.get("video_ends_early") else None
+    hl = highlights(A, game)
     data = dict(periods=periods, players=player_rows(A, [p["label"] for p in periods], cut, game),
-                highlights=highlights(A, game), opponent=opponent_name(game), team=TEAM,
+                highlights=hl, goal=in_goal(game, hl), opponent=opponent_name(game), team=TEAM,
                 stoppages=game.get("stoppages", []),
                 shifts=[dict(player=int(r.player), period=r.period, t0=float(r.t0), t1=float(r.t1)) for r in A.itertuples()],
                 video=game["video"], fun=fun_stats(A, game), shots=game.get("shots"), ice=game.get("ice"))

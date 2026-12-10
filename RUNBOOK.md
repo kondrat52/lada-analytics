@@ -139,9 +139,9 @@ in the 1st, switching each period (141 of 141 published periods); the half our s
 faceoff; our jersey in each crease. `prepare` stops on a net that goes against both the first two (`--force` once
 you have seen it is right).
 
-`run_game.py sheet $W` prints SportNinja's game sheet (score, shots, goals with scorers, penalties, who played) and
-writes `$W/sheet.json`. Publish takes the score (`sheet_score`) and the shots per period from it (`shots_source:
-sheet`). `pipeline/shots.py $W --us home|guest` reads the shots off the board into `$W/shots.json` instead (its OCR
+`run_game.py sheet $W` prints SportNinja's game sheet (score, shots, goals with scorers, penalties, who played, who
+was in goal) and writes `$W/sheet.json`. Publish takes the score (`sheet_score`), the shots per period (`shots_source:
+sheet`) and the goalies (`goalies`, the names on the page's "In goal") from it. `pipeline/shots.py $W --us home|guest` reads the shots off the board into `$W/shots.json` instead (its OCR
 is wrong at most rinks); check it against `$W/shots_check.jpg`, fix the per-period counts and set `"checked": true`
 so publish prefers the board's.
 

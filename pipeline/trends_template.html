@@ -4,24 +4,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <style>
-/* Layout: the team site's rink-white page; a form strip of tiles, then game-by-game small multiples, history, players. */
+/* Layout: the team site's rink-white page; a form strip of tiles, then game-by-game small multiples, history, players.
+   Colours: the game page's (report_template.html), the LADA jersey's. */
 :root {
-  --ice:#f4f8fb; --board:#ffffff; --ink:#13243a; --muted:#5b6b7e; --faint:#8794a3; --rule:#d6e0ea; --grid:#e6edf3;
-  --team:#3d8fd6; --redline:#c8323c; --blueline:#1f4fa3;
-  --s-for:#3d8fd6; --s-against:#c8323c; --spark:#9aa8b8;
+  --ice:#f2f6fc; --board:#ffffff; --ink:#0b2452; --muted:#566a8c; --faint:#8493ad; --rule:#d2deef; --grid:#e3ebf6;
+  --team:#2466b8; --redline:#c8323c; --blueline:#1f4fa3; --fade-top:#4a88d8; --fade-bottom:#174f9f;
+  --s-for:#2466b8; --s-against:#c8323c; --spark:#9aa8b8;
   --good:#0a8a0a; --bad:#c43333; --good-bg:#e5f4e5; --bad-bg:#fbe8e8; --tie-bg:#eceff3;
   --display:"Big Shoulders Display","Arial Narrow",sans-serif;
   --body:"Barlow","Helvetica Neue",Arial,sans-serif;
   --data:"Barlow Condensed","Arial Narrow",sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --ice:#0d1826; --board:#13233a; --ink:#e6eef7; --muted:#93a6bb; --faint:#6f8399; --rule:#243a55; --grid:#1d3048;
-  --team:#6cb3f0; --redline:#ef6a72; --blueline:#7fa6ea;
+  --ice:#07122a; --board:#0d1f42; --ink:#e8effa; --muted:#93a7c6; --faint:#6f86a8; --rule:#1f3a66; --grid:#182f55;
+  --team:#7db2f2; --redline:#ef6a72; --blueline:#7fa6ea; --fade-top:#a5cbfa; --fade-bottom:#5e9ae6;
   --s-for:#3987e5; --s-against:#e66767; --spark:#5d7590;
   --good:#3fbf3f; --bad:#ef6a6a; --good-bg:#16351f; --bad-bg:#3a1c22; --tie-bg:#22324a; color-scheme:dark; } }
 :root[data-theme="dark"] {
-  --ice:#0d1826; --board:#13233a; --ink:#e6eef7; --muted:#93a6bb; --faint:#6f8399; --rule:#243a55; --grid:#1d3048;
-  --team:#6cb3f0; --redline:#ef6a72; --blueline:#7fa6ea;
+  --ice:#07122a; --board:#0d1f42; --ink:#e8effa; --muted:#93a7c6; --faint:#6f86a8; --rule:#1f3a66; --grid:#182f55;
+  --team:#7db2f2; --redline:#ef6a72; --blueline:#7fa6ea; --fade-top:#a5cbfa; --fade-bottom:#5e9ae6;
   --s-for:#3987e5; --s-against:#e66767; --spark:#5d7590;
   --good:#3fbf3f; --bad:#ef6a6a; --good-bg:#16351f; --bad-bg:#3a1c22; --tie-bg:#22324a; color-scheme:dark; }
 * { box-sizing:border-box; }
@@ -30,6 +31,8 @@ body { margin:0; background:var(--ice); color:var(--ink); font:400 16px/1.5 var(
 header { border-bottom:3px solid var(--redline); padding-bottom:14px; display:grid; gap:6px; }
 .eyebrow { font:600 13px/1.2 var(--data); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
 h1 { font:800 clamp(34px,6vw,56px)/.95 var(--display); margin:0; text-wrap:balance; } h1 span { color:var(--team); }
+@supports ((-webkit-background-clip:text) or (background-clip:text)) { h1 span { background:linear-gradient(180deg, var(--fade-top) 15%, var(--fade-bottom) 85%); -webkit-background-clip:text; background-clip:text; color:transparent; } }
+@media (forced-colors: active) { h1 span { background:none; color:CanvasText; } }
 h2 { font:700 26px/1.1 var(--display); letter-spacing:.02em; text-transform:uppercase; margin:0; }
 h3 { font:600 14px/1.2 var(--data); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0; }
 p.note { color:var(--muted); margin:0; max-width:72ch; }
@@ -94,7 +97,7 @@ table.pos { min-width:560px; }
 /* a rink per skater, attacking up: each band or lane shaded by the share of his time there (--a), the labels' heights the bands';
    the ice's painted markings (svg.ice) lie over the shading and under the numbers, each number haloed in its band's own
    colour (--halo) where a circle runs behind it, the lanes' and the sides' numbers between the circles and the blue line */
-:root { --posfill:#3d8fd6; }
+:root { --posfill:#2466b8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --posfill:#2f6fc0; } }
 :root[data-theme="dark"] { --posfill:#2f6fc0; }
 .rinkbox { overflow-x:auto; display:grid; gap:18px; justify-items:start; padding-bottom:4px; }

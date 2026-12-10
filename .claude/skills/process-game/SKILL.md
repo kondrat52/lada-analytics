@@ -180,8 +180,10 @@ point before the skater in the crease (`references/highlights.md` has its clip).
 A goal added to a finished game (`sheet $W` first, for the corrected sheet), or one whose scorer must be found again:
 `goals $W --brief --only <n>`, n the sheet's goal number (`references/highlights.md`).
 
-The score and shots come from the game sheet: publish copies its final score (`sheet_score`, what the site shows) and
-its shots per period. Scorekeepers correct sheets later: `$PY pipeline/run_game.py scores`, then `build_site.py`.
+The score and shots come from the game sheet: publish copies its final score (`sheet_score`, what the site shows),
+its shots per period and who was in goal (`goalies`: the page's "In goal" section; `sheet` prints them, so check the
+line against what the video shows, and where the video knows better write `goalies` in `game.json` by hand with
+`"goalies_source": "hand"`). Scorekeepers correct sheets later: `$PY pipeline/run_game.py scores`, then `build_site.py`.
 `shots.py` only when the sheet has no shots (RUNBOOK §5).
 
 ## 3. Penalty kills

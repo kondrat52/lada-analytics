@@ -4944,10 +4944,48 @@ def sportninja_id(date, lada_id=None):
     return None, None
 
 
+def sheet_goalies(g, us, roster):
+    """Who was in goal for us, from a SportNinja game sheet `g` (`us`: our team's id there; `roster`: the team's
+    roster.json): [{"num", "name"}], the starter first. In goal means the goalie the opponents' shots were charged to,
+    or one who came in on a goalie change; a sheet that says neither gives the starting goalies, else every goalie
+    marked playing (a second goalie marked playing who never went in is left out: Beerteam's Nov 14). The name is the
+    sheet's. The number is the roster's for that surname (goalies, then skaters, then subs), else another listed
+    team's roster goalie's of that surname (a LADA goalie helping out wears his own number), else None: the sheets'
+    goalie numbers are placeholders too often (Blue Wings' four goalies were all "0", Doofers' #0 was also 29 and
+    290). An unlisted team has no names anywhere, so it gets none. Where the video knows better than the sheet, the
+    game file's goalies are written by hand with "goalies_source": "hand", and neither publish nor `scores` touches
+    them (Doofers' Oct 4: no goalie for 45 minutes, a skater standing in, and the sheet's starter never there)."""
+    from lada_ids import fold
+    if roster.get("unlisted"):
+        return []
+    players = next((r["players"] for r in g.get("playerRosters", []) if r["team_id"] == us), [])
+    by_id = {p["id"]: p for p in players}
+    is_g = lambda p: ((p.get("player_type") or {}).get("abbreviation") == "G")
+    ids = [x.get("opposing_goalie_id") for x in sorted(g.get("shots") or [], key=lambda x: x.get("occurred_at") or "")
+           if x.get("team_id") != us]
+    ids += [c.get("goalie_id") for c in g.get("goalieChanges") or [] if c.get("team_id") == us]
+    ids = [i for i in dict.fromkeys(ids) if i in by_id]
+    if not ids:
+        ids = [p["id"] for p in players if is_g(p) and p.get("is_starting")] or [p["id"] for p in players if is_g(p) and p.get("is_playing")]
+    ids.sort(key=lambda i: not by_id[i].get("is_starting"))   # stable: the starter first, then as they came in
+    known, club = {}, {}   # folded surname -> number: this roster's (a goalie's before a skater's), the club's goalies'
+    for f in glob.glob(f"{ROOT}/teams/*/roster.json"):
+        other = json.load(open(f, encoding="utf-8"))
+        if not other.get("unlisted"):
+            for n, name in (other.get("goalies") or {}).items():
+                club.setdefault(fold(name), set()).add(int(n))
+    known.update({k: min(v) for k, v in club.items() if len(v) == 1})   # only where the teams agree on his number
+    for part in ("subs", "skaters", "goalies"):
+        for n, name in (roster.get(part) or {}).items():
+            known[fold(name)] = int(n)
+    return [dict(num=known.get(fold(by_id[i]["name_last"])), name=by_id[i]["name_last"]) for i in ids]
+
+
 def cmd_scores(a):
-    """Each published game's final score from its SportNinja game sheet (game.json's sportninja_id, else the end of
-    LADA's boxscoreLink) into game.json's sheet_score, the score the site shows. Scorekeepers correct sheets after
-    the game (Blue Wings' Nov 7 went from 5-5 to 6-5), so run it before rebuilding. Every team, or --team."""
+    """Each published game's final score and who was in goal, from its SportNinja game sheet (game.json's
+    sportninja_id, else the end of LADA's boxscoreLink), into game.json's sheet_score, the score the site shows, and
+    its goalies (sheet_goalies), the names on the page's "In goal". Scorekeepers correct sheets after the game (Blue
+    Wings' Nov 7 went from 5-5 to 6-5), so run it before rebuilding. Every team, or --team."""
     import urllib.request
     from lada_ids import fold
     slugs = [a.team] if a.team else sorted(t for t in os.listdir(f"{ROOT}/teams")
@@ -4979,12 +5017,19 @@ def cmd_scores(a):
             ours, theirs = ((g["home_team_score"], g["visiting_team_score"]) if mine[0]["id"] == home["id"]
                             else (g["visiting_team_score"], g["home_team_score"]))
             new = {"for": ours, "against": theirs}
-            if game.get("sheet_score") == new and game.get("sportninja_id") == sn:
+            goalies = game.get("goalies") or [] if game.get("goalies_source") == "hand" else sheet_goalies(g, mine[0]["id"], r)
+            if game.get("sheet_score") == new and game.get("sportninja_id") == sn and (game.get("goalies") or []) == goalies:
                 continue
             old = game.get("sheet_score")
             was = f"{old['for']}-{old['against']}" if old else "none"
-            print(f"  {t} {game['id']}: {was} -> {ours}-{theirs}")
+            in_goal = lambda gs: ", ".join(f"#{x['num']} {x['name']}" if x["num"] is not None else x["name"] for x in gs) or "nobody"
+            if old != new:
+                print(f"  {t} {game['id']}: {was} -> {ours}-{theirs}")
+            if (game.get("goalies") or []) != goalies:
+                print(f"  {t} {game['id']}: in goal {in_goal(game.get('goalies') or [])} -> {in_goal(goalies)}")
             game["sheet_score"], game["sportninja_id"] = new, sn
+            if goalies or "goalies" in game:
+                game["goalies"] = goalies
             json.dump(game, open(gj, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
             changed += 1
     print(f"{changed} game(s) updated" + ("; rebuild the site: build_site.py" if changed else ""))
@@ -4992,8 +5037,8 @@ def cmd_scores(a):
 
 def cmd_sheet(a):
     """SportNinja's game sheet, public at metal-api.sportninja.net: which side we were, the score, shots per period,
-    every goal with its period clock, scorer and assists, every penalty with the player, type and minutes, and who
-    played. Prints it and writes W/sheet.json. Each goal and penalty gets a video time: the second the board's clock
+    every goal with its period clock, scorer and assists, every penalty with the player, type and minutes, who
+    played and who was in goal (sheet_goalies). Prints it and writes W/sheet.json. Each goal and penalty gets a video time: the second the board's clock
     first showed its clock time (clock.json; a goal stops the clock there), or without clock.json, once periods.json
     is in place, period start + what the clock had run (exact only where the clock runs through stoppages)."""
     import urllib.request
@@ -5073,6 +5118,8 @@ def cmd_sheet(a):
     known = set(ALL_SKATERS) | set(GOALIE_NAMES)
     out["not_marked_playing"] = sorted(n for n in SKATERS if n not in out["played"])
     out["playing_not_in_roster"] = sorted(x for x in out["played_names"] if int(x.split()[0][1:]) not in known)
+    from roster import TEAM_DIR
+    out["goalies"] = sheet_goalies(g, us, json.load(open(f"{TEAM_DIR}/roster.json", encoding="utf-8")))
     if W:
         json.dump(out, open(f"{W}/sheet.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     tm = lambda t: f"{t // 60}:{t % 60:02d}" if t is not None else "?"
@@ -5087,6 +5134,9 @@ def cmd_sheet(a):
     for o in out["penalties"]:
         print(f"  {o['period']} {o['clock']} {o['team']:<6} #{o['player']} {o['name']} {o['type']} {o['minutes']} min  video ~{tm(o['video_t'])}")
     print("played (sheet):", ", ".join(out["played_names"]))
+    if out["goalies"]:
+        print("in goal (sheet):", ", ".join(f"#{x['num']} {x['name']}" if x["num"] is not None else f"{x['name']} (not on "
+                                           f"the roster under that name: no number on the page)" for x in out["goalies"]))
     if out["not_marked_playing"]:
         print("roster numbers not marked playing (absent candidates; the sheet is the scorekeeper's, so check):",
               ", ".join(f"#{n} {SKATERS[n]}" for n in out["not_marked_playing"]))
@@ -5314,7 +5364,8 @@ def cmd_publish(a):
                       reviewed=int(sum(len(pd.read_csv(m)) for m in glob.glob(f"{W}/rev_p*/manifest.csv")))))
     if old:  # keep hand-written fields (notes, title tweaks) from an earlier publish
         for k in ("notes", "title", "eyebrow", "highlights", "video_ends_early", "lada_game_id", "opponent_name", "zones",
-                  "shots", "shots_source", "guests", "ice", "positions", "sheet_score", "sportninja_id"):
+                  "shots", "shots_source", "guests", "ice", "positions", "sheet_score", "sportninja_id", "goalies",
+                  "goalies_source"):
             if old.get(k):
                 game[k] = old[k]
         if game["pipeline"]["crops"] is None and (old.get("pipeline") or {}).get("crops"):
@@ -5353,6 +5404,8 @@ def cmd_publish(a):
         if sheet_.get("score"):
             game["sheet_score"] = {"for": sheet_["score"][0], "against": sheet_["score"][1]}
             game["sportninja_id"] = sheet_.get("sportninja_id")
+        if sheet_.get("goalies") and game.get("goalies_source") != "hand":   # who was in goal, for the page's
+            game["goalies"] = sheet_["goalies"]                                 # "In goal" (`scores` refreshes it too)
     import stoppages   # a goal inside an estimated stoppage moves its start to just after the goal: the published
     # stoppages, every shift's play time, time in offence and defence and the positioning numbers use the moved ones
     if game.get("stoppages_raw"):

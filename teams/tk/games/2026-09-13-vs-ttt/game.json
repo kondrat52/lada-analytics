@@ -345,5 +345,11 @@
     "for": 3,
     "against": 0
   },
-  "sportninja_id": "GpLeG39us4ymtNNT"
+  "sportninja_id": "GpLeG39us4ymtNNT",
+  "goalies": [
+    {
+      "num": 58,
+      "name": "Fisenko"
+    }
+  ]
 }

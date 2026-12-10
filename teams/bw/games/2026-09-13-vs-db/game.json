@@ -320,5 +320,11 @@
     "for": 1,
     "against": 2
   },
-  "sportninja_id": "RsNSatcMVUiVgyzf"
+  "sportninja_id": "RsNSatcMVUiVgyzf",
+  "goalies": [
+    {
+      "num": null,
+      "name": "Paplinski"
+    }
+  ]
 }

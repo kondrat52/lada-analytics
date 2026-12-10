@@ -879,5 +879,11 @@
         "role_sec": 704.75
       }
     }
-  }
+  },
+  "goalies": [
+    {
+      "num": 1,
+      "name": "Mayorov"
+    }
+  ]
 }
