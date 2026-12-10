@@ -93,6 +93,7 @@ td .dim { color:var(--faint); }
 p.note.small { font-size:14px; }
 .chart p.note { font-size:14px; margin-top:6px; }
 table.pos { min-width:560px; }
+#gtable { min-width:640px; } #gtable th { cursor:default; }
 
 /* a rink per skater, attacking up: each band or lane shaded by the share of his time there (--a), the labels' heights the bands';
    the ice's painted markings (svg.ice) lie over the shading and under the numbers, each number haloed in its band's own
@@ -149,6 +150,12 @@ table.pos { min-width:560px; }
     <div class="grid2" id="charts"></div>
   </section>
 
+  <section aria-labelledby="goal-h" id="goalsec" hidden>
+    <h2 id="goal-h">In goal</h2>
+    <div class="tablebox"><table id="gtable"><thead><tr></tr></thead><tbody></tbody></table></div>
+    <p class="note small" id="gnote" hidden></p>
+  </section>
+
   <section aria-labelledby="pl-h">
     <h2 id="pl-h">Players</h2>
     <div class="callouts" id="callouts"></div>
@@ -172,7 +179,7 @@ table.pos { min-width:560px; }
 <div id="tip" hidden></div>
 
 <script>
-const DATA = {"team":[{"id":"2026-12-04-vs-sc","date":"2026-12-04","opp":"Spokane Chiefs B","opp_code":"SC","rink":"Snoqualmie B","gf":5,"ga":0,"vgf":5,"vga":0,"result":"W","official":true,"score_source":"sheet","video_ends_early":false,"skaters":17,"avg_shift":96.0561797752809,"live_pct":0.62109375,"penalties":5,"pk_ga":0,"pk_min":10.025,"offence":0.4344,"defence":0.2089,"zone_basis":"ft","sp":[[15,5],[11,5],[5,4]],"sf":31,"sa":14}],"players":[{"role":"D","role_share":0.837,"game":"2026-12-04-vs-sc","key":4,"num":4,"name":"","sub":false,"shifts":10,"toi":1192.0,"avg_shift":119.2,"toi_share":0.06971575622879869,"equal_share":0.058823529411764705,"p1":114.5,"p3":113.66666666666667,"plus_minus":1},{"role":"F","role_share":0.093,"game":"2026-12-04-vs-sc","key":6,"num":6,"name":"","sub":false,"shifts":11,"toi":1103.0,"avg_shift":100.27272727272727,"toi_share":0.06451046906070886,"equal_share":0.058823529411764705,"p1":82.6,"p3":110.33333333333333,"plus_minus":1},{"role":"D","role_share":0.844,"game":"2026-12-04-vs-sc","key":7,"num":7,"name":"","sub":false,"shifts":14,"toi":1102.0,"avg_shift":78.71428571428571,"toi_share":0.06445198268803369,"equal_share":0.058823529411764705,"p1":48.8,"p3":103.0,"plus_minus":2},{"role":"F","role_share":0.4,"game":"2026-12-04-vs-sc","key":9,"num":9,"name":"","sub":false,"shifts":8,"toi":791.0,"avg_shift":98.875,"toi_share":0.04626272078605685,"equal_share":0.058823529411764705,"p1":97.33333333333333,"p3":109.0,"plus_minus":1},{"role":"F","role_share":0.309,"game":"2026-12-04-vs-sc","key":11,"num":11,"name":"","sub":false,"shifts":13,"toi":1378.0,"avg_shift":106.0,"toi_share":0.0805942215463797,"equal_share":0.058823529411764705,"p1":110.5,"p3":96.5,"plus_minus":3},{"role":"D","role_share":0.883,"game":"2026-12-04-vs-sc","key":13,"num":13,"name":"","sub":false,"shifts":12,"toi":1072.0,"avg_shift":89.33333333333333,"toi_share":0.06269739150777869,"equal_share":0.058823529411764705,"p1":84.5,"p3":96.5,"plus_minus":1},{"role":null,"role_share":0.418,"game":"2026-12-04-vs-sc","key":14,"num":14,"name":"","sub":false,"shifts":12,"toi":1126.0,"avg_shift":93.83333333333333,"toi_share":0.06585565563223769,"equal_share":0.058823529411764705,"p1":69.2,"p3":123.25,"plus_minus":1},{"role":"D","role_share":0.96,"game":"2026-12-04-vs-sc","key":15,"num":15,"name":"","sub":false,"shifts":11,"toi":1301.0,"avg_shift":118.27272727272727,"toi_share":0.07609077085039186,"equal_share":0.058823529411764705,"p1":112.75,"p3":95.5,"plus_minus":2},{"role":"F","role_share":0.124,"game":"2026-12-04-vs-sc","key":16,"num":16,"name":"","sub":false,"shifts":8,"toi":869.0,"avg_shift":108.625,"toi_share":0.05082465785471985,"equal_share":0.058823529411764705,"p1":85.75,"p3":195.5,"plus_minus":3},{"role":"F","role_share":0.046,"game":"2026-12-04-vs-sc","key":17,"num":17,"name":"","sub":false,"shifts":8,"toi":671.0,"avg_shift":83.875,"toi_share":0.039244356065036845,"equal_share":0.058823529411764705,"p1":91.33333333333333,"p3":69.0,"plus_minus":0},{"role":"F","role_share":0.241,"game":"2026-12-04-vs-sc","key":20,"num":20,"name":"","sub":false,"shifts":8,"toi":765.0,"avg_shift":95.625,"toi_share":0.044742075096502514,"equal_share":0.058823529411764705,"p1":75.75,"p3":91.0,"plus_minus":3},{"role":"D","role_share":0.72,"game":"2026-12-04-vs-sc","key":22,"num":22,"name":"","sub":false,"shifts":14,"toi":1045.0,"avg_shift":74.64285714285714,"toi_share":0.06111825944554919,"equal_share":0.058823529411764705,"p1":49.833333333333336,"p3":120.0,"plus_minus":2},{"role":"F","role_share":0.133,"game":"2026-12-04-vs-sc","key":25,"num":25,"name":"","sub":false,"shifts":8,"toi":746.0,"avg_shift":93.25,"toi_share":0.04363083401567435,"equal_share":0.058823529411764705,"p1":69.25,"p3":109.5,"plus_minus":1},{"role":"D","role_share":0.852,"game":"2026-12-04-vs-sc","key":33,"num":33,"name":"","sub":false,"shifts":12,"toi":1340.0,"avg_shift":111.66666666666667,"toi_share":0.07837173938472336,"equal_share":0.058823529411764705,"p1":109.2,"p3":88.25,"plus_minus":1},{"role":"F","role_share":0.218,"game":"2026-12-04-vs-sc","key":40,"num":40,"name":"","sub":false,"shifts":10,"toi":905.0,"avg_shift":90.5,"toi_share":0.05293016727102585,"equal_share":0.058823529411764705,"p1":77.75,"p3":145.0,"plus_minus":2},{"role":"F","role_share":0.213,"game":"2026-12-04-vs-sc","key":61,"num":61,"name":"","sub":false,"shifts":11,"toi":877.0,"avg_shift":79.72727272727273,"toi_share":0.051292548836121186,"equal_share":0.058823529411764705,"p1":68.4,"p3":105.33333333333333,"plus_minus":1},{"role":"F","role_share":0.163,"game":"2026-12-04-vs-sc","key":72,"num":72,"name":"","sub":false,"shifts":8,"toi":815.0,"avg_shift":101.875,"toi_share":0.047666393730260846,"equal_share":0.058823529411764705,"p1":111.0,"p3":80.5,"plus_minus":0}],"positioning":[],"season_games":4};
+const DATA = {"team":[{"id":"2026-12-04-vs-sc","date":"2026-12-04","opp":"Spokane Chiefs B","opp_code":"SC","rink":"Snoqualmie B","gf":5,"ga":0,"vgf":5,"vga":0,"result":"W","official":true,"score_source":"sheet","video_ends_early":false,"skaters":17,"avg_shift":96.0561797752809,"live_pct":0.62109375,"penalties":5,"pk_ga":0,"pk_min":10.025,"offence":0.4344,"defence":0.2089,"zone_basis":"ft","sp":[[15,5],[11,5],[5,4]],"sf":31,"sa":14,"goalies":[],"g_faced":14,"g_ga":0}],"players":[{"role":"D","role_share":0.837,"game":"2026-12-04-vs-sc","key":4,"num":4,"name":"","sub":false,"shifts":10,"toi":1192.0,"avg_shift":119.2,"toi_share":0.06971575622879869,"equal_share":0.058823529411764705,"p1":114.5,"p3":113.66666666666667,"plus_minus":1},{"role":"F","role_share":0.093,"game":"2026-12-04-vs-sc","key":6,"num":6,"name":"","sub":false,"shifts":11,"toi":1103.0,"avg_shift":100.27272727272727,"toi_share":0.06451046906070886,"equal_share":0.058823529411764705,"p1":82.6,"p3":110.33333333333333,"plus_minus":1},{"role":"D","role_share":0.844,"game":"2026-12-04-vs-sc","key":7,"num":7,"name":"","sub":false,"shifts":14,"toi":1102.0,"avg_shift":78.71428571428571,"toi_share":0.06445198268803369,"equal_share":0.058823529411764705,"p1":48.8,"p3":103.0,"plus_minus":2},{"role":"F","role_share":0.4,"game":"2026-12-04-vs-sc","key":9,"num":9,"name":"","sub":false,"shifts":8,"toi":791.0,"avg_shift":98.875,"toi_share":0.04626272078605685,"equal_share":0.058823529411764705,"p1":97.33333333333333,"p3":109.0,"plus_minus":1},{"role":"F","role_share":0.309,"game":"2026-12-04-vs-sc","key":11,"num":11,"name":"","sub":false,"shifts":13,"toi":1378.0,"avg_shift":106.0,"toi_share":0.0805942215463797,"equal_share":0.058823529411764705,"p1":110.5,"p3":96.5,"plus_minus":3},{"role":"D","role_share":0.883,"game":"2026-12-04-vs-sc","key":13,"num":13,"name":"","sub":false,"shifts":12,"toi":1072.0,"avg_shift":89.33333333333333,"toi_share":0.06269739150777869,"equal_share":0.058823529411764705,"p1":84.5,"p3":96.5,"plus_minus":1},{"role":null,"role_share":0.418,"game":"2026-12-04-vs-sc","key":14,"num":14,"name":"","sub":false,"shifts":12,"toi":1126.0,"avg_shift":93.83333333333333,"toi_share":0.06585565563223769,"equal_share":0.058823529411764705,"p1":69.2,"p3":123.25,"plus_minus":1},{"role":"D","role_share":0.96,"game":"2026-12-04-vs-sc","key":15,"num":15,"name":"","sub":false,"shifts":11,"toi":1301.0,"avg_shift":118.27272727272727,"toi_share":0.07609077085039186,"equal_share":0.058823529411764705,"p1":112.75,"p3":95.5,"plus_minus":2},{"role":"F","role_share":0.124,"game":"2026-12-04-vs-sc","key":16,"num":16,"name":"","sub":false,"shifts":8,"toi":869.0,"avg_shift":108.625,"toi_share":0.05082465785471985,"equal_share":0.058823529411764705,"p1":85.75,"p3":195.5,"plus_minus":3},{"role":"F","role_share":0.046,"game":"2026-12-04-vs-sc","key":17,"num":17,"name":"","sub":false,"shifts":8,"toi":671.0,"avg_shift":83.875,"toi_share":0.039244356065036845,"equal_share":0.058823529411764705,"p1":91.33333333333333,"p3":69.0,"plus_minus":0},{"role":"F","role_share":0.241,"game":"2026-12-04-vs-sc","key":20,"num":20,"name":"","sub":false,"shifts":8,"toi":765.0,"avg_shift":95.625,"toi_share":0.044742075096502514,"equal_share":0.058823529411764705,"p1":75.75,"p3":91.0,"plus_minus":3},{"role":"D","role_share":0.72,"game":"2026-12-04-vs-sc","key":22,"num":22,"name":"","sub":false,"shifts":14,"toi":1045.0,"avg_shift":74.64285714285714,"toi_share":0.06111825944554919,"equal_share":0.058823529411764705,"p1":49.833333333333336,"p3":120.0,"plus_minus":2},{"role":"F","role_share":0.133,"game":"2026-12-04-vs-sc","key":25,"num":25,"name":"","sub":false,"shifts":8,"toi":746.0,"avg_shift":93.25,"toi_share":0.04363083401567435,"equal_share":0.058823529411764705,"p1":69.25,"p3":109.5,"plus_minus":1},{"role":"D","role_share":0.852,"game":"2026-12-04-vs-sc","key":33,"num":33,"name":"","sub":false,"shifts":12,"toi":1340.0,"avg_shift":111.66666666666667,"toi_share":0.07837173938472336,"equal_share":0.058823529411764705,"p1":109.2,"p3":88.25,"plus_minus":1},{"role":"F","role_share":0.218,"game":"2026-12-04-vs-sc","key":40,"num":40,"name":"","sub":false,"shifts":10,"toi":905.0,"avg_shift":90.5,"toi_share":0.05293016727102585,"equal_share":0.058823529411764705,"p1":77.75,"p3":145.0,"plus_minus":2},{"role":"F","role_share":0.213,"game":"2026-12-04-vs-sc","key":61,"num":61,"name":"","sub":false,"shifts":11,"toi":877.0,"avg_shift":79.72727272727273,"toi_share":0.051292548836121186,"equal_share":0.058823529411764705,"p1":68.4,"p3":105.33333333333333,"plus_minus":1},{"role":"F","role_share":0.163,"game":"2026-12-04-vs-sc","key":72,"num":72,"name":"","sub":false,"shifts":8,"toi":815.0,"avg_shift":101.875,"toi_share":0.047666393730260846,"equal_share":0.058823529411764705,"p1":111.0,"p3":80.5,"plus_minus":0}],"positioning":[],"season_games":4};
 const $ = s => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
 // colours that are CSS variables go through style: some browsers ignore var() in SVG fill/stroke attributes
@@ -273,7 +280,11 @@ const nZone = off.filter(x => x != null).length;
 const zoneSub = n(nZone, "game") + (onIce && nPx ? ` (${nPx} measured on the picture left out)` : "");
 const shotG = games.filter(g => g.sf != null), nShots = shotG.length;
 const sum = (a, k) => a.reduce((s, g) => s + g[k], 0);
-const shotGF = sum(shotG, "gf"), shotGA = sum(shotG, "ga");
+const shotGF = sum(shotG, "gf");
+// in goal: shots faced and goals against as the game page counts them (a goal into our empty net is neither)
+const svp = g => g.g_faced ? 1 - g.g_ga / g.g_faced : null;
+const svFmt = v => v.toFixed(3).replace(/^0/, "");
+const goalG = games.filter(g => g.g_faced), goalGA = sum(goalG, "g_ga"), goalSA = sum(goalG, "g_faced");
 const tiles = [
   tile({ label: "Record", value: `${W}–${L}${T ? "–" + T : ""}`, chips, sub: `${n(gf, "goal")} for, ${ga} against` }),
   tile({ label: "Time in offence", value: pct(mean(off.filter(x => x != null))), vals: off, goodDir: 1, fmt: d => signed(d * 100) + "%", sub: zoneSub }),
@@ -281,7 +292,7 @@ const tiles = [
   ...(nShots ? [
   tile({ label: "Shots per game", value: `${mean(shotG.map(g => g.sf)).toFixed(0)}–${mean(shotG.map(g => g.sa)).toFixed(0)}`, vals: games.map(g => g.sf == null ? null : g.sf - g.sa), goodDir: 1, fmt: d => signed(d, 0) + " shots", sub: n(nShots, "game") }),
   tile({ label: "Shooting %", value: (shotGF / sum(shotG, "sf") * 100).toFixed(1) + "%", vals: games.map(g => g.sf ? g.gf / g.sf : null), goodDir: 1, fmt: d => signed(d * 100, 1) + "%", sub: `${n(shotGF, "goal")} on ${n(sum(shotG, "sf"), "shot")}` }),
-  tile({ label: "Save %", value: (1 - shotGA / sum(shotG, "sa")).toFixed(3).replace(/^0/, ""), vals: games.map(g => g.sa ? 1 - g.ga / g.sa : null), goodDir: 1, fmt: d => signed(d, 3).replace("0.", "."), sub: `${n(shotGA, "goal")} on ${n(sum(shotG, "sa"), "shot")}` }),
+  tile({ label: "Save %", value: svFmt(1 - goalGA / goalSA), vals: games.map(svp), goodDir: 1, fmt: d => signed(d, 3).replace("0.", "."), sub: `${n(goalGA, "goal")} on ${n(goalSA, "shot")}` }),
   ] : []),
   tile({ label: "Penalties per game", value: (mean(games.map(g => g.penalties))).toFixed(1), vals: games.map(g => g.penalties), goodDir: -1, fmt: d => signed(d, 1), sub: `Goals against on the kill: ${games.reduce((s, g) => s + g.pk_ga, 0)}` }),
   tile({ label: "Average shift", value: mmss(mean(games.map(g => g.avg_shift))), vals: games.map(g => g.avg_shift), goodDir: 0, fmt: d => signed(d) + " s", sub: `Puck in play ${pct(mean(games.map(g => g.live_pct)))} of game time` }),
@@ -418,6 +429,13 @@ if (nShots) (() => {
     hover(hit, () => [[{ v: a.toFixed(1), k: "LADA", color: "var(--s-for)" }, { v: b.toFixed(1), k: "opponent", color: "var(--s-against)" }], `Period ${i + 1}, average per game`]);
   });
 })();
+if (goalG.length) lineChart({
+  title: "Save %",
+  series: [{ name: "Save %", color: "var(--s-for)", get: svp, endLabel: true }],
+  lo: .8, hi: 1, step: .05, fmtTick: svFmt, fmtVal: svFmt,
+  extra: g => g.g_faced == null ? [] : [{ v: `${g.g_faced - g.g_ga} of ${g.g_faced}`, k: "shots stopped" }]
+    .concat((g.goalies || []).length ? [{ v: g.goalies.map(x => x.name).join(" and "), k: "in goal" }] : []),
+});
 lineChart({
   title: "Time in offence and defence",
   series: [{ name: "Offence", color: "var(--s-for)", get: g => g.offence, endLabel: true }, { name: "Defence", color: "var(--s-against)", get: g => g.defence, endLabel: true }],
@@ -443,6 +461,39 @@ lineChart({
   extra: g => [{ v: String(g.pk_ga), k: "goals against on the kill" }, { v: mmss(g.pk_min * 60), k: "short-handed" }],
 });
 
+
+/* ---------- in goal: a season line per goalie, over the games he had the net to himself ---------- */
+(() => {
+  const by = new Map(); let none = 0, two = 0;
+  goalG.forEach(g => {
+    const gs = g.goalies || [];
+    if (gs.length !== 1) { gs.length ? two++ : none++; return; }
+    const G = by.get(gs[0].name) || by.set(gs[0].name, { num: null, name: gs[0].name, games: [] }).get(gs[0].name);
+    G.num ??= gs[0].num; G.games.push(g);
+  });
+  if (!by.size) return;   // nobody named (a team entered by numbers only): the tile and the chart say it all
+  $("#goalsec").hidden = false;
+  ["#", "Goalie", "GP", "Record", "Save %", "Saves", "Goals against a game", "Shutouts"].forEach((t, i) =>
+    $("#gtable thead tr").appendChild(h("th", i < 2 ? "l" : "", t)));
+  const rows = [...by.values()].map(G => { const gs = G.games, f = sum(gs, "g_faced"), a = sum(gs, "g_ga");
+    return { ...G, gp: gs.length, f, a, sv: 1 - a / f, res: k => gs.filter(g => g.result === k).length,
+      so: gs.filter(g => !g.g_ga).length, series: games.map(g => gs.includes(g) ? svp(g) : null) }; })
+    .sort((x, y) => y.gp - x.gp || y.sv - x.sv);
+  const lo = Math.min(.8, ...rows.flatMap(G => G.games.map(svp)));   // one scale for every goalie's sparkline
+  rows.forEach(G => {
+    const tr = h("tr");
+    tr.appendChild(td(G.num == null ? "" : String(G.num), "l num")); tr.appendChild(td(G.name, "l name"));
+    tr.appendChild(td(String(G.gp)));
+    tr.appendChild(td(`${G.res("W")}–${G.res("L")}${G.res("T") ? "–" + G.res("T") : ""}`));
+    const s = td(""); s.appendChild(spark(G.series, { lo, hi: 1 })); s.appendChild(document.createTextNode(svFmt(G.sv))); tr.appendChild(s);
+    tr.appendChild(td(`${G.f - G.a} of ${G.f}`));
+    tr.appendChild(td((G.a / G.gp).toFixed(2)));
+    tr.appendChild(td(String(G.so)));
+    $("#gtable tbody").appendChild(tr);
+  });
+  const out = [none && `${n(none, "game")} with no goalie in the net`, two && `${n(two, "game")} shared by two goalies`].filter(Boolean);
+  if (out.length) { $("#gnote").hidden = false; $("#gnote").textContent = `Left out: ${out.join(" and ")}.`; }
+})();
 
 /* ---------- players ---------- */
 const byNum = {};

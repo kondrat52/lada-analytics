@@ -2,7 +2,9 @@
 api/trends.json, the same measures for apps (build_feed.trends_doc). build_site.py runs it. Time in offence and
 defence come from game.json's `zones` (zones.py, filled in on publish; "basis" "px" marks a game measured on the
 picture's thirds, drawn hollow), shots on goal from its `shots` (shots.py, read off the arena scoreboard), the
-season positioning rinks and table from its `positions` (positioning.py), each value the average of a skater's games."""
+season positioning rinks and table from its `positions` (positioning.py), each value the average of a skater's games.
+"In goal" (a line per goalie, the save % chart and tile) is build_report.in_goal's numbers for each game, so the two
+pages agree: who was in goal is game.json's `goalies`, and a goal into our empty net counts against nobody."""
 import os, sys, json, glob
 from html import escape
 import numpy as np, pandas as pd
@@ -10,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from roster import ALIASES, TEAM, SLUG, REPO, GAMES_DIR, SITE_DIR, teams, site_of, opponent_name, guest_key, number_of, name_of, is_sub
 from roster import final_score
 from build_feed import trends_doc, season_positions
+from build_report import in_goal, highlights
 from positioning import SEASON_GAMES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +32,7 @@ def penalties(game):
 def game_rows(gd):
     game = json.load(open(f"{gd}/game.json"))
     A = pd.read_csv(f"{gd}/shifts.csv")
+    goal = in_goal(game, highlights(A, game)) or {}   # the game page's "In goal" numbers; {} without shots
     A["player"] = [ALIASES.get(k, k) for k in (guest_key(p, game) for p in A.player)]   # a player's second number
     # trends with his primary one, a guest (a sub in a roster player's number) apart from that player
     periods = game["periods"]
@@ -56,7 +60,8 @@ def game_rows(gd):
         pk_min=float(sum(k["end"] - k["start"] for k in pks) / 60),
         offence=zones.get("offence"), defence=zones.get("defence"),
         zone_basis=(zones.get("basis") or "px") if zones else None,   # before Nov 24, 2026 only the picture's thirds
-        sp=sp, sf=sum(x[0] for x in sp) if sp else None, sa=sum(x[1] for x in sp) if sp else None)
+        sp=sp, sf=sum(x[0] for x in sp) if sp else None, sa=sum(x[1] for x in sp) if sp else None,
+        goalies=goal.get("goalies") or [], g_faced=goal.get("faced"), g_ga=goal.get("ga"))
     players = []
     team_toi = A.dur.sum()
     pos = {}   # season key -> his role this game (positioning.py), from the number he wore
