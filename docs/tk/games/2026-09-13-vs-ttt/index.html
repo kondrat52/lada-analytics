@@ -120,15 +120,41 @@ svg .pbox { stroke: var(--rule); fill: none; }
 .dim .bar:not(.hi) { opacity: .28; }
 .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--ice); font: 500 14px/1.3 var(--data); padding: 6px 9px; border-radius: 3px; z-index: 5; }
 a { color: var(--blueline); }
-.hls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
-.hl { background: var(--board); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; display: grid; align-content: start; min-width: 0; }
-.hl video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--ink); }
-.hl .cap { padding: 10px 14px 12px; display: grid; gap: 4px; }
-.hl .kind { font: 700 21px/1.1 var(--display); letter-spacing: .01em; }
-.hl .kind.for { color: var(--team); } .hl .kind.against { color: var(--redline); } .hl .kind.penalty { color: var(--muted); } .hl .kind.moment { color: var(--team); }
-.hl .meta { font: 500 14px/1.3 var(--data); letter-spacing: .04em; color: var(--muted); }
-.hl .on { font-size: 14px; color: var(--muted); }
-.hl .on b { font: 800 1em/1 var(--display); color: var(--team); }
+/* highlights: one player with the clip's caption, chips to pick the kind, and a compact list beside (under on a phone) */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chips button { font: 600 13px/1 var(--data); letter-spacing: .06em; text-transform: uppercase; padding: 9px 13px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--muted); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--team); border-color: var(--team); color: var(--board); }
+.chips button:focus-visible, .row:focus-visible, .pp:focus-visible, .leaders .card:focus-visible { outline: 2px solid var(--blueline); outline-offset: 1px; }
+.pl { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 760px) { .pl { grid-template-columns: 1fr; } }
+.pl .stage { background: var(--board); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.pl video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--ink); }
+.pl .cap { padding: 10px 14px 12px; display: grid; gap: 4px; }
+.pl .kind { font: 700 21px/1.1 var(--display); letter-spacing: .01em; }
+.pl .kind.for, .pl .kind.moment { color: var(--team); } .pl .kind.against { color: var(--redline); } .pl .kind.penalty { color: var(--muted); }
+.pl .meta { font: 500 14px/1.35 var(--data); letter-spacing: .03em; color: var(--muted); }
+.rows { display: grid; gap: 6px; max-height: 480px; overflow: auto; align-content: start; }
+.row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--board); cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.row[aria-current="true"] { border-color: var(--team); box-shadow: inset 3px 0 0 var(--team); }
+.row img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2px; display: block; }
+.row .k { font: 700 15px/1.15 var(--display); } .row .k.for, .row .k.moment { color: var(--team); } .row .k.against { color: var(--redline); } .row .k.penalty { color: var(--muted); }
+.row .w { font: 600 12px/1.2 var(--data); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.row .n { font-size: 13px; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+.row .tag { font: 600 11px/1 var(--data); letter-spacing: .06em; text-transform: uppercase; background: var(--team-soft); color: var(--ink); padding: 3px 7px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
+.row.off { opacity: .38; }
+/* the selected player: every mention of a skater is a button (.pp), and a bar at the bottom of the screen names who is picked */
+.pp { background: none; border: 0; padding: 0 3px; margin: 0 -3px; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; border-radius: 3px; text-align: inherit; }
+.pp:hover { background: var(--team-soft); }
+.pp.psel { background: var(--team-soft); box-shadow: inset 0 -2px 0 var(--team); color: var(--ink); }
+.leaders .card[data-pn], #tl text[data-pn] { cursor: pointer; }
+.leaders .card.psel { border-color: var(--team); box-shadow: inset 3px 0 0 var(--team); }
+#tl text.psel { fill: var(--team); font-weight: 600; }
+.hint { margin: -4px 0 0; font-size: 14px; color: var(--muted); }
+.pick { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 10px; padding: 7px 7px 7px 16px; border-radius: 999px; background: var(--ink); color: var(--board); font: 600 15px/1 var(--data); letter-spacing: .04em; box-shadow: 0 6px 22px rgba(0, 0, 0, .28); max-width: calc(100vw - 20px); white-space: nowrap; }
+.pick b { font: 800 19px/1 var(--display); letter-spacing: .01em; }
+.pick .st { opacity: .72; overflow: hidden; text-overflow: ellipsis; }
+.pick button { border: 0; border-radius: 999px; background: color-mix(in srgb, var(--board) 20%, transparent); color: inherit; font: inherit; padding: 8px 12px; cursor: pointer; }
+@media (max-width: 520px) { .pick .st { display: none; } }
 .score { font: 600 15px/1.3 var(--data); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .fun { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .card { background: var(--board); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
@@ -163,6 +189,9 @@ a { color: var(--blueline); }
 .gas .gt { font: 600 12px/1.3 var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--redline) !important; }
 .gas .gh { color: var(--ink) !important; white-space: normal !important; }
 .gas .gs { font-size: 14px; }
+.svcard { grid-column: 1 / -1; }
+.svcard .gas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px 20px; }
+.svcard .gas .gt { color: var(--team) !important; }
 .ggrid .card.wall { background: linear-gradient(180deg, var(--band-top), var(--band-bottom)); border-color: var(--band-bottom); gap: 10px; }
 .card.wall h3 { color: var(--band-soft); }
 .card.wall .zero { font: 800 clamp(44px, 9vw, 64px)/.9 var(--display); letter-spacing: .01em; text-transform: uppercase; }
@@ -214,6 +243,7 @@ a { color: var(--blueline); }
         <button type="button" id="v-period" role="tab" aria-selected="false">By period</button>
       </div>
     </div>
+    <p class="hint">Tap a player anywhere on this page to follow them through the table, the ice map, the clips and the shift timeline.</p>
     <div class="tablebox"><table id="tbl"><thead></thead><tbody></tbody></table></div>
   </section>
 
@@ -229,7 +259,8 @@ a { color: var(--blueline); }
   <section id="hlsec">
     <h2>Highlights</h2>
     <div class="score" id="score"></div>
-    <div class="hls" id="hls"></div>
+    <div class="chips" id="chips"></div>
+    <div class="pl"><div class="stage" id="hlstage"><video controls playsinline preload="none"></video><div class="cap" id="hlcap"></div></div><div class="rows" id="hlrows"></div></div>
   </section>
 
   <section id="funsec">
@@ -244,9 +275,10 @@ a { color: var(--blueline); }
 
 </div>
 <div class="tip" id="tip" hidden></div>
+<div class="pick" id="pick" hidden></div>
 
 <script>
-const DATA = {"periods": [{"label": "P1", "start": 5, "end": 1086}, {"label": "P2", "start": 1182, "end": 2290}, {"label": "P3", "start": 2390, "end": 3724}], "players": [{"num": 4, "name": "Sokolov", "sub": false, "shifts": 12, "toi": 1439.0, "avg": 119.91666666666667, "median": 128.5, "longest": 155.0, "shortest": 44.0, "play": 1050.0, "per": [[4, 481.0, 120.25], [4, 443.0, 110.75], [4, 515.0, 128.75]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 12, "name": "Kondratenko", "sub": false, "shifts": 14, "toi": 1428.0, "avg": 102.0, "median": 101.0, "longest": 167.0, "shortest": 43.0, "play": 1047.0, "per": [[5, 518.0, 103.6], [5, 387.0, 77.4], [4, 523.0, 130.75]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 13, "name": "Belousenko", "sub": false, "shifts": 13, "toi": 2081.0, "avg": 160.07692307692307, "median": 157.0, "longest": 233.0, "shortest": 85.0, "play": 1577.0, "per": [[4, 640.0, 160.0], [5, 601.0, 120.2], [4, 840.0, 210.0]], "plus_minus": 3, "role": null, "role_share": null}, {"num": 14, "name": "Radutskiy", "sub": false, "shifts": 10, "toi": 1098.0, "avg": 109.8, "median": 119.0, "longest": 180.0, "shortest": 34.0, "play": 851.0, "per": [[3, 341.0, 113.66666666666667], [5, 403.0, 80.6], [2, 354.0, 177.0]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 18, "name": "Petrov", "sub": false, "shifts": 11, "toi": 1207.0, "avg": 109.72727272727273, "median": 105.0, "longest": 186.0, "shortest": 57.0, "play": 988.0, "per": [[3, 268.0, 89.33333333333333], [4, 383.0, 95.75], [4, 556.0, 139.0]], "plus_minus": 2, "role": null, "role_share": null}, {"num": 26, "name": "Babkin", "sub": false, "shifts": 11, "toi": 1239.0, "avg": 112.63636363636364, "median": 117.0, "longest": 206.0, "shortest": 38.0, "play": 958.0, "per": [[4, 375.0, 93.75], [4, 381.0, 95.25], [3, 483.0, 161.0]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 31, "name": "Vasyliev", "sub": false, "shifts": 10, "toi": 1239.0, "avg": 123.9, "median": 118.5, "longest": 191.0, "shortest": 38.0, "play": 989.0, "per": [[3, 381.0, 127.0], [4, 404.0, 101.0], [3, 454.0, 151.33333333333334]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 64, "name": "Belov", "sub": false, "shifts": 11, "toi": 1141.0, "avg": 103.72727272727273, "median": 104.0, "longest": 154.0, "shortest": 64.0, "play": 794.0, "per": [[4, 377.0, 94.25], [3, 307.0, 102.33333333333333], [4, 457.0, 114.25]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 74, "name": "Bronnikov", "sub": false, "shifts": 14, "toi": 1881.0, "avg": 134.35714285714286, "median": 149.0, "longest": 207.0, "shortest": 52.0, "play": 1517.0, "per": [[5, 588.0, 117.6], [5, 534.0, 106.8], [4, 759.0, 189.75]], "plus_minus": 3, "role": null, "role_share": null}, {"num": 78, "name": "Shakhov", "sub": false, "shifts": 14, "toi": 1596.0, "avg": 114.0, "median": 121.5, "longest": 189.0, "shortest": 39.0, "play": 1160.0, "per": [[5, 547.0, 109.4], [4, 456.0, 114.0], [5, 593.0, 118.6]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 82, "name": "Podkorytov", "sub": false, "shifts": 9, "toi": 1097.0, "avg": 121.88888888888889, "median": 137.0, "longest": 166.0, "shortest": 77.0, "play": 805.0, "per": [[3, 361.0, 120.33333333333333], [3, 287.0, 95.66666666666667], [3, 449.0, 149.66666666666666]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 89, "name": "Olyanich", "sub": false, "shifts": 10, "toi": 1051.0, "avg": 105.1, "median": 98.5, "longest": 192.0, "shortest": 34.0, "play": 769.0, "per": [[4, 360.0, 90.0], [3, 296.0, 98.66666666666667], [3, 395.0, 131.66666666666666]], "plus_minus": 2, "role": null, "role_share": null}, {"num": 90, "name": "Ivanov", "sub": false, "shifts": 10, "toi": 1148.0, "avg": 114.8, "median": 114.5, "longest": 180.0, "shortest": 55.0, "play": 849.0, "per": [[4, 372.0, 93.0], [3, 306.0, 102.0], [3, 470.0, 156.66666666666666]], "plus_minus": 1, "role": null, "role_share": null}], "highlights": [{"type": "goal", "team": "for", "t": 730, "clip": "clips/goal-1.mp4", "poster": "clips/goal-1.jpg", "note": "Scramble at their net", "period": "P1", "on_ice": [13, 26, 64, 74, 89]}, {"type": "penalty", "player": 74, "t": 1514, "clip": "clips/penalty-74.mp4", "poster": "clips/penalty-74.jpg", "note": "Called in the scramble at their net; we killed it", "period": "P2", "on_ice": []}, {"type": "goal", "team": "for", "t": 1765, "clip": "clips/goal-2.mp4", "poster": "clips/goal-2.jpg", "note": "Off a zone faceoff, half a minute after the penalty kill", "period": "P2", "on_ice": [13, 14, 18, 74, 89]}, {"type": "goal", "team": "for", "t": 2639, "clip": "clips/goal-3.mp4", "poster": "clips/goal-3.jpg", "note": "#82 drives the net", "period": "P3", "on_ice": [13, 18, 74, 82, 90]}], "goal": {"goalies": [{"num": 58, "name": "Fisenko"}], "faced": 14, "ga": 0, "per": [{"label": "P1", "faced": 6, "ga": 0}, {"label": "P2", "faced": 3, "ga": 0}, {"label": "P3", "faced": 5, "ga": 0}], "goals": [], "kills": 1, "kills_clean": 1, "shutout": "1st", "def": null}, "opponent": "Tic-Tac-Toes", "team": "LADA Turbo Kings", "stoppages": [[5, 46], [60, 90], [90, 96], [118, 152], [191, 198], [305, 325], [496, 518], [549, 571], [731, 763], [798, 818], [843, 873], [873, 906], [1007, 1036], [1182, 1185], [1296, 1357], [1409, 1439], [1510, 1558], [1635, 1658], [1658, 1696], [1724, 1755], [1766, 1795], [2241, 2268], [2477, 2514], [2699, 2721], [2763, 2852], [2997, 3023], [3209, 3242], [3554, 3582]], "shifts": [{"player": 4, "period": "P1", "t0": 5.0, "t1": 78.0}, {"player": 4, "period": "P1", "t0": 212.0, "t1": 338.0}, {"player": 4, "period": "P1", "t0": 497.0, "t1": 630.0}, {"player": 4, "period": "P1", "t0": 852.0, "t1": 1001.0}, {"player": 12, "period": "P1", "t0": 5.0, "t1": 79.0}, {"player": 12, "period": "P1", "t0": 214.0, "t1": 356.0}, {"player": 12, "period": "P1", "t0": 504.0, "t1": 637.0}, {"player": 12, "period": "P1", "t0": 753.0, "t1": 861.0}, {"player": 12, "period": "P1", "t0": 1025.0, "t1": 1086.0}, {"player": 13, "period": "P1", "t0": 66.0, "t1": 223.0}, {"player": 13, "period": "P1", "t0": 344.0, "t1": 521.0}, {"player": 13, "period": "P1", "t0": 638.0, "t1": 761.0}, {"player": 13, "period": "P1", "t0": 855.0, "t1": 1038.0}, {"player": 14, "period": "P1", "t0": 135.0, "t1": 277.0}, {"player": 14, "period": "P1", "t0": 519.0, "t1": 646.0}, {"player": 14, "period": "P1", "t0": 890.0, "t1": 962.0}, {"player": 18, "period": "P1", "t0": 137.0, "t1": 209.0}, {"player": 18, "period": "P1", "t0": 408.0, "t1": 499.0}, {"player": 18, "period": "P1", "t0": 750.0, "t1": 855.0}, {"player": 26, "period": "P1", "t0": 5.0, "t1": 83.0}, {"player": 26, "period": "P1", "t0": 268.0, "t1": 374.0}, {"player": 26, "period": "P1", "t0": 635.0, "t1": 752.0}, {"player": 26, "period": "P1", "t0": 956.0, "t1": 1030.0}, {"player": 31, "period": "P1", "t0": 83.0, "t1": 209.0}, {"player": 31, "period": "P1", "t0": 394.0, "t1": 505.0}, {"player": 31, "period": "P1", "t0": 750.0, "t1": 894.0}, {"player": 64, "period": "P1", "t0": 72.0, "t1": 136.0}, {"player": 64, "period": "P1", "t0": 339.0, "t1": 410.0}, {"player": 64, "period": "P1", "t0": 602.0, "t1": 756.0}, {"player": 64, "period": "P1", "t0": 998.0, "t1": 1086.0}, {"player": 74, "period": "P1", "t0": 72.0, "t1": 237.0}, {"player": 74, "period": "P1", "t0": 340.0, "t1": 394.0}, {"player": 74, "period": "P1", "t0": 411.0, "t1": 506.0}, {"player": 74, "period": "P1", "t0": 616.0, "t1": 742.0}, {"player": 74, "period": "P1", "t0": 852.0, "t1": 1000.0}, {"player": 78, "period": "P1", "t0": 5.0, "t1": 90.0}, {"player": 78, "period": "P1", "t0": 217.0, "t1": 349.0}, {"player": 78, "period": "P1", "t0": 499.0, "t1": 616.0}, {"player": 78, "period": "P1", "t0": 732.0, "t1": 858.0}, {"player": 78, "period": "P1", "t0": 999.0, "t1": 1086.0}, {"player": 82, "period": "P1", "t0": 209.0, "t1": 346.0}, {"player": 82, "period": "P1", "t0": 503.0, "t1": 580.0}, {"player": 82, "period": "P1", "t0": 855.0, "t1": 1002.0}, {"player": 89, "period": "P1", "t0": 5.0, "t1": 68.0}, {"player": 89, "period": "P1", "t0": 353.0, "t1": 413.0}, {"player": 89, "period": "P1", "t0": 613.0, "t1": 751.0}, {"player": 89, "period": "P1", "t0": 987.0, "t1": 1086.0}, {"player": 90, "period": "P1", "t0": 88.0, "t1": 143.0}, {"player": 90, "period": "P1", "t0": 372.0, "t1": 509.0}, {"player": 90, "period": "P1", "t0": 749.0, "t1": 861.0}, {"player": 90, "period": "P1", "t0": 1018.0, "t1": 1086.0}, {"player": 4, "period": "P2", "t0": 1182.0, "t1": 1314.0}, {"player": 4, "period": "P2", "t0": 1516.0, "t1": 1628.0}, {"player": 4, "period": "P2", "t0": 1874.0, "t1": 2029.0}, {"player": 4, "period": "P2", "t0": 2246.0, "t1": 2290.0}, {"player": 12, "period": "P2", "t0": 1316.0, "t1": 1443.0}, {"player": 12, "period": "P2", "t0": 1538.0, "t1": 1632.0}, {"player": 12, "period": "P2", "t0": 1795.0, "t1": 1870.0}, {"player": 12, "period": "P2", "t0": 2043.0, "t1": 2091.0}, {"player": 12, "period": "P2", "t0": 2247.0, "t1": 2290.0}, {"player": 13, "period": "P2", "t0": 1182.0, "t1": 1306.0}, {"player": 13, "period": "P2", "t0": 1443.0, "t1": 1535.0}, {"player": 13, "period": "P2", "t0": 1628.0, "t1": 1780.0}, {"player": 13, "period": "P2", "t0": 1897.0, "t1": 2045.0}, {"player": 13, "period": "P2", "t0": 2153.0, "t1": 2238.0}, {"player": 14, "period": "P2", "t0": 1182.0, "t1": 1235.0}, {"player": 14, "period": "P2", "t0": 1410.0, "t1": 1524.0}, {"player": 14, "period": "P2", "t0": 1737.0, "t1": 1771.0}, {"player": 14, "period": "P2", "t0": 1795.0, "t1": 1873.0}, {"player": 14, "period": "P2", "t0": 2124.0, "t1": 2248.0}, {"player": 18, "period": "P2", "t0": 1182.0, "t1": 1239.0}, {"player": 18, "period": "P2", "t0": 1428.0, "t1": 1528.0}, {"player": 18, "period": "P2", "t0": 1738.0, "t1": 1870.0}, {"player": 18, "period": "P2", "t0": 2153.0, "t1": 2247.0}, {"player": 26, "period": "P2", "t0": 1238.0, "t1": 1296.0}, {"player": 26, "period": "P2", "t0": 1521.0, "t1": 1641.0}, {"player": 26, "period": "P2", "t0": 1874.0, "t1": 2039.0}, {"player": 26, "period": "P2", "t0": 2252.0, "t1": 2290.0}, {"player": 31, "period": "P2", "t0": 1239.0, "t1": 1303.0}, {"player": 31, "period": "P2", "t0": 1532.0, "t1": 1643.0}, {"player": 31, "period": "P2", "t0": 1843.0, "t1": 2034.0}, {"player": 31, "period": "P2", "t0": 2252.0, "t1": 2290.0}, {"player": 64, "period": "P2", "t0": 1308.0, "t1": 1415.0}, {"player": 64, "period": "P2", "t0": 1636.0, "t1": 1740.0}, {"player": 64, "period": "P2", "t0": 2028.0, "t1": 2124.0}, {"player": 74, "period": "P2", "t0": 1182.0, "t1": 1245.0}, {"player": 74, "period": "P2", "t0": 1428.0, "t1": 1535.0}, {"player": 74, "period": "P2", "t0": 1738.0, "t1": 1790.0}, {"player": 74, "period": "P2", "t0": 1874.0, "t1": 2036.0}, {"player": 74, "period": "P2", "t0": 2095.0, "t1": 2245.0}, {"player": 78, "period": "P2", "t0": 1266.0, "t1": 1415.0}, {"player": 78, "period": "P2", "t0": 1771.0, "t1": 1897.0}, {"player": 78, "period": "P2", "t0": 2024.0, "t1": 2155.0}, {"player": 78, "period": "P2", "t0": 2240.0, "t1": 2290.0}, {"player": 82, "period": "P2", "t0": 1304.0, "t1": 1427.0}, {"player": 82, "period": "P2", "t0": 1653.0, "t1": 1740.0}, {"player": 82, "period": "P2", "t0": 2043.0, "t1": 2120.0}, {"player": 89, "period": "P2", "t0": 1418.0, "t1": 1516.0}, {"player": 89, "period": "P2", "t0": 1738.0, "t1": 1845.0}, {"player": 89, "period": "P2", "t0": 2157.0, "t1": 2248.0}, {"player": 90, "period": "P2", "t0": 1298.0, "t1": 1415.0}, {"player": 90, "period": "P2", "t0": 1653.0, "t1": 1740.0}, {"player": 90, "period": "P2", "t0": 2030.0, "t1": 2132.0}, {"player": 4, "period": "P3", "t0": 2390.0, "t1": 2521.0}, {"player": 4, "period": "P3", "t0": 2695.0, "t1": 2819.0}, {"player": 4, "period": "P3", "t0": 3010.0, "t1": 3158.0}, {"player": 4, "period": "P3", "t0": 3343.0, "t1": 3455.0}, {"player": 12, "period": "P3", "t0": 2390.0, "t1": 2446.0}, {"player": 12, "period": "P3", "t0": 2655.0, "t1": 2822.0}, {"player": 12, "period": "P3", "t0": 3010.0, "t1": 3159.0}, {"player": 12, "period": "P3", "t0": 3347.0, "t1": 3498.0}, {"player": 13, "period": "P3", "t0": 2440.0, "t1": 2660.0}, {"player": 13, "period": "P3", "t0": 2812.0, "t1": 3016.0}, {"player": 13, "period": "P3", "t0": 3167.0, "t1": 3350.0}, {"player": 13, "period": "P3", "t0": 3491.0, "t1": 3724.0}, {"player": 14, "period": "P3", "t0": 2655.0, "t1": 2829.0}, {"player": 14, "period": "P3", "t0": 3221.0, "t1": 3401.0}, {"player": 18, "period": "P3", "t0": 2616.0, "t1": 2724.0}, {"player": 18, "period": "P3", "t0": 2911.0, "t1": 3097.0}, {"player": 18, "period": "P3", "t0": 3239.0, "t1": 3345.0}, {"player": 18, "period": "P3", "t0": 3568.0, "t1": 3724.0}, {"player": 26, "period": "P3", "t0": 2390.0, "t1": 2510.0}, {"player": 26, "period": "P3", "t0": 2813.0, "t1": 3019.0}, {"player": 26, "period": "P3", "t0": 3390.0, "t1": 3547.0}, {"player": 31, "period": "P3", "t0": 2390.0, "t1": 2500.0}, {"player": 31, "period": "P3", "t0": 2829.0, "t1": 2988.0}, {"player": 31, "period": "P3", "t0": 3362.0, "t1": 3547.0}, {"player": 64, "period": "P3", "t0": 2492.0, "t1": 2617.0}, {"player": 64, "period": "P3", "t0": 2814.0, "t1": 2927.0}, {"player": 64, "period": "P3", "t0": 3153.0, "t1": 3241.0}, {"player": 64, "period": "P3", "t0": 3453.0, "t1": 3584.0}, {"player": 74, "period": "P3", "t0": 2489.0, "t1": 2656.0}, {"player": 74, "period": "P3", "t0": 2798.0, "t1": 2997.0}, {"player": 74, "period": "P3", "t0": 3157.0, "t1": 3364.0}, {"player": 74, "period": "P3", "t0": 3538.0, "t1": 3724.0}, {"player": 78, "period": "P3", "t0": 2390.0, "t1": 2506.0}, {"player": 78, "period": "P3", "t0": 2660.0, "t1": 2699.0}, {"player": 78, "period": "P3", "t0": 2724.0, "t1": 2799.0}, {"player": 78, "period": "P3", "t0": 2993.0, "t1": 3167.0}, {"player": 78, "period": "P3", "t0": 3350.0, "t1": 3539.0}, {"player": 82, "period": "P3", "t0": 2519.0, "t1": 2658.0}, {"player": 82, "period": "P3", "t0": 2985.0, "t1": 3151.0}, {"player": 82, "period": "P3", "t0": 3546.0, "t1": 3690.0}, {"player": 89, "period": "P3", "t0": 2643.0, "t1": 2812.0}, {"player": 89, "period": "P3", "t0": 3157.0, "t1": 3349.0}, {"player": 89, "period": "P3", "t0": 3690.0, "t1": 3724.0}, {"player": 90, "period": "P3", "t0": 2508.0, "t1": 2660.0}, {"player": 90, "period": "P3", "t0": 3096.0, "t1": 3234.0}, {"player": 90, "period": "P3", "t0": 3544.0, "t1": 3724.0}], "video": "https://www.youtube.com/watch?v=omxqMN889KI", "fun": {"pairs": [{"a": 13, "b": 74, "sec": 1687}, {"a": 12, "b": 78, "sec": 1216}, {"a": 4, "b": 12, "sec": 901}], "unit": {"players": [13, 14, 18, 74, 89], "sec": 287}, "periods": [{"label": "P1", "avg": 109.98039215686275, "n": 51}, {"label": "P2", "avg": 99.76923076923077, "n": 52}, {"label": "P3", "avg": 148.8695652173913, "n": 46}], "quickest": {"num": 12, "avg": 102.0}, "most": {"nums": [12, 74, 78], "n": 14}, "pk": [{"period": "P2", "to": 556, "player": 74, "crew": [{"num": 13, "sec": 110}, {"num": 31, "sec": 108}, {"num": 26, "sec": 106}, {"num": 64, "sec": 102}, {"num": 12, "sec": 94}, {"num": 4, "sec": 93}, {"num": 90, "sec": 85}, {"num": 82, "sec": 85}], "from": 353}], "reads": [{"num": 13, "n": 1337}, {"num": 4, "n": 1133}, {"num": 31, "n": 1008}, {"num": 78, "n": 845}, {"num": 89, "n": 623}, {"num": 74, "n": 581}, {"num": 14, "n": 529}, {"num": 82, "n": 465}, {"num": 90, "n": 422}, {"num": 26, "n": 377}, {"num": 12, "n": 349}, {"num": 64, "n": 326}, {"num": 18, "n": 183}], "pipeline": {"detections": 828783, "crops": 268304, "reads": 21240, "reviewed": 478}}, "shots": {"P1": [10, 6], "P2": [10, 3], "P3": [17, 5]}, "ice": null};
+const DATA = {"periods": [{"label": "P1", "start": 5, "end": 1086}, {"label": "P2", "start": 1182, "end": 2290}, {"label": "P3", "start": 2390, "end": 3724}], "players": [{"num": 4, "name": "Sokolov", "sub": false, "shifts": 12, "toi": 1439.0, "avg": 119.91666666666667, "median": 128.5, "longest": 155.0, "shortest": 44.0, "play": 1050.0, "per": [[4, 481.0, 120.25], [4, 443.0, 110.75], [4, 515.0, 128.75]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 12, "name": "Kondratenko", "sub": false, "shifts": 14, "toi": 1428.0, "avg": 102.0, "median": 101.0, "longest": 167.0, "shortest": 43.0, "play": 1047.0, "per": [[5, 518.0, 103.6], [5, 387.0, 77.4], [4, 523.0, 130.75]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 13, "name": "Belousenko", "sub": false, "shifts": 13, "toi": 2081.0, "avg": 160.07692307692307, "median": 157.0, "longest": 233.0, "shortest": 85.0, "play": 1577.0, "per": [[4, 640.0, 160.0], [5, 601.0, 120.2], [4, 840.0, 210.0]], "plus_minus": 3, "role": null, "role_share": null}, {"num": 14, "name": "Radutskiy", "sub": false, "shifts": 10, "toi": 1098.0, "avg": 109.8, "median": 119.0, "longest": 180.0, "shortest": 34.0, "play": 851.0, "per": [[3, 341.0, 113.66666666666667], [5, 403.0, 80.6], [2, 354.0, 177.0]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 18, "name": "Petrov", "sub": false, "shifts": 11, "toi": 1207.0, "avg": 109.72727272727273, "median": 105.0, "longest": 186.0, "shortest": 57.0, "play": 988.0, "per": [[3, 268.0, 89.33333333333333], [4, 383.0, 95.75], [4, 556.0, 139.0]], "plus_minus": 2, "role": null, "role_share": null}, {"num": 26, "name": "Babkin", "sub": false, "shifts": 11, "toi": 1239.0, "avg": 112.63636363636364, "median": 117.0, "longest": 206.0, "shortest": 38.0, "play": 958.0, "per": [[4, 375.0, 93.75], [4, 381.0, 95.25], [3, 483.0, 161.0]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 31, "name": "Vasyliev", "sub": false, "shifts": 10, "toi": 1239.0, "avg": 123.9, "median": 118.5, "longest": 191.0, "shortest": 38.0, "play": 989.0, "per": [[3, 381.0, 127.0], [4, 404.0, 101.0], [3, 454.0, 151.33333333333334]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 64, "name": "Belov", "sub": false, "shifts": 11, "toi": 1141.0, "avg": 103.72727272727273, "median": 104.0, "longest": 154.0, "shortest": 64.0, "play": 794.0, "per": [[4, 377.0, 94.25], [3, 307.0, 102.33333333333333], [4, 457.0, 114.25]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 74, "name": "Bronnikov", "sub": false, "shifts": 14, "toi": 1881.0, "avg": 134.35714285714286, "median": 149.0, "longest": 207.0, "shortest": 52.0, "play": 1517.0, "per": [[5, 588.0, 117.6], [5, 534.0, 106.8], [4, 759.0, 189.75]], "plus_minus": 3, "role": null, "role_share": null}, {"num": 78, "name": "Shakhov", "sub": false, "shifts": 14, "toi": 1596.0, "avg": 114.0, "median": 121.5, "longest": 189.0, "shortest": 39.0, "play": 1160.0, "per": [[5, 547.0, 109.4], [4, 456.0, 114.0], [5, 593.0, 118.6]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 82, "name": "Podkorytov", "sub": false, "shifts": 9, "toi": 1097.0, "avg": 121.88888888888889, "median": 137.0, "longest": 166.0, "shortest": 77.0, "play": 805.0, "per": [[3, 361.0, 120.33333333333333], [3, 287.0, 95.66666666666667], [3, 449.0, 149.66666666666666]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 89, "name": "Olyanich", "sub": false, "shifts": 10, "toi": 1051.0, "avg": 105.1, "median": 98.5, "longest": 192.0, "shortest": 34.0, "play": 769.0, "per": [[4, 360.0, 90.0], [3, 296.0, 98.66666666666667], [3, 395.0, 131.66666666666666]], "plus_minus": 2, "role": null, "role_share": null}, {"num": 90, "name": "Ivanov", "sub": false, "shifts": 10, "toi": 1148.0, "avg": 114.8, "median": 114.5, "longest": 180.0, "shortest": 55.0, "play": 849.0, "per": [[4, 372.0, 93.0], [3, 306.0, 102.0], [3, 470.0, 156.66666666666666]], "plus_minus": 1, "role": null, "role_share": null}], "highlights": [{"type": "goal", "team": "for", "t": 730, "clip": "clips/goal-1.mp4", "poster": "clips/goal-1.jpg", "note": "Scramble at their net", "period": "P1", "on_ice": [13, 26, 64, 74, 89]}, {"type": "penalty", "player": 74, "t": 1514, "clip": "clips/penalty-74.mp4", "poster": "clips/penalty-74.jpg", "note": "Called in the scramble at their net; we killed it", "period": "P2", "on_ice": []}, {"type": "goal", "team": "for", "t": 1765, "clip": "clips/goal-2.mp4", "poster": "clips/goal-2.jpg", "note": "Off a zone faceoff, half a minute after the penalty kill", "period": "P2", "on_ice": [13, 14, 18, 74, 89]}, {"type": "goal", "team": "for", "t": 2639, "clip": "clips/goal-3.mp4", "poster": "clips/goal-3.jpg", "note": "#82 drives the net", "period": "P3", "on_ice": [13, 18, 74, 82, 90]}], "saves": [], "goal": {"goalies": [{"num": 58, "name": "Fisenko"}], "faced": 14, "ga": 0, "per": [{"label": "P1", "faced": 6, "ga": 0}, {"label": "P2", "faced": 3, "ga": 0}, {"label": "P3", "faced": 5, "ga": 0}], "goals": [], "kills": 1, "kills_clean": 1, "shutout": "1st", "def": null}, "opponent": "Tic-Tac-Toes", "team": "LADA Turbo Kings", "stoppages": [[5, 46], [60, 90], [90, 96], [118, 152], [191, 198], [305, 325], [496, 518], [549, 571], [731, 763], [798, 818], [843, 873], [873, 906], [1007, 1036], [1182, 1185], [1296, 1357], [1409, 1439], [1510, 1558], [1635, 1658], [1658, 1696], [1724, 1755], [1766, 1795], [2241, 2268], [2477, 2514], [2699, 2721], [2763, 2852], [2997, 3023], [3209, 3242], [3554, 3582]], "shifts": [{"player": 4, "period": "P1", "t0": 5.0, "t1": 78.0}, {"player": 4, "period": "P1", "t0": 212.0, "t1": 338.0}, {"player": 4, "period": "P1", "t0": 497.0, "t1": 630.0}, {"player": 4, "period": "P1", "t0": 852.0, "t1": 1001.0}, {"player": 12, "period": "P1", "t0": 5.0, "t1": 79.0}, {"player": 12, "period": "P1", "t0": 214.0, "t1": 356.0}, {"player": 12, "period": "P1", "t0": 504.0, "t1": 637.0}, {"player": 12, "period": "P1", "t0": 753.0, "t1": 861.0}, {"player": 12, "period": "P1", "t0": 1025.0, "t1": 1086.0}, {"player": 13, "period": "P1", "t0": 66.0, "t1": 223.0}, {"player": 13, "period": "P1", "t0": 344.0, "t1": 521.0}, {"player": 13, "period": "P1", "t0": 638.0, "t1": 761.0}, {"player": 13, "period": "P1", "t0": 855.0, "t1": 1038.0}, {"player": 14, "period": "P1", "t0": 135.0, "t1": 277.0}, {"player": 14, "period": "P1", "t0": 519.0, "t1": 646.0}, {"player": 14, "period": "P1", "t0": 890.0, "t1": 962.0}, {"player": 18, "period": "P1", "t0": 137.0, "t1": 209.0}, {"player": 18, "period": "P1", "t0": 408.0, "t1": 499.0}, {"player": 18, "period": "P1", "t0": 750.0, "t1": 855.0}, {"player": 26, "period": "P1", "t0": 5.0, "t1": 83.0}, {"player": 26, "period": "P1", "t0": 268.0, "t1": 374.0}, {"player": 26, "period": "P1", "t0": 635.0, "t1": 752.0}, {"player": 26, "period": "P1", "t0": 956.0, "t1": 1030.0}, {"player": 31, "period": "P1", "t0": 83.0, "t1": 209.0}, {"player": 31, "period": "P1", "t0": 394.0, "t1": 505.0}, {"player": 31, "period": "P1", "t0": 750.0, "t1": 894.0}, {"player": 64, "period": "P1", "t0": 72.0, "t1": 136.0}, {"player": 64, "period": "P1", "t0": 339.0, "t1": 410.0}, {"player": 64, "period": "P1", "t0": 602.0, "t1": 756.0}, {"player": 64, "period": "P1", "t0": 998.0, "t1": 1086.0}, {"player": 74, "period": "P1", "t0": 72.0, "t1": 237.0}, {"player": 74, "period": "P1", "t0": 340.0, "t1": 394.0}, {"player": 74, "period": "P1", "t0": 411.0, "t1": 506.0}, {"player": 74, "period": "P1", "t0": 616.0, "t1": 742.0}, {"player": 74, "period": "P1", "t0": 852.0, "t1": 1000.0}, {"player": 78, "period": "P1", "t0": 5.0, "t1": 90.0}, {"player": 78, "period": "P1", "t0": 217.0, "t1": 349.0}, {"player": 78, "period": "P1", "t0": 499.0, "t1": 616.0}, {"player": 78, "period": "P1", "t0": 732.0, "t1": 858.0}, {"player": 78, "period": "P1", "t0": 999.0, "t1": 1086.0}, {"player": 82, "period": "P1", "t0": 209.0, "t1": 346.0}, {"player": 82, "period": "P1", "t0": 503.0, "t1": 580.0}, {"player": 82, "period": "P1", "t0": 855.0, "t1": 1002.0}, {"player": 89, "period": "P1", "t0": 5.0, "t1": 68.0}, {"player": 89, "period": "P1", "t0": 353.0, "t1": 413.0}, {"player": 89, "period": "P1", "t0": 613.0, "t1": 751.0}, {"player": 89, "period": "P1", "t0": 987.0, "t1": 1086.0}, {"player": 90, "period": "P1", "t0": 88.0, "t1": 143.0}, {"player": 90, "period": "P1", "t0": 372.0, "t1": 509.0}, {"player": 90, "period": "P1", "t0": 749.0, "t1": 861.0}, {"player": 90, "period": "P1", "t0": 1018.0, "t1": 1086.0}, {"player": 4, "period": "P2", "t0": 1182.0, "t1": 1314.0}, {"player": 4, "period": "P2", "t0": 1516.0, "t1": 1628.0}, {"player": 4, "period": "P2", "t0": 1874.0, "t1": 2029.0}, {"player": 4, "period": "P2", "t0": 2246.0, "t1": 2290.0}, {"player": 12, "period": "P2", "t0": 1316.0, "t1": 1443.0}, {"player": 12, "period": "P2", "t0": 1538.0, "t1": 1632.0}, {"player": 12, "period": "P2", "t0": 1795.0, "t1": 1870.0}, {"player": 12, "period": "P2", "t0": 2043.0, "t1": 2091.0}, {"player": 12, "period": "P2", "t0": 2247.0, "t1": 2290.0}, {"player": 13, "period": "P2", "t0": 1182.0, "t1": 1306.0}, {"player": 13, "period": "P2", "t0": 1443.0, "t1": 1535.0}, {"player": 13, "period": "P2", "t0": 1628.0, "t1": 1780.0}, {"player": 13, "period": "P2", "t0": 1897.0, "t1": 2045.0}, {"player": 13, "period": "P2", "t0": 2153.0, "t1": 2238.0}, {"player": 14, "period": "P2", "t0": 1182.0, "t1": 1235.0}, {"player": 14, "period": "P2", "t0": 1410.0, "t1": 1524.0}, {"player": 14, "period": "P2", "t0": 1737.0, "t1": 1771.0}, {"player": 14, "period": "P2", "t0": 1795.0, "t1": 1873.0}, {"player": 14, "period": "P2", "t0": 2124.0, "t1": 2248.0}, {"player": 18, "period": "P2", "t0": 1182.0, "t1": 1239.0}, {"player": 18, "period": "P2", "t0": 1428.0, "t1": 1528.0}, {"player": 18, "period": "P2", "t0": 1738.0, "t1": 1870.0}, {"player": 18, "period": "P2", "t0": 2153.0, "t1": 2247.0}, {"player": 26, "period": "P2", "t0": 1238.0, "t1": 1296.0}, {"player": 26, "period": "P2", "t0": 1521.0, "t1": 1641.0}, {"player": 26, "period": "P2", "t0": 1874.0, "t1": 2039.0}, {"player": 26, "period": "P2", "t0": 2252.0, "t1": 2290.0}, {"player": 31, "period": "P2", "t0": 1239.0, "t1": 1303.0}, {"player": 31, "period": "P2", "t0": 1532.0, "t1": 1643.0}, {"player": 31, "period": "P2", "t0": 1843.0, "t1": 2034.0}, {"player": 31, "period": "P2", "t0": 2252.0, "t1": 2290.0}, {"player": 64, "period": "P2", "t0": 1308.0, "t1": 1415.0}, {"player": 64, "period": "P2", "t0": 1636.0, "t1": 1740.0}, {"player": 64, "period": "P2", "t0": 2028.0, "t1": 2124.0}, {"player": 74, "period": "P2", "t0": 1182.0, "t1": 1245.0}, {"player": 74, "period": "P2", "t0": 1428.0, "t1": 1535.0}, {"player": 74, "period": "P2", "t0": 1738.0, "t1": 1790.0}, {"player": 74, "period": "P2", "t0": 1874.0, "t1": 2036.0}, {"player": 74, "period": "P2", "t0": 2095.0, "t1": 2245.0}, {"player": 78, "period": "P2", "t0": 1266.0, "t1": 1415.0}, {"player": 78, "period": "P2", "t0": 1771.0, "t1": 1897.0}, {"player": 78, "period": "P2", "t0": 2024.0, "t1": 2155.0}, {"player": 78, "period": "P2", "t0": 2240.0, "t1": 2290.0}, {"player": 82, "period": "P2", "t0": 1304.0, "t1": 1427.0}, {"player": 82, "period": "P2", "t0": 1653.0, "t1": 1740.0}, {"player": 82, "period": "P2", "t0": 2043.0, "t1": 2120.0}, {"player": 89, "period": "P2", "t0": 1418.0, "t1": 1516.0}, {"player": 89, "period": "P2", "t0": 1738.0, "t1": 1845.0}, {"player": 89, "period": "P2", "t0": 2157.0, "t1": 2248.0}, {"player": 90, "period": "P2", "t0": 1298.0, "t1": 1415.0}, {"player": 90, "period": "P2", "t0": 1653.0, "t1": 1740.0}, {"player": 90, "period": "P2", "t0": 2030.0, "t1": 2132.0}, {"player": 4, "period": "P3", "t0": 2390.0, "t1": 2521.0}, {"player": 4, "period": "P3", "t0": 2695.0, "t1": 2819.0}, {"player": 4, "period": "P3", "t0": 3010.0, "t1": 3158.0}, {"player": 4, "period": "P3", "t0": 3343.0, "t1": 3455.0}, {"player": 12, "period": "P3", "t0": 2390.0, "t1": 2446.0}, {"player": 12, "period": "P3", "t0": 2655.0, "t1": 2822.0}, {"player": 12, "period": "P3", "t0": 3010.0, "t1": 3159.0}, {"player": 12, "period": "P3", "t0": 3347.0, "t1": 3498.0}, {"player": 13, "period": "P3", "t0": 2440.0, "t1": 2660.0}, {"player": 13, "period": "P3", "t0": 2812.0, "t1": 3016.0}, {"player": 13, "period": "P3", "t0": 3167.0, "t1": 3350.0}, {"player": 13, "period": "P3", "t0": 3491.0, "t1": 3724.0}, {"player": 14, "period": "P3", "t0": 2655.0, "t1": 2829.0}, {"player": 14, "period": "P3", "t0": 3221.0, "t1": 3401.0}, {"player": 18, "period": "P3", "t0": 2616.0, "t1": 2724.0}, {"player": 18, "period": "P3", "t0": 2911.0, "t1": 3097.0}, {"player": 18, "period": "P3", "t0": 3239.0, "t1": 3345.0}, {"player": 18, "period": "P3", "t0": 3568.0, "t1": 3724.0}, {"player": 26, "period": "P3", "t0": 2390.0, "t1": 2510.0}, {"player": 26, "period": "P3", "t0": 2813.0, "t1": 3019.0}, {"player": 26, "period": "P3", "t0": 3390.0, "t1": 3547.0}, {"player": 31, "period": "P3", "t0": 2390.0, "t1": 2500.0}, {"player": 31, "period": "P3", "t0": 2829.0, "t1": 2988.0}, {"player": 31, "period": "P3", "t0": 3362.0, "t1": 3547.0}, {"player": 64, "period": "P3", "t0": 2492.0, "t1": 2617.0}, {"player": 64, "period": "P3", "t0": 2814.0, "t1": 2927.0}, {"player": 64, "period": "P3", "t0": 3153.0, "t1": 3241.0}, {"player": 64, "period": "P3", "t0": 3453.0, "t1": 3584.0}, {"player": 74, "period": "P3", "t0": 2489.0, "t1": 2656.0}, {"player": 74, "period": "P3", "t0": 2798.0, "t1": 2997.0}, {"player": 74, "period": "P3", "t0": 3157.0, "t1": 3364.0}, {"player": 74, "period": "P3", "t0": 3538.0, "t1": 3724.0}, {"player": 78, "period": "P3", "t0": 2390.0, "t1": 2506.0}, {"player": 78, "period": "P3", "t0": 2660.0, "t1": 2699.0}, {"player": 78, "period": "P3", "t0": 2724.0, "t1": 2799.0}, {"player": 78, "period": "P3", "t0": 2993.0, "t1": 3167.0}, {"player": 78, "period": "P3", "t0": 3350.0, "t1": 3539.0}, {"player": 82, "period": "P3", "t0": 2519.0, "t1": 2658.0}, {"player": 82, "period": "P3", "t0": 2985.0, "t1": 3151.0}, {"player": 82, "period": "P3", "t0": 3546.0, "t1": 3690.0}, {"player": 89, "period": "P3", "t0": 2643.0, "t1": 2812.0}, {"player": 89, "period": "P3", "t0": 3157.0, "t1": 3349.0}, {"player": 89, "period": "P3", "t0": 3690.0, "t1": 3724.0}, {"player": 90, "period": "P3", "t0": 2508.0, "t1": 2660.0}, {"player": 90, "period": "P3", "t0": 3096.0, "t1": 3234.0}, {"player": 90, "period": "P3", "t0": 3544.0, "t1": 3724.0}], "video": "https://www.youtube.com/watch?v=omxqMN889KI", "fun": {"pairs": [{"a": 13, "b": 74, "sec": 1687}, {"a": 12, "b": 78, "sec": 1216}, {"a": 4, "b": 12, "sec": 901}], "unit": {"players": [13, 14, 18, 74, 89], "sec": 287}, "periods": [{"label": "P1", "avg": 109.98039215686275, "n": 51}, {"label": "P2", "avg": 99.76923076923077, "n": 52}, {"label": "P3", "avg": 148.8695652173913, "n": 46}], "quickest": {"num": 12, "avg": 102.0}, "most": {"nums": [12, 74, 78], "n": 14}, "pk": [{"period": "P2", "to": 556, "player": 74, "crew": [{"num": 13, "sec": 110}, {"num": 31, "sec": 108}, {"num": 26, "sec": 106}, {"num": 64, "sec": 102}, {"num": 12, "sec": 94}, {"num": 4, "sec": 93}, {"num": 90, "sec": 85}, {"num": 82, "sec": 85}], "from": 353}], "reads": [{"num": 13, "n": 1337}, {"num": 4, "n": 1133}, {"num": 31, "n": 1008}, {"num": 78, "n": 845}, {"num": 89, "n": 623}, {"num": 74, "n": 581}, {"num": 14, "n": 529}, {"num": 82, "n": 465}, {"num": 90, "n": 422}, {"num": 26, "n": 377}, {"num": 12, "n": 349}, {"num": 64, "n": 326}, {"num": 18, "n": 183}], "pipeline": {"detections": 828783, "crops": 268304, "reads": 21240, "reviewed": 478}}, "shots": {"P1": [10, 6], "P2": [10, 3], "P3": [17, 5]}, "ice": null};
 const VIDEO = DATA.video;
 // a link to [t] seconds into the video; keeps watch?v= links' own query
 const at = t => { const u = new URL(VIDEO); u.searchParams.set("t", Math.max(0, t)); return u.href; };
@@ -256,6 +288,20 @@ const fmt = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s %
 const P = DATA.periods;
 
 const ORD = l => ({ P1: "1st", P2: "2nd", P3: "3rd", P4: "OT" })[l] || l;   // a period's short name; an overtime is P4
+
+// one selected player for the whole page (pick() below): the table, the ice map, the shift timeline, every mention of
+// him and the clips he is in. tok() writes a mention as a button; an opponent or the goalie stays plain text
+let selected = null;
+const pname = n => (DATA.players.find(p => p.num === n) || {}).name || "";
+const ours = n => DATA.players.some(p => p.num === n);
+const tok = (n, text = `#${n} ${pname(n)}`) => ours(n) ? `<button type="button" class="pp" data-pn="${n}">${text}</button>` : text;
+// the clips: the highlights, then the goalie's saves (game.json's "saves": on the page only, not in the feed)
+const CLIPS = [...(DATA.highlights || []), ...(DATA.saves || []).map(s => ({ ...s, type: "save" }))];
+// "2nd period, clock 10:43: ..." as a clip's note starts -> when ("2nd · 10:43") and the rest
+const cut = h => {
+  const m = /^(\w+) period, clock (?:about )?([\d:.]+)(?: \([^)]*\))?: ([\s\S]*)$/.exec(h.note || "");
+  return m ? { when: `${m[1]} · ${m[2]}`, text: m[3] } : { when: (h.period || "").replace(/^P(\d)$/, "Period $1"), text: h.note || "" };
+};
 
 // the first screen: a band with the shots on goal (from the game sheet), game and by period, and three numbers; under
 // it the game's three leaders as cards. Period lengths are on the shift timeline's labels.
@@ -281,7 +327,7 @@ const nsh = DATA.players.reduce((a, p) => a + p.shifts, 0);
   const sp = DATA.players.filter(p => p.shortest != null).reduce((a, p) => (!a || p.shortest < a.shortest ? p : a), null);
   document.getElementById("leaders").innerHTML = [["Most ice time", top, top.toi], ["Longest shift", lp, ls.t1 - ls.t0]]
     .concat(sp ? [["Shortest shift", sp, sp.shortest]] : [])
-    .map(([l, p, v]) => `<div class="card"><h3>${l}</h3><div class="who"><span><span class="n">${p.num}</span> ${p.name || ""}</span><span>${fmt(v)}</span></div></div>`).join("");
+    .map(([l, p, v]) => `<div class="card" data-pn="${p.num}" tabindex="0" role="button"><h3>${l}</h3><div class="who"><span><span class="n">${p.num}</span> ${p.name || ""}</span><span>${fmt(v)}</span></div></div>`).join("");
 })();
 
 // in goal: the goalie's game, from the game sheet's shots and score and the goals on video (build_report.in_goal)
@@ -304,35 +350,87 @@ if (DATA.goal) (() => {
         `<li><span class="gt">${ORD(x.period)}${x.clock ? ` · ${x.clock} left` : " period"}</span><span class="gh">${x.note}</span>
           <span class="gs">${x.en ? "into our empty net · " : x.pk ? "on our penalty kill · " : ""}<a href="#hl-${x.hl}">watch</a></span></li>`).join("")}` +
         (more > 0 ? `<li><span class="gs">${more} more ${more > 1 ? "aren't" : "isn't"} on the video.</span></li>` : "") + `</ul></div>`;
+  const bs = CLIPS.map((h, i) => [h, i]).filter(([h]) => h.type === "save" && h.best);
+  const best = bs.length ? `<div class="card svcard"><h3>Best saves</h3><ul class="gas">${bs.map(([h, i]) => { const c = cut(h);
+    return `<li><span class="gt">${c.when}${/\d/.test(c.when.split("·")[1] || "") ? " left" : ""}</span><span class="gh">${c.text}</span><span class="gs"><a href="#hl-${i}">watch</a></span></li>`; }).join("")}</ul></div>` : "";
   document.getElementById("goalie").innerHTML =
     (G.goalies.length || G.shutout ? `<div class="ghead">${G.goalies.map(x => `<span>${x.num != null ? `<b>${x.num}</b> ` : ""}${x.name || ""}</span>`).join("<i>·</i>")}${G.shutout ? "<em>Shutout</em>" : ""}</div>` : "") +
     `<div class="numbers">${nums.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
-    <div class="ggrid"><div class="card"><h3>${split ? "Saves" : "Shots faced"} by period</h3>${rows}</div>${right}</div>`;
+    <div class="ggrid"><div class="card"><h3>${split ? "Saves" : "Shots faced"} by period</h3>${rows}</div>${right}${best}</div>`;
   document.getElementById("goalsec").hidden = false;
 })();
 
-// highlights
+// highlights: one player and its caption, chips for the kinds of clip, and the list; a row plays its clip in the
+// player, and the next one follows when it ends. hlPaint() redraws what depends on the selected player
+let hlPaint = () => 0;
 (() => {
-  const H = DATA.highlights || [];
-  if (!H.length) { document.getElementById("hlsec").hidden = true; return; }
-  const name = n => (DATA.players.find(p => p.num === n) || {}).name || "";
-  const periodName = l => /^P\d+$/.test(l) ? `Period ${l.slice(1)}` : l;   // "Period 1" for P1; OT as written
+  const H = CLIPS, sec = document.getElementById("hlsec");
+  if (!H.length) { sec.hidden = true; return; }
   const gf = H.filter(h => h.type === "goal" && h.team === "for").length, ga = H.filter(h => h.type === "goal" && h.team === "against").length;
   document.getElementById("score").textContent = `Goals on video: ${DATA.team} ${gf} · ${DATA.opponent} ${ga}`;
-  document.getElementById("hls").innerHTML = H.map((h, i) => {
-    const kind = h.type === "goal" ? (h.team === "for" ? `${DATA.team} goal` : `${DATA.opponent} goal`) : h.type === "moment" ? (h.title || "Moment") : h.team === "theirs" ? `${DATA.opponent} penalty` : `Penalty${h.player ? ` · #${h.player} ${name(h.player)}` : ""}`;
-    const cls = h.type === "goal" ? h.team : h.type === "moment" ? "moment" : "penalty";
-    const on = h.on_ice && h.on_ice.length ? `<div class="on">On the ice: ${h.on_ice.map(n => `<b>#${n}</b> ${name(n)}`).join(", ")}</div>` : "";
-    return `<div class="hl" id="hl-${i}"><video controls playsinline preload="none" poster="${h.poster}"><source src="${h.clip}" type="video/mp4"></video>
-      <div class="cap"><div class="kind ${cls}">${kind}</div>
-      <div class="meta">${periodName(h.period)} · ${vlink(h.t - 10, `${fmt(h.t)} in the full video`)}${h.note ? ` · ${h.note}` : ""}</div>${on}</div></div>`;
-  }).join("");
+  // what the selected player has to do with a clip: scored it, set it up, took the penalty, or was on the ice
+  const role = (h, n) => n == null ? "" : h.type === "goal" && h.team === "for" && h.scorer === n ? "Goal"
+    : h.type === "goal" && h.team === "for" && (h.assists || []).includes(n) ? "Assist"
+    : h.type === "penalty" && h.team !== "theirs" && h.player === n ? "Penalty" : (h.on_ice || []).includes(n) ? "On the ice" : "";
+  const grp = h => ({ goal: "goals", save: "saves", moment: "moments" })[h.type] || "penalties";
+  const kind = (h, cap) => h.type === "goal" ? (h.team === "for" ? `${DATA.team} goal` : `${DATA.opponent} goal`)
+    : h.type === "moment" ? (h.title || "Moment") : h.type === "save" ? (h.title || "Save")
+    : h.team === "theirs" ? `${DATA.opponent} penalty` : `Penalty${h.player ? ` · ${cap ? tok(h.player) : `#${h.player} ${pname(h.player)}`}` : ""}`;
+  const cls = h => h.type === "goal" ? h.team : h.type === "penalty" ? "penalty" : "moment";
+  // the note under the player, with our scorer and assists as buttons ("Belousenko #13" as the note writes them)
+  const capNote = (h, text) => { if (h.type === "goal" && h.team === "for") [h.scorer, ...(h.assists || [])].forEach(n => {
+    const w = `${pname(n)} #${n}`; if (pname(n) && text.includes(w)) text = text.replace(w, tok(n, w)); }); return text; };
+  const count = g => H.filter(h => grp(h) === g).length;
+  const tabs = [["goals", "Goals"], ["saves", "Saves"], ["moments", "Moments"], ["penalties", "Penalties"]].filter(([g]) => count(g));
+  if (tabs.length > 1) tabs.push(["all", "All"]);
+  const chips = document.getElementById("chips"), v = sec.querySelector("video"), cap = document.getElementById("hlcap"), rows = document.getElementById("hlrows");
+  chips.innerHTML = tabs.map(([g, l]) => `<button type="button" data-g="${g}">${l}${g === "all" ? "" : ` ${count(g)}`}</button>`).join("");
+  let cur = 0, curG = null;
+  const tags = () => rows.querySelectorAll(".row").forEach(r => {
+    const ro = role(H[+r.dataset.i], selected), t = r.querySelector(".tag");
+    r.classList.toggle("off", selected !== null && !ro); if (t) t.remove();
+    if (ro) r.querySelector(".w").insertAdjacentHTML("afterend", `<span class="tag">${ro}</span>`); });
+  const current = () => rows.querySelectorAll(".row").forEach(r => r.setAttribute("aria-current", r.dataset.i == cur));
+  const show = (i, play) => {
+    cur = i; const h = H[i], c = cut(h);
+    v.poster = h.poster; v.src = h.clip;
+    if (play) { v.play().catch(() => {}); document.getElementById("hlstage").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    cap.innerHTML = `<div class="kind ${cls(h)}">${kind(h, true)}</div><div class="meta">${c.when}${c.text ? ` · ${capNote(h, c.text)}` : ""}</div>
+      <div class="meta">${vlink(h.t - 10, `${fmt(h.t)} in the full video`)}${h.on_ice && h.on_ice.length ? ` · On the ice: ${h.on_ice.map(x => tok(x)).join(", ")}` : ""}</div>`;
+    current(); markPlayer();
+  };
+  const list = (g, first, keep) => {   // first: a clip to play at once; keep: leave the player alone if its clip is still listed
+    curG = g; chips.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === g));
+    const L = H.map((h, i) => [h, i]).filter(([h]) => g === "all" || (g === "player" ? role(h, selected) : grp(h) === g)).sort((a, b) => a[0].t - b[0].t);
+    rows.innerHTML = L.map(([h, i]) => { const c = cut(h); return `<button type="button" class="row" data-i="${i}"><img src="${h.poster}" alt="" loading="lazy"><span><span class="k ${cls(h)}">${kind(h)}</span><span class="w">${c.when}</span><span class="n">${c.text}</span></span></button>`; }).join("");
+    if (!L.length) return;
+    if (first != null) show(first, true);
+    else if (keep && L.some(x => x[1] === cur)) current();
+    else show(L[0][1]);
+    tags();
+  };
+  const open = i => { if (H[i]) { list(grp(H[i]), i); sec.scrollIntoView({ behavior: "smooth" }); } };   // a "watch" link, or #hl-3 in the address
+  chips.addEventListener("click", e => { if (e.target.dataset.g) list(e.target.dataset.g); });
+  rows.addEventListener("click", e => { const r = e.target.closest(".row"); if (r) show(+r.dataset.i, true); });
+  v.addEventListener("ended", () => { const r = [...rows.querySelectorAll(".row")], k = r.findIndex(x => x.dataset.i == cur); if (r[k + 1]) show(+r[k + 1].dataset.i, true); });
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#hl-"]'); if (a) { e.preventDefault(); open(+a.getAttribute("href").slice(4)); } });
+  hlPaint = () => {   // the player's own chip and the tags on the rows; returns how many clips are his
+    const n = selected, cnt = n === null ? 0 : H.filter(h => role(h, n)).length;
+    let chip = chips.querySelector('[data-g="player"]');
+    if (cnt) { if (!chip) { chips.insertAdjacentHTML("beforeend", `<button type="button" data-g="player"></button>`); chip = chips.lastElementChild; }
+      chip.textContent = `#${n} ${pname(n)} ${cnt}`; chip.setAttribute("aria-pressed", curG === "player"); }
+    else if (chip) chip.remove();
+    if (curG === "player") list(cnt ? "player" : tabs[0][0], null, true); else tags();
+    return cnt;
+  };
+  hlPaint.clips = () => { list("player"); sec.scrollIntoView({ behavior: "smooth" }); };
+  const m = /^#hl-(\d+)$/.exec(location.hash);
+  list(tabs[0][0]); if (m) open(+m[1]);
 })();
 
 // fun stats
 (() => {
-  const F = DATA.fun || {}, name = n => (DATA.players.find(p => p.num === n) || {}).name || "";
-  const who = n => `<b class="n">#${n}</b> ${name(n)}`;
+  const F = DATA.fun || {}, who = n => tok(n, `<b class="n">#${n}</b> ${pname(n)}`);
   const cards = [];
   const list = rows => `<ul>${rows.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>`;
   if (F.pairs && F.pairs.length) cards.push(`<h3>Best duos</h3>${list(F.pairs.map(p => [`${who(p.a)} + ${who(p.b)}`, fmt(p.sec)]))}`);
@@ -357,8 +455,8 @@ if (DATA.goal) (() => {
   if (!cards.length) document.getElementById("funsec").hidden = true;
 })();
 
-// table: two views (whole game / by period), sortable, click a player to highlight his shifts
-let view = "game", sortKey = "toi", sortDir = -1, selected = null;
+// table: two views (whole game / by period), sortable, click a player to select him
+let view = "game", sortKey = "toi", sortDir = -1;
 const tbl = document.getElementById("tbl"), rowsEl = tbl.querySelector("tbody");
 const maxToi = Math.max(...DATA.players.map(p => p.toi));
 const hasPlay = DATA.players.some(p => p.play != null);
@@ -423,9 +521,7 @@ function setView(v) {
 document.getElementById("v-game").addEventListener("click", () => setView("game"));
 document.getElementById("v-period").addEventListener("click", () => setView("period"));
 rowsEl.addEventListener("click", e => {
-  const tr = e.target.closest("tr"); if (!tr) return;
-  const n = +tr.dataset.n; selected = selected === n ? null : n; renderTable(); highlight();
-  if (selected !== null) iceShow(selected);
+  const tr = e.target.closest("tr"); if (tr) pick(+tr.dataset.n);
 });
 
 // timeline: one lane per player, three period blocks side by side, shared seconds scale
@@ -456,7 +552,7 @@ P.forEach((p, i) => {
 });
 order.forEach((p, r) => {
   const y = TOP + r * LANE;
-  g += `<text x="6" y="${y + 15}" font-size="14"><tspan font-weight="600" class="tnum">${p.num}</tspan> ${p.name || ""}</text>`;
+  g += `<text x="6" y="${y + 15}" font-size="14" data-pn="${p.num}" tabindex="0" role="button"><tspan font-weight="600" class="tnum">${p.num}</tspan> ${p.name || ""}</text>`;
 });
 DATA.shifts.forEach(s => {
   const r = order.findIndex(p => p.num === s.player), pi = P.findIndex(p => p.label === s.period);
@@ -534,7 +630,7 @@ if (DATA.ice) (() => {
   const sel = document.getElementById("icesel");
   const ranked = Object.keys(I.players).map(Number).sort((a, b) => player(b).toi - player(a).toi);
   sel.innerHTML = ranked.map(n => `<option value="${n}">#${n} ${player(n).name}</option>`).join("");
-  sel.addEventListener("change", () => draw(1, +sel.value));
+  sel.addEventListener("change", () => { draw(1, +sel.value); pick(+sel.value, false); });
   iceShow = n => { if (!I.players[n]) return; sel.value = n; draw(1, n); };
   const legend = () => document.getElementById("iceramp").style.background = `linear-gradient(90deg, ${RAMPS[isDark() ? "dark" : "light"].join(", ")})`;
   const redraw = () => { draw(0, shown[0]); draw(1, shown[1]); legend(); };
@@ -555,4 +651,29 @@ if (DATA.ice) (() => {
   document.getElementById("icesec").hidden = false;
 })();
 renderHead(); renderTable();
+
+// the selected player. markPlayer() marks his mentions; paint() also redraws the clips' side and the bar at the bottom
+function markPlayer() {
+  document.querySelectorAll("[data-pn]").forEach(el => el.classList.toggle("psel", selected !== null && +el.getAttribute("data-pn") === selected));
+}
+const pill = document.getElementById("pick");
+function paint() {
+  const p = DATA.players.find(x => x.num === selected), cnt = hlPaint();
+  markPlayer();
+  pill.hidden = !p;
+  document.body.style.paddingBottom = p ? "64px" : "";   // room for the bar under the last section
+  if (p) pill.innerHTML = `<span><b>#${p.num}</b> ${p.name || ""}</span><span class="st">${fmt(p.toi)} on the ice · ${p.shifts} shifts</span>` +
+    (cnt ? `<button type="button" data-a="clips">${cnt} clip${cnt > 1 ? "s" : ""}</button>` : "") + `<button type="button" data-a="clear" aria-label="Clear the selected player">✕</button>`;
+}
+function pick(n, toggle = true) {   // the same player again clears him, unless a picker set him (toggle false)
+  selected = toggle && selected === n ? null : n;
+  renderTable(); highlight(); if (selected !== null) iceShow(selected); paint();
+}
+pill.addEventListener("click", e => { const a = e.target.dataset.a; if (a === "clear") pick(selected); else if (a === "clips") hlPaint.clips(); });
+document.addEventListener("click", e => { const el = e.target.closest("[data-pn]"); if (el) pick(+el.getAttribute("data-pn")); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && selected !== null) pick(selected);
+  else if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-pn]:not(button)")) { e.preventDefault(); pick(+e.target.getAttribute("data-pn")); }
+});
+{ const q = +new URLSearchParams(location.search).get("p"); if (ours(q)) pick(q); }   // ?p=13 opens with #13 selected
 </script>

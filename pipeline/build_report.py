@@ -88,6 +88,22 @@ def highlights(A, game):
     return out
 
 
+def saves(A, game):
+    """The goalie's save clips, game.json's "saves" ([{t, clip, poster, note, best}], the note written as a
+    highlight's: "3rd period, clock 0:22: ..."). They are on the game page only, in its Highlights and as "Best
+    saves" in "In goal" (those with best), not in the feed or the API. Each gets its period, who of ours was on the
+    ice, and a title that names the goalie when one played the whole game."""
+    G = game.get("goalies") or []
+    who = " ".join(str(x) for x in (f"#{G[0]['num']}" if G and G[0].get("num") is not None else "", G[0].get("name") if G else "") if x)
+    title = "Save" + (f" · {who}" if len(G) == 1 and who else "")
+    out = []
+    for s in game.get("saves", []):
+        per = next((p for p in game["periods"] if p["start"] <= s["t"] <= p["end"]), None)
+        on = sorted(int(r.player) for r in A.itertuples() if r.t0 <= s["t"] < r.t1)
+        out.append(dict(s, title=s.get("title") or title, period=per["label"] if per else "", on_ice=on))
+    return out
+
+
 ORDINAL = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
@@ -150,7 +166,7 @@ def page_data(gamedir):
     cut = periods[-1]["end"] if game.get("video_ends_early") else None
     hl = highlights(A, game)
     data = dict(periods=periods, players=player_rows(A, [p["label"] for p in periods], cut, game),
-                highlights=hl, goal=in_goal(game, hl), opponent=opponent_name(game), team=TEAM,
+                highlights=hl, saves=saves(A, game), goal=in_goal(game, hl), opponent=opponent_name(game), team=TEAM,
                 stoppages=game.get("stoppages", []),
                 shifts=[dict(player=int(r.player), period=r.period, t0=float(r.t0), t1=float(r.t1)) for r in A.itertuples()],
                 video=game["video"], fun=fun_stats(A, game), shots=game.get("shots"), ice=game.get("ice"))

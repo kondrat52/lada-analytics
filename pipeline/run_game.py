@@ -5365,7 +5365,7 @@ def cmd_publish(a):
     if old:  # keep hand-written fields (notes, title tweaks) from an earlier publish
         for k in ("notes", "title", "eyebrow", "highlights", "video_ends_early", "lada_game_id", "opponent_name", "zones",
                   "shots", "shots_source", "guests", "ice", "positions", "sheet_score", "sportninja_id", "goalies",
-                  "goalies_source"):
+                  "goalies_source", "saves"):
             if old.get(k):
                 game[k] = old[k]
         if game["pipeline"]["crops"] is None and (old.get("pipeline") or {}).get("crops"):

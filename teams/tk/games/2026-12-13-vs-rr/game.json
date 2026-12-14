@@ -950,5 +950,46 @@
         ]
       }
     }
-  }
+  },
+  "saves": [
+    {
+      "t": 2053.75,
+      "clip": "clips/save-1.mp4",
+      "poster": "clips/save-1.jpg",
+      "note": "2nd period, clock 3:58: A long scramble with their #42 crashing the crease, and Fisenko keeps it under him until the whistle"
+    },
+    {
+      "t": 2303.75,
+      "clip": "clips/save-2.mp4",
+      "poster": "clips/save-2.jpg",
+      "note": "2nd period, clock 0:11: A shot from the slot off a point pass: Fisenko sprawls to stop it and holds through the rebound"
+    },
+    {
+      "t": 3472.5,
+      "clip": "clips/save-3.mp4",
+      "poster": "clips/save-3.jpg",
+      "note": "3rd period, clock 4:47: Down early, Fisenko stops a shot and then a jam at the post two seconds later",
+      "best": true
+    },
+    {
+      "t": 3621.0,
+      "clip": "clips/save-4.mp4",
+      "poster": "clips/save-4.jpg",
+      "note": "3rd period, clock 2:19: A rush from the red line to the doorstep, stopped and covered for the whistle"
+    },
+    {
+      "t": 3773.0,
+      "clip": "clips/save-5.mp4",
+      "poster": "clips/save-5.jpg",
+      "note": "3rd period, clock 0:22: Their #55 drives through the slot with a defender on his back and Fisenko stops it in the butterfly",
+      "best": true
+    },
+    {
+      "t": 3786.0,
+      "clip": "clips/save-6.mp4",
+      "poster": "clips/save-6.jpg",
+      "note": "3rd period, clock 0:10: Six attackers and a full crease: Fisenko makes one stop on the ice and a second while still down",
+      "best": true
+    }
+  ]
 }
