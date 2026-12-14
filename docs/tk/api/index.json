@@ -6,11 +6,42 @@
   "lada_team_id": 24
  },
  "site_url": "https://analytics.ladaseattle.com/tk/",
- "updated": "2026-12-06",
+ "updated": "2026-12-13",
  "season_url": "https://analytics.ladaseattle.com/tk/api/season.json",
  "roster_url": "https://analytics.ladaseattle.com/tk/api/roster.json",
  "trends_url": "https://analytics.ladaseattle.com/tk/api/trends.json",
  "games": [
+  {
+   "id": "2026-12-13-vs-rr",
+   "date": "2026-12-13",
+   "title": "LADA Turbo Kings vs Roadrunners, Dec 13",
+   "subtitle": "Sun Dec 13, 2026 · 7:50 PM · Renton",
+   "time": "7:50 PM",
+   "rink": "Renton",
+   "opponent": {
+    "code": "RR",
+    "name": "Roadrunners"
+   },
+   "lada_game_id": 33047,
+   "goals_on_video": {
+    "for": 3,
+    "against": 1
+   },
+   "score": {
+    "for": 3,
+    "against": 1,
+    "result": "W",
+    "official": true,
+    "source": "sheet"
+   },
+   "shots": {
+    "for": 24,
+    "against": 30
+   },
+   "highlights": 5,
+   "page_url": "https://analytics.ladaseattle.com/tk/games/2026-12-13-vs-rr/",
+   "json_url": "https://analytics.ladaseattle.com/tk/api/games/2026-12-13-vs-rr.json"
+  },
   {
    "id": "2026-12-06-vs-so",
    "date": "2026-12-06",

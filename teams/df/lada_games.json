@@ -100,5 +100,23 @@
     "playHome": false,
     "rinkId": 1065,
     "rinkName": "Snoqualmie B"
+  },
+  "33044": {
+    "date": "2026-12-12T22:10:00",
+    "opponentName": "Gnomies",
+    "teamGoals": 4,
+    "opponentGoals": 0,
+    "boxscoreLink": "https://app.sportninja.com/public/game/ZFDb0alVsHm0fMTA",
+    "playHome": true,
+    "rinkId": 1065,
+    "lines": "{\"offence\":[[\"5881\",\"11114\",\"14185\"],[\"9063\",\"11153\",\"14218\"],[\"5874\",\"14216\",\"5898\"]],\"defence\":[[\"11113\",\"14187\"],[\"5890\",\"15242\"]],\"goalie\":[],\"beer\":null}",
+    "rinkName": "Snoqualmie B"
+  },
+  "33045": {
+    "date": "2026-12-20T18:25:00",
+    "opponentName": "Sentinels",
+    "playHome": true,
+    "rinkId": 1062,
+    "rinkName": "Renton"
   }
 }

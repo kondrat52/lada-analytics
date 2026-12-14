@@ -5,8 +5,9 @@
   "short_name": "LDF",
   "lada_team_id": 17
  },
- "updated": "2026-11-15",
+ "updated": "2026-12-12",
  "games": [
+  "2026-12-12-vs-gn",
   "2026-11-15-vs-jp",
   "2026-11-08-vs-rn",
   "2026-10-25-vs-se",
@@ -185,36 +186,49 @@
    "name": "Prozhogin",
    "lada_player_id": 14187,
    "sub": true,
-   "games_played": 5,
-   "shifts": 68,
-   "toi": 10496,
+   "games_played": 6,
+   "shifts": 83,
+   "toi": 12595,
    "toi_per_game": 2099.2,
-   "play": 7561,
-   "avg_shift": 154.4,
+   "play": 9138,
+   "avg_shift": 151.7,
    "longest_shift": 865,
    "shortest_shift": 32,
-   "plus_minus": -1,
+   "plus_minus": 2,
    "role": "D",
-   "role_share": 0.853,
+   "role_share": 0.844,
    "role_games": {
-    "D": 5,
+    "D": 6,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 5,
-     "left": 0.654,
-     "left_sec": 585.9,
+     "games": 6,
+     "left": 0.624,
+     "left_sec": 673.5,
      "side": "L",
-     "side_share": 0.654,
-     "inside": 0.532,
-     "inside_sec": 1480.5,
-     "deep": 0.201,
-     "deep_sec": 1480.5
+     "side_share": 0.624,
+     "inside": 0.556,
+     "inside_sec": 2197.9,
+     "deep": 0.231,
+     "deep_sec": 2197.9
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 2099,
+     "shifts": 15,
+     "avg_shift": 139.9,
+     "play": 1577,
+     "plus_minus": 3
+    },
     {
      "id": "2026-10-25-vs-se",
      "date": "2026-10-25",
@@ -423,45 +437,159 @@
    ]
   },
   {
+   "number": 38,
+   "name": "Tislenok",
+   "lada_player_id": 5890,
+   "games_played": 5,
+   "shifts": 81,
+   "toi": 9509,
+   "toi_per_game": 1901.8,
+   "play": 6754,
+   "avg_shift": 117.4,
+   "longest_shift": 256,
+   "shortest_shift": 25,
+   "plus_minus": 2,
+   "role": "D",
+   "role_share": 0.802,
+   "role_games": {
+    "D": 5,
+    "F": 0
+   },
+   "positioning": {
+    "D": {
+     "games": 5,
+     "left": 0.579,
+     "left_sec": 760.9,
+     "side": "L",
+     "side_share": 0.579,
+     "inside": 0.505,
+     "inside_sec": 1695.2,
+     "deep": 0.248,
+     "deep_sec": 1695.2
+    },
+    "F": null
+   },
+   "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 2138,
+     "shifts": 14,
+     "avg_shift": 152.7,
+     "play": 1405,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-11-15-vs-jp",
+     "date": "2026-11-15",
+     "opponent": {
+      "code": "JP",
+      "name": "Jurassic Puck"
+     },
+     "toi": 2043,
+     "shifts": 18,
+     "avg_shift": 113.5,
+     "play": 1478,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-11-08-vs-rn",
+     "date": "2026-11-08",
+     "opponent": {
+      "code": "RN",
+      "name": "Rainucks"
+     },
+     "toi": 1692,
+     "shifts": 16,
+     "avg_shift": 105.8,
+     "play": 1345,
+     "plus_minus": -1
+    },
+    {
+     "id": "2026-10-10-vs-fg",
+     "date": "2026-10-10",
+     "opponent": {
+      "code": "FG",
+      "name": "Frost Giants"
+     },
+     "toi": 1802,
+     "shifts": 16,
+     "avg_shift": 112.6,
+     "play": 1264,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-13-vs-jp",
+     "date": "2026-09-13",
+     "opponent": {
+      "code": "JP",
+      "name": "Jurassic Puck"
+     },
+     "toi": 1834,
+     "shifts": 17,
+     "avg_shift": 107.9,
+     "play": 1262,
+     "plus_minus": -2
+    }
+   ]
+  },
+  {
    "number": 6,
    "name": "Zaychikov",
    "lada_player_id": 5874,
-   "games_played": 5,
-   "shifts": 63,
-   "toi": 9943,
-   "toi_per_game": 1988.6,
-   "play": 7164,
-   "avg_shift": 157.8,
+   "games_played": 6,
+   "shifts": 72,
+   "toi": 11204,
+   "toi_per_game": 1867.3,
+   "play": 8034,
+   "avg_shift": 155.6,
    "longest_shift": 382,
    "shortest_shift": 20,
-   "plus_minus": -9,
+   "plus_minus": -8,
    "role": "F",
-   "role_share": 0.185,
+   "role_share": 0.171,
    "role_games": {
     "D": 0,
-    "F": 5
+    "F": 6
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 5,
-     "depth": 50.3,
-     "depth_sec": 1642.0,
-     "high": 0.467,
-     "high_sec": 893.6,
-     "goal_side": 0.314,
-     "goal_side_sec": 125.5,
-     "lane_left": 0.476,
-     "lane_left_sec": 1110.6,
-     "lane_right": 0.08,
-     "lane_right_sec": 1110.6,
-     "low": 0.248,
-     "low_sec": 1642.0,
-     "out": 0.285,
-     "out_sec": 1642.0
+     "games": 6,
+     "depth": 51.9,
+     "depth_sec": 1713.6,
+     "high": 0.439,
+     "high_sec": 1048.2,
+     "goal_side": 0.254,
+     "goal_side_sec": 133.5,
+     "lane_left": 0.465,
+     "lane_left_sec": 1368.1,
+     "lane_right": 0.076,
+     "lane_right_sec": 1368.1,
+     "low": 0.232,
+     "low_sec": 1713.6,
+     "out": 0.304,
+     "out_sec": 1713.6
     }
    },
    "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1261,
+     "shifts": 9,
+     "avg_shift": 140.1,
+     "play": 870,
+     "plus_minus": 1
+    },
     {
      "id": "2026-11-08-vs-rn",
      "date": "2026-11-08",
@@ -530,133 +658,58 @@
    ]
   },
   {
-   "number": 76,
-   "name": "Panov",
-   "lada_player_id": 5881,
-   "games_played": 5,
-   "shifts": 72,
-   "toi": 9674,
-   "toi_per_game": 1934.8,
-   "play": 7179,
-   "avg_shift": 134.4,
-   "longest_shift": 384,
-   "shortest_shift": 24,
-   "plus_minus": -1,
-   "role": "F",
-   "role_share": 0.356,
-   "role_games": {
-    "D": 1,
-    "F": 2
-   },
-   "positioning": null,
-   "games": [
-    {
-     "id": "2026-11-08-vs-rn",
-     "date": "2026-11-08",
-     "opponent": {
-      "code": "RN",
-      "name": "Rainucks"
-     },
-     "toi": 1297,
-     "shifts": 12,
-     "avg_shift": 108.1,
-     "play": 949,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-25-vs-se",
-     "date": "2026-10-25",
-     "opponent": {
-      "code": "SE",
-      "name": "Sentinels"
-     },
-     "toi": 2110,
-     "shifts": 18,
-     "avg_shift": 117.2,
-     "play": 1415,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-10-18-vs-rn",
-     "date": "2026-10-18",
-     "opponent": {
-      "code": "RN",
-      "name": "Rainucks"
-     },
-     "toi": 1972,
-     "shifts": 14,
-     "avg_shift": 140.9,
-     "play": 1379,
-     "plus_minus": -1
-    },
-    {
-     "id": "2026-10-04-vs-fg",
-     "date": "2026-10-04",
-     "opponent": {
-      "code": "FG",
-      "name": "Frost Giants"
-     },
-     "toi": 2217,
-     "shifts": 13,
-     "avg_shift": 170.5,
-     "play": 1883,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-13-vs-jp",
-     "date": "2026-09-13",
-     "opponent": {
-      "code": "JP",
-      "name": "Jurassic Puck"
-     },
-     "toi": 2078,
-     "shifts": 15,
-     "avg_shift": 138.5,
-     "play": 1553,
-     "plus_minus": -3
-    }
-   ]
-  },
-  {
    "number": 37,
    "name": "Akulov",
    "lada_player_id": 14218,
-   "games_played": 6,
-   "shifts": 94,
-   "toi": 11395,
-   "toi_per_game": 1899.2,
-   "play": 7753,
-   "avg_shift": 121.2,
+   "games_played": 7,
+   "shifts": 106,
+   "toi": 12575,
+   "toi_per_game": 1796.4,
+   "play": 8514,
+   "avg_shift": 118.6,
    "longest_shift": 240,
    "shortest_shift": 20,
    "plus_minus": 0,
    "role": "F",
-   "role_share": 0.207,
+   "role_share": 0.212,
    "role_games": {
     "D": 0,
-    "F": 6
+    "F": 7
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 6,
-     "depth": 44.1,
-     "depth_sec": 1422.0,
-     "high": 0.412,
-     "high_sec": 1082.2,
-     "goal_side": 0.341,
-     "goal_side_sec": 108.1,
-     "lane_left": 0.215,
-     "lane_left_sec": 1368.1,
-     "lane_right": 0.329,
-     "lane_right_sec": 1368.1,
-     "low": 0.356,
-     "low_sec": 1422.0,
-     "out": 0.198,
-     "out_sec": 1422.0
+     "games": 7,
+     "depth": 45.4,
+     "depth_sec": 1440.1,
+     "high": 0.419,
+     "high_sec": 1185.9,
+     "goal_side": 0.427,
+     "goal_side_sec": 113.4,
+     "lane_left": 0.233,
+     "lane_left_sec": 1555.5,
+     "lane_right": 0.339,
+     "lane_right_sec": 1555.5,
+     "low": 0.339,
+     "low_sec": 1440.1,
+     "out": 0.236,
+     "out_sec": 1440.1
     }
    },
    "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1180,
+     "shifts": 12,
+     "avg_shift": 98.3,
+     "play": 761,
+     "plus_minus": 0
+    },
     {
      "id": "2026-11-15-vs-jp",
      "date": "2026-11-15",
@@ -741,42 +794,55 @@
    "number": 71,
    "name": "Fedotov",
    "lada_player_id": 11114,
-   "games_played": 8,
-   "shifts": 113,
-   "toi": 14968,
-   "toi_per_game": 1871,
-   "play": 10803,
-   "avg_shift": 132.5,
+   "games_played": 9,
+   "shifts": 123,
+   "toi": 16113,
+   "toi_per_game": 1790.3,
+   "play": 11687,
+   "avg_shift": 131,
    "longest_shift": 365,
    "shortest_shift": 21,
-   "plus_minus": -8,
+   "plus_minus": -7,
    "role": "F",
-   "role_share": 0.223,
+   "role_share": 0.229,
    "role_games": {
     "D": 0,
-    "F": 6
+    "F": 7
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 6,
-     "depth": 51.1,
-     "depth_sec": 1510.2,
-     "high": 0.367,
-     "high_sec": 1138.5,
-     "goal_side": 0.179,
-     "goal_side_sec": 135.4,
-     "lane_left": 0.274,
-     "lane_left_sec": 1429.1,
-     "lane_right": 0.298,
-     "lane_right_sec": 1429.1,
-     "low": 0.235,
-     "low_sec": 1510.2,
-     "out": 0.284,
-     "out_sec": 1510.2
+     "games": 7,
+     "depth": 51.9,
+     "depth_sec": 1558.1,
+     "high": 0.4,
+     "high_sec": 1304.6,
+     "goal_side": 0.217,
+     "goal_side_sec": 145.9,
+     "lane_left": 0.256,
+     "lane_left_sec": 1674.9,
+     "lane_right": 0.294,
+     "lane_right_sec": 1674.9,
+     "low": 0.23,
+     "low_sec": 1558.1,
+     "out": 0.295,
+     "out_sec": 1558.1
     }
    },
    "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1145,
+     "shifts": 10,
+     "avg_shift": 114.5,
+     "play": 884,
+     "plus_minus": 1
+    },
     {
      "id": "2026-11-15-vs-jp",
      "date": "2026-11-15",
@@ -884,50 +950,37 @@
    ]
   },
   {
-   "number": 38,
-   "name": "Tislenok",
-   "lada_player_id": 5890,
-   "games_played": 4,
-   "shifts": 67,
-   "toi": 7371,
-   "toi_per_game": 1842.8,
-   "play": 5349,
-   "avg_shift": 110.0,
-   "longest_shift": 256,
-   "shortest_shift": 30,
-   "plus_minus": 0,
-   "role": "D",
-   "role_share": 0.813,
+   "number": 76,
+   "name": "Panov",
+   "lada_player_id": 5881,
+   "games_played": 6,
+   "shifts": 82,
+   "toi": 10734,
+   "toi_per_game": 1789,
+   "play": 7996,
+   "avg_shift": 130.9,
+   "longest_shift": 384,
+   "shortest_shift": 23,
+   "plus_minus": 1,
+   "role": "F",
+   "role_share": 0.347,
    "role_games": {
-    "D": 4,
-    "F": 0
+    "D": 1,
+    "F": 3
    },
-   "positioning": {
-    "D": {
-     "games": 4,
-     "left": 0.642,
-     "left_sec": 711.4,
-     "side": "L",
-     "side_share": 0.642,
-     "inside": 0.458,
-     "inside_sec": 1128.0,
-     "deep": 0.209,
-     "deep_sec": 1128.0
-    },
-    "F": null
-   },
+   "positioning": null,
    "games": [
     {
-     "id": "2026-11-15-vs-jp",
-     "date": "2026-11-15",
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
      "opponent": {
-      "code": "JP",
-      "name": "Jurassic Puck"
+      "code": "GN",
+      "name": "Gnomies"
      },
-     "toi": 2043,
-     "shifts": 18,
-     "avg_shift": 113.5,
-     "play": 1478,
+     "toi": 1060,
+     "shifts": 10,
+     "avg_shift": 106,
+     "play": 817,
      "plus_minus": 2
     },
     {
@@ -937,23 +990,49 @@
       "code": "RN",
       "name": "Rainucks"
      },
-     "toi": 1692,
-     "shifts": 16,
-     "avg_shift": 105.8,
-     "play": 1345,
+     "toi": 1297,
+     "shifts": 12,
+     "avg_shift": 108.1,
+     "play": 949,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-25-vs-se",
+     "date": "2026-10-25",
+     "opponent": {
+      "code": "SE",
+      "name": "Sentinels"
+     },
+     "toi": 2110,
+     "shifts": 18,
+     "avg_shift": 117.2,
+     "play": 1415,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-10-18-vs-rn",
+     "date": "2026-10-18",
+     "opponent": {
+      "code": "RN",
+      "name": "Rainucks"
+     },
+     "toi": 1972,
+     "shifts": 14,
+     "avg_shift": 140.9,
+     "play": 1379,
      "plus_minus": -1
     },
     {
-     "id": "2026-10-10-vs-fg",
-     "date": "2026-10-10",
+     "id": "2026-10-04-vs-fg",
+     "date": "2026-10-04",
      "opponent": {
       "code": "FG",
       "name": "Frost Giants"
      },
-     "toi": 1802,
-     "shifts": 16,
-     "avg_shift": 112.6,
-     "play": 1264,
+     "toi": 2217,
+     "shifts": 13,
+     "avg_shift": 170.5,
+     "play": 1883,
      "plus_minus": 1
     },
     {
@@ -963,11 +1042,48 @@
       "code": "JP",
       "name": "Jurassic Puck"
      },
-     "toi": 1834,
-     "shifts": 17,
-     "avg_shift": 107.9,
-     "play": 1262,
-     "plus_minus": -2
+     "toi": 2078,
+     "shifts": 15,
+     "avg_shift": 138.5,
+     "play": 1553,
+     "plus_minus": -3
+    }
+   ]
+  },
+  {
+   "number": 16,
+   "name": "Skitsko",
+   "lada_player_id": 20388,
+   "sub": true,
+   "games_played": 1,
+   "shifts": 14,
+   "toi": 1740,
+   "toi_per_game": 1740,
+   "play": 1127,
+   "avg_shift": 124.3,
+   "longest_shift": 190,
+   "shortest_shift": 44,
+   "plus_minus": 3,
+   "role": "D",
+   "role_share": 0.846,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-09-19-vs-se",
+     "date": "2026-09-19",
+     "opponent": {
+      "code": "SE",
+      "name": "Sentinels"
+     },
+     "toi": 1740,
+     "shifts": 14,
+     "avg_shift": 124.3,
+     "play": 1127,
+     "plus_minus": 3
     }
    ]
   },
@@ -976,42 +1092,55 @@
    "name": "Babkin",
    "lada_player_id": 11153,
    "sub": true,
-   "games_played": 5,
-   "shifts": 69,
-   "toi": 8966,
-   "toi_per_game": 1793.2,
-   "play": 6129,
-   "avg_shift": 129.9,
+   "games_played": 6,
+   "shifts": 78,
+   "toi": 10373,
+   "toi_per_game": 1728.8,
+   "play": 7181,
+   "avg_shift": 133.0,
    "longest_shift": 282,
    "shortest_shift": 23,
-   "plus_minus": 4,
+   "plus_minus": 5,
    "role": "F",
-   "role_share": 0.196,
+   "role_share": 0.199,
    "role_games": {
     "D": 0,
-    "F": 5
+    "F": 6
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 5,
-     "depth": 43.5,
-     "depth_sec": 1146.2,
-     "high": 0.301,
-     "high_sec": 1167.2,
-     "goal_side": 0.39,
-     "goal_side_sec": 110.0,
-     "lane_left": 0.278,
-     "lane_left_sec": 1582.0,
-     "lane_right": 0.2,
-     "lane_right_sec": 1582.0,
-     "low": 0.358,
-     "low_sec": 1146.2,
-     "out": 0.199,
-     "out_sec": 1146.2
+     "games": 6,
+     "depth": 45.1,
+     "depth_sec": 1242.5,
+     "high": 0.344,
+     "high_sec": 1319.6,
+     "goal_side": 0.403,
+     "goal_side_sec": 122.0,
+     "lane_left": 0.282,
+     "lane_left_sec": 1924.2,
+     "lane_right": 0.206,
+     "lane_right_sec": 1924.2,
+     "low": 0.329,
+     "low_sec": 1242.5,
+     "out": 0.224,
+     "out_sec": 1242.5
     }
    },
    "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1407,
+     "shifts": 9,
+     "avg_shift": 156.3,
+     "play": 1052,
+     "plus_minus": 1
+    },
     {
      "id": "2026-11-15-vs-jp",
      "date": "2026-11-15",
@@ -1076,225 +1205,6 @@
      "avg_shift": 116.5,
      "play": 1287,
      "plus_minus": 5
-    }
-   ]
-  },
-  {
-   "number": 97,
-   "name": "Zakharankau",
-   "lada_player_id": 14185,
-   "games_played": 5,
-   "shifts": 66,
-   "toi": 8867,
-   "toi_per_game": 1773.4,
-   "play": 6022,
-   "avg_shift": 134.3,
-   "longest_shift": 281,
-   "shortest_shift": 22,
-   "plus_minus": 2,
-   "role": "F",
-   "role_share": 0.063,
-   "role_games": {
-    "D": 0,
-    "F": 5
-   },
-   "positioning": {
-    "D": null,
-    "F": {
-     "games": 5,
-     "depth": 62.0,
-     "depth_sec": 768.2,
-     "high": 0.204,
-     "high_sec": 927.5,
-     "goal_side": 0.065,
-     "goal_side_sec": 83.6,
-     "lane_left": 0.108,
-     "lane_left_sec": 1229.0,
-     "lane_right": 0.295,
-     "lane_right_sec": 1229.0,
-     "low": 0.122,
-     "low_sec": 768.2,
-     "out": 0.465,
-     "out_sec": 768.2
-    }
-   },
-   "games": [
-    {
-     "id": "2026-11-15-vs-jp",
-     "date": "2026-11-15",
-     "opponent": {
-      "code": "JP",
-      "name": "Jurassic Puck"
-     },
-     "toi": 2051,
-     "shifts": 13,
-     "avg_shift": 157.8,
-     "play": 1545,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-10-18-vs-rn",
-     "date": "2026-10-18",
-     "opponent": {
-      "code": "RN",
-      "name": "Rainucks"
-     },
-     "toi": 1693,
-     "shifts": 14,
-     "avg_shift": 120.9,
-     "play": 1031,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-10-10-vs-fg",
-     "date": "2026-10-10",
-     "opponent": {
-      "code": "FG",
-      "name": "Frost Giants"
-     },
-     "toi": 1603,
-     "shifts": 14,
-     "avg_shift": 114.5,
-     "play": 1036,
-     "plus_minus": -2
-    },
-    {
-     "id": "2026-10-04-vs-fg",
-     "date": "2026-10-04",
-     "opponent": {
-      "code": "FG",
-      "name": "Frost Giants"
-     },
-     "toi": 1884,
-     "shifts": 10,
-     "avg_shift": 188.4,
-     "play": 1429,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-19-vs-se",
-     "date": "2026-09-19",
-     "opponent": {
-      "code": "SE",
-      "name": "Sentinels"
-     },
-     "toi": 1636,
-     "shifts": 15,
-     "avg_shift": 109.1,
-     "play": 981,
-     "plus_minus": 2
-    }
-   ]
-  },
-  {
-   "number": 16,
-   "name": "Skitsko",
-   "lada_player_id": 20388,
-   "sub": true,
-   "games_played": 1,
-   "shifts": 14,
-   "toi": 1740,
-   "toi_per_game": 1740,
-   "play": 1127,
-   "avg_shift": 124.3,
-   "longest_shift": 190,
-   "shortest_shift": 44,
-   "plus_minus": 3,
-   "role": "D",
-   "role_share": 0.846,
-   "role_games": {
-    "D": 1,
-    "F": 0
-   },
-   "positioning": null,
-   "games": [
-    {
-     "id": "2026-09-19-vs-se",
-     "date": "2026-09-19",
-     "opponent": {
-      "code": "SE",
-      "name": "Sentinels"
-     },
-     "toi": 1740,
-     "shifts": 14,
-     "avg_shift": 124.3,
-     "play": 1127,
-     "plus_minus": 3
-    }
-   ]
-  },
-  {
-   "number": 13,
-   "name": "Komashinsky",
-   "lada_player_id": 14216,
-   "games_played": 4,
-   "shifts": 48,
-   "toi": 6817,
-   "toi_per_game": 1704.2,
-   "play": 4937,
-   "avg_shift": 142.0,
-   "longest_shift": 606,
-   "shortest_shift": 23,
-   "plus_minus": 2,
-   "role": "F",
-   "role_share": 0.399,
-   "role_games": {
-    "D": 0,
-    "F": 1
-   },
-   "positioning": null,
-   "games": [
-    {
-     "id": "2026-11-15-vs-jp",
-     "date": "2026-11-15",
-     "opponent": {
-      "code": "JP",
-      "name": "Jurassic Puck"
-     },
-     "toi": 1390,
-     "shifts": 12,
-     "avg_shift": 115.8,
-     "play": 943,
-     "plus_minus": -1
-    },
-    {
-     "id": "2026-11-08-vs-rn",
-     "date": "2026-11-08",
-     "opponent": {
-      "code": "RN",
-      "name": "Rainucks"
-     },
-     "toi": 1878,
-     "shifts": 15,
-     "avg_shift": 125.2,
-     "play": 1407,
-     "plus_minus": 3
-    },
-    {
-     "id": "2026-10-04-vs-fg",
-     "date": "2026-10-04",
-     "opponent": {
-      "code": "FG",
-      "name": "Frost Giants"
-     },
-     "toi": 1628,
-     "shifts": 8,
-     "avg_shift": 203.5,
-     "play": 1332,
-     "plus_minus": -2
-    },
-    {
-     "id": "2026-09-27-vs-rn",
-     "date": "2026-09-27",
-     "opponent": {
-      "code": "RN",
-      "name": "Rainucks"
-     },
-     "toi": 1921,
-     "shifts": 13,
-     "avg_shift": 147.8,
-     "play": 1255,
-     "plus_minus": 2
     }
    ]
   },
@@ -1458,6 +1368,126 @@
    ]
   },
   {
+   "number": 97,
+   "name": "Zakharankau",
+   "lada_player_id": 14185,
+   "games_played": 6,
+   "shifts": 76,
+   "toi": 10058,
+   "toi_per_game": 1676.3,
+   "play": 6923,
+   "avg_shift": 132.3,
+   "longest_shift": 281,
+   "shortest_shift": 22,
+   "plus_minus": 5,
+   "role": "F",
+   "role_share": 0.07,
+   "role_games": {
+    "D": 0,
+    "F": 6
+   },
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 6,
+     "depth": 63.5,
+     "depth_sec": 825.9,
+     "high": 0.22,
+     "high_sec": 1066.8,
+     "goal_side": 0.134,
+     "goal_side_sec": 97.6,
+     "lane_left": 0.112,
+     "lane_left_sec": 1566.5,
+     "lane_right": 0.272,
+     "lane_right_sec": 1566.5,
+     "low": 0.125,
+     "low_sec": 825.9,
+     "out": 0.491,
+     "out_sec": 825.9
+    }
+   },
+   "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1191,
+     "shifts": 10,
+     "avg_shift": 119.1,
+     "play": 901,
+     "plus_minus": 3
+    },
+    {
+     "id": "2026-11-15-vs-jp",
+     "date": "2026-11-15",
+     "opponent": {
+      "code": "JP",
+      "name": "Jurassic Puck"
+     },
+     "toi": 2051,
+     "shifts": 13,
+     "avg_shift": 157.8,
+     "play": 1545,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-10-18-vs-rn",
+     "date": "2026-10-18",
+     "opponent": {
+      "code": "RN",
+      "name": "Rainucks"
+     },
+     "toi": 1693,
+     "shifts": 14,
+     "avg_shift": 120.9,
+     "play": 1031,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-10-10-vs-fg",
+     "date": "2026-10-10",
+     "opponent": {
+      "code": "FG",
+      "name": "Frost Giants"
+     },
+     "toi": 1603,
+     "shifts": 14,
+     "avg_shift": 114.5,
+     "play": 1036,
+     "plus_minus": -2
+    },
+    {
+     "id": "2026-10-04-vs-fg",
+     "date": "2026-10-04",
+     "opponent": {
+      "code": "FG",
+      "name": "Frost Giants"
+     },
+     "toi": 1884,
+     "shifts": 10,
+     "avg_shift": 188.4,
+     "play": 1429,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-19-vs-se",
+     "date": "2026-09-19",
+     "opponent": {
+      "code": "SE",
+      "name": "Sentinels"
+     },
+     "toi": 1636,
+     "shifts": 15,
+     "avg_shift": 109.1,
+     "play": 981,
+     "plus_minus": 2
+    }
+   ]
+  },
+  {
    "number": 31,
    "name": "Vasyliev",
    "lada_player_id": null,
@@ -1491,6 +1521,43 @@
      "avg_shift": 128.9,
      "play": 1114,
      "plus_minus": 0
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "name": "Kondratenko",
+   "lada_player_id": 11113,
+   "sub": true,
+   "games_played": 1,
+   "shifts": 15,
+   "toi": 1675,
+   "toi_per_game": 1675,
+   "play": 1293,
+   "avg_shift": 111.7,
+   "longest_shift": 168,
+   "shortest_shift": 41,
+   "plus_minus": 2,
+   "role": "D",
+   "role_share": 0.852,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1675,
+     "shifts": 15,
+     "avg_shift": 111.7,
+     "play": 1293,
+     "plus_minus": 2
     }
    ]
   },
@@ -1622,6 +1689,94 @@
    ]
   },
   {
+   "number": 13,
+   "name": "Komashinsky",
+   "lada_player_id": 14216,
+   "games_played": 5,
+   "shifts": 59,
+   "toi": 8149,
+   "toi_per_game": 1629.8,
+   "play": 5837,
+   "avg_shift": 138.1,
+   "longest_shift": 606,
+   "shortest_shift": 23,
+   "plus_minus": 5,
+   "role": "F",
+   "role_share": 0.401,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1332,
+     "shifts": 11,
+     "avg_shift": 121.1,
+     "play": 900,
+     "plus_minus": 3
+    },
+    {
+     "id": "2026-11-15-vs-jp",
+     "date": "2026-11-15",
+     "opponent": {
+      "code": "JP",
+      "name": "Jurassic Puck"
+     },
+     "toi": 1390,
+     "shifts": 12,
+     "avg_shift": 115.8,
+     "play": 943,
+     "plus_minus": -1
+    },
+    {
+     "id": "2026-11-08-vs-rn",
+     "date": "2026-11-08",
+     "opponent": {
+      "code": "RN",
+      "name": "Rainucks"
+     },
+     "toi": 1878,
+     "shifts": 15,
+     "avg_shift": 125.2,
+     "play": 1407,
+     "plus_minus": 3
+    },
+    {
+     "id": "2026-10-04-vs-fg",
+     "date": "2026-10-04",
+     "opponent": {
+      "code": "FG",
+      "name": "Frost Giants"
+     },
+     "toi": 1628,
+     "shifts": 8,
+     "avg_shift": 203.5,
+     "play": 1332,
+     "plus_minus": -2
+    },
+    {
+     "id": "2026-09-27-vs-rn",
+     "date": "2026-09-27",
+     "opponent": {
+      "code": "RN",
+      "name": "Rainucks"
+     },
+     "toi": 1921,
+     "shifts": 13,
+     "avg_shift": 147.8,
+     "play": 1255,
+     "plus_minus": 2
+    }
+   ]
+  },
+  {
    "number": 69,
    "name": "Kleiman",
    "lada_player_id": 20329,
@@ -1699,42 +1854,55 @@
    "number": 98,
    "name": "Tislenok",
    "lada_player_id": 5898,
-   "games_played": 6,
-   "shifts": 82,
-   "toi": 9160,
-   "toi_per_game": 1526.7,
-   "play": 6330,
-   "avg_shift": 111.7,
-   "longest_shift": 266,
+   "games_played": 7,
+   "shifts": 90,
+   "toi": 10441,
+   "toi_per_game": 1491.6,
+   "play": 7020,
+   "avg_shift": 116.0,
+   "longest_shift": 383,
    "shortest_shift": 42,
    "plus_minus": -1,
    "role": "F",
-   "role_share": 0.219,
+   "role_share": 0.203,
    "role_games": {
     "D": 0,
-    "F": 5
+    "F": 6
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 5,
-     "depth": 42.8,
-     "depth_sec": 1467.9,
-     "high": 0.471,
-     "high_sec": 862.2,
+     "games": 6,
+     "depth": 46.0,
+     "depth_sec": 1528.2,
+     "high": 0.45,
+     "high_sec": 981.4,
      "goal_side": 0.25,
      "goal_side_sec": 105.8,
-     "lane_left": 0.241,
-     "lane_left_sec": 1065.6,
-     "lane_right": 0.354,
-     "lane_right_sec": 1065.6,
-     "low": 0.354,
-     "low_sec": 1467.9,
-     "out": 0.187,
-     "out_sec": 1467.9
+     "lane_left": 0.215,
+     "lane_left_sec": 1339.0,
+     "lane_right": 0.382,
+     "lane_right_sec": 1339.0,
+     "low": 0.31,
+     "low_sec": 1528.2,
+     "out": 0.23,
+     "out_sec": 1528.2
     }
    },
    "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1281,
+     "shifts": 8,
+     "avg_shift": 160.1,
+     "play": 690,
+     "plus_minus": 0
+    },
     {
      "id": "2026-11-15-vs-jp",
      "date": "2026-11-15",
@@ -1819,36 +1987,49 @@
    "number": 31,
    "name": "Sourov",
    "lada_player_id": 15242,
-   "games_played": 6,
-   "shifts": 91,
-   "toi": 8681,
-   "toi_per_game": 1446.8,
-   "play": 6029,
-   "avg_shift": 95.4,
-   "longest_shift": 185,
+   "games_played": 7,
+   "shifts": 107,
+   "toi": 10357,
+   "toi_per_game": 1479.6,
+   "play": 7085,
+   "avg_shift": 96.8,
+   "longest_shift": 212,
    "shortest_shift": 22,
-   "plus_minus": 0,
+   "plus_minus": 1,
    "role": "D",
-   "role_share": 0.769,
+   "role_share": 0.774,
    "role_games": {
-    "D": 5,
+    "D": 6,
     "F": 1
    },
    "positioning": {
     "D": {
-     "games": 5,
-     "left": 0.353,
-     "left_sec": 463.4,
+     "games": 6,
+     "left": 0.367,
+     "left_sec": 534.0,
      "side": "R",
-     "side_share": 0.647,
-     "inside": 0.47,
-     "inside_sec": 1024.5,
-     "deep": 0.178,
-     "deep_sec": 1024.5
+     "side_share": 0.633,
+     "inside": 0.491,
+     "inside_sec": 1330.2,
+     "deep": 0.206,
+     "deep_sec": 1330.2
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1676,
+     "shifts": 16,
+     "avg_shift": 104.8,
+     "play": 1056,
+     "plus_minus": 1
+    },
     {
      "id": "2026-11-15-vs-jp",
      "date": "2026-11-15",
@@ -1926,6 +2107,43 @@
      "avg_shift": 121.5,
      "play": 796,
      "plus_minus": 3
+    }
+   ]
+  },
+  {
+   "number": 89,
+   "name": "Olyanich",
+   "lada_player_id": null,
+   "sub": true,
+   "games_played": 1,
+   "shifts": 10,
+   "toi": 1194,
+   "toi_per_game": 1194,
+   "play": 780,
+   "avg_shift": 119.4,
+   "longest_shift": 170,
+   "shortest_shift": 26,
+   "plus_minus": 1,
+   "role": "F",
+   "role_share": 0.229,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-12-12-vs-gn",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1194,
+     "shifts": 10,
+     "avg_shift": 119.4,
+     "play": 780,
+     "plus_minus": 1
     }
    ]
   }

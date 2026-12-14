@@ -139,6 +139,12 @@
    "sub": true
   },
   {
+   "number": 89,
+   "name": "Olyanich",
+   "lada_player_id": null,
+   "sub": true
+  },
+  {
    "number": 90,
    "name": "Ivanov",
    "lada_player_id": null,

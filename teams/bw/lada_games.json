@@ -111,7 +111,10 @@
     "opponentName": "Shaved Ice: Tiger's Blood",
     "playHome": false,
     "rinkId": 33,
-    "rinkName": "Renton"
+    "rinkName": "Renton",
+    "teamGoals": 3,
+    "opponentGoals": 0,
+    "boxscoreLink": "https://app.sportninja.com/public/game/Lju9ziaJvfW6SKZs"
   },
   "33054": {
     "date": "2026-12-20T16:30:00",

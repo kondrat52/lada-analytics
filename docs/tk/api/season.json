@@ -5,8 +5,9 @@
   "short_name": "LTK",
   "lada_team_id": 24
  },
- "updated": "2026-12-06",
+ "updated": "2026-12-13",
  "games": [
+  "2026-12-13-vs-rr",
   "2026-12-06-vs-so",
   "2026-11-22-vs-h",
   "2026-11-15-vs-so",
@@ -25,36 +26,49 @@
    "number": 13,
    "name": "Belousenko",
    "lada_player_id": 20412,
-   "games_played": 9,
-   "shifts": 128,
-   "toi": 18024,
-   "toi_per_game": 2002.7,
-   "play": 12726,
-   "avg_shift": 140.8,
+   "games_played": 10,
+   "shifts": 141,
+   "toi": 19998,
+   "toi_per_game": 1999.8,
+   "play": 14037,
+   "avg_shift": 141.8,
    "longest_shift": 307,
    "shortest_shift": 20,
-   "plus_minus": 11,
+   "plus_minus": 13,
    "role": "D",
-   "role_share": 0.869,
+   "role_share": 0.874,
    "role_games": {
-    "D": 6,
+    "D": 7,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 6,
-     "left": 0.509,
-     "left_sec": 870.5,
+     "games": 7,
+     "left": 0.468,
+     "left_sec": 989.4,
      "side": "both",
      "side_share": null,
-     "inside": 0.562,
-     "inside_sec": 2405.5,
-     "deep": 0.179,
-     "deep_sec": 2405.5
+     "inside": 0.56,
+     "inside_sec": 2840.6,
+     "deep": 0.175,
+     "deep_sec": 2840.6
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1974,
+     "shifts": 13,
+     "avg_shift": 151.8,
+     "play": 1311,
+     "plus_minus": 2
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -212,36 +226,49 @@
    "number": 61,
    "name": "Prozhogin",
    "lada_player_id": 11138,
-   "games_played": 11,
-   "shifts": 168,
-   "toi": 19273,
-   "toi_per_game": 1752.1,
-   "play": 13887,
-   "avg_shift": 114.7,
+   "games_played": 12,
+   "shifts": 180,
+   "toi": 21194,
+   "toi_per_game": 1766.2,
+   "play": 15193,
+   "avg_shift": 117.7,
    "longest_shift": 254,
    "shortest_shift": 22,
-   "plus_minus": 10,
+   "plus_minus": 12,
    "role": "D",
-   "role_share": 0.868,
+   "role_share": 0.87,
    "role_games": {
-    "D": 7,
+    "D": 8,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 7,
-     "left": 0.718,
-     "left_sec": 917.2,
+     "games": 8,
+     "left": 0.716,
+     "left_sec": 1012.0,
      "side": "L",
-     "side_share": 0.718,
-     "inside": 0.497,
-     "inside_sec": 2459.0,
-     "deep": 0.212,
-     "deep_sec": 2459.0
+     "side_share": 0.716,
+     "inside": 0.5,
+     "inside_sec": 2840.5,
+     "deep": 0.207,
+     "deep_sec": 2840.5
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1921,
+     "shifts": 12,
+     "avg_shift": 160.1,
+     "play": 1306,
+     "plus_minus": 2
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -391,36 +418,49 @@
    "number": 78,
    "name": "Shakhov",
    "lada_player_id": 12161,
-   "games_played": 9,
-   "shifts": 130,
-   "toi": 15134,
-   "toi_per_game": 1681.6,
-   "play": 10982,
-   "avg_shift": 116.4,
+   "games_played": 10,
+   "shifts": 143,
+   "toi": 16864,
+   "toi_per_game": 1686.4,
+   "play": 12337,
+   "avg_shift": 117.9,
    "longest_shift": 259,
    "shortest_shift": 25,
    "plus_minus": 9,
    "role": "D",
-   "role_share": 0.835,
+   "role_share": 0.843,
    "role_games": {
-    "D": 5,
+    "D": 6,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 5,
-     "left": 0.399,
-     "left_sec": 907.2,
+     "games": 6,
+     "left": 0.369,
+     "left_sec": 1046.0,
      "side": "R",
-     "side_share": 0.601,
-     "inside": 0.623,
-     "inside_sec": 1590.5,
-     "deep": 0.282,
-     "deep_sec": 1590.5
+     "side_share": 0.631,
+     "inside": 0.613,
+     "inside_sec": 1943.2,
+     "deep": 0.268,
+     "deep_sec": 1943.2
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1730,
+     "shifts": 13,
+     "avg_shift": 133.1,
+     "play": 1355,
+     "plus_minus": 0
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -782,45 +822,95 @@
    ]
   },
   {
+   "number": 37,
+   "name": "Akulov",
+   "lada_player_id": null,
+   "sub": true,
+   "games_played": 1,
+   "shifts": 12,
+   "toi": 1534,
+   "toi_per_game": 1534,
+   "play": 972,
+   "avg_shift": 127.8,
+   "longest_shift": 237,
+   "shortest_shift": 69,
+   "plus_minus": 0,
+   "role": "F",
+   "role_share": 0.17,
+   "role_games": {
+    "D": 0,
+    "F": 1
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-11-15-vs-so",
+     "date": "2026-11-15",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1534,
+     "shifts": 12,
+     "avg_shift": 127.8,
+     "play": 972,
+     "plus_minus": 0
+    }
+   ]
+  },
+  {
    "number": 82,
    "name": "Podkorytov",
    "lada_player_id": 19315,
-   "games_played": 10,
-   "shifts": 123,
-   "toi": 15444,
-   "toi_per_game": 1544.4,
-   "play": 11192,
-   "avg_shift": 125.6,
+   "games_played": 11,
+   "shifts": 134,
+   "toi": 16683,
+   "toi_per_game": 1516.6,
+   "play": 12028,
+   "avg_shift": 124.5,
    "longest_shift": 289,
    "shortest_shift": 26,
-   "plus_minus": 4,
+   "plus_minus": 5,
    "role": "F",
-   "role_share": 0.347,
+   "role_share": 0.327,
    "role_games": {
     "D": 1,
-    "F": 4
+    "F": 5
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 4,
-     "depth": 40.2,
-     "depth_sec": 668.2,
-     "high": 0.37,
-     "high_sec": 595.5,
-     "goal_side": 0.268,
-     "goal_side_sec": 102.5,
-     "lane_left": 0.294,
-     "lane_left_sec": 764.5,
-     "lane_right": 0.261,
-     "lane_right_sec": 764.5,
-     "low": 0.432,
-     "low_sec": 668.2,
-     "out": 0.164,
-     "out_sec": 668.2
+     "games": 5,
+     "depth": 41.1,
+     "depth_sec": 766.8,
+     "high": 0.38,
+     "high_sec": 668.4,
+     "goal_side": 0.246,
+     "goal_side_sec": 117.4,
+     "lane_left": 0.31,
+     "lane_left_sec": 882.8,
+     "lane_right": 0.27,
+     "lane_right_sec": 882.8,
+     "low": 0.424,
+     "low_sec": 766.8,
+     "out": 0.171,
+     "out_sec": 766.8
     }
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1239,
+     "shifts": 11,
+     "avg_shift": 112.6,
+     "play": 836,
+     "plus_minus": 1
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -957,42 +1047,55 @@
    "number": 18,
    "name": "Petrov",
    "lada_player_id": 12165,
-   "games_played": 11,
-   "shifts": 141,
-   "toi": 16891,
-   "toi_per_game": 1535.5,
-   "play": 12697,
-   "avg_shift": 119.8,
+   "games_played": 12,
+   "shifts": 152,
+   "toi": 18169,
+   "toi_per_game": 1514.1,
+   "play": 13646,
+   "avg_shift": 119.5,
    "longest_shift": 216,
    "shortest_shift": 23,
    "plus_minus": -3,
    "role": "F",
-   "role_share": 0.445,
+   "role_share": 0.411,
    "role_games": {
     "D": 2,
-    "F": 4
+    "F": 5
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 4,
+     "games": 5,
      "depth": 45.1,
-     "depth_sec": 928.9,
-     "high": 0.534,
-     "high_sec": 802.2,
-     "goal_side": 0.423,
-     "goal_side_sec": 114.5,
-     "lane_left": 0.552,
-     "lane_left_sec": 1118.5,
-     "lane_right": 0.074,
-     "lane_right_sec": 1118.5,
-     "low": 0.231,
-     "low_sec": 928.9,
-     "out": 0.112,
-     "out_sec": 928.9
+     "depth_sec": 1175.1,
+     "high": 0.504,
+     "high_sec": 906.0,
+     "goal_side": 0.384,
+     "goal_side_sec": 130.2,
+     "lane_left": 0.531,
+     "lane_left_sec": 1310.0,
+     "lane_right": 0.079,
+     "lane_right_sec": 1310.0,
+     "low": 0.244,
+     "low_sec": 1175.1,
+     "out": 0.121,
+     "out_sec": 1175.1
     }
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1278,
+     "shifts": 11,
+     "avg_shift": 116.2,
+     "play": 949,
+     "plus_minus": 0
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -1139,59 +1242,22 @@
    ]
   },
   {
-   "number": 37,
-   "name": "Akulov",
-   "lada_player_id": null,
-   "sub": true,
-   "games_played": 1,
-   "shifts": 12,
-   "toi": 1534,
-   "toi_per_game": 1534,
-   "play": 972,
-   "avg_shift": 127.8,
-   "longest_shift": 237,
-   "shortest_shift": 69,
-   "plus_minus": 0,
-   "role": "F",
-   "role_share": 0.17,
-   "role_games": {
-    "D": 0,
-    "F": 1
-   },
-   "positioning": null,
-   "games": [
-    {
-     "id": "2026-11-15-vs-so",
-     "date": "2026-11-15",
-     "opponent": {
-      "code": "SO",
-      "name": "SEA Otters"
-     },
-     "toi": 1534,
-     "shifts": 12,
-     "avg_shift": 127.8,
-     "play": 972,
-     "plus_minus": 0
-    }
-   ]
-  },
-  {
    "number": 74,
    "name": "Bronnikov",
    "lada_player_id": 20411,
-   "games_played": 8,
-   "shifts": 96,
-   "toi": 11902,
-   "toi_per_game": 1487.8,
-   "play": 8442,
-   "avg_shift": 124.0,
+   "games_played": 9,
+   "shifts": 109,
+   "toi": 13605,
+   "toi_per_game": 1511.7,
+   "play": 9729,
+   "avg_shift": 124.8,
    "longest_shift": 237,
    "shortest_shift": 20,
    "plus_minus": 6,
    "role": "F",
-   "role_share": 0.161,
+   "role_share": 0.307,
    "role_games": {
-    "D": 0,
+    "D": 1,
     "F": 5
    },
    "positioning": {
@@ -1215,6 +1281,19 @@
     }
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1703,
+     "shifts": 13,
+     "avg_shift": 131,
+     "play": 1287,
+     "plus_minus": 0
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -1325,42 +1404,55 @@
    "number": 90,
    "name": "Ivanov",
    "lada_player_id": 11144,
-   "games_played": 12,
-   "shifts": 145,
-   "toi": 17817,
-   "toi_per_game": 1484.8,
-   "play": 12575,
-   "avg_shift": 122.9,
+   "games_played": 13,
+   "shifts": 157,
+   "toi": 19611,
+   "toi_per_game": 1508.5,
+   "play": 13872,
+   "avg_shift": 124.9,
    "longest_shift": 250,
    "shortest_shift": 21,
    "plus_minus": 6,
    "role": "F",
-   "role_share": 0.128,
+   "role_share": 0.126,
    "role_games": {
     "D": 0,
-    "F": 7
+    "F": 8
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 7,
-     "depth": 53.3,
-     "depth_sec": 1306.4,
-     "high": 0.402,
-     "high_sec": 933.9,
-     "goal_side": 0.193,
-     "goal_side_sec": 178.0,
-     "lane_left": 0.054,
-     "lane_left_sec": 1390.5,
-     "lane_right": 0.461,
-     "lane_right_sec": 1390.5,
-     "low": 0.173,
-     "low_sec": 1306.4,
-     "out": 0.272,
-     "out_sec": 1306.4
+     "games": 8,
+     "depth": 53.6,
+     "depth_sec": 1540.1,
+     "high": 0.393,
+     "high_sec": 1054.6,
+     "goal_side": 0.2,
+     "goal_side_sec": 206.2,
+     "lane_left": 0.056,
+     "lane_left_sec": 1597.0,
+     "lane_right": 0.472,
+     "lane_right_sec": 1597.0,
+     "low": 0.169,
+     "low_sec": 1540.1,
+     "out": 0.276,
+     "out_sec": 1540.1
     }
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1794,
+     "shifts": 12,
+     "avg_shift": 149.5,
+     "play": 1297,
+     "plus_minus": 0
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -1523,42 +1615,55 @@
    "number": 89,
    "name": "Olyanich",
    "lada_player_id": 11140,
-   "games_played": 10,
-   "shifts": 123,
-   "toi": 14750,
-   "toi_per_game": 1475,
-   "play": 10952,
-   "avg_shift": 119.9,
+   "games_played": 11,
+   "shifts": 134,
+   "toi": 16141,
+   "toi_per_game": 1467.4,
+   "play": 12000,
+   "avg_shift": 120.5,
    "longest_shift": 271,
    "shortest_shift": 23,
-   "plus_minus": 17,
+   "plus_minus": 18,
    "role": "F",
-   "role_share": 0.139,
+   "role_share": 0.134,
    "role_games": {
     "D": 0,
-    "F": 6
+    "F": 7
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 6,
-     "depth": 55.6,
-     "depth_sec": 1036.1,
-     "high": 0.313,
-     "high_sec": 871.2,
-     "goal_side": 0.211,
-     "goal_side_sec": 120.6,
-     "lane_left": 0.459,
-     "lane_left_sec": 1118.1,
-     "lane_right": 0.087,
-     "lane_right_sec": 1118.1,
-     "low": 0.212,
-     "low_sec": 1036.1,
-     "out": 0.364,
-     "out_sec": 1036.1
+     "games": 7,
+     "depth": 55.9,
+     "depth_sec": 1201.9,
+     "high": 0.324,
+     "high_sec": 954.8,
+     "goal_side": 0.228,
+     "goal_side_sec": 135.4,
+     "lane_left": 0.445,
+     "lane_left_sec": 1235.8,
+     "lane_right": 0.093,
+     "lane_right_sec": 1235.8,
+     "low": 0.208,
+     "low_sec": 1201.9,
+     "out": 0.369,
+     "out_sec": 1201.9
     }
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1391,
+     "shifts": 11,
+     "avg_shift": 126.5,
+     "play": 1048,
+     "plus_minus": 1
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -1864,20 +1969,20 @@
    ]
   },
   {
-   "number": 31,
-   "name": "Vasyliev",
-   "lada_player_id": 14210,
-   "games_played": 8,
-   "shifts": 87,
-   "toi": 11061,
-   "toi_per_game": 1382.6,
-   "play": 8055,
-   "avg_shift": 127.1,
-   "longest_shift": 251,
-   "shortest_shift": 36,
-   "plus_minus": 1,
+   "number": 4,
+   "name": "Sokolov",
+   "lada_player_id": 11133,
+   "games_played": 7,
+   "shifts": 90,
+   "toi": 9649,
+   "toi_per_game": 1378.4,
+   "play": 6879,
+   "avg_shift": 107.2,
+   "longest_shift": 261,
+   "shortest_shift": 25,
+   "plus_minus": -2,
    "role": "F",
-   "role_share": 0.199,
+   "role_share": 0.258,
    "role_games": {
     "D": 0,
     "F": 4
@@ -1886,23 +1991,169 @@
     "D": null,
     "F": {
      "games": 4,
-     "depth": 46.8,
-     "depth_sec": 588.0,
-     "high": 0.44,
-     "high_sec": 454.1,
-     "goal_side": 0.413,
-     "goal_side_sec": 64.6,
-     "lane_left": 0.611,
-     "lane_left_sec": 609.5,
-     "lane_right": 0.075,
-     "lane_right_sec": 609.5,
-     "low": 0.327,
-     "low_sec": 588.0,
-     "out": 0.237,
-     "out_sec": 588.0
+     "depth": 40.0,
+     "depth_sec": 676.5,
+     "high": 0.4,
+     "high_sec": 603.5,
+     "goal_side": 0.415,
+     "goal_side_sec": 88.6,
+     "lane_left": 0.323,
+     "lane_left_sec": 808.5,
+     "lane_right": 0.217,
+     "lane_right_sec": 808.5,
+     "low": 0.407,
+     "low_sec": 676.5,
+     "out": 0.174,
+     "out_sec": 676.5
     }
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1443,
+     "shifts": 13,
+     "avg_shift": 111,
+     "play": 1069,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-11-22-vs-h",
+     "date": "2026-11-22",
+     "opponent": {
+      "code": "H",
+      "name": "Hosers"
+     },
+     "toi": 1420,
+     "shifts": 12,
+     "avg_shift": 118.3,
+     "play": 993,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-11-15-vs-so",
+     "date": "2026-11-15",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1490,
+     "shifts": 17,
+     "avg_shift": 87.6,
+     "play": 984,
+     "plus_minus": -2
+    },
+    {
+     "id": "2026-11-08-vs-h",
+     "date": "2026-11-08",
+     "opponent": {
+      "code": "H",
+      "name": "Hosers"
+     },
+     "toi": 1335,
+     "shifts": 12,
+     "avg_shift": 111.2,
+     "play": 929,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-27-vs-rr",
+     "date": "2026-09-27",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1148,
+     "shifts": 13,
+     "avg_shift": 88.3,
+     "play": 833,
+     "plus_minus": -1
+    },
+    {
+     "id": "2026-09-20-vs-so",
+     "date": "2026-09-20",
+     "opponent": {
+      "code": "SO",
+      "name": "SEA Otters"
+     },
+     "toi": 1374,
+     "shifts": 11,
+     "avg_shift": 124.9,
+     "play": 1021,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-13-vs-ttt",
+     "date": "2026-09-13",
+     "opponent": {
+      "code": "TTT",
+      "name": "Tic-Tac-Toes"
+     },
+     "toi": 1439,
+     "shifts": 12,
+     "avg_shift": 119.9,
+     "play": 1050,
+     "plus_minus": 0
+    }
+   ]
+  },
+  {
+   "number": 31,
+   "name": "Vasyliev",
+   "lada_player_id": 14210,
+   "games_played": 9,
+   "shifts": 98,
+   "toi": 12380,
+   "toi_per_game": 1375.6,
+   "play": 8921,
+   "avg_shift": 126.3,
+   "longest_shift": 251,
+   "shortest_shift": 36,
+   "plus_minus": 2,
+   "role": "F",
+   "role_share": 0.189,
+   "role_games": {
+    "D": 0,
+    "F": 5
+   },
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 5,
+     "depth": 46.7,
+     "depth_sec": 741.0,
+     "high": 0.469,
+     "high_sec": 538.8,
+     "goal_side": 0.378,
+     "goal_side_sec": 74.0,
+     "lane_left": 0.559,
+     "lane_left_sec": 744.6,
+     "lane_right": 0.142,
+     "lane_right_sec": 744.6,
+     "low": 0.318,
+     "low_sec": 741.0,
+     "out": 0.219,
+     "out_sec": 741.0
+    }
+   },
+   "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1319,
+     "shifts": 11,
+     "avg_shift": 119.9,
+     "play": 866,
+     "plus_minus": 1
+    },
     {
      "id": "2026-11-22-vs-h",
      "date": "2026-11-22",
@@ -2005,107 +2256,6 @@
      "shifts": 10,
      "avg_shift": 123.9,
      "play": 989,
-     "plus_minus": 0
-    }
-   ]
-  },
-  {
-   "number": 4,
-   "name": "Sokolov",
-   "lada_player_id": 11133,
-   "games_played": 6,
-   "shifts": 77,
-   "toi": 8206,
-   "toi_per_game": 1367.7,
-   "play": 5810,
-   "avg_shift": 106.6,
-   "longest_shift": 261,
-   "shortest_shift": 25,
-   "plus_minus": -2,
-   "role": "F",
-   "role_share": 0.253,
-   "role_games": {
-    "D": 0,
-    "F": 3
-   },
-   "positioning": null,
-   "games": [
-    {
-     "id": "2026-11-22-vs-h",
-     "date": "2026-11-22",
-     "opponent": {
-      "code": "H",
-      "name": "Hosers"
-     },
-     "toi": 1420,
-     "shifts": 12,
-     "avg_shift": 118.3,
-     "play": 993,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-11-15-vs-so",
-     "date": "2026-11-15",
-     "opponent": {
-      "code": "SO",
-      "name": "SEA Otters"
-     },
-     "toi": 1490,
-     "shifts": 17,
-     "avg_shift": 87.6,
-     "play": 984,
-     "plus_minus": -2
-    },
-    {
-     "id": "2026-11-08-vs-h",
-     "date": "2026-11-08",
-     "opponent": {
-      "code": "H",
-      "name": "Hosers"
-     },
-     "toi": 1335,
-     "shifts": 12,
-     "avg_shift": 111.2,
-     "play": 929,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-09-27-vs-rr",
-     "date": "2026-09-27",
-     "opponent": {
-      "code": "RR",
-      "name": "Roadrunners"
-     },
-     "toi": 1148,
-     "shifts": 13,
-     "avg_shift": 88.3,
-     "play": 833,
-     "plus_minus": -1
-    },
-    {
-     "id": "2026-09-20-vs-so",
-     "date": "2026-09-20",
-     "opponent": {
-      "code": "SO",
-      "name": "SEA Otters"
-     },
-     "toi": 1374,
-     "shifts": 11,
-     "avg_shift": 124.9,
-     "play": 1021,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-09-13-vs-ttt",
-     "date": "2026-09-13",
-     "opponent": {
-      "code": "TTT",
-      "name": "Tic-Tac-Toes"
-     },
-     "toi": 1439,
-     "shifts": 12,
-     "avg_shift": 119.9,
-     "play": 1050,
      "plus_minus": 0
     }
    ]
@@ -2215,42 +2365,55 @@
    "number": 33,
    "name": "Nizamutdinov",
    "lada_player_id": 20394,
-   "games_played": 9,
-   "shifts": 109,
-   "toi": 11876,
-   "toi_per_game": 1319.6,
-   "play": 8685,
-   "avg_shift": 109.0,
+   "games_played": 10,
+   "shifts": 122,
+   "toi": 13252,
+   "toi_per_game": 1325.2,
+   "play": 9714,
+   "avg_shift": 108.6,
    "longest_shift": 238,
    "shortest_shift": 38,
-   "plus_minus": 10,
+   "plus_minus": 12,
    "role": "F",
-   "role_share": 0.252,
+   "role_share": 0.236,
    "role_games": {
     "D": 0,
-    "F": 6
+    "F": 7
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 6,
-     "depth": 47.4,
-     "depth_sec": 846.5,
-     "high": 0.502,
-     "high_sec": 931.6,
-     "goal_side": 0.499,
-     "goal_side_sec": 142.8,
-     "lane_left": 0.264,
-     "lane_left_sec": 1306.9,
-     "lane_right": 0.256,
-     "lane_right_sec": 1306.9,
-     "low": 0.316,
-     "low_sec": 846.5,
-     "out": 0.257,
-     "out_sec": 846.5
+     "games": 7,
+     "depth": 48.0,
+     "depth_sec": 1016.9,
+     "high": 0.49,
+     "high_sec": 1025.1,
+     "goal_side": 0.494,
+     "goal_side_sec": 156.4,
+     "lane_left": 0.259,
+     "lane_left_sec": 1492.9,
+     "lane_right": 0.254,
+     "lane_right_sec": 1492.9,
+     "low": 0.307,
+     "low_sec": 1016.9,
+     "out": 0.262,
+     "out_sec": 1016.9
     }
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 1376,
+     "shifts": 13,
+     "avg_shift": 105.8,
+     "play": 1029,
+     "plus_minus": 2
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",
@@ -2411,42 +2574,55 @@
    "number": 64,
    "name": "Belov",
    "lada_player_id": 14208,
-   "games_played": 10,
-   "shifts": 120,
-   "toi": 11085,
-   "toi_per_game": 1108.5,
-   "play": 7974,
-   "avg_shift": 92.4,
+   "games_played": 11,
+   "shifts": 131,
+   "toi": 12032,
+   "toi_per_game": 1093.8,
+   "play": 8730,
+   "avg_shift": 91.8,
    "longest_shift": 162,
    "shortest_shift": 20,
-   "plus_minus": 7,
+   "plus_minus": 8,
    "role": "F",
-   "role_share": 0.191,
+   "role_share": 0.192,
    "role_games": {
     "D": 0,
-    "F": 6
+    "F": 7
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 6,
-     "depth": 48.8,
-     "depth_sec": 668.6,
-     "high": 0.347,
-     "high_sec": 495.8,
-     "goal_side": 0.304,
-     "goal_side_sec": 73.8,
-     "lane_left": 0.333,
-     "lane_left_sec": 626.9,
+     "games": 7,
+     "depth": 47.3,
+     "depth_sec": 768.4,
+     "high": 0.353,
+     "high_sec": 571.2,
+     "goal_side": 0.334,
+     "goal_side_sec": 88.0,
+     "lane_left": 0.334,
+     "lane_left_sec": 763.5,
      "lane_right": 0.257,
-     "lane_right_sec": 626.9,
-     "low": 0.293,
-     "low_sec": 668.6,
-     "out": 0.288,
-     "out_sec": 668.6
+     "lane_right_sec": 763.5,
+     "low": 0.318,
+     "low_sec": 768.4,
+     "out": 0.276,
+     "out_sec": 768.4
     }
    },
    "games": [
+    {
+     "id": "2026-12-13-vs-rr",
+     "date": "2026-12-13",
+     "opponent": {
+      "code": "RR",
+      "name": "Roadrunners"
+     },
+     "toi": 947,
+     "shifts": 11,
+     "avg_shift": 86.1,
+     "play": 756,
+     "plus_minus": 1
+    },
     {
      "id": "2026-12-06-vs-so",
      "date": "2026-12-06",

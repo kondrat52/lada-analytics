@@ -6,11 +6,42 @@
   "lada_team_id": 17
  },
  "site_url": "https://analytics.ladaseattle.com/df/",
- "updated": "2026-11-15",
+ "updated": "2026-12-12",
  "season_url": "https://analytics.ladaseattle.com/df/api/season.json",
  "roster_url": "https://analytics.ladaseattle.com/df/api/roster.json",
  "trends_url": "https://analytics.ladaseattle.com/df/api/trends.json",
  "games": [
+  {
+   "id": "2026-12-12-vs-gn",
+   "date": "2026-12-12",
+   "title": "LADA Doofers vs Gnomies, Dec 12",
+   "subtitle": "Sat Dec 12, 2026 · 10:10 PM · Snoqualmie B",
+   "time": "10:10 PM",
+   "rink": "Snoqualmie B",
+   "opponent": {
+    "code": "GN",
+    "name": "Gnomies"
+   },
+   "lada_game_id": 33044,
+   "goals_on_video": {
+    "for": 4,
+    "against": 0
+   },
+   "score": {
+    "for": 4,
+    "against": 0,
+    "result": "W",
+    "official": true,
+    "source": "sheet"
+   },
+   "shots": {
+    "for": 61,
+    "against": 9
+   },
+   "highlights": 8,
+   "page_url": "https://analytics.ladaseattle.com/df/games/2026-12-12-vs-gn/",
+   "json_url": "https://analytics.ladaseattle.com/df/api/games/2026-12-12-vs-gn.json"
+  },
   {
    "id": "2026-11-15-vs-jp",
    "date": "2026-11-15",
