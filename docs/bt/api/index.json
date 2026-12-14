@@ -6,11 +6,42 @@
   "lada_team_id": 5
  },
  "site_url": "https://analytics.ladaseattle.com/bt/",
- "updated": "2026-11-14",
+ "updated": "2026-12-13",
  "season_url": "https://analytics.ladaseattle.com/bt/api/season.json",
  "roster_url": "https://analytics.ladaseattle.com/bt/api/roster.json",
  "trends_url": "https://analytics.ladaseattle.com/bt/api/trends.json",
  "games": [
+  {
+   "id": "2026-12-13-vs-ca",
+   "date": "2026-12-13",
+   "title": "LADA Beerteam vs Cascadiens, Dec 13",
+   "subtitle": "Sun Dec 13, 2026 · 10:40 PM · Renton",
+   "time": "10:40 PM",
+   "rink": "Renton",
+   "opponent": {
+    "code": "CA",
+    "name": "Cascadiens"
+   },
+   "lada_game_id": 33050,
+   "goals_on_video": {
+    "for": 0,
+    "against": 2
+   },
+   "score": {
+    "for": 0,
+    "against": 2,
+    "result": "L",
+    "official": true,
+    "source": "sheet"
+   },
+   "shots": {
+    "for": 17,
+    "against": 35
+   },
+   "highlights": 5,
+   "page_url": "https://analytics.ladaseattle.com/bt/games/2026-12-13-vs-ca/",
+   "json_url": "https://analytics.ladaseattle.com/bt/api/games/2026-12-13-vs-ca.json"
+  },
   {
    "id": "2026-11-14-vs-cp",
    "date": "2026-11-14",

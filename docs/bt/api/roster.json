@@ -143,6 +143,12 @@
    "sub": true
   },
   {
+   "number": 74,
+   "name": "Bronnikov",
+   "lada_player_id": null,
+   "sub": true
+  },
+  {
    "number": 76,
    "name": "Panov",
    "lada_player_id": 253,

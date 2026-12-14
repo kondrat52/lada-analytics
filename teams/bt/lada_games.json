@@ -110,5 +110,23 @@
     "rinkId": 1066,
     "rinkName": "Snoqualmie B",
     "lines": "{\"offence\":[[null,null,null],[null,null,null],[null,null,null]],\"defence\":[[null,null],[null,null]],\"goalie\":[[null]],\"beer\":[]}"
+  },
+  "33050": {
+    "date": "2026-12-13T22:40:00",
+    "opponentName": "Cascadiens",
+    "teamGoals": 0,
+    "opponentGoals": 2,
+    "boxscoreLink": "https://app.sportninja.com/public/game/r7AffDcdL3nvGmXn",
+    "playHome": true,
+    "rinkId": 23,
+    "lines": "{\"offence\":[[\"297\",\"253\",\"81\"],[\"5812\",\"3423\",\"5575\"],[null,null,\"120\"]],\"defence\":[[\"5796\",\"14184\"],[null,\"11108\"]],\"goalie\":[[\"20324\"]],\"beer\":[]}",
+    "rinkName": "Renton"
+  },
+  "33051": {
+    "date": "2026-12-20T19:50:00",
+    "opponentName": "Puck Buddies OG",
+    "playHome": false,
+    "rinkId": 23,
+    "rinkName": "Renton"
   }
 }
