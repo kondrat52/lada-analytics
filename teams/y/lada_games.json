@@ -163,12 +163,20 @@
     "opponentName": "Weekday Benders",
     "playHome": false,
     "rinkId": 2071,
-    "rinkName": "Snoqualmie A"
+    "rinkName": "Snoqualmie A",
+    "boxscoreLink": "https://app.sportninja.com/public/game/GWITG4eZn8aEBaCE"
   },
   "33003": {
     "date": "2027-01-04T20:45:00",
     "opponentName": "Strange Brews",
     "playHome": true,
+    "rinkId": 2070,
+    "rinkName": "Renton"
+  },
+  "33004": {
+    "date": "2027-01-11T22:15:00",
+    "opponentName": "Best Vibes",
+    "playHome": false,
     "rinkId": 2070,
     "rinkName": "Renton"
   }

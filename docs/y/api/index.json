@@ -6,11 +6,42 @@
   "lada_team_id": 20
  },
  "site_url": "https://analytics.ladaseattle.com/y/",
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "season_url": "https://analytics.ladaseattle.com/y/api/season.json",
  "roster_url": "https://analytics.ladaseattle.com/y/api/roster.json",
  "trends_url": "https://analytics.ladaseattle.com/y/api/trends.json",
  "games": [
+  {
+   "id": "2026-12-14-vs-wb",
+   "date": "2026-12-14",
+   "title": "LADA Y vs Weekday Benders, Dec 14",
+   "subtitle": "Mon Dec 14, 2026 · 8:45 PM · Snoqualmie A",
+   "time": "8:45 PM",
+   "rink": "Snoqualmie A",
+   "opponent": {
+    "code": "WB",
+    "name": "Weekday Benders"
+   },
+   "lada_game_id": 33002,
+   "goals_on_video": {
+    "for": 1,
+    "against": 2
+   },
+   "score": {
+    "for": 1,
+    "against": 2,
+    "result": "L",
+    "official": true,
+    "source": "sheet"
+   },
+   "shots": {
+    "for": 32,
+    "against": 39
+   },
+   "highlights": 7,
+   "page_url": "https://analytics.ladaseattle.com/y/games/2026-12-14-vs-wb/",
+   "json_url": "https://analytics.ladaseattle.com/y/api/games/2026-12-14-vs-wb.json"
+  },
   {
    "id": "2026-12-07-vs-br",
    "date": "2026-12-07",
