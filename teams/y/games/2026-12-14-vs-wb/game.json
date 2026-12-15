@@ -1298,5 +1298,33 @@
       3570,
       3595
     ]
+  ],
+  "saves": [
+    {
+      "t": 2419.5,
+      "clip": "clips/save-1.mp4",
+      "poster": "clips/save-1.jpg",
+      "note": "3rd period, clock 17:40: Their #36 shoots on the move through a screen, Hilfer makes the pad save and #36's second try goes wide"
+    },
+    {
+      "t": 2665.75,
+      "clip": "clips/save-2.mp4",
+      "poster": "clips/save-2.jpg",
+      "note": "3rd period, clock 14:43: Their #2 cuts across the front and shoots from close in, and Hilfer stretches his pad across and covers it"
+    },
+    {
+      "t": 3143.25,
+      "clip": "clips/save-3.mp4",
+      "poster": "clips/save-3.jpg",
+      "note": "3rd period, clock 8:05: A breakaway with a defender chasing: Hilfer goes down, stops the point-blank try and takes the crash",
+      "best": 1
+    },
+    {
+      "t": 3763.1,
+      "clip": "clips/save-4.mp4",
+      "poster": "clips/save-4.jpg",
+      "note": "3rd period, clock 0:43: A high shot with an opponent waiting at the far post, and Hilfer gets his glove up to stop it",
+      "best": 1
+    }
   ]
 }
