@@ -179,6 +179,21 @@
     "opponentName": "Flounders",
     "playHome": false,
     "rinkId": 1,
-    "rinkName": "Renton"
+    "rinkName": "Renton",
+    "boxscoreLink": "https://app.sportninja.com/public/game/HVd6LGCzls7BEu1s"
+  },
+  "33025": {
+    "date": "2027-01-04T21:45:00",
+    "opponentName": "Weekday Benders",
+    "playHome": true,
+    "rinkId": 2,
+    "rinkName": "Kirkland"
+  },
+  "33026": {
+    "date": "2027-01-11T22:10:00",
+    "opponentName": "Strange Brews",
+    "playHome": false,
+    "rinkId": 2088,
+    "rinkName": "Snoqualmie A"
   }
 }
