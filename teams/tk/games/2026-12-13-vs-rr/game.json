@@ -991,5 +991,257 @@
       "note": "3rd period, clock 0:10: Six attackers and a full crease: Fisenko makes one stop on the ice and a second while still down",
       "best": true
     }
+  ],
+  "shot_map": [
+    {
+      "t": 244.5,
+      "clock": "14:02",
+      "h": 17.6,
+      "v": -59.4,
+      "outcome": "loose",
+      "note": "#13 shot; the goalie sealed the post and #13 kept poking before the puck went up the boards."
+    },
+    {
+      "t": 737.5,
+      "clock": "5:49",
+      "h": 5.5,
+      "v": -61.4,
+      "outcome": "loose",
+      "note": "#11 came in alone; the goalie dropped to the butterfly and another forward poked at it before it was cleared.",
+      "unsure": true
+    },
+    {
+      "t": 1262.62,
+      "clock": "17:09",
+      "h": 0.9,
+      "v": -72.5,
+      "outcome": "loose",
+      "note": "#23 shot with the goalie already down; a short pile followed before the puck went to the corner."
+    },
+    {
+      "t": 1360.25,
+      "clock": "15:31",
+      "h": -13.7,
+      "v": -60.8,
+      "outcome": "loose",
+      "note": "#11 shot with the goalie already down, and #55 came in for another poke before it was cleared."
+    },
+    {
+      "t": 1777.25,
+      "clock": "8:34",
+      "h": -8.4,
+      "v": -59.7,
+      "outcome": "loose",
+      "note": "#12 shot with the goalie down, and the puck stayed loose in a pile until the whistle."
+    },
+    {
+      "t": 1922.12,
+      "clock": "6:09",
+      "h": -15.3,
+      "v": -64.0,
+      "outcome": "loose",
+      "note": "#11 shot and kept pushing at the goalie."
+    },
+    {
+      "t": 2012.0,
+      "clock": "4:40",
+      "h": -8.3,
+      "v": -48.0,
+      "outcome": "loose",
+      "note": "#42 shot; the goalie stretched his pad across and #42 followed it in for another try."
+    },
+    {
+      "t": 2050.62,
+      "clock": "4:01",
+      "h": -12.5,
+      "v": -55.2,
+      "outcome": "loose",
+      "note": "#11 shot; the goalie dropped into the butterfly and #11 crashed in, which started a scramble."
+    },
+    {
+      "t": 2053.62,
+      "clock": "3:58",
+      "h": -17.9,
+      "v": -67.7,
+      "outcome": "covered",
+      "note": "In the same scramble #42 jabbed at it and fell onto the goalie, who covered until the whistle."
+    },
+    {
+      "t": 2169.5,
+      "clock": "2:02",
+      "h": 3.6,
+      "v": -88.5,
+      "outcome": "controlled",
+      "note": "#78 poked at it with the goalie already down; the puck popped out and play went on.",
+      "unsure": true
+    },
+    {
+      "t": 2274.25,
+      "clock": "0:17",
+      "h": -11.2,
+      "v": -60.4,
+      "outcome": "covered",
+      "note": "#23 shot off a pass with the goalie already down in the butterfly; he covered it and play stopped."
+    },
+    {
+      "t": 2300.38,
+      "clock": "0:14",
+      "h": -8.5,
+      "v": -64.3,
+      "outcome": "controlled",
+      "note": "#13 jabbed at the puck while tied up with one of ours; the goalie went down on it and play left the zone.",
+      "unsure": true
+    },
+    {
+      "t": 2495.75,
+      "clock": "16:41",
+      "h": 7.9,
+      "v": -67.8,
+      "outcome": "covered",
+      "note": "#42 shot through our #4 with the goalie down, then fell onto the goalie, who covered."
+    },
+    {
+      "t": 2509.5,
+      "clock": "16:27",
+      "h": 16.2,
+      "v": -55.8,
+      "outcome": "loose",
+      "note": "#78 poked at the pads while the goalie was still down, and the opponents kept poking in the scramble.",
+      "unsure": true
+    },
+    {
+      "t": 2600.25,
+      "clock": "15:29",
+      "h": -3.1,
+      "v": -74.9,
+      "outcome": "controlled",
+      "note": "The goalie dropped into the butterfly, the shooter fell over him and the puck went to the corner."
+    },
+    {
+      "t": 2609.88,
+      "clock": "15:20",
+      "h": 8.7,
+      "v": -54.0,
+      "outcome": "loose",
+      "note": "#23 shot; the goalie dropped into the butterfly and #23 followed it in with #13 for another try."
+    },
+    {
+      "t": 2731.12,
+      "clock": "13:49",
+      "h": 21.8,
+      "v": -88.5,
+      "outcome": "loose",
+      "note": "Probably #55 shot; the goalie sprawled across and #42 had a try at him next.",
+      "unsure": true
+    },
+    {
+      "t": 2738.25,
+      "clock": "13:45",
+      "h": -10.0,
+      "v": -88.5,
+      "outcome": "loose",
+      "note": "#55 poked at the goalie in a crowd, the goalie went down and the opponents kept at it until the goal."
+    },
+    {
+      "t": 2740.0,
+      "clock": "13:38",
+      "h": 7.9,
+      "v": -86.1,
+      "outcome": "goal",
+      "note": "#42 put it in after an earlier shot had put the goalie down."
+    },
+    {
+      "t": 2851.12,
+      "clock": "12:13",
+      "h": 17.7,
+      "v": -29.6,
+      "outcome": "loose",
+      "note": "#78 shot through a screen; the goalie dropped into the butterfly and another forward came in to poke at him."
+    },
+    {
+      "t": 2963.0,
+      "clock": "11:06",
+      "h": 9.4,
+      "v": -67.0,
+      "outcome": "covered",
+      "note": "#13 poked at the puck at the goalie's feet; the goalie went down and covered it for the whistle.",
+      "unsure": true
+    },
+    {
+      "t": 3180.0,
+      "clock": "8:09",
+      "h": 2.6,
+      "v": -65.8,
+      "outcome": "loose",
+      "note": "#13 carried in alone and shot; the goalie sprawled, and #13 got the rebound and came back for another try."
+    },
+    {
+      "t": 3467.5,
+      "clock": "4:52",
+      "h": 9.4,
+      "v": -56.0,
+      "outcome": "loose",
+      "note": "#23 shot; the goalie went down with our #33 falling on him, and the puck went to the corner."
+    },
+    {
+      "t": 3469.25,
+      "clock": "4:50",
+      "h": 9.6,
+      "v": -83.4,
+      "outcome": "covered",
+      "note": "Another try while the goalie was still down; he stayed on it until play stopped.",
+      "unsure": true
+    },
+    {
+      "t": 3621.12,
+      "clock": "2:18",
+      "h": 9.5,
+      "v": -56.1,
+      "outcome": "covered",
+      "note": "#55 shot with one of ours on him; the goalie took it in the butterfly and smothered it."
+    },
+    {
+      "t": 3654.12,
+      "clock": "2:07",
+      "h": 8.7,
+      "v": -7.4,
+      "outcome": "loose",
+      "note": "#55's long shot slid in on the goalie, who kept it at his pads while #78 and another forward came in to whack at it.",
+      "unsure": true
+    },
+    {
+      "t": 3708.25,
+      "clock": "1:26",
+      "h": 26.3,
+      "v": -45.5,
+      "outcome": "unclear",
+      "note": "#78 pushed at it with our #18 and #4 on him and stayed pinned in a pile until the net came off.",
+      "unsure": true
+    },
+    {
+      "t": 3773.38,
+      "clock": "0:21",
+      "h": 14.2,
+      "v": -56.7,
+      "outcome": "controlled",
+      "note": "#55 lunged a shot with our #31 on his back; the goalie was set in the butterfly and the puck went away to the boards."
+    },
+    {
+      "t": 3777.0,
+      "clock": "0:19",
+      "h": 2.4,
+      "v": -78.0,
+      "outcome": "loose",
+      "note": "With an extra attacker on, #78 had a try while the goalie was still down, and he and #57 kept jabbing at the pads.",
+      "unsure": true
+    },
+    {
+      "t": 3785.25,
+      "clock": "0:10",
+      "h": -0.2,
+      "v": -86.6,
+      "outcome": "loose",
+      "note": "In the last seconds an opponent whacked at it and kept poking at the pads while the goalie lay on it."
+    }
   ]
 }

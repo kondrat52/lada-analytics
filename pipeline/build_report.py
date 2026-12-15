@@ -104,6 +104,18 @@ def saves(A, game):
     return out
 
 
+def shot_map(game):
+    """The shot map in "In goal": game.json's "shot_map", one entry per shot on our net, [{t, clock, h, v, outcome,
+    note, unsure}]. h and v are where the shooter stood, in feet as the ice maps have them (h across, -42.5 to 42.5;
+    v along, our goal line at -89); outcome is what became of the shot: "covered" (the goalie froze it), "controlled"
+    (a rebound he steered away or one of ours took), "loose" (a rebound the other team could get to), "goal" or
+    "unclear"; note is one sentence for the mark's tooltip, clock the board's time as "14:02"; unsure marks a play the
+    checkers weren't sure was the counted shot. On the game page only, not in the feed or the API. Each gets its
+    period."""
+    return [dict(s, period=next((p["label"] for p in game["periods"] if p["start"] <= s["t"] <= p["end"]), ""))
+            for s in game.get("shot_map", [])]
+
+
 ORDINAL = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
@@ -166,7 +178,7 @@ def page_data(gamedir):
     cut = periods[-1]["end"] if game.get("video_ends_early") else None
     hl = highlights(A, game)
     data = dict(periods=periods, players=player_rows(A, [p["label"] for p in periods], cut, game),
-                highlights=hl, saves=saves(A, game), goal=in_goal(game, hl), opponent=opponent_name(game), team=TEAM,
+                highlights=hl, saves=saves(A, game), shot_map=shot_map(game), goal=in_goal(game, hl), opponent=opponent_name(game), team=TEAM,
                 stoppages=game.get("stoppages", []),
                 shifts=[dict(player=int(r.player), period=r.period, t0=float(r.t0), t1=float(r.t1)) for r in A.itertuples()],
                 video=game["video"], fun=fun_stats(A, game), shots=game.get("shots"), ice=game.get("ice"))

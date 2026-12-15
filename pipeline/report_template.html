@@ -23,6 +23,7 @@
   --redline: #c8323c;
   --blueline: #1f4fa3;
   --stop: #dbe5f2;
+  --warm: #c97a12;                                /* a loose rebound on the shot map */
   --hi: #0b2452;                                  /* a hovered or selected shift on the timeline */
   --fade-top: #4a88d8; --fade-bottom: #174f9f;    /* the team's name */
   --band-top: #1d51a0; --band-bottom: #0b2452; --band-ink: #f4f8fb; --band-soft: #c5d6ee; --band-team: #94c3f8;
@@ -33,13 +34,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ice: #07122a; --board: #0d1f42; --ink: #e8effa; --muted: #93a7c6; --rule: #1f3a66;
-    --team: #7db2f2; --team-soft: #183a6b; --redline: #ef6a72; --blueline: #7fa6ea; --stop: #2a4a7c; --hi: #ffffff;
+    --team: #7db2f2; --team-soft: #183a6b; --redline: #ef6a72; --blueline: #7fa6ea; --stop: #2a4a7c; --hi: #ffffff; --warm: #f0b354;
     --fade-top: #a5cbfa; --fade-bottom: #5e9ae6; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ice: #07122a; --board: #0d1f42; --ink: #e8effa; --muted: #93a7c6; --rule: #1f3a66;
-  --team: #7db2f2; --team-soft: #183a6b; --redline: #ef6a72; --blueline: #7fa6ea; --stop: #2a4a7c; --hi: #ffffff;
+  --team: #7db2f2; --team-soft: #183a6b; --redline: #ef6a72; --blueline: #7fa6ea; --stop: #2a4a7c; --hi: #ffffff; --warm: #f0b354;
   --fade-top: #a5cbfa; --fade-bottom: #5e9ae6; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -192,6 +193,39 @@ a { color: var(--blueline); }
 .svcard { grid-column: 1 / -1; }
 .svcard .gas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px 20px; }
 .svcard .gas .gt { color: var(--team) !important; }
+/* the shot map: a card in the grid, open on a wide page and behind Show on a phone; a mark is where the shooter stood */
+.shcard { display: block; }
+.shcard summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.shcard summary::-webkit-details-marker { display: none; }
+.shcard summary::after { content: "Show"; font: 600 12px/1 var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--team); }
+.shcard[open] summary { margin-bottom: 8px; }
+.shcard[open] summary::after { content: "Hide"; }
+@media (min-width: 700px) { .shcard summary { pointer-events: none; cursor: default; } .shcard summary::after, .shcard[open] summary::after { content: none; } }
+.sh-grid { display: grid; gap: 10px; }
+.sh-grid svg { width: 100%; height: auto; display: block; }
+.sh-per button { padding: 7px 12px; }
+.sh-rk { fill: var(--board); } .sh-edge { fill: none; stroke: var(--muted); stroke-width: .7; }
+.sh-red { fill: var(--redline); opacity: .5; } .sh-blue { fill: var(--blueline); opacity: .55; }
+.sh-redl { fill: none; stroke: var(--redline); stroke-width: .4; opacity: .5; }
+.sh-crease { fill: var(--team-soft); stroke: var(--redline); stroke-width: .4; opacity: .8; } .sh-net { fill: none; stroke: var(--ink); stroke-width: .6; }
+.shm { stroke: var(--board); stroke-width: .5; cursor: pointer; } .shm:focus-visible { outline: none; stroke: var(--ink); stroke-width: .8; }
+.sh-covered { fill: var(--team); } .sh-controlled { fill: var(--board); stroke: var(--team); stroke-width: .9; } .sh-loose { fill: var(--warm); } .sh-unclear { fill: var(--muted); }
+.sh-goal { stroke: none; } .sh-goal .dot { fill: var(--redline); stroke: var(--board); stroke-width: .5; } .sh-goal .ring { fill: none; stroke: var(--redline); stroke-width: .6; }
+.sh-goal:focus-visible .ring { stroke: var(--ink); }
+.sh-q { font: 700 2.7px var(--data); text-anchor: middle; fill: var(--board); pointer-events: none; } .sh-q.on-ring { fill: var(--team); }
+.sh-m[hidden] { display: none; }
+.sh-side { display: grid; gap: 8px; }
+.sh-side ul { gap: 3px; } .sh-side li { align-items: center; font-size: 15px; }
+.sh-side li span:last-child { font: 700 17px/1 var(--display); color: var(--ink); }
+.sh-side li.zero { opacity: .45; }
+.sh-side li.sh-sum { margin-top: 4px; padding-top: 7px; border-top: 1px solid var(--rule); }
+.sh-n i { font: 500 14px/1 var(--data); font-style: normal; color: var(--muted); display: inline-block; min-width: 3.1em; text-align: right; }
+.sh-k { display: inline-flex; align-items: center; gap: 9px; } .sh-k svg { width: 15px; height: 15px; flex: none; } .sh-k .shm { cursor: default; }
+.sh-side p { margin: 0; color: var(--muted); font-size: 15px; }
+.sh-tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--ice); font: 500 14px/1.35 var(--data); padding: 7px 10px; border-radius: 3px; z-index: 30; max-width: min(340px, 92vw); }
+.sh-tip.pin { pointer-events: auto; } .sh-tip a { display: block; margin-top: 5px; color: inherit; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.sh-tip .q { display: flex; gap: 6px; align-items: center; margin-top: 6px; opacity: .85; }
+.sh-tip .qi { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; font: 700 11px/13px var(--data); text-align: center; }
 .ggrid .card.wall { background: linear-gradient(180deg, var(--band-top), var(--band-bottom)); border-color: var(--band-bottom); gap: 10px; }
 .card.wall h3 { color: var(--band-soft); }
 .card.wall .zero { font: 800 clamp(44px, 9vw, 64px)/.9 var(--display); letter-spacing: .01em; text-transform: uppercase; }
@@ -353,11 +387,73 @@ if (DATA.goal) (() => {
   const bs = CLIPS.map((h, i) => [h, i]).filter(([h]) => h.type === "save" && h.best);
   const best = bs.length ? `<div class="card svcard"><h3>Best saves</h3><ul class="gas">${bs.map(([h, i]) => { const c = cut(h);
     return `<li><span class="gt">${c.when}${/\d/.test(c.when.split("·")[1] || "") ? " left" : ""}</span><span class="gh">${c.text}</span><span class="gs"><a href="#hl-${i}">watch</a></span></li>`; }).join("")}</ul></div>` : "";
+  // the shot map (build_report.shot_map): where each shot on our net was taken from and what became of it. The rink is
+  // our zone, our net at the bottom (the blue line at y 25, the goal line at 89); a shot from outside sits on the top edge
+  const SH = DATA.shot_map || [], TOPY = 21;
+  const KINDS = [["covered", "Covered"], ["controlled", "Controlled rebound"], ["loose", "Loose rebound"], ["goal", "Goal"], ["unclear", "Unclear"]];
+  const WORD = Object.fromEntries(KINDS.map(([k, w]) => [k, w.toLowerCase()]));
+  const shape = (k, x = 0, y = 0, a = "") => k === "goal"
+    ? `<g class="shm sh-goal" ${a}><circle class="ring" cx="${x}" cy="${y}" r="3"/><circle class="dot" cx="${x}" cy="${y}" r="1.8"/></g>`
+    : `<circle class="shm sh-${k}" cx="${x}" cy="${y}" r="1.7" ${a}/>`;
+  const mark = i => { const s = SH[i], x = s.h, y = Math.max(-s.v, TOPY + 2.4);
+    return `<g class="sh-m" data-p="${s.period}" data-o="${s.outcome}">${shape(s.outcome, x, y, `data-i="${i}" tabindex="0" role="button" aria-label="${ORD(s.period)} ${s.clock}, ${WORD[s.outcome]}"`)}` +
+      (s.unsure ? `<text class="sh-q${s.outcome === "controlled" ? " on-ring" : ""}" x="${x}" y="${y + 0.95}">?</text>` : "") + "</g>"; };
+  const over = ["unclear", "covered", "controlled", "loose", "goal"];   // drawn in this order: the goal on top
+  const shots = !SH.length ? "" : `<details class="card shcard" id="shot-map"><summary><h3>Shot map</h3></summary>
+    <div class="sh-grid">
+      <div class="chips sh-per" role="group" aria-label="Period"><button type="button" data-p="" aria-pressed="true">Game</button>${
+        P.filter(p => SH.some(s => s.period === p.label)).map(p => `<button type="button" data-p="${p.label}" aria-pressed="false">${ORD(p.label)}</button>`).join("")}</div>
+      <svg viewBox="-44 ${TOPY} 88 ${102 - TOPY}" role="img" aria-label="Where the shots on our net were taken from">
+        <defs><clipPath id="sh-c"><rect x="-42.5" y="-100" width="85" height="200" rx="28"/></clipPath></defs>
+        <rect class="sh-rk" x="-42.5" y="-100" width="85" height="200" rx="28"/>
+        <g clip-path="url(#sh-c)"><rect class="sh-blue" x="-42.5" y="24.5" width="85" height="1"/><rect class="sh-red" x="-42.5" y="88.85" width="85" height=".3"/></g>
+        <circle class="sh-redl" cx="-22" cy="69" r="15"/><circle class="sh-redl" cx="22" cy="69" r="15"/>
+        <circle class="sh-red" cx="-22" cy="69" r="1"/><circle class="sh-red" cx="22" cy="69" r="1"/>
+        <path class="sh-crease" d="M -6 89 A 6 6 0 0 1 6 89 Z"/><rect class="sh-net" x="-3" y="89" width="6" height="3.3"/>
+        <rect class="sh-edge" x="-42.5" y="-100" width="85" height="200" rx="28"/>
+        ${SH.map((s, i) => i).sort((a, b) => over.indexOf(SH[a].outcome) - over.indexOf(SH[b].outcome)).map(mark).join("")}
+      </svg>
+      <div class="sh-side"><ul>${KINDS.filter(([k]) => SH.some(s => s.outcome === k)).map(([k, w]) =>
+        `<li data-o="${k}"><span class="sh-k"><svg viewBox="-3.4 -3.4 6.8 6.8" aria-hidden="true">${shape(k)}</svg>${w}</span><span class="sh-n"></span></li>`).join("")}
+        <li class="sh-sum"><span>Covered or controlled</span><span class="sh-n"></span></li></ul>
+        <p>Marks show roughly where each shot was taken; tap one to see it.</p></div>
+    </div></details>`;
   document.getElementById("goalie").innerHTML =
     (G.goalies.length || G.shutout ? `<div class="ghead">${G.goalies.map(x => `<span>${x.num != null ? `<b>${x.num}</b> ` : ""}${x.name || ""}</span>`).join("<i>·</i>")}${G.shutout ? "<em>Shutout</em>" : ""}</div>` : "") +
     `<div class="numbers">${nums.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
-    <div class="ggrid"><div class="card"><h3>${split ? "Saves" : "Shots faced"} by period</h3>${rows}</div>${right}${best}</div>`;
+    <div class="ggrid"><div class="card"><h3>${split ? "Saves" : "Shots faced"} by period</h3>${rows}</div>${right}${shots}${best}</div>`;
   document.getElementById("goalsec").hidden = false;
+  const card = document.getElementById("shot-map");
+  if (card) {
+    const wide = matchMedia("(min-width: 700px)"), asked = () => location.hash === "#shot-map";
+    card.open = wide.matches || asked();   // a phone starts with it closed, unless the link names it
+    wide.addEventListener("change", () => { if (wide.matches) card.open = true; });
+    addEventListener("hashchange", () => { if (asked()) card.open = true; });
+    const tp = document.createElement("div"); tp.className = "sh-tip"; tp.hidden = true; document.body.append(tp);
+    let pinned = null;   // a tapped mark keeps its tooltip, with a link into the video
+    const hide = () => { pinned = null; tp.hidden = true; };
+    const fill = (m, pin) => { const s = SH[+m.dataset.i]; tp.textContent = `${ORD(s.period)} ${s.clock} · ${WORD[s.outcome]}: ${s.note}`; tp.classList.toggle("pin", pin);
+      if (s.unsure) { const q = document.createElement("div"), i = document.createElement("span"); q.className = "q"; i.className = "qi"; i.textContent = "?";
+        q.append(i, "Not sure which play was the shot."); tp.append(q); }
+      if (pin && VIDEO) { const a = document.createElement("a"); a.href = at(Math.floor(s.t) - 6); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Watch in the full video"; tp.append(a); } };
+    const place = (x, y) => { tp.hidden = false; tp.style.left = Math.max(8, Math.min(x + 12, innerWidth - tp.offsetWidth - 8)) + "px";
+      tp.style.top = Math.min(y + 14, innerHeight - tp.offsetHeight - 8) + "px"; };
+    const pin = m => { pinned = m; fill(m, true); const r = m.getBoundingClientRect(); place(r.right, r.bottom); };
+    // a period's marks and numbers together: the count, its share of the shots shown, and how many he covered or controlled
+    const per = p => { const ms = [...card.querySelectorAll(".sh-m")]; ms.forEach(m => m.toggleAttribute("hidden", !!p && m.dataset.p !== p));
+      const on = ms.filter(m => !m.hasAttribute("hidden")), n = o => on.filter(m => o.includes(m.dataset.o)).length;
+      const put = (li, k) => { const el = li.querySelector(".sh-n"), i = document.createElement("i"); el.textContent = k; i.textContent = k ? Math.round(100 * k / on.length) + "%" : ""; el.append(i); li.classList.toggle("zero", !k); };
+      card.querySelectorAll(".sh-side li[data-o]").forEach(li => put(li, n([li.dataset.o]))); put(card.querySelector(".sh-sum"), n(["covered", "controlled"]));
+      card.querySelectorAll(".sh-per button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === p))); hide(); };
+    per("");
+    card.querySelector(".sh-per").addEventListener("click", e => { const b = e.target.closest("button"); if (b) per(b.dataset.p); });
+    card.addEventListener("mousemove", e => { if (pinned) return; const m = e.target.closest(".shm[data-i]"); if (m) { fill(m, false); place(e.clientX, e.clientY); } else tp.hidden = true; });
+    card.addEventListener("mouseleave", () => { if (!pinned) tp.hidden = true; });
+    document.addEventListener("click", e => { const m = e.target.closest(".shm[data-i]"); if (m) pin(m); else if (!e.target.closest(".sh-tip")) hide(); });
+    document.addEventListener("keydown", e => { const m = e.target.closest && e.target.closest(".shm[data-i]");
+      if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(m); } else if (e.key === "Escape") hide(); });
+    addEventListener("scroll", () => { if (pinned) hide(); }, { passive: true });
+  }
 })();
 
 // highlights: one player and its caption, chips for the kinds of clip, and the list; a row plays its clip in the
