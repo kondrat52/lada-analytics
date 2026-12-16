@@ -75,7 +75,7 @@
       "t": 898,
       "clip": "clips/moment-1.mp4",
       "poster": "clips/moment-1.jpg",
-      "note": "1st period, clock 3:11: #89 carries in with #90 and a third forward, nobody back but their goalie; the backcheck catches up before a goal"
+      "note": "1st period, clock 3:11: #89 carries in with #90 and a third forward, nobody back but the opponent's goalie; the backcheck catches up before a goal"
     },
     {
       "type": "goal",
@@ -95,7 +95,7 @@
       "t": 1361,
       "clip": "clips/penalty-26.mp4",
       "poster": "clips/penalty-26.jpg",
-      "note": "2nd period, clock 15:00: hooking from behind; the board ran 3:00, ended by their power-play goal at 11:48"
+      "note": "2nd period, clock 15:00: hooking from behind; the board ran 3:00, ended by the opponent's power-play goal at 11:48"
     },
     {
       "type": "goal",
@@ -142,7 +142,7 @@
       ],
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "3rd period, clock 12:10: scramble at our crease, 3-2"
+      "note": "3rd period, clock 12:10: scramble at the LADA crease, 3-2"
     },
     {
       "type": "goal",

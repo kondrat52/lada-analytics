@@ -316,7 +316,7 @@
       "t": 1780.75,
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 7:59: Teamy McTeamface's #6 Kavalec from #94 Slevinsky, carries it in off the far boards past our defense and jams it in at our left post, our goalie going down, 1-1"
+      "note": "2nd period, clock 7:59: Teamy McTeamface's #6 Kavalec from #94 Slevinsky, carries it in off the far boards past the LADA defense and jams it in at the LADA net's left post, the LADA goalie going down, 1-1"
     },
     {
       "type": "goal",
@@ -328,7 +328,7 @@
       ],
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "3rd period, clock 2:14: Lisitsyn #70 from Yafunyaev #29, takes the outlet in our zone, carries it up ice and shoots from the far-side circle past Ber #14's screen, 2-1"
+      "note": "3rd period, clock 2:14: Lisitsyn #70 from Yafunyaev #29, takes the outlet in the LADA zone, carries it up ice and shoots from the far-side circle past Ber #14's screen, 2-1"
     },
     {
       "type": "penalty",
@@ -336,7 +336,7 @@
       "t": 1859,
       "clip": "clips/penalty-opp-19.mp4",
       "poster": "clips/penalty-opp-19.jpg",
-      "note": "2nd period, clock 6:10: Teamy McTeamface's #19 Zejdlik, hooking Olyanich (#89) from behind as he carried the puck through the neutral zone, 3 minutes on the board (the sheet says 2), our power play, no goal"
+      "note": "2nd period, clock 6:10: Teamy McTeamface's #19 Zejdlik, hooking Olyanich (#89) from behind as he carried the puck through the neutral zone, 3 minutes on the board (the sheet says 2), a LADA power play, no goal"
     },
     {
       "type": "penalty",
@@ -344,7 +344,7 @@
       "t": 3019.5,
       "clip": "clips/penalty-70.mp4",
       "poster": "clips/penalty-70.jpg",
-      "note": "3rd period, clock 9:10: tripping their goalie beside his net as they went for the puck, 2 minutes, killed off"
+      "note": "3rd period, clock 9:10: tripping the opponent's goalie beside his net as they went for the puck, 2 minutes, killed off"
     }
   ],
   "shots": {

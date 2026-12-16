@@ -376,7 +376,7 @@
       "t": 1248.5,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "2nd period, clock 17:07: BladeRunners' #0 Kissee, wins a loose puck at center, carries it in past our defenseman and tucks it in at the crease as our goalie goes down, 2-1"
+      "note": "2nd period, clock 17:07: BladeRunners' #0 Kissee, wins a loose puck at center, carries it in past a LADA defenseman and tucks it in at the crease as the LADA goalie goes down, 2-1"
     },
     {
       "type": "goal",
@@ -384,7 +384,7 @@
       "t": 2081.5,
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 3:12: BladeRunners' #8 Tastad from #42 Scheib and #16 Walczak, crashes the crease in a scramble at our net and jams it in under our goalie, 2-2"
+      "note": "2nd period, clock 3:12: BladeRunners' #8 Tastad from #42 Scheib and #16 Walczak, crashes the crease in a scramble at the LADA net and jams it in under the LADA goalie, 2-2"
     },
     {
       "type": "goal",
@@ -402,7 +402,7 @@
       "t": 3053.75,
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "3rd period, clock 9:41: BladeRunners' #0 Kissee, carries it in down our left side past a defender, cuts to the net and jams it in at our near post, 3-3"
+      "note": "3rd period, clock 9:41: BladeRunners' #0 Kissee, carries it in down the LADA net's left side past a defender, cuts to the net and jams it in at the LADA net's near post, 3-3"
     },
     {
       "type": "goal",
@@ -410,7 +410,7 @@
       "t": 3682,
       "clip": "clips/goal-7.mp4",
       "poster": "clips/goal-7.jpg",
-      "note": "3rd period, clock 1:43: BladeRunners' #85 Griffin from #24 Zarling, on the power play, a shot from the top of the far circle by the far boards through the crowd at our crease, with our goalie down, 3-4"
+      "note": "3rd period, clock 1:43: BladeRunners' #85 Griffin from #24 Zarling, on the power play, a shot from the top of the far circle by the far boards through the crowd at the LADA crease, with the LADA goalie down, 3-4"
     },
     {
       "type": "penalty",
@@ -418,7 +418,7 @@
       "t": 3610,
       "clip": "clips/penalty-70.mp4",
       "poster": "clips/penalty-70.jpg",
-      "note": "3rd period, clock 2:16: tripping a puck carrier along the far boards, 2 minutes; they scored on the power play 70 s in"
+      "note": "3rd period, clock 2:16: tripping a puck carrier along the far boards, 2 minutes; the opponent scored on the power play 70 s in"
     }
   ],
   "shots": {

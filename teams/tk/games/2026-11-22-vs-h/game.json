@@ -96,7 +96,7 @@
       "t": 41.75,
       "clip": "clips/penalty-opp-12.mp4",
       "poster": "clips/penalty-opp-12.jpg",
-      "note": "1st period, clock 16:40: Hosers D's #12 Schmidt, hooking near their net, a white skater down; 3 minutes on the board (the sheet says 2), our power play"
+      "note": "1st period, clock 16:40: Hosers D's #12 Schmidt, hooking near the opponent's net, a white skater down; 3 minutes on the board (the sheet says 2), a LADA power play"
     },
     {
       "type": "penalty",
@@ -104,7 +104,7 @@
       "t": 353,
       "clip": "clips/penalty-4.mp4",
       "poster": "clips/penalty-4.jpg",
-      "note": "1st period, clock 11:40: interference off a faceoff in our end: he holds up their center after the draw; 3 minutes on the board (the sheet says 2); killed off"
+      "note": "1st period, clock 11:40: interference off a faceoff in the LADA end: he holds up an opposing center after the draw; 3 minutes on the board (the sheet says 2); killed off"
     },
     {
       "type": "penalty",
@@ -122,7 +122,7 @@
       "assists": [],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "2nd period, clock 8:03: Nizamutdinov #33 carries it down the far boards past their defenseman, cuts across the crease and jams it past the sprawling goalie, 1-0"
+      "note": "2nd period, clock 8:03: Nizamutdinov #33 carries it down the far boards past an opposing defenseman, cuts across the crease and jams it past the sprawling goalie, 1-0"
     },
     {
       "type": "penalty",
@@ -130,7 +130,7 @@
       "t": 1866.5,
       "clip": "clips/penalty-opp-15.mp4",
       "poster": "clips/penalty-opp-15.jpg",
-      "note": "2nd period, clock 6:18: Hosers D's #15 Moroney, interference along the far boards in their zone, tangled with Sokolov (not clear on camera); 3 minutes on the board (the sheet says 2), our power play"
+      "note": "2nd period, clock 6:18: Hosers D's #15 Moroney, interference along the far boards in the opponent's zone, tangled with Sokolov (not clear on camera); 3 minutes on the board (the sheet says 2), a LADA power play"
     },
     {
       "type": "penalty",
@@ -138,7 +138,7 @@
       "t": 2116,
       "clip": "clips/penalty-opp-bench.mp4",
       "poster": "clips/penalty-opp-bench.jpg",
-      "note": "2nd period, clock 2:14: Hosers D's bench, too many players, served by their #24, 3 minutes on the board (the sheet says 2); Olyanich scored on the power play with 16 seconds left in the period"
+      "note": "2nd period, clock 2:14: Hosers D's bench, too many players, served by the opponent's #24, 3 minutes on the board (the sheet says 2); Olyanich scored on the power play with 16 seconds left in the period"
     },
     {
       "type": "goal",
@@ -148,7 +148,7 @@
       "assists": [],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 0:18: on the power play, Olyanich #89 wins the puck from their defenseman on the far boards by the goal line and throws it at the net through a crease scramble, 2-0"
+      "note": "2nd period, clock 0:18: on the power play, Olyanich #89 wins the puck from an opposing defenseman on the far boards by the goal line and throws it at the net through a crease scramble, 2-0"
     },
     {
       "type": "penalty",
@@ -156,7 +156,7 @@
       "t": 3393,
       "clip": "clips/penalty-90-3393.mp4",
       "poster": "clips/penalty-90-3393.jpg",
-      "note": "3rd period, clock 5:38: tripping in their end, 2 minutes; killed off"
+      "note": "3rd period, clock 5:38: tripping in the opponent's end, 2 minutes; killed off"
     },
     {
       "type": "penalty",
@@ -164,7 +164,7 @@
       "t": 3593.25,
       "clip": "clips/penalty-opp-24.mp4",
       "poster": "clips/penalty-opp-24.jpg",
-      "note": "3rd period, clock 2:52: Hosers D's #24 Lau, tripping in our end along the near boards, 2 minutes, our power play (5 on 3 from 1:44 with their #44 also in the box)"
+      "note": "3rd period, clock 2:52: Hosers D's #24 Lau, tripping in the LADA end along the near boards, 2 minutes, a LADA power play (5 on 3 from 1:44 with the opponent's #44 also in the box)"
     },
     {
       "type": "moment",
@@ -172,7 +172,7 @@
       "t": 3692.25,
       "clip": "clips/moment-1.mp4",
       "poster": "clips/moment-1.jpg",
-      "note": "3rd period, clock 1:53: Kondratenko #12 feeds Unuchek #49 from the near-side boards, and Unuchek's shot from the point goes in through the crowd at the crease, but it's waved off, likely for goaltender interference with one of ours standing in the crease on the goalie; the board showed 3-0 for 45 s before it was taken off"
+      "note": "3rd period, clock 1:53: Kondratenko #12 feeds Unuchek #49 from the near-side boards, and Unuchek's shot from the point goes in through the crowd at the crease, but it's waved off, likely for goaltender interference with a LADA player standing in the crease on the goalie; the board showed 3-0 for 45 s before it was taken off"
     },
     {
       "type": "penalty",
@@ -180,7 +180,7 @@
       "t": 3732,
       "clip": "clips/penalty-opp-44.mp4",
       "poster": "clips/penalty-opp-44.jpg",
-      "note": "3rd period, clock 1:44: Hosers D's #44 Smejkal, hooking at their crease, 2 minutes; ran to the end of the game (5 on 3 for 1:04 while #24 was also in the box)"
+      "note": "3rd period, clock 1:44: Hosers D's #44 Smejkal, hooking at the opponent's crease, 2 minutes; ran to the end of the game (5 on 3 for 1:04 while #24 was also in the box)"
     },
     {
       "type": "penalty",
@@ -188,7 +188,7 @@
       "t": 3850,
       "clip": "clips/penalty-74.mp4",
       "poster": "clips/penalty-74.jpg",
-      "note": "3rd period, clock 0:19: goaltender interference, bumping their goalie in the crease; 2 minutes, 4 on 4 to the end with their #44 still in the box"
+      "note": "3rd period, clock 0:19: goaltender interference, bumping the opponent's goalie in the crease; 2 minutes, 4 on 4 to the end with the opponent's #44 still in the box"
     }
   ],
   "lada_game_id": 33034,

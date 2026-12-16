@@ -311,7 +311,7 @@
       "t": 408,
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 11:27: crash at their net, 1-0"
+      "note": "1st period, clock 11:27: crash at the opponent's net, 1-0"
     },
     {
       "type": "goal",
@@ -327,7 +327,7 @@
       "t": 890,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "1st period, clock 3:28: scramble at our crease, 1-2"
+      "note": "1st period, clock 3:28: scramble at the LADA crease, 1-2"
     },
     {
       "type": "goal",
@@ -335,7 +335,7 @@
       "t": 3062,
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "3rd period, clock 8:50: rush on their goalie, 2-2"
+      "note": "3rd period, clock 8:50: rush on the opponent's goalie, 2-2"
     },
     {
       "type": "penalty",
@@ -343,7 +343,7 @@
       "t": 3612,
       "clip": "clips/penalty-11.mp4",
       "poster": "clips/penalty-11.jpg",
-      "note": "3rd period, clock 2:38: a stick up high at 60:10 and an opponent over the boards at our bench at 60:12; whistle at 60:19, 2 minutes"
+      "note": "3rd period, clock 2:38: a stick up high at 60:10 and an opponent over the boards at the LADA bench at 60:12; whistle at 60:19, 2 minutes"
     }
   ],
   "shots": {

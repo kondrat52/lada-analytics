@@ -81,7 +81,7 @@
       "t": 1394,
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "2nd period, clock 14:44: Cluster Pucks drive the net and jam it in as our goalie goes down, #22 Brooks, 0-1"
+      "note": "2nd period, clock 14:44: Cluster Pucks drive the net and jam it in as the LADA goalie goes down, #22 Brooks, 0-1"
     },
     {
       "type": "goal",
@@ -93,7 +93,7 @@
       ],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 10:21: Solovyov #87 jams it in at the post with their goalie sprawled, 1-1"
+      "note": "2nd period, clock 10:21: Solovyov #87 jams it in at the post with the opponent's goalie sprawled, 1-1"
     },
     {
       "type": "goal",
@@ -101,7 +101,7 @@
       "t": 1771,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "2nd period, clock 8:26: two forwards cut across our crease on a rush, #22 Brooks, 1-2"
+      "note": "2nd period, clock 8:26: two forwards cut across the LADA crease on a rush, #22 Brooks, 1-2"
     },
     {
       "type": "goal",
@@ -125,7 +125,7 @@
       "t": 2679,
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "3rd period, clock 14:28: jammed in from the side of our net in a scramble, #36 Trefethen, 1-5"
+      "note": "3rd period, clock 14:28: jammed in from the side of the LADA net in a scramble, #36 Trefethen, 1-5"
     },
     {
       "type": "goal",
@@ -157,7 +157,7 @@
       "t": 3739,
       "clip": "clips/goal-9.mp4",
       "poster": "clips/goal-9.jpg",
-      "note": "3rd period, clock 1:59: our goalie pulled for an extra attacker, a long shot into the empty net, #24 Patrick, 3-6"
+      "note": "3rd period, clock 1:59: the LADA goalie pulled for an extra attacker, a long shot into the empty net, #24 Patrick, 3-6"
     },
     {
       "type": "goal",
@@ -177,7 +177,7 @@
       "t": 1958,
       "clip": "clips/penalty-25.mp4",
       "poster": "clips/penalty-25.jpg",
-      "note": "2nd period, clock 4:36: interference, a Cluster Pucks forward knocked flat beside our crease; delayed call, ended 16 s in by their power-play goal"
+      "note": "2nd period, clock 4:36: interference, a Cluster Pucks forward knocked flat beside the LADA crease; delayed call, ended 16 s in by the opponent's power-play goal"
     },
     {
       "type": "penalty",
@@ -185,7 +185,7 @@
       "t": 3415,
       "clip": "clips/penalty-10.mp4",
       "poster": "clips/penalty-10.jpg",
-      "note": "3rd period, clock 5:21: slashing at the boards in front of their bench, 2 minutes served in full"
+      "note": "3rd period, clock 5:21: slashing at the boards in front of the opponent's bench, 2 minutes served in full"
     }
   ],
   "lada_game_id": 32950,

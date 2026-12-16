@@ -333,7 +333,7 @@
       ],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 13:31: jammed in during a scramble at our crease with our goalie down, 0-1"
+      "note": "1st period, clock 13:31: jammed in during a scramble at the LADA crease with the LADA goalie down, 0-1"
     },
     {
       "type": "goal",
@@ -346,7 +346,7 @@
       ],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "1st period, clock 10:18: another scramble at our crease, poked in at the near post, 0-2"
+      "note": "1st period, clock 10:18: another scramble at the LADA crease, poked in at the near post, 0-2"
     },
     {
       "type": "goal",
@@ -359,7 +359,7 @@
       ],
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "1st period, clock 1:26: their #16 jams it in at the near post, 0-3"
+      "note": "1st period, clock 1:26: the opponent's #16 jams it in at the near post, 0-3"
     },
     {
       "type": "goal",
@@ -372,7 +372,7 @@
       ],
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 10:14: Tislenok picks it up in our end and goes end to end alone, 1-3"
+      "note": "2nd period, clock 10:14: Tislenok picks it up in the LADA end and goes end to end alone, 1-3"
     },
     {
       "type": "goal",
@@ -392,7 +392,7 @@
       "t": 2787.5,
       "clip": "clips/penalty-31.mp4",
       "poster": "clips/penalty-31.jpg",
-      "note": "3rd period, clock 13:16: hooking in the corner, 2 minutes; we scored 4 on 4 while he sat"
+      "note": "3rd period, clock 13:16: hooking in the corner, 2 minutes; LADA scored 4 on 4 while he sat"
     },
     {
       "type": "goal",
@@ -402,7 +402,7 @@
       "assists": [],
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "3rd period, clock 0:20: jammed in at our goalie's right with 20 seconds left, 2-4"
+      "note": "3rd period, clock 0:20: jammed in at the LADA goalie's right with 20 seconds left, 2-4"
     }
   ],
   "shots": {

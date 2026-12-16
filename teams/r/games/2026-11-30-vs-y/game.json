@@ -83,7 +83,7 @@
       ],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 13:08: Makhalov #36 from Bogdanov #93 and Vorobyov #39, shorthanded, drops in behind Bogdanov's rush, cuts in through the slot past their defenseman and beats their goalie low as he goes down, 1-0"
+      "note": "1st period, clock 13:08: Makhalov #36 from Bogdanov #93 and Vorobyov #39, shorthanded, drops in behind Bogdanov's rush, cuts in through the slot past an opposing defenseman and beats the opponent's goalie low as he goes down, 1-0"
     },
     {
       "type": "goal",
@@ -95,7 +95,7 @@
       ],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 17:13: Sergeev #12 from Moshchuk #57, jammed in at their crease after a long scramble with their goalie down, 2-0"
+      "note": "2nd period, clock 17:13: Sergeev #12 from Moshchuk #57, jammed in at the opponent's crease after a long scramble with the opponent's goalie down, 2-0"
     },
     {
       "type": "goal",
@@ -107,7 +107,7 @@
       ],
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "2nd period, clock 9:09: Sergeev #12 from Bogdanov #18, takes Bogdanov's pass across from the slot and jams it in at the far post with their goalie down, 3-0"
+      "note": "2nd period, clock 9:09: Sergeev #12 from Bogdanov #18, takes Bogdanov's pass across from the slot and jams it in at the far post with the opponent's goalie down, 3-0"
     },
     {
       "type": "goal",
@@ -117,7 +117,7 @@
       "assists": [],
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 4:16: Vorobyov #39, takes a pass from the boards beside their net at the far point, walks in and scores from the top of the far circle through Bogdanov #93's screen (the sheet has it unassisted; the pass looks like Bogdanov #10's), 4-0"
+      "note": "2nd period, clock 4:16: Vorobyov #39, takes a pass from the boards beside the opponent's net at the far point, walks in and scores from the top of the far circle through Bogdanov #93's screen (the sheet has it unassisted; the pass looks like Bogdanov #10's), 4-0"
     },
     {
       "type": "goal",
@@ -129,7 +129,7 @@
       ],
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "2nd period, clock 2:59: Shtin #64 from Bogdanov #93, a shot from the far boards into a scramble at their crease, with their goalie down, 5-0"
+      "note": "2nd period, clock 2:59: Shtin #64 from Bogdanov #93, a shot from the far boards into a scramble at the opponent's crease, with the opponent's goalie down, 5-0"
     },
     {
       "type": "goal",
@@ -137,7 +137,7 @@
       "t": 2571,
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "3rd period, clock 15:25: LADA Y's #70 Lisitsyn from #12 Kondratenko, takes a feed at our blue line, drives in with a defender on his back and tucks it past our sprawling goalie, 5-1"
+      "note": "3rd period, clock 15:25: LADA Y's #70 Lisitsyn from #12 Kondratenko, takes a feed at the LADA R blue line, drives in with a defender on his back and tucks it past the sprawling LADA R goalie, 5-1"
     },
     {
       "type": "goal",
@@ -149,7 +149,7 @@
       ],
       "clip": "clips/goal-7.mp4",
       "poster": "clips/goal-7.jpg",
-      "note": "3rd period, clock 14:14: Moshchuk #57 from Bogdanov #18, carries it in down the far boards, then a scramble at their crease with their goalie down, 6-1"
+      "note": "3rd period, clock 14:14: Moshchuk #57 from Bogdanov #18, carries it in down the far boards, then a scramble at the opponent's crease with the opponent's goalie down, 6-1"
     },
     {
       "type": "penalty",
@@ -157,7 +157,7 @@
       "t": 196.5,
       "clip": "clips/penalty-10-196.mp4",
       "poster": "clips/penalty-10-196.jpg",
-      "note": "1st period, clock 14:31: tripping one of theirs as he carried the puck out of the corner by their net, 3 minutes on the board (the sheet says 2); we scored shorthanded during it"
+      "note": "1st period, clock 14:31: tripping an opponent as he carried the puck out of the corner by the opponent's net, 3 minutes on the board (the sheet says 2); LADA R scored shorthanded during it"
     },
     {
       "type": "penalty",
@@ -165,7 +165,7 @@
       "t": 605.5,
       "clip": "clips/penalty-10-605.mp4",
       "poster": "clips/penalty-10-605.jpg",
-      "note": "1st period, clock 7:40: tripping their #70 as he carried the puck through the neutral zone along the far boards, 3 minutes on the board (the sheet says 2)"
+      "note": "1st period, clock 7:40: tripping the opponent's #70 as he carried the puck through the neutral zone along the far boards, 3 minutes on the board (the sheet says 2)"
     }
   ],
   "lada_game_id": 33022,

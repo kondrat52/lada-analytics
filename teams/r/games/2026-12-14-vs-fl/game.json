@@ -99,7 +99,7 @@
       "t": 109.2,
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 16:15: Flounders' #27 Ransavage from #15 Bell, out of a battle on the boards in our near corner and in at the post with our goalie down, 0-1"
+      "note": "1st period, clock 16:15: Flounders' #27 Ransavage from #15 Bell, out of a battle on the boards in the LADA net's near corner and in at the post with the LADA goalie down, 0-1"
     },
     {
       "type": "goal",
@@ -107,7 +107,7 @@
       "t": 1611.5,
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 10:56: Flounders' #57 Shuster from #89 Corrick, whose wrap-around was stopped before Shuster shot the rebound in from the far half-wall with our goalie down, 0-2"
+      "note": "2nd period, clock 10:56: Flounders' #57 Shuster from #89 Corrick, whose wrap-around was stopped before Shuster shot the rebound in from the far half-wall with the LADA goalie down, 0-2"
     },
     {
       "type": "goal",
@@ -115,7 +115,7 @@
       "t": 1859.25,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "2nd period, clock 6:49: Flounders' #11 Clark from #12 Bush, his shot from the near boards started a scramble at our net and the puck was pushed in with our goalie down, 0-3"
+      "note": "2nd period, clock 6:49: Flounders' #11 Clark from #12 Bush, his shot from the near boards started a scramble at the LADA net and the puck was pushed in with the LADA goalie down, 0-3"
     },
     {
       "type": "goal",
@@ -135,7 +135,7 @@
       "t": 2843,
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "3rd period, clock 12:18: Flounders' #8 Greer from #30 Nash, on the power play, jammed in at our net in a goalmouth scramble with our goalie down, 1-4"
+      "note": "3rd period, clock 12:18: Flounders' #8 Greer from #30 Nash, on the power play, jammed in at the LADA net in a goalmouth scramble with the LADA goalie down, 1-4"
     },
     {
       "type": "penalty",
@@ -143,7 +143,7 @@
       "t": 599,
       "clip": "clips/penalty-8.mp4",
       "poster": "clips/penalty-8.jpg",
-      "note": "1st period, clock 7:33: interference in our end, a Flounder knocked to the ice; 3 minutes on the board (the sheet says 2), served in full"
+      "note": "1st period, clock 7:33: interference in the LADA end, a Flounder knocked to the ice; 3 minutes on the board (the sheet says 2), served in full"
     },
     {
       "type": "penalty",
@@ -151,7 +151,7 @@
       "t": 2601.5,
       "clip": "clips/penalty-36.mp4",
       "poster": "clips/penalty-36.jpg",
-      "note": "3rd period, clock 14:26: interference in front of their net, a Flounder knocked down in the crease scramble; 2 minutes, he came out about 27 s early"
+      "note": "3rd period, clock 14:26: interference in front of the opponent's net, a Flounder knocked down in the crease scramble; 2 minutes, he came out about 27 s early"
     },
     {
       "type": "penalty",
@@ -159,7 +159,7 @@
       "t": 2797,
       "clip": "clips/penalty-81.mp4",
       "poster": "clips/penalty-81.jpg",
-      "note": "3rd period, clock 12:04: interference at our crease, tangled with a Flounder in front of our goalie; their power-play goal came about 20 s after play resumed"
+      "note": "3rd period, clock 12:04: interference at the LADA crease, tangled with a Flounder in front of the LADA goalie; the opponent's power-play goal came about 20 s after play resumed"
     },
     {
       "type": "penalty",
@@ -167,7 +167,7 @@
       "t": 3453.5,
       "clip": "clips/penalty-9.mp4",
       "poster": "clips/penalty-9.jpg",
-      "note": "3rd period, clock 4:21: tripping along the far boards in their end, 2 minutes; 4 on 4 for most of it (their #15 was in the box from 4:08)"
+      "note": "3rd period, clock 4:21: tripping along the far boards in the opponent's end, 2 minutes; 4 on 4 for most of it (the opponent's #15 was in the box from 4:08)"
     },
     {
       "type": "penalty",
@@ -175,7 +175,7 @@
       "t": 3503.5,
       "clip": "clips/penalty-opp-15.mp4",
       "poster": "clips/penalty-opp-15.jpg",
-      "note": "3rd period, clock 4:08: Flounders' #15 Bell, tripping along the near boards in our end, 2 minutes; 4 on 4 until our #9 came out, then a short power play"
+      "note": "3rd period, clock 4:08: Flounders' #15 Bell, tripping along the near boards in the LADA end, 2 minutes; 4 on 4 until LADA #9 came out, then a short power play"
     },
     {
       "type": "penalty",
@@ -183,7 +183,7 @@
       "t": 3733,
       "clip": "clips/penalty-10.mp4",
       "poster": "clips/penalty-10.jpg",
-      "note": "3rd period, clock 1:35: interference near our net, stepping into a Flounder's path; 2 minutes, still in the box when the game ended"
+      "note": "3rd period, clock 1:35: interference near the LADA net, stepping into a Flounder's path; 2 minutes, still in the box when the game ended"
     }
   ],
   "lada_game_id": 33024,
@@ -748,20 +748,20 @@
       "t": 1212.6,
       "clip": "clips/save-2.mp4",
       "poster": "clips/save-2.jpg",
-      "note": "2nd period, clock 17:34: Their #30 slips past a defender and goes in alone, and Perry stops him as he crashes the net",
+      "note": "2nd period, clock 17:34: The opponent's #30 slips past a defender and goes in alone, and Perry stops him as he crashes the net",
       "best": 1
     },
     {
       "t": 2402.6,
       "clip": "clips/save-3.mp4",
       "poster": "clips/save-3.jpg",
-      "note": "3rd period, clock 17:23: Their #89 tries to stuff it in from beside the net and Perry stretches out to seal the post"
+      "note": "3rd period, clock 17:23: The opponent's #89 tries to stuff it in from beside the net and Perry stretches out to seal the post"
     },
     {
       "t": 3359.25,
       "clip": "clips/save-4.mp4",
       "poster": "clips/save-4.jpg",
-      "note": "3rd period, clock 5:38: Their #88 breaks in alone and Perry stays with him, then holds the crease as another Flounder charges in for the loose puck"
+      "note": "3rd period, clock 5:38: The opponent's #88 breaks in alone and Perry stays with him, then holds the crease as another Flounder charges in for the loose puck"
     }
   ],
   "shot_map": [
@@ -821,7 +821,7 @@
       "h": -2.0,
       "v": -83.1,
       "outcome": "loose",
-      "note": "An opponent poked at the goalie's pads and one of ours cleared the rebound.",
+      "note": "An opponent poked at the goalie's pads and a LADA player cleared the rebound.",
       "unsure": true
     },
     {
@@ -847,7 +847,7 @@
       "h": -38.4,
       "v": -5.9,
       "outcome": "controlled",
-      "note": "#3's slow shot slid to the goalie and one of ours picked it up."
+      "note": "#3's slow shot slid to the goalie and a LADA player picked it up."
     },
     {
       "t": 1501.88,
@@ -906,7 +906,7 @@
       "h": -13.2,
       "v": -43.5,
       "outcome": "loose",
-      "note": "#88 beat one of ours and shot, and opponents kept poking at the rebound."
+      "note": "#88 beat a LADA player and shot, and opponents kept poking at the rebound."
     },
     {
       "t": 1971.75,
@@ -1008,7 +1008,7 @@
       "h": -0.9,
       "v": -68.7,
       "outcome": "controlled",
-      "note": "An opponent shot with one of ours chasing and the goalie dropped to stop it."
+      "note": "An opponent shot with a LADA player chasing and the goalie dropped to stop it."
     },
     {
       "t": 3851.0,

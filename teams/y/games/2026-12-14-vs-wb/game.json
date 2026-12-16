@@ -87,7 +87,7 @@
       "t": 1411.75,
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "2nd period, clock 14:45: Weekday Benders' #13 Malyuk from #2 Tham and #44 Litner, cutting across in front of our net and shooting past our goalie as he went down, 0-1"
+      "note": "2nd period, clock 14:45: Weekday Benders' #13 Malyuk from #2 Tham and #44 Litner, cutting across in front of the LADA net and shooting past the LADA goalie as he went down, 0-1"
     },
     {
       "type": "goal",
@@ -97,7 +97,7 @@
       "assists": [],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 2:11: Zorchenko #8 picks it up by our bench, carries it in down the right side and jams it in at the post, 1-1"
+      "note": "2nd period, clock 2:11: Zorchenko #8 picks it up by the LADA bench, carries it in down the right side and jams it in at the post, 1-1"
     },
     {
       "type": "goal",
@@ -105,7 +105,7 @@
       "t": 3468.75,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "3rd period, clock 4:01: Weekday Benders' #44 Litner from #13 Malyuk and #2 Tham, on the power play, jammed in at our right post in a pile-up on our goalie, 1-2"
+      "note": "3rd period, clock 4:01: Weekday Benders' #44 Litner from #13 Malyuk and #2 Tham, on the power play, jammed in at the LADA net's right post in a pile-up on the LADA goalie, 1-2"
     },
     {
       "type": "penalty",
@@ -113,7 +113,7 @@
       "t": 698,
       "clip": "clips/penalty-70.mp4",
       "poster": "clips/penalty-70.jpg",
-      "note": "1st period, clock 5:58: slashing at our crease, 3 minutes on the board (the sheet says 2), killed off"
+      "note": "1st period, clock 5:58: slashing at the LADA crease, 3 minutes on the board (the sheet says 2), killed off"
     },
     {
       "type": "penalty",
@@ -121,7 +121,7 @@
       "t": 2598.5,
       "clip": "clips/penalty-opp-42.mp4",
       "poster": "clips/penalty-opp-42.jpg",
-      "note": "3rd period, clock 15:13: Weekday Benders' #42 Brown, tripping along the far boards in our zone, 2 minutes, our power play"
+      "note": "3rd period, clock 15:13: Weekday Benders' #42 Brown, tripping along the far boards in the LADA zone, 2 minutes, a LADA power play"
     },
     {
       "type": "penalty",
@@ -129,7 +129,7 @@
       "t": 3339.5,
       "clip": "clips/penalty-14.mp4",
       "poster": "clips/penalty-14.jpg",
-      "note": "3rd period, clock 5:29: hooking along the far boards in their zone, 2 minutes; they scored on the power play"
+      "note": "3rd period, clock 5:29: hooking along the far boards in the opponent's zone, 2 minutes; the opponent scored on the power play"
     },
     {
       "type": "penalty",
@@ -137,7 +137,7 @@
       "t": 3772.5,
       "clip": "clips/penalty-37.mp4",
       "poster": "clips/penalty-37.jpg",
-      "note": "3rd period, clock 0:31: tripping in the neutral zone, 2 minutes; we finished the game a man short"
+      "note": "3rd period, clock 0:31: tripping in the neutral zone, 2 minutes; LADA finished the game a man short"
     }
   ],
   "lada_game_id": 33002,
@@ -693,7 +693,7 @@
       "h": -0.1,
       "v": -78.4,
       "outcome": "controlled",
-      "note": "#36 poked at the goalie, who was already down; one of ours took the loose puck.",
+      "note": "#36 poked at the goalie, who was already down; a LADA player took the loose puck.",
       "unsure": true
     },
     {
@@ -702,7 +702,7 @@
       "h": -4.2,
       "v": -82.3,
       "outcome": "controlled",
-      "note": "An opponent carried the puck at the goalie and poked; the goalie dropped and one of ours took the rebound."
+      "note": "An opponent carried the puck at the goalie and poked; the goalie dropped and a LADA player took the rebound."
     },
     {
       "t": 564.25,
@@ -718,7 +718,7 @@
       "h": -39.0,
       "v": -46.7,
       "outcome": "covered",
-      "note": "#13 shot with one of ours on him; the goalie dropped and covered it."
+      "note": "#13 shot with a LADA player on him; the goalie dropped and covered it."
     },
     {
       "t": 696.0,
@@ -734,7 +734,7 @@
       "h": -14.3,
       "v": -53.3,
       "outcome": "loose",
-      "note": "#10 shot on a drive with one of ours chasing; opponents kept poking at the goalie in a scramble."
+      "note": "#10 shot on a drive with a LADA player chasing; opponents kept poking at the goalie in a scramble."
     },
     {
       "t": 996.38,
@@ -742,7 +742,7 @@
       "h": -1.6,
       "v": -76.8,
       "outcome": "controlled",
-      "note": "#44 poked at the goalie, who went down, and one of ours took the puck."
+      "note": "#44 poked at the goalie, who went down, and a LADA player took the puck."
     },
     {
       "t": 1292.62,
@@ -800,7 +800,7 @@
       "h": 1.0,
       "v": -74.0,
       "outcome": "controlled",
-      "note": "An opponent drove in with one of ours on him; the goalie held and the puck went to the corner."
+      "note": "An opponent drove in with a LADA player on him; the goalie held and the puck went to the corner."
     },
     {
       "t": 1792.38,
@@ -816,7 +816,7 @@
       "h": -5.0,
       "v": -38.8,
       "outcome": "controlled",
-      "note": "#25 shot with one of ours on him; the goalie dropped to stop it and we cleared the puck."
+      "note": "#25 shot with a LADA player on him; the goalie dropped to stop it and LADA cleared the puck."
     },
     {
       "t": 1974.12,
@@ -824,7 +824,7 @@
       "h": -12.1,
       "v": -51.8,
       "outcome": "loose",
-      "note": "#36 shot past one of ours; the goalie went down and another opponent poked at the loose puck."
+      "note": "#36 shot past a LADA player; the goalie went down and another opponent poked at the loose puck."
     },
     {
       "t": 2033.5,
@@ -840,7 +840,7 @@
       "h": 21.9,
       "v": -35.0,
       "outcome": "covered",
-      "note": "#36 turned and shot with two of ours on him; the goalie dropped and covered it."
+      "note": "#36 turned and shot with two LADA players on him; the goalie dropped and covered it."
     },
     {
       "t": 2262.12,
@@ -848,7 +848,7 @@
       "h": 13.1,
       "v": -82.2,
       "outcome": "loose",
-      "note": "An opponent drove at the goalie with one of ours on him; the goalie dropped and #2 crashed in."
+      "note": "An opponent drove at the goalie with a LADA player on him; the goalie dropped and #2 crashed in."
     },
     {
       "t": 2419.75,
@@ -856,7 +856,7 @@
       "h": -9.0,
       "v": -54.8,
       "outcome": "controlled",
-      "note": "#36 shot on the move through traffic; the goalie turned it aside and one of ours picked it up."
+      "note": "#36 shot on the move through traffic; the goalie turned it aside and a LADA player picked it up."
     },
     {
       "t": 2665.62,
@@ -872,7 +872,7 @@
       "h": -14.9,
       "v": -57.9,
       "outcome": "loose",
-      "note": "#36 drove in with one of ours on him; the goalie went down and #36 chased the rebound."
+      "note": "#36 drove in with a LADA player on him; the goalie went down and #36 chased the rebound."
     },
     {
       "t": 2936.0,
@@ -897,7 +897,7 @@
       "h": -3.3,
       "v": -88.5,
       "outcome": "loose",
-      "note": "#30 carried it past one of ours and poked at the goalie; he stayed down and #42 tried again."
+      "note": "#30 carried it past a LADA player and poked at the goalie; he stayed down and #42 tried again."
     },
     {
       "t": 3039.5,
@@ -913,7 +913,7 @@
       "h": -15.0,
       "v": -57.5,
       "outcome": "unclear",
-      "note": "#44 drove at the goalie, perhaps tipping a pass; the goalie went down and one of ours came in.",
+      "note": "#44 drove at the goalie, perhaps tipping a pass; the goalie went down and a LADA player came in.",
       "unsure": true
     },
     {
@@ -1304,13 +1304,13 @@
       "t": 2419.5,
       "clip": "clips/save-1.mp4",
       "poster": "clips/save-1.jpg",
-      "note": "3rd period, clock 17:40: Their #36 shoots on the move through a screen, Hilfer makes the pad save and #36's second try goes wide"
+      "note": "3rd period, clock 17:40: The opponent's #36 shoots on the move through a screen, Hilfer makes the pad save and #36's second try goes wide"
     },
     {
       "t": 2665.75,
       "clip": "clips/save-2.mp4",
       "poster": "clips/save-2.jpg",
-      "note": "3rd period, clock 14:43: Their #2 cuts across the front and shoots from close in, and Hilfer stretches his pad across and covers it"
+      "note": "3rd period, clock 14:43: The opponent's #2 cuts across the front and shoots from close in, and Hilfer stretches his pad across and covers it"
     },
     {
       "t": 3143.25,

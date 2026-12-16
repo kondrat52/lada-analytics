@@ -66,7 +66,7 @@
       "t": 293.25,
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 13:08: LADA R's #36 Makhalov from #93 Bogdanov and #39 Vorobyov, shorthanded, drops in behind a teammate's rush, cuts in through the slot past our defenseman and beats our goalie low as he goes down, 0-1"
+      "note": "1st period, clock 13:08: LADA R's #36 Makhalov from #93 Bogdanov and #39 Vorobyov, shorthanded, drops in behind a teammate's rush, cuts in through the slot past a LADA Y defenseman and beats the LADA Y goalie low as he goes down, 0-1"
     },
     {
       "type": "goal",
@@ -74,7 +74,7 @@
       "t": 1213,
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 17:13: LADA R's #12 Sergeev from #57 Moshchuk, jammed in at our crease after a long scramble with our goalie down, 0-2"
+      "note": "2nd period, clock 17:13: LADA R's #12 Sergeev from #57 Moshchuk, jammed in at the LADA Y crease after a long scramble with the LADA Y goalie down, 0-2"
     },
     {
       "type": "goal",
@@ -82,7 +82,7 @@
       "t": 1688.25,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "2nd period, clock 9:09: LADA R's #12 Sergeev from #18 Bogdanov, a pass across from the slot, jammed in at our far post with our goalie down, 0-3"
+      "note": "2nd period, clock 9:09: LADA R's #12 Sergeev from #18 Bogdanov, a pass across from the slot, jammed in at the LADA Y net's far post with the LADA Y goalie down, 0-3"
     },
     {
       "type": "goal",
@@ -90,7 +90,7 @@
       "t": 1988.75,
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 4:16: LADA R's #39 Vorobyov, takes a pass from the boards beside our net at the far point, walks in and scores from the top of the far circle through a screen in front of our goalie (the sheet has it unassisted), 0-4"
+      "note": "2nd period, clock 4:16: LADA R's #39 Vorobyov, takes a pass from the boards beside the LADA Y net at the far point, walks in and scores from the top of the far circle through a screen in front of the LADA Y goalie (the sheet has it unassisted), 0-4"
     },
     {
       "type": "goal",
@@ -98,7 +98,7 @@
       "t": 2065,
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "2nd period, clock 2:59: LADA R's #64 Shtin from #93 Bogdanov, a shot from the far boards into a scramble at our crease, with our goalie down, 0-5"
+      "note": "2nd period, clock 2:59: LADA R's #64 Shtin from #93 Bogdanov, a shot from the far boards into a scramble at the LADA Y crease, with the LADA Y goalie down, 0-5"
     },
     {
       "type": "goal",
@@ -110,7 +110,7 @@
       ],
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "3rd period, clock 15:25: Lisitsyn #70 from Kondratenko #12, takes Kondratenko's feed at their blue line, drives in with a defender on his back and tucks it past the sprawling goalie, 1-5"
+      "note": "3rd period, clock 15:25: Lisitsyn #70 from Kondratenko #12, takes Kondratenko's feed at the opponent's blue line, drives in with a defender on his back and tucks it past the sprawling goalie, 1-5"
     },
     {
       "type": "goal",
@@ -118,7 +118,7 @@
       "t": 2699,
       "clip": "clips/goal-7.mp4",
       "poster": "clips/goal-7.jpg",
-      "note": "3rd period, clock 14:14: LADA R's #57 Moshchuk from #18 Bogdanov, carried in down the far boards, then a scramble at our crease with our goalie down, 1-6"
+      "note": "3rd period, clock 14:14: LADA R's #57 Moshchuk from #18 Bogdanov, carried in down the far boards, then a scramble at the LADA Y crease with the LADA Y goalie down, 1-6"
     },
     {
       "type": "penalty",
@@ -126,7 +126,7 @@
       "t": 196.5,
       "clip": "clips/penalty-opp-10-196.mp4",
       "poster": "clips/penalty-opp-10-196.jpg",
-      "note": "1st period, clock 14:31: LADA R's #10 Bogdanov, tripping one of ours as he carried the puck out of the corner by our net, 3 minutes on the board (the sheet says 2), our power play; they scored shorthanded during it"
+      "note": "1st period, clock 14:31: LADA R's #10 Bogdanov, tripping a LADA Y player as he carried the puck out of the corner by the LADA Y net, 3 minutes on the board (the sheet says 2), a LADA Y power play; LADA R scored shorthanded during it"
     },
     {
       "type": "penalty",
@@ -134,7 +134,7 @@
       "t": 605.5,
       "clip": "clips/penalty-opp-10-605.mp4",
       "poster": "clips/penalty-opp-10-605.jpg",
-      "note": "1st period, clock 7:40: LADA R's #10 Bogdanov, tripping our #70 as he carried the puck through the neutral zone along the far boards, 3 minutes on the board (the sheet says 2), our power play"
+      "note": "1st period, clock 7:40: LADA R's #10 Bogdanov, tripping LADA Y #70 as he carried the puck through the neutral zone along the far boards, 3 minutes on the board (the sheet says 2), a LADA Y power play"
     }
   ],
   "lada_game_id": 33000,

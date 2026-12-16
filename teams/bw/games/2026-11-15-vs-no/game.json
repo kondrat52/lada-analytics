@@ -337,7 +337,7 @@
       ],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 9:24: poked past the downed goalie in a scramble at their crease, 1-0"
+      "note": "1st period, clock 9:24: poked past the downed goalie in a scramble at the opponent's crease, 1-0"
     },
     {
       "type": "goal",
@@ -384,7 +384,7 @@
       ],
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "2nd period, clock 7:38: straight off the center faceoff, their #19 goes in alone and slides it in, 4-1"
+      "note": "2nd period, clock 7:38: straight off the center faceoff, the opponent's #19 goes in alone and slides it in, 4-1"
     },
     {
       "type": "goal",
@@ -396,7 +396,7 @@
       ],
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "3rd period, clock 13:21: jammed in at our crease after a faceoff in our zone, 4-2"
+      "note": "3rd period, clock 13:21: jammed in at the LADA crease after a faceoff in the LADA zone, 4-2"
     },
     {
       "type": "goal",
@@ -409,7 +409,7 @@
       ],
       "clip": "clips/goal-7.mp4",
       "poster": "clips/goal-7.jpg",
-      "note": "3rd period, clock 8:42: in from a pile-up at their crease, 5-2"
+      "note": "3rd period, clock 8:42: in from a pile-up at the opponent's crease, 5-2"
     }
   ],
   "shots": {

@@ -74,7 +74,7 @@
       ],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 17:20: Tverskoy #44 crashes the crease with their goalie down, 0-1"
+      "note": "1st period, clock 17:20: Tverskoy #44 crashes the crease with the opponent's goalie down, 0-1"
     },
     {
       "type": "goal",
@@ -108,7 +108,7 @@
       "t": 1840,
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 9:47: shot from the high slot and a scramble at our net, #91 Bicknese, 1-3"
+      "note": "2nd period, clock 9:47: shot from the high slot and a scramble at the LADA net, #91 Bicknese, 1-3"
     },
     {
       "type": "goal",
@@ -116,7 +116,7 @@
       "t": 2366,
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "2nd period, clock 1:03: crease scramble at our net, #91 Bicknese, 2-3"
+      "note": "2nd period, clock 1:03: crease scramble at the LADA net, #91 Bicknese, 2-3"
     },
     {
       "type": "penalty",
@@ -124,7 +124,7 @@
       "t": 2660,
       "clip": "clips/penalty-50.mp4",
       "poster": "clips/penalty-50.jpg",
-      "note": "3rd period, clock 16:33: interference along the far boards, 2 minutes, ended by their power-play goal at 15:09"
+      "note": "3rd period, clock 16:33: interference along the far boards, 2 minutes, ended by the opponent's power-play goal at 15:09"
     },
     {
       "type": "goal",
@@ -132,7 +132,7 @@
       "t": 2791,
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "3rd period, clock 15:09: power-play goal in a scramble at our net, #91 Bicknese's hat trick, 3-3"
+      "note": "3rd period, clock 15:09: power-play goal in a scramble at the LADA net, #91 Bicknese's hat trick, 3-3"
     },
     {
       "type": "goal",
@@ -152,7 +152,7 @@
       "t": 3735,
       "clip": "clips/goal-8.mp4",
       "poster": "clips/goal-8.jpg",
-      "note": "3rd period, clock 4:44: crash on our net, #34 Hill, 4-4"
+      "note": "3rd period, clock 4:44: crash on the LADA net, #34 Hill, 4-4"
     }
   ],
   "lada_game_id": 32977,

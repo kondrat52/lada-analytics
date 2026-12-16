@@ -3,7 +3,7 @@ import sys, os, json, re, glob
 from itertools import combinations
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from roster import TEAM, GAMES_DIR, opponent_name, guest_key, name_of, is_sub, final_score
+from roster import TEAM, NOINDEX, GAMES_DIR, opponent_name, guest_key, name_of, is_sub, final_score
 
 RESULT = {"W": "Win", "L": "Loss", "T": "Tie"}
 
@@ -18,7 +18,9 @@ def player_rows(A, labels, cut=None, game={}):
     """cut: video time where the recording stops mid-play; shifts ending there don't count as shortest. game: its
     "guests" name a sub who wore a roster player's number, its "highlights" the goals for plus_minus (goals for minus
     goals against while on the ice, from the goals on video, as on the trends page), its "positions" each skater's
-    role ("D", "F" or None) and the share it came from."""
+    role ("D", "F" or None) and the share it came from, and a forward's `wing`: "L" or "R" where he spent 15 points
+    more of his time on attack in that third of the ice than in the other, "C" where neither, None under 30 s of it
+    (a draft for the shift timeline's order, Dec 15, 2026)."""
     goals = [h for h in game.get("highlights", []) if h["type"] == "goal"]
     pos = (game.get("positions") or {}).get("players") or {}   # each skater's role this game (positioning.py)
     players = []
@@ -37,8 +39,17 @@ def player_rows(A, labels, cut=None, game={}):
                             play=float(g.play.sum()) if "play" in g else None, per=per,
                             plus_minus=sum((1 if h["team"] == "for" else -1) for h in goals
                                            if ((g.t0 <= h["t"]) & (h["t"] < g.t1)).any()),
-                            role=e.get("role"), role_share=e.get("role_share")))
+                            role=e.get("role"), role_share=e.get("role_share"), wing=wing(e)))
     return players
+
+
+def wing(e):
+    """A forward's side this game from positioning.py's lanes ([left s, right s, all s] per orientation)."""
+    ln = e.get("lane") or []
+    l, r, t = (sum(s[i] for s in ln) for i in range(3))
+    if e.get("role") != "F" or t < 30:
+        return None
+    return "L" if (l - r) / t >= .15 else "R" if (r - l) / t >= .15 else "C"
 
 
 def fun_stats(A, game):
@@ -116,6 +127,14 @@ def shot_map(game):
             for s in game.get("shot_map", [])]
 
 
+def shot_map_for(game):
+    """Our shots on their net, the "Our shots" section: game.json's "shot_map_for", as shot_map has it and the other way
+    round (their goal line at v +89), each with `player`, the shooter's number or None. On the game page only. A draft
+    since Dec 15, 2026."""
+    return [dict(s, period=next((p["label"] for p in game["periods"] if p["start"] <= s["t"] <= p["end"]), ""))
+            for s in game.get("shot_map_for", [])]
+
+
 ORDINAL = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
@@ -178,7 +197,7 @@ def page_data(gamedir):
     cut = periods[-1]["end"] if game.get("video_ends_early") else None
     hl = highlights(A, game)
     data = dict(periods=periods, players=player_rows(A, [p["label"] for p in periods], cut, game),
-                highlights=hl, saves=saves(A, game), shot_map=shot_map(game), goal=in_goal(game, hl), opponent=opponent_name(game), team=TEAM,
+                highlights=hl, saves=saves(A, game), shot_map=shot_map(game), shot_map_for=shot_map_for(game), goal=in_goal(game, hl), opponent=opponent_name(game), team=TEAM,
                 stoppages=game.get("stoppages", []),
                 shifts=[dict(player=int(r.player), period=r.period, t0=float(r.t0), t1=float(r.t1)) for r in A.itertuples()],
                 video=game["video"], fun=fun_stats(A, game), shots=game.get("shots"), ice=game.get("ice"))
@@ -196,7 +215,7 @@ def build(gamedir, out):
                  "__EYEBROW__": game["eyebrow"], "__TEAM__": TEAM,
                  "__OPP__": opponent_name(game), "__VIDEO__": game["video"]}.items():
         html = html.replace(k, v)
-    html = html.replace("__DATA__", json.dumps(data))
+    html = html.replace("__DATA__", json.dumps(data)).replace("</title>", "</title>" + NOINDEX, 1)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(html)
     return game, A, data

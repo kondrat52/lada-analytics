@@ -373,7 +373,7 @@
       "t": 301,
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "Scramble at our net; TTT open the scoring"
+      "note": "Scramble at the LADA net; TTT open the scoring"
     },
     {
       "type": "goal",
@@ -381,7 +381,7 @@
       "t": 717,
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "Scramble at their net ties it 1-1"
+      "note": "Scramble at the opponent's net ties it 1-1"
     },
     {
       "type": "goal",
@@ -389,7 +389,7 @@
       "t": 1020,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "Rush to their net with a minute left in the 1st: 2-1"
+      "note": "Rush to the opponent's net with a minute left in the 1st: 2-1"
     },
     {
       "type": "goal",
@@ -397,7 +397,7 @@
       "t": 1647,
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "Scramble at their net: 3-1"
+      "note": "Scramble at the opponent's net: 3-1"
     },
     {
       "type": "penalty",
@@ -405,7 +405,7 @@
       "t": 1989,
       "clip": "clips/penalty-18.mp4",
       "poster": "clips/penalty-18.jpg",
-      "note": "Hooking a TTT player by their bench; 3-minute minor at 5:05 of the 2nd"
+      "note": "Hooking a TTT player by the opponent's bench; 3-minute minor at 5:05 of the 2nd"
     },
     {
       "type": "goal",
@@ -413,7 +413,7 @@
       "t": 2250,
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "Power-play goal from a scramble at their net: 4-1"
+      "note": "Power-play goal from a scramble at the opponent's net: 4-1"
     },
     {
       "type": "goal",
@@ -421,7 +421,7 @@
       "t": 2286,
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "TTT answer 36 seconds later on a rush to our net: 4-2"
+      "note": "TTT answer 36 seconds later on a rush to the LADA net: 4-2"
     },
     {
       "type": "goal",
@@ -429,7 +429,7 @@
       "t": 3752,
       "clip": "clips/goal-7.mp4",
       "poster": "clips/goal-7.jpg",
-      "note": "Scramble at their net seals it 5-2"
+      "note": "Scramble at the opponent's net seals it 5-2"
     }
   ],
   "shots": {

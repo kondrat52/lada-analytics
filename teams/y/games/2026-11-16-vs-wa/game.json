@@ -405,7 +405,7 @@
       "t": 657.5,
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 7:05: Warriors' #31 Moreland from #12 Bussiere, jammed in at our left post after a drive to the net left our goalie down at the far post, 0-1"
+      "note": "1st period, clock 7:05: Warriors' #31 Moreland from #12 Bussiere, jammed in at the LADA net's left post after a drive to the net left the LADA goalie down at the far post, 0-1"
     },
     {
       "type": "goal",
@@ -413,7 +413,7 @@
       "t": 1607,
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 10:55: Warriors' #5 Lauzon, jammed in from the goal line at our left post in a scramble with our goalie down, 0-2"
+      "note": "2nd period, clock 10:55: Warriors' #5 Lauzon, jammed in from the goal line at the LADA net's left post in a scramble with the LADA goalie down, 0-2"
     },
     {
       "type": "goal",
@@ -421,7 +421,7 @@
       "t": 1842.25,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "2nd period, clock 7:00: Warriors' #4 Simon, drives in from the slot and jams it in at our crease with our goalie down, 0-3"
+      "note": "2nd period, clock 7:00: Warriors' #4 Simon, drives in from the slot and jams it in at the LADA crease with the LADA goalie down, 0-3"
     },
     {
       "type": "goal",
@@ -434,7 +434,7 @@
       ],
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 1:00: on the power play, Ber #14 from Barkov #97 and Akulov #37: Ber comes off the wall along the goal line and jams it in at the near post with their goalie down, 1-3"
+      "note": "2nd period, clock 1:00: on the power play, Ber #14 from Barkov #97 and Akulov #37: Ber comes off the wall along the goal line and jams it in at the near post with the opponent's goalie down, 1-3"
     },
     {
       "type": "goal",
@@ -442,7 +442,7 @@
       "t": 2437.25,
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "3rd period, clock 16:56: Warriors' #77 Baldwin from #12 Bussiere, off a breakaway: #28 carries it the length of the ice and is stopped at the crease, and the trailer crashes the net and jams the loose puck in with our goalie down, 1-4"
+      "note": "3rd period, clock 16:56: Warriors' #77 Baldwin from #12 Bussiere, off a breakaway: #28 carries it the length of the ice and is stopped at the crease, and the trailer crashes the net and jams the loose puck in with the LADA goalie down, 1-4"
     },
     {
       "type": "goal",
@@ -450,7 +450,7 @@
       "t": 3162.75,
       "clip": "clips/goal-6.mp4",
       "poster": "clips/goal-6.jpg",
-      "note": "3rd period, clock 8:49: Warriors' #4 Simon from #9 Li and #12 Bussiere, jammed in at our right post at the end of a long goalmouth scramble with our goalie down, 1-5"
+      "note": "3rd period, clock 8:49: Warriors' #4 Simon from #9 Li and #12 Bussiere, jammed in at the LADA net's right post at the end of a long goalmouth scramble with the LADA goalie down, 1-5"
     },
     {
       "type": "goal",
@@ -458,7 +458,7 @@
       "t": 3352,
       "clip": "clips/goal-7.mp4",
       "poster": "clips/goal-7.jpg",
-      "note": "3rd period, clock 6:40: Warriors' #12 Bussiere from #8 Snorsky and #9 Li, on the power play, #8 carries it in down the right side and crashes our net, and it's jammed in from the pile in the crease with our goalie down, 1-6"
+      "note": "3rd period, clock 6:40: Warriors' #12 Bussiere from #8 Snorsky and #9 Li, on the power play, #8 carries it in down the right side and crashes the LADA net, and it's jammed in from the pile in the crease with the LADA goalie down, 1-6"
     },
     {
       "type": "penalty",
@@ -466,7 +466,7 @@
       "t": 1278.5,
       "clip": "clips/penalty-opp-12.mp4",
       "poster": "clips/penalty-opp-12.jpg",
-      "note": "2nd period, clock 16:07: Warriors' #12 Bussiere, tripping Lisitsyn (#83) as they skated up the far boards in their zone, 3 minutes on the board (the sheet says 2), our power play"
+      "note": "2nd period, clock 16:07: Warriors' #12 Bussiere, tripping Lisitsyn (#83) as they skated up the far boards in the opponent's zone, 3 minutes on the board (the sheet says 2), a LADA power play"
     },
     {
       "type": "penalty",
@@ -474,7 +474,7 @@
       "t": 2022,
       "clip": "clips/penalty-opp-4.mp4",
       "poster": "clips/penalty-opp-4.jpg",
-      "note": "2nd period, clock 3:50: Warriors' #4 Simon, cross-checking one of ours into the left boards in our zone, 3 minutes on the board (the sheet has a double minor), our power play; Ber's goal ended it"
+      "note": "2nd period, clock 3:50: Warriors' #4 Simon, cross-checking a LADA player into the left boards in the LADA zone, 3 minutes on the board (the sheet has a double minor), a LADA power play; Ber's goal ended it"
     },
     {
       "type": "penalty",

@@ -86,7 +86,7 @@
         26,
         61
       ],
-      "note": "1st period, clock 10:55: in from a scramble at their crease, 1-0",
+      "note": "1st period, clock 10:55: in from a scramble at the opponent's crease, 1-0",
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg"
     },
@@ -94,7 +94,7 @@
       "type": "penalty",
       "player": 46,
       "t": 1554,
-      "note": "2nd period, clock 11:05: interference, 3 minutes, ended by their power-play goal at 8:24",
+      "note": "2nd period, clock 11:05: interference, 3 minutes, ended by the opponent's power-play goal at 8:24",
       "clip": "clips/penalty-46.mp4",
       "poster": "clips/penalty-46.jpg"
     },
@@ -102,7 +102,7 @@
       "type": "goal",
       "team": "against",
       "t": 1755,
-      "note": "2nd period, clock 8:24: their power-play goal, jammed in at the side of our crease with our goalie down, 1-1",
+      "note": "2nd period, clock 8:24: the opponent's power-play goal, jammed in at the side of the LADA crease with the LADA goalie down, 1-1",
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg"
     },

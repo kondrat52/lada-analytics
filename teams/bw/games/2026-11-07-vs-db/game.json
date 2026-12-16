@@ -66,7 +66,7 @@
       "assists": [],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 14:06: jammed in from a scramble at their crease, 1-0"
+      "note": "1st period, clock 14:06: jammed in from a scramble at the opponent's crease, 1-0"
     },
     {
       "type": "goal",
@@ -79,7 +79,7 @@
       ],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "1st period, clock 8:24: a goalmouth scramble with one of theirs on our goalie, 1-1"
+      "note": "1st period, clock 8:24: a goalmouth scramble with an opponent on the LADA goalie, 1-1"
     },
     {
       "type": "goal",
@@ -101,7 +101,7 @@
       "assists": [],
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 10:15: cuts across our crease and scores, 2-2"
+      "note": "2nd period, clock 10:15: cuts across the LADA crease and scores, 2-2"
     },
     {
       "type": "goal",
@@ -113,7 +113,7 @@
       ],
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "2nd period, clock 6:18: poked in during a scramble at their right post, 3-2"
+      "note": "2nd period, clock 6:18: poked in during a scramble at the opponent's right post, 3-2"
     },
     {
       "type": "goal",
@@ -171,7 +171,7 @@
       "assists": [],
       "clip": "clips/goal-11.mp4",
       "poster": "clips/goal-11.jpg",
-      "note": "3rd period, clock 2:06: Charnysh carries it down the far boards and his shot goes in through traffic in their crease, his fourth, 6-4"
+      "note": "3rd period, clock 2:06: Charnysh carries it down the far boards and his shot goes in through traffic in the opponent's crease, his fourth, 6-4"
     },
     {
       "type": "goal",
@@ -181,7 +181,7 @@
       "assists": [],
       "clip": "clips/goal-10.mp4",
       "poster": "clips/goal-10.jpg",
-      "note": "3rd period, clock 0:01: they crash our net and pile on our goalie with a second left, 6-5"
+      "note": "3rd period, clock 0:01: the opponents crash the LADA net and pile on the LADA goalie with a second left, 6-5"
     }
   ],
   "lada_game_id": 33029,

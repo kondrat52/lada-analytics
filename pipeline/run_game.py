@@ -1563,7 +1563,8 @@ def goal_briefs(W, only=None):
     if only is not None and goals[only - 1]["period"] not in [P["label"] for P in Ps]:
         sys.exit(f"--only {only}: its period {goals[only - 1]['period']} isn't in periods.json")
     opp = _opp_name(sheet_)
-    game = dict(opp_name=opp, opp_poss=_their_scorer(dict(scorer=None, scorer_name=""), opp).strip(),
+    # `us`: the team in a note, "LADA" for a LADA team: a note never says "our" or "their" (the user, Dec 15, 2026)
+    game = dict(opp_name=opp, opp_poss=_their_scorer(dict(scorer=None, scorer_name=""), opp).strip(), us=us_word(),
                 board_side="HOME" if sheet_.get("us") == "home" else "GUEST", sheet_side=sheet_.get("us", "?"))
     items = penalty_kills(W, Ps, sheet_, clk)
     gd = f"{W}/{GOAL_DIR}"; os.makedirs(gd, exist_ok=True)
@@ -1639,6 +1640,12 @@ def _note(period, clock, desc, score=None):
     """'1st period, clock 16:52: <desc>, 1-0', as the hand-written notes have it."""
     return (f"{PERIOD_NAMES.get(period, period)}, clock {_mm(_mmss(clock))}: {str(desc).strip().rstrip('.')}"
             + (f", {score[0]}-{score[1]}" if score else ""))
+
+
+def us_word():
+    """The team inside a note: roster.US."""
+    from roster import US
+    return US
 
 
 def _opp_name(sheet_):
@@ -5365,7 +5372,7 @@ def cmd_publish(a):
     if old:  # keep hand-written fields (notes, title tweaks) from an earlier publish
         for k in ("notes", "title", "eyebrow", "highlights", "video_ends_early", "lada_game_id", "opponent_name", "zones",
                   "shots", "shots_source", "guests", "ice", "positions", "sheet_score", "sportninja_id", "goalies",
-                  "goalies_source", "saves", "shot_map"):
+                  "goalies_source", "saves", "shot_map", "shot_map_for"):
             if old.get(k):
                 game[k] = old[k]
         if game["pipeline"]["crops"] is None and (old.get("pipeline") or {}).get("crops"):

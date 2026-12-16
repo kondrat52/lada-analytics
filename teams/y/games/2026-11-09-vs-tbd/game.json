@@ -455,7 +455,7 @@
       "t": 908,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "1st period, clock 2:55: T.B.D.'s #21 Schiller at our left post in a scramble with our goalie down, 2-1"
+      "note": "1st period, clock 2:55: T.B.D.'s #21 Schiller at the LADA net's left post in a scramble with the LADA goalie down, 2-1"
     },
     {
       "type": "goal",
@@ -467,7 +467,7 @@
       ],
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 6:58: shorthanded, Fisenko #58 carries it out of our zone and jams it in, 3-1"
+      "note": "2nd period, clock 6:58: shorthanded, Fisenko #58 carries it out of the LADA zone and jams it in, 3-1"
     },
     {
       "type": "goal",
@@ -475,7 +475,7 @@
       "t": 1930,
       "clip": "clips/goal-5.mp4",
       "poster": "clips/goal-5.jpg",
-      "note": "2nd period, clock 5:48: T.B.D.'s #91 Muratidinov from #48, jammed in at our post, 3-2"
+      "note": "2nd period, clock 5:48: T.B.D.'s #91 Muratidinov from #48, jammed in at the LADA post, 3-2"
     },
     {
       "type": "goal",
@@ -493,7 +493,7 @@
       "t": 3631,
       "clip": "clips/goal-7.mp4",
       "poster": "clips/goal-7.jpg",
-      "note": "3rd period, clock 4:42: shorthanded against our power play, T.B.D.'s #91 Muratidinov walks in from the left circle, 4-3"
+      "note": "3rd period, clock 4:42: shorthanded against a LADA power play, T.B.D.'s #91 Muratidinov walks in from the left circle, 4-3"
     },
     {
       "type": "penalty",
@@ -509,7 +509,7 @@
       "t": 2820,
       "clip": "clips/penalty-97-2820.mp4",
       "poster": "clips/penalty-97-2820.jpg",
-      "note": "3rd period, clock 13:17: holding along the near boards, 2 minutes, 4 on 4 for the first half (their #91 was in the box)"
+      "note": "3rd period, clock 13:17: holding along the near boards, 2 minutes, 4 on 4 for the first half (the opponent's #91 was in the box)"
     },
     {
       "type": "penalty",
@@ -517,7 +517,7 @@
       "t": 3179,
       "clip": "clips/penalty-29.mp4",
       "poster": "clips/penalty-29.jpg",
-      "note": "3rd period, clock 9:09: roughing in a scrum with their #17, coincident minors, both teams played 5 on 5 while he sat the 2 minutes"
+      "note": "3rd period, clock 9:09: roughing in a scrum with the opponent's #17, coincident minors, both teams played 5 on 5 while he sat the 2 minutes"
     }
   ],
   "shots": {

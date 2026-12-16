@@ -23,6 +23,7 @@
   --redline: #c8323c;
   --blueline: #1f4fa3;
   --stop: #dbe5f2;
+  --warm: #c97a12;                                /* a loose rebound on the shot map */
   --hi: #0b2452;                                  /* a hovered or selected shift on the timeline */
   --fade-top: #4a88d8; --fade-bottom: #174f9f;    /* the team's name */
   --band-top: #1d51a0; --band-bottom: #0b2452; --band-ink: #f4f8fb; --band-soft: #c5d6ee; --band-team: #94c3f8;
@@ -33,13 +34,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ice: #07122a; --board: #0d1f42; --ink: #e8effa; --muted: #93a7c6; --rule: #1f3a66;
-    --team: #7db2f2; --team-soft: #183a6b; --redline: #ef6a72; --blueline: #7fa6ea; --stop: #2a4a7c; --hi: #ffffff;
+    --team: #7db2f2; --team-soft: #183a6b; --redline: #ef6a72; --blueline: #7fa6ea; --stop: #2a4a7c; --hi: #ffffff; --warm: #f0b354;
     --fade-top: #a5cbfa; --fade-bottom: #5e9ae6; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ice: #07122a; --board: #0d1f42; --ink: #e8effa; --muted: #93a7c6; --rule: #1f3a66;
-  --team: #7db2f2; --team-soft: #183a6b; --redline: #ef6a72; --blueline: #7fa6ea; --stop: #2a4a7c; --hi: #ffffff;
+  --team: #7db2f2; --team-soft: #183a6b; --redline: #ef6a72; --blueline: #7fa6ea; --stop: #2a4a7c; --hi: #ffffff; --warm: #f0b354;
   --fade-top: #a5cbfa; --fade-bottom: #5e9ae6; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -100,6 +101,7 @@ td.per { color: var(--muted); }
 td .bar-in { display: inline-block; height: 8px; background: var(--team); border-radius: 2px; vertical-align: middle; margin-left: 8px; }
 tr.sel td { background: var(--team-soft); }
 tbody tr { cursor: pointer; }
+tbody tr.gh { cursor: default; } tbody tr.gh th { position: static; cursor: default; padding-top: 14px; font: 600 11px/1 var(--data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: none; }
 .group { border-left: 1px solid var(--rule); }
 .sechead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--board); }
@@ -110,7 +112,7 @@ th.grp { text-align: center; border-left: 1px solid var(--rule); cursor: default
 td.gs, th.gs { border-left: 1px solid var(--rule); }
 .tl { overflow-x: auto; background: var(--board); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 6px 6px; }
 svg text { fill: var(--ink); font-family: var(--data); }
-svg .mut { fill: var(--muted); }
+svg .mut { fill: var(--muted); } svg .tlh { letter-spacing: .08em; font-weight: 600; }
 svg .tnum { fill: var(--team); }
 .bar { fill: var(--team); cursor: pointer; }
 svg .stop { fill: var(--stop); }
@@ -192,6 +194,51 @@ a { color: var(--blueline); }
 .svcard { grid-column: 1 / -1; }
 .svcard .gas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px 20px; }
 .svcard .gas .gt { color: var(--team) !important; }
+/* the shot map: a card in the grid, open on a wide page and behind Show on a phone; a mark is where the shooter stood */
+.shcard { display: block; }
+.shcard summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.shcard summary::-webkit-details-marker { display: none; }
+.shcard summary::after { content: "Show"; font: 600 12px/1 var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--team); }
+.shcard[open] summary { margin-bottom: 8px; }
+.shcard[open] summary::after { content: "Hide"; }
+@media (min-width: 700px) { .shcard summary { pointer-events: none; cursor: default; } .shcard summary::after, .shcard[open] summary::after { content: none; } }
+.sh-grid { display: grid; gap: 10px; }
+.sh-grid svg { width: 100%; height: auto; display: block; }
+.sh-per button { padding: 7px 12px; }
+.sh-rk { fill: var(--board); } .sh-edge { fill: none; stroke: var(--muted); stroke-width: .7; }
+.sh-red { fill: var(--redline); opacity: .5; } .sh-blue { fill: var(--blueline); opacity: .55; }
+.sh-redl { fill: none; stroke: var(--redline); stroke-width: .4; opacity: .5; }
+.sh-crease { fill: var(--team-soft); stroke: var(--redline); stroke-width: .4; opacity: .8; } .sh-net { fill: none; stroke: var(--ink); stroke-width: .6; }
+.shm { stroke: var(--board); stroke-width: .5; cursor: pointer; } .shm:focus-visible { outline: none; stroke: var(--ink); stroke-width: .8; }
+.sh-covered { fill: var(--team); } .sh-controlled { fill: var(--board); stroke: var(--team); stroke-width: .9; } .sh-loose { fill: var(--warm); } .sh-unclear { fill: var(--muted); }
+.sh-goal { stroke: none; } .sh-goal .dot { fill: var(--redline); stroke: var(--board); stroke-width: .5; } .sh-goal .ring { fill: none; stroke: var(--redline); stroke-width: .6; }
+.sh-goal:focus-visible .ring { stroke: var(--ink); }
+.sh-q { font: 700 2.7px var(--data); text-anchor: middle; fill: var(--board); pointer-events: none; } .sh-q.on-ring { fill: var(--team); }
+.sh-num { font: 700 2.45px var(--data); text-anchor: middle; fill: var(--board); pointer-events: none; letter-spacing: -.02em; }
+.sh-num.on-controlled { fill: var(--team); } .sh-num.on-loose { fill: #1a1206; }
+.sh-m[hidden] { display: none; } .sh-m.dim { opacity: .25; }
+.shcard.pinned .sh-m:not(.pin) { opacity: .12; } .sh-m.pin { opacity: 1; }   /* a tapped mark: the others fade (the user, Dec 15) */
+#shotsfor .sh-grid svg { max-width: 460px; margin: 0 auto; }
+.sh-who { margin-top: 4px !important; padding-top: 9px !important; border-top: 1px solid var(--rule); }
+.sh-who .sh-n i { min-width: 4.2em; }
+@media (min-width: 700px) { #shotsfor .sh-grid { grid-template-columns: minmax(0, 460px) minmax(230px, 340px); column-gap: 28px; } #shotsfor .sh-per { grid-column: 1 / -1; } }
+/* packed at the top: stretched to the rink's height its rows moved apart as the shooters' list got shorter, and the type
+   being tapped slid from under the pointer (Belov, Dec 15) */
+.sh-side { display: grid; gap: 8px; align-content: start; }
+.sh-side ul { gap: 3px; align-content: start; } .sh-side li { align-items: center; font-size: 15px; }
+.sh-side li span:last-child { font: 700 17px/1 var(--display); color: var(--ink); }
+.sh-side li.zero { opacity: .45; }
+/* a shot type is a filter: tap it to show only those marks, again for all of them (the user, Dec 15) */
+.sh-kinds li { cursor: pointer; margin: 0 -6px; padding: 2px 6px; border-radius: 3px; } .sh-kinds li:hover { background: rgba(255, 255, 255, .06); }
+.sh-kinds li:focus-visible { outline: 2px solid var(--team); } .sh-kinds.filt li:not(.sel) { opacity: .4; } .sh-kinds li.sel { background: rgba(255, 255, 255, .09); }
+.sh-side li.sh-sum { margin-top: 4px; padding-top: 7px; border-top: 1px solid var(--rule); }
+.sh-n i { font: 500 14px/1 var(--data); font-style: normal; color: var(--muted); display: inline-block; min-width: 3.1em; text-align: right; }
+.sh-k { display: inline-flex; align-items: center; gap: 9px; } .sh-k svg { width: 15px; height: 15px; flex: none; } .sh-k .shm { cursor: default; }
+.sh-side p { margin: 0; color: var(--muted); font-size: 15px; }
+.sh-tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--ice); font: 500 14px/1.35 var(--data); padding: 7px 10px; border-radius: 3px; z-index: 30; max-width: min(340px, 92vw); }
+.sh-tip.pin { pointer-events: auto; } .sh-tip a { display: block; margin-top: 5px; color: inherit; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.sh-tip .q { display: flex; gap: 6px; align-items: center; margin-top: 6px; opacity: .85; }
+.sh-tip .qi { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; font: 700 11px/13px var(--data); text-align: center; }
 .ggrid .card.wall { background: linear-gradient(180deg, var(--band-top), var(--band-bottom)); border-color: var(--band-bottom); gap: 10px; }
 .card.wall h3 { color: var(--band-soft); }
 .card.wall .zero { font: 800 clamp(44px, 9vw, 64px)/.9 var(--display); letter-spacing: .01em; text-transform: uppercase; }
@@ -216,6 +263,36 @@ a { color: var(--blueline); }
 .icekey { flex: 1 1 100%; max-width: 528px; display: grid; gap: 6px; }   /* below the two maps, as wide as both */
 .icekey .ramp { height: 10px; border-radius: 2px; }
 .icekey .rampl { display: flex; justify-content: space-between; font: 500 13px/1.2 var(--data); letter-spacing: .04em; color: var(--muted); }
+/* In goal with a shot map, on a desktop: the short cards stacked on the left, the map beside them with its numbers at its
+   side (three equal columns left two of them mostly empty: the user, Dec 15). Both sides end on one line: the last card
+   on the left takes what is left over, or the map's card does. */
+@media (min-width: 1000px) {
+  .ggrid:has(#shot-map) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-template-rows: auto 1fr; }
+  .ggrid:has(#shot-map) > * { grid-column: 1; } .ggrid:has(#shot-map) > #shot-map { grid-column: 2; grid-row: 1 / span 2; }
+  .ggrid:has(#shot-map):has(.svcard) { grid-template-rows: auto auto 1fr; } .ggrid:has(#shot-map):has(.svcard) > #shot-map { grid-row: 1 / span 3; }
+  #shot-map .sh-grid { grid-template-columns: minmax(0, 1fr) minmax(200px, 250px); column-gap: 24px; } #shot-map .sh-per { grid-column: 1 / -1; }
+  .ggrid:has(#shot-map) .svcard .gas { grid-template-columns: minmax(0, 1fr); }
+}
+/* a wide screen (a draft, Dec 15): the page grows to 1500 px; the team's shot map sits beside the ice map, the clip player is larger */
+@media (min-width: 1400px) {
+  .wrap { max-width: 1500px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; } .wrap > * { grid-column: 1 / -1; }
+  .wrap:has(#shotsec:not([hidden])):has(#icesec:not([hidden])) > :is(#shotsec, #icesec) { grid-column: auto; align-content: start; }
+  .rows { max-height: 560px; }
+  /* beside the ice map the team's shot map is a large rink with its numbers under it, the types beside the shooters */
+  .wrap:has(#icesec:not([hidden])) #shotsfor .sh-grid { grid-template-columns: minmax(0, 1fr); } .wrap:has(#icesec:not([hidden])) #shotsfor .sh-grid svg { max-width: 540px; }
+  .wrap:has(#icesec:not([hidden])) #shotsfor .sh-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .wrap:has(#icesec:not([hidden])) #shotsfor .sh-side p { grid-column: 1 / -1; }
+  .wrap:has(#icesec:not([hidden])) #shotsfor .sh-who { margin-top: 0 !important; padding-top: 0 !important; border-top: 0; }
+  .ggrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .ggrid:has(#shot-map) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  #shot-map .sh-grid { grid-template-columns: minmax(0, 1fr) minmax(230px, 330px); column-gap: 28px; }
+  .ice { max-width: 700px; }   /* so the key stays under the two maps where the section has the full width */
+  /* a game without the team's shot map: the ice map, at its usual size, beside the Players table */
+  .wrap:not(:has(#shotsec:not([hidden]))):has(#icesec:not([hidden])) { grid-template-columns: minmax(0, 1fr) 540px; }
+  .wrap:not(:has(#shotsec:not([hidden]))):has(#icesec:not([hidden])) > #playersec { grid-column: 1; align-content: start; }
+  .wrap:not(:has(#shotsec:not([hidden]))):has(#icesec:not([hidden])) > #icesec { grid-column: 2; align-content: start; }
+  .wrap:has(#shotsec:not([hidden])) .ice figure { width: clamp(150px, calc(50% - 14px), 310px); } .wrap:has(#shotsec:not([hidden])) .icekey { max-width: 648px; }
+}
 @media (max-width: 560px) { .wrap { padding-inline: 16px; } .band { padding: 18px 18px; } .band .big { font-size: 60px; } }
 @media (prefers-reduced-motion: no-preference) { .bar { transition: fill .12s, opacity .12s; } }
 </style>
@@ -235,7 +312,7 @@ a { color: var(--blueline); }
     <div class="goalie" id="goalie"></div>
   </section>
 
-  <section>
+  <section id="playersec">
     <div class="sechead">
       <h2>Players</h2>
       <div class="seg" role="tablist" aria-label="Table view">
@@ -245,6 +322,11 @@ a { color: var(--blueline); }
     </div>
     <p class="hint">Tap a player anywhere on this page to follow them through the table, the ice map, the clips and the shift timeline.</p>
     <div class="tablebox"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="shotsec" hidden>
+    <h2 id="shotsh"></h2>
+    <div id="shotsfor"></div>
   </section>
 
   <section id="icesec" hidden>
@@ -278,7 +360,7 @@ a { color: var(--blueline); }
 <div class="pick" id="pick" hidden></div>
 
 <script>
-const DATA = {"periods": [{"label": "P1", "start": 0, "end": 1128}, {"label": "P2", "start": 1179, "end": 2318}, {"label": "P3", "start": 2372, "end": 4013}], "players": [{"num": 4, "name": "Sokolov", "sub": false, "shifts": 11, "toi": 1374.0, "avg": 124.9090909090909, "median": 128.0, "longest": 185.0, "shortest": 38.0, "play": 1021.0, "per": [[3, 401.0, 133.66666666666666], [3, 355.0, 118.33333333333333], [5, 618.0, 123.6]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 12, "name": "Kondratenko", "sub": false, "shifts": 13, "toi": 1619.0, "avg": 124.53846153846153, "median": 123.0, "longest": 200.0, "shortest": 61.0, "play": 1241.0, "per": [[4, 477.0, 119.25], [3, 454.0, 151.33333333333334], [6, 688.0, 114.66666666666667]], "plus_minus": 2, "role": null, "role_share": null}, {"num": 13, "name": "Belousenko", "sub": false, "shifts": 14, "toi": 2192.0, "avg": 156.57142857142858, "median": 153.0, "longest": 214.0, "shortest": 105.0, "play": 1557.0, "per": [[4, 589.0, 147.25], [4, 661.0, 165.25], [6, 942.0, 157.0]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 14, "name": "Radutskiy", "sub": false, "shifts": 14, "toi": 1717.0, "avg": 122.64285714285714, "median": 119.5, "longest": 186.0, "shortest": 41.0, "play": 1287.0, "per": [[5, 520.0, 104.0], [3, 476.0, 158.66666666666666], [6, 721.0, 120.16666666666667]], "plus_minus": 0, "role": null, "role_share": null}, {"num": 18, "name": "Petrov", "sub": false, "shifts": 10, "toi": 1235.0, "avg": 123.5, "median": 128.5, "longest": 171.0, "shortest": 56.0, "play": 988.0, "per": [[3, 387.0, 129.0], [3, 361.0, 120.33333333333333], [4, 487.0, 121.75]], "plus_minus": -1, "role": null, "role_share": null}, {"num": 31, "name": "Vasyliev", "sub": false, "shifts": 11, "toi": 1432.0, "avg": 130.1818181818182, "median": 123.0, "longest": 198.0, "shortest": 80.0, "play": 1068.0, "per": [[3, 439.0, 146.33333333333334], [3, 330.0, 110.0], [5, 663.0, 132.6]], "plus_minus": 2, "role": null, "role_share": null}, {"num": 61, "name": "Prozhogin", "sub": false, "shifts": 14, "toi": 1921.0, "avg": 137.21428571428572, "median": 127.5, "longest": 254.0, "shortest": 76.0, "play": 1473.0, "per": [[4, 607.0, 151.75], [4, 536.0, 134.0], [6, 778.0, 129.66666666666666]], "plus_minus": 2, "role": null, "role_share": null}, {"num": 64, "name": "Belov", "sub": false, "shifts": 10, "toi": 930.0, "avg": 93.0, "median": 88.0, "longest": 143.0, "shortest": 54.0, "play": 671.0, "per": [[4, 364.0, 91.0], [2, 128.0, 64.0], [4, 438.0, 109.5]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 74, "name": "Bronnikov", "sub": false, "shifts": 15, "toi": 2214.0, "avg": 147.6, "median": 140.0, "longest": 237.0, "shortest": 42.0, "play": 1569.0, "per": [[5, 570.0, 114.0], [4, 694.0, 173.5], [6, 950.0, 158.33333333333334]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 82, "name": "Podkorytov", "sub": false, "shifts": 12, "toi": 1464.0, "avg": 122.0, "median": 132.0, "longest": 199.0, "shortest": 26.0, "play": 1103.0, "per": [[4, 422.0, 105.5], [3, 471.0, 157.0], [5, 571.0, 114.2]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 89, "name": "Olyanich", "sub": false, "shifts": 11, "toi": 1120.0, "avg": 101.81818181818181, "median": 90.0, "longest": 190.0, "shortest": 27.0, "play": 807.0, "per": [[3, 335.0, 111.66666666666667], [4, 348.0, 87.0], [4, 437.0, 109.25]], "plus_minus": 1, "role": null, "role_share": null}, {"num": 90, "name": "Ivanov", "sub": false, "shifts": 15, "toi": 1992.0, "avg": 132.8, "median": 122.0, "longest": 250.0, "shortest": 76.0, "play": 1406.0, "per": [[6, 669.0, 111.5], [3, 581.0, 193.66666666666666], [6, 742.0, 123.66666666666667]], "plus_minus": 2, "role": null, "role_share": null}], "highlights": [{"type": "penalty", "player": 4, "t": 1298, "clip": "clips/penalty-4.mp4", "poster": "clips/penalty-4.jpg", "note": "A Sea Otter goes down in front of our net; 3-minute minor", "period": "P2", "on_ice": []}, {"type": "goal", "team": "against", "t": 2571, "clip": "clips/goal-1.mp4", "poster": "clips/goal-1.jpg", "note": "Scramble at our net", "period": "P3", "on_ice": [13, 14, 18, 74, 82]}, {"type": "goal", "team": "for", "t": 2756, "clip": "clips/goal-2.mp4", "poster": "clips/goal-2.jpg", "note": "Pressure at their net ties it 1-1", "period": "P3", "on_ice": [12, 31, 61, 64, 90]}, {"type": "goal", "team": "for", "t": 3184, "clip": "clips/goal-3.mp4", "poster": "clips/goal-3.jpg", "note": "Goalie down and the go-ahead goal", "period": "P3", "on_ice": [13, 31, 74, 82, 90]}, {"type": "penalty", "player": 90, "t": 3528, "clip": "clips/penalty-90.mp4", "poster": "clips/penalty-90.jpg", "note": "Whistle as play comes into our zone; 2-minute minor", "period": "P3", "on_ice": []}, {"type": "goal", "team": "for", "t": 3864, "clip": "clips/goal-4.mp4", "poster": "clips/goal-4.jpg", "note": "Rush to the net makes it 3-1", "period": "P3", "on_ice": [12, 14, 61, 74, 82, 89]}], "saves": [], "goal": {"goalies": [{"num": 58, "name": "Fisenko"}], "faced": 26, "ga": 1, "per": [{"label": "P1", "faced": 4, "ga": 0}, {"label": "P2", "faced": 9, "ga": 0}, {"label": "P3", "faced": 13, "ga": 1}], "goals": [{"hl": 1, "period": "P3", "clock": null, "note": "Scramble at our net", "pk": false, "en": false}], "kills": 2, "kills_clean": 2, "shutout": null, "def": 0.3063}, "opponent": "SEA Otters", "team": "LADA Turbo Kings", "stoppages": [[0, 7], [267, 290], [396, 424], [757, 771], [771, 801], [893, 921], [1084, 1108], [1179, 1219], [1300, 1341], [1367, 1383], [1531, 1560], [1702, 1728], [1728, 1770], [1770, 1803], [1803, 1835], [1851, 1878], [1978, 2023], [2150, 2186], [2372, 2397], [2397, 2421], [2451, 2466], [2522, 2551], [2572, 2602], [2757, 2789], [2973, 3012], [3012, 3043], [3043, 3075], [3185, 3217], [3318, 3341], [3392, 3448], [3471, 3488], [3641, 3669], [3684, 3707], [3759, 3791], [3865, 3900]], "shifts": [{"player": 4, "period": "P1", "t0": 210.0, "t1": 377.0}, {"player": 4, "period": "P1", "t0": 535.0, "t1": 634.0}, {"player": 4, "period": "P1", "t0": 834.0, "t1": 969.0}, {"player": 12, "period": "P1", "t0": 107.0, "t1": 199.0}, {"player": 12, "period": "P1", "t0": 421.0, "t1": 482.0}, {"player": 12, "period": "P1", "t0": 636.0, "t1": 760.0}, {"player": 12, "period": "P1", "t0": 886.0, "t1": 1086.0}, {"player": 13, "period": "P1", "t0": 0.0, "t1": 105.0}, {"player": 13, "period": "P1", "t0": 228.0, "t1": 412.0}, {"player": 13, "period": "P1", "t0": 471.0, "t1": 636.0}, {"player": 13, "period": "P1", "t0": 754.0, "t1": 889.0}, {"player": 14, "period": "P1", "t0": 76.0, "t1": 184.0}, {"player": 14, "period": "P1", "t0": 274.0, "t1": 377.0}, {"player": 14, "period": "P1", "t0": 467.0, "t1": 542.0}, {"player": 14, "period": "P1", "t0": 701.0, "t1": 791.0}, {"player": 14, "period": "P1", "t0": 905.0, "t1": 1049.0}, {"player": 18, "period": "P1", "t0": 110.0, "t1": 230.0}, {"player": 18, "period": "P1", "t0": 536.0, "t1": 661.0}, {"player": 18, "period": "P1", "t0": 907.0, "t1": 1049.0}, {"player": 31, "period": "P1", "t0": 0.0, "t1": 111.0}, {"player": 31, "period": "P1", "t0": 369.0, "t1": 543.0}, {"player": 31, "period": "P1", "t0": 758.0, "t1": 912.0}, {"player": 61, "period": "P1", "t0": 105.0, "t1": 228.0}, {"player": 61, "period": "P1", "t0": 371.0, "t1": 473.0}, {"player": 61, "period": "P1", "t0": 634.0, "t1": 762.0}, {"player": 61, "period": "P1", "t0": 874.0, "t1": 1128.0}, {"player": 64, "period": "P1", "t0": 0.0, "t1": 103.0}, {"player": 64, "period": "P1", "t0": 369.0, "t1": 423.0}, {"player": 64, "period": "P1", "t0": 632.0, "t1": 705.0}, {"player": 64, "period": "P1", "t0": 967.0, "t1": 1101.0}, {"player": 74, "period": "P1", "t0": 0.0, "t1": 107.0}, {"player": 74, "period": "P1", "t0": 224.0, "t1": 352.0}, {"player": 74, "period": "P1", "t0": 469.0, "t1": 635.0}, {"player": 74, "period": "P1", "t0": 754.0, "t1": 881.0}, {"player": 74, "period": "P1", "t0": 1086.0, "t1": 1128.0}, {"player": 82, "period": "P1", "t0": 101.0, "t1": 224.0}, {"player": 82, "period": "P1", "t0": 410.0, "t1": 544.0}, {"player": 82, "period": "P1", "t0": 702.0, "t1": 841.0}, {"player": 82, "period": "P1", "t0": 1102.0, "t1": 1128.0}, {"player": 89, "period": "P1", "t0": 230.0, "t1": 377.0}, {"player": 89, "period": "P1", "t0": 661.0, "t1": 762.0}, {"player": 89, "period": "P1", "t0": 1041.0, "t1": 1128.0}, {"player": 90, "period": "P1", "t0": 0.0, "t1": 77.0}, {"player": 90, "period": "P1", "t0": 182.0, "t1": 275.0}, {"player": 90, "period": "P1", "t0": 349.0, "t1": 468.0}, {"player": 90, "period": "P1", "t0": 542.0, "t1": 710.0}, {"player": 90, "period": "P1", "t0": 785.0, "t1": 910.0}, {"player": 90, "period": "P1", "t0": 1041.0, "t1": 1128.0}, {"player": 4, "period": "P2", "t0": 1281.0, "t1": 1319.0}, {"player": 4, "period": "P2", "t0": 1712.0, "t1": 1863.0}, {"player": 4, "period": "P2", "t0": 2142.0, "t1": 2308.0}, {"player": 12, "period": "P2", "t0": 1307.0, "t1": 1479.0}, {"player": 12, "period": "P2", "t0": 1651.0, "t1": 1795.0}, {"player": 12, "period": "P2", "t0": 2027.0, "t1": 2165.0}, {"player": 13, "period": "P2", "t0": 1179.0, "t1": 1319.0}, {"player": 13, "period": "P2", "t0": 1488.0, "t1": 1649.0}, {"player": 13, "period": "P2", "t0": 1792.0, "t1": 2006.0}, {"player": 13, "period": "P2", "t0": 2172.0, "t1": 2318.0}, {"player": 14, "period": "P2", "t0": 1490.0, "t1": 1608.0}, {"player": 14, "period": "P2", "t0": 1797.0, "t1": 1983.0}, {"player": 14, "period": "P2", "t0": 2146.0, "t1": 2318.0}, {"player": 18, "period": "P2", "t0": 1317.0, "t1": 1488.0}, {"player": 18, "period": "P2", "t0": 1642.0, "t1": 1698.0}, {"player": 18, "period": "P2", "t0": 1983.0, "t1": 2117.0}, {"player": 31, "period": "P2", "t0": 1179.0, "t1": 1309.0}, {"player": 31, "period": "P2", "t0": 1523.0, "t1": 1641.0}, {"player": 31, "period": "P2", "t0": 1863.0, "t1": 1945.0}, {"player": 61, "period": "P2", "t0": 1317.0, "t1": 1489.0}, {"player": 61, "period": "P2", "t0": 1647.0, "t1": 1791.0}, {"player": 61, "period": "P2", "t0": 2028.0, "t1": 2172.0}, {"player": 61, "period": "P2", "t0": 2242.0, "t1": 2318.0}, {"player": 64, "period": "P2", "t0": 1517.0, "t1": 1577.0}, {"player": 64, "period": "P2", "t0": 1877.0, "t1": 1945.0}, {"player": 74, "period": "P2", "t0": 1179.0, "t1": 1319.0}, {"player": 74, "period": "P2", "t0": 1481.0, "t1": 1649.0}, {"player": 74, "period": "P2", "t0": 1790.0, "t1": 2027.0}, {"player": 74, "period": "P2", "t0": 2169.0, "t1": 2318.0}, {"player": 82, "period": "P2", "t0": 1179.0, "t1": 1309.0}, {"player": 82, "period": "P2", "t0": 1577.0, "t1": 1719.0}, {"player": 82, "period": "P2", "t0": 1945.0, "t1": 2144.0}, {"player": 89, "period": "P2", "t0": 1317.0, "t1": 1507.0}, {"player": 89, "period": "P2", "t0": 1719.0, "t1": 1788.0}, {"player": 89, "period": "P2", "t0": 2113.0, "t1": 2140.0}, {"player": 89, "period": "P2", "t0": 2172.0, "t1": 2234.0}, {"player": 90, "period": "P2", "t0": 1179.0, "t1": 1319.0}, {"player": 90, "period": "P2", "t0": 1608.0, "t1": 1858.0}, {"player": 90, "period": "P2", "t0": 1979.0, "t1": 2170.0}, {"player": 4, "period": "P3", "t0": 2588.0, "t1": 2674.0}, {"player": 4, "period": "P3", "t0": 2887.0, "t1": 2989.0}, {"player": 4, "period": "P3", "t0": 3208.0, "t1": 3325.0}, {"player": 4, "period": "P3", "t0": 3548.0, "t1": 3733.0}, {"player": 4, "period": "P3", "t0": 3885.0, "t1": 4013.0}, {"player": 12, "period": "P3", "t0": 2372.0, "t1": 2527.0}, {"player": 12, "period": "P3", "t0": 2670.0, "t1": 2785.0}, {"player": 12, "period": "P3", "t0": 2878.0, "t1": 3001.0}, {"player": 12, "period": "P3", "t0": 3209.0, "t1": 3327.0}, {"player": 12, "period": "P3", "t0": 3488.0, "t1": 3549.0}, {"player": 12, "period": "P3", "t0": 3776.0, "t1": 3892.0}, {"player": 13, "period": "P3", "t0": 2524.0, "t1": 2674.0}, {"player": 13, "period": "P3", "t0": 2780.0, "t1": 2889.0}, {"player": 13, "period": "P3", "t0": 2993.0, "t1": 3203.0}, {"player": 13, "period": "P3", "t0": 3326.0, "t1": 3482.0}, {"player": 13, "period": "P3", "t0": 3601.0, "t1": 3784.0}, {"player": 13, "period": "P3", "t0": 3879.0, "t1": 4013.0}, {"player": 14, "period": "P3", "t0": 2491.0, "t1": 2677.0}, {"player": 14, "period": "P3", "t0": 2771.0, "t1": 2872.0}, {"player": 14, "period": "P3", "t0": 2997.0, "t1": 3135.0}, {"player": 14, "period": "P3", "t0": 3205.0, "t1": 3326.0}, {"player": 14, "period": "P3", "t0": 3753.0, "t1": 3887.0}, {"player": 14, "period": "P3", "t0": 3972.0, "t1": 4013.0}, {"player": 18, "period": "P3", "t0": 2456.0, "t1": 2587.0}, {"player": 18, "period": "P3", "t0": 2780.0, "t1": 2878.0}, {"player": 18, "period": "P3", "t0": 3203.0, "t1": 3329.0}, {"player": 18, "period": "P3", "t0": 3649.0, "t1": 3781.0}, {"player": 31, "period": "P3", "t0": 2380.0, "t1": 2460.0}, {"player": 31, "period": "P3", "t0": 2674.0, "t1": 2773.0}, {"player": 31, "period": "P3", "t0": 3001.0, "t1": 3199.0}, {"player": 31, "period": "P3", "t0": 3484.0, "t1": 3647.0}, {"player": 31, "period": "P3", "t0": 3890.0, "t1": 4013.0}, {"player": 61, "period": "P3", "t0": 2372.0, "t1": 2539.0}, {"player": 61, "period": "P3", "t0": 2668.0, "t1": 2780.0}, {"player": 61, "period": "P3", "t0": 2874.0, "t1": 3001.0}, {"player": 61, "period": "P3", "t0": 3208.0, "t1": 3329.0}, {"player": 61, "period": "P3", "t0": 3464.0, "t1": 3598.0}, {"player": 61, "period": "P3", "t0": 3775.0, "t1": 3892.0}, {"player": 64, "period": "P3", "t0": 2377.0, "t1": 2496.0}, {"player": 64, "period": "P3", "t0": 2677.0, "t1": 2778.0}, {"player": 64, "period": "P3", "t0": 3001.0, "t1": 3144.0}, {"player": 64, "period": "P3", "t0": 3329.0, "t1": 3404.0}, {"player": 74, "period": "P3", "t0": 2534.0, "t1": 2669.0}, {"player": 74, "period": "P3", "t0": 2784.0, "t1": 2871.0}, {"player": 74, "period": "P3", "t0": 3001.0, "t1": 3209.0}, {"player": 74, "period": "P3", "t0": 3329.0, "t1": 3462.0}, {"player": 74, "period": "P3", "t0": 3548.0, "t1": 3782.0}, {"player": 74, "period": "P3", "t0": 3860.0, "t1": 4013.0}, {"player": 82, "period": "P3", "t0": 2488.0, "t1": 2588.0}, {"player": 82, "period": "P3", "t0": 2776.0, "t1": 2890.0}, {"player": 82, "period": "P3", "t0": 3131.0, "t1": 3194.0}, {"player": 82, "period": "P3", "t0": 3398.0, "t1": 3546.0}, {"player": 82, "period": "P3", "t0": 3739.0, "t1": 3885.0}, {"player": 89, "period": "P3", "t0": 2582.0, "t1": 2667.0}, {"player": 89, "period": "P3", "t0": 2887.0, "t1": 2996.0}, {"player": 89, "period": "P3", "t0": 3329.0, "t1": 3482.0}, {"player": 89, "period": "P3", "t0": 3775.0, "t1": 3865.0}, {"player": 90, "period": "P3", "t0": 2375.0, "t1": 2498.0}, {"player": 90, "period": "P3", "t0": 2664.0, "t1": 2774.0}, {"player": 90, "period": "P3", "t0": 2871.0, "t1": 2993.0}, {"player": 90, "period": "P3", "t0": 3127.0, "t1": 3203.0}, {"player": 90, "period": "P3", "t0": 3320.0, "t1": 3545.0}, {"player": 90, "period": "P3", "t0": 3887.0, "t1": 3973.0}], "video": "https://youtu.be/mUzkuUpb4n4", "fun": {"pairs": [{"a": 13, "b": 74, "sec": 2053}, {"a": 12, "b": 61, "sec": 1590}, {"a": 13, "b": 14, "sec": 1150}], "unit": {"players": [13, 14, 31, 64, 74], "sec": 272}, "periods": [{"label": "P1", "avg": 120.41666666666667, "n": 48}, {"label": "P2", "avg": 138.33333333333334, "n": 39}, {"label": "P3", "avg": 127.53968253968254, "n": 63}], "quickest": {"num": 64, "avg": 93.0}, "most": {"nums": [74, 90], "n": 15}, "pk": [{"period": "P2", "to": 338, "player": 4, "crew": [{"num": 89, "sec": 188}, {"num": 61, "sec": 170}, {"num": 18, "sec": 169}, {"num": 12, "sec": 160}, {"num": 74, "sec": 36}, {"num": 13, "sec": 29}, {"num": 14, "sec": 27}], "from": 140}, {"period": "P3", "to": 1381, "player": 90, "crew": [{"num": 74, "sec": 205}, {"num": 4, "sec": 185}, {"num": 13, "sec": 152}, {"num": 18, "sec": 104}, {"num": 31, "sec": 102}, {"num": 61, "sec": 53}, {"num": 82, "sec": 15}], "from": 1173}], "reads": [{"num": 13, "n": 564}, {"num": 31, "n": 489}, {"num": 90, "n": 299}, {"num": 61, "n": 170}, {"num": 89, "n": 161}, {"num": 18, "n": 135}, {"num": 64, "n": 104}, {"num": 14, "n": 85}, {"num": 74, "n": 62}, {"num": 12, "n": 48}, {"num": 4, "n": 23}, {"num": 82, "n": 21}, {"num": 33, "n": 3}], "pipeline": {"detections": 668963, "crops": 105311, "reads": 5716, "reviewed": 828}}, "shots": {"P1": [11, 4], "P2": [10, 9], "P3": [17, 13]}, "ice": null};
+const DATA = {"periods": [{"label": "P1", "start": 0, "end": 1128}, {"label": "P2", "start": 1179, "end": 2318}, {"label": "P3", "start": 2372, "end": 4013}], "players": [{"num": 4, "name": "Sokolov", "sub": false, "shifts": 11, "toi": 1374.0, "avg": 124.9090909090909, "median": 128.0, "longest": 185.0, "shortest": 38.0, "play": 1021.0, "per": [[3, 401.0, 133.66666666666666], [3, 355.0, 118.33333333333333], [5, 618.0, 123.6]], "plus_minus": 0, "role": null, "role_share": null, "wing": null}, {"num": 12, "name": "Kondratenko", "sub": false, "shifts": 13, "toi": 1619.0, "avg": 124.53846153846153, "median": 123.0, "longest": 200.0, "shortest": 61.0, "play": 1241.0, "per": [[4, 477.0, 119.25], [3, 454.0, 151.33333333333334], [6, 688.0, 114.66666666666667]], "plus_minus": 2, "role": null, "role_share": null, "wing": null}, {"num": 13, "name": "Belousenko", "sub": false, "shifts": 14, "toi": 2192.0, "avg": 156.57142857142858, "median": 153.0, "longest": 214.0, "shortest": 105.0, "play": 1557.0, "per": [[4, 589.0, 147.25], [4, 661.0, 165.25], [6, 942.0, 157.0]], "plus_minus": 0, "role": null, "role_share": null, "wing": null}, {"num": 14, "name": "Radutskiy", "sub": false, "shifts": 14, "toi": 1717.0, "avg": 122.64285714285714, "median": 119.5, "longest": 186.0, "shortest": 41.0, "play": 1287.0, "per": [[5, 520.0, 104.0], [3, 476.0, 158.66666666666666], [6, 721.0, 120.16666666666667]], "plus_minus": 0, "role": null, "role_share": null, "wing": null}, {"num": 18, "name": "Petrov", "sub": false, "shifts": 10, "toi": 1235.0, "avg": 123.5, "median": 128.5, "longest": 171.0, "shortest": 56.0, "play": 988.0, "per": [[3, 387.0, 129.0], [3, 361.0, 120.33333333333333], [4, 487.0, 121.75]], "plus_minus": -1, "role": null, "role_share": null, "wing": null}, {"num": 31, "name": "Vasyliev", "sub": false, "shifts": 11, "toi": 1432.0, "avg": 130.1818181818182, "median": 123.0, "longest": 198.0, "shortest": 80.0, "play": 1068.0, "per": [[3, 439.0, 146.33333333333334], [3, 330.0, 110.0], [5, 663.0, 132.6]], "plus_minus": 2, "role": null, "role_share": null, "wing": null}, {"num": 61, "name": "Prozhogin", "sub": false, "shifts": 14, "toi": 1921.0, "avg": 137.21428571428572, "median": 127.5, "longest": 254.0, "shortest": 76.0, "play": 1473.0, "per": [[4, 607.0, 151.75], [4, 536.0, 134.0], [6, 778.0, 129.66666666666666]], "plus_minus": 2, "role": null, "role_share": null, "wing": null}, {"num": 64, "name": "Belov", "sub": false, "shifts": 10, "toi": 930.0, "avg": 93.0, "median": 88.0, "longest": 143.0, "shortest": 54.0, "play": 671.0, "per": [[4, 364.0, 91.0], [2, 128.0, 64.0], [4, 438.0, 109.5]], "plus_minus": 1, "role": null, "role_share": null, "wing": null}, {"num": 74, "name": "Bronnikov", "sub": false, "shifts": 15, "toi": 2214.0, "avg": 147.6, "median": 140.0, "longest": 237.0, "shortest": 42.0, "play": 1569.0, "per": [[5, 570.0, 114.0], [4, 694.0, 173.5], [6, 950.0, 158.33333333333334]], "plus_minus": 1, "role": null, "role_share": null, "wing": null}, {"num": 82, "name": "Podkorytov", "sub": false, "shifts": 12, "toi": 1464.0, "avg": 122.0, "median": 132.0, "longest": 199.0, "shortest": 26.0, "play": 1103.0, "per": [[4, 422.0, 105.5], [3, 471.0, 157.0], [5, 571.0, 114.2]], "plus_minus": 1, "role": null, "role_share": null, "wing": null}, {"num": 89, "name": "Olyanich", "sub": false, "shifts": 11, "toi": 1120.0, "avg": 101.81818181818181, "median": 90.0, "longest": 190.0, "shortest": 27.0, "play": 807.0, "per": [[3, 335.0, 111.66666666666667], [4, 348.0, 87.0], [4, 437.0, 109.25]], "plus_minus": 1, "role": null, "role_share": null, "wing": null}, {"num": 90, "name": "Ivanov", "sub": false, "shifts": 15, "toi": 1992.0, "avg": 132.8, "median": 122.0, "longest": 250.0, "shortest": 76.0, "play": 1406.0, "per": [[6, 669.0, 111.5], [3, 581.0, 193.66666666666666], [6, 742.0, 123.66666666666667]], "plus_minus": 2, "role": null, "role_share": null, "wing": null}], "highlights": [{"type": "penalty", "player": 4, "t": 1298, "clip": "clips/penalty-4.mp4", "poster": "clips/penalty-4.jpg", "note": "A Sea Otter goes down in front of the LADA net; 3-minute minor", "period": "P2", "on_ice": []}, {"type": "goal", "team": "against", "t": 2571, "clip": "clips/goal-1.mp4", "poster": "clips/goal-1.jpg", "note": "Scramble at the LADA net", "period": "P3", "on_ice": [13, 14, 18, 74, 82]}, {"type": "goal", "team": "for", "t": 2756, "clip": "clips/goal-2.mp4", "poster": "clips/goal-2.jpg", "note": "Pressure at the opponent's net ties it 1-1", "period": "P3", "on_ice": [12, 31, 61, 64, 90]}, {"type": "goal", "team": "for", "t": 3184, "clip": "clips/goal-3.mp4", "poster": "clips/goal-3.jpg", "note": "Goalie down and the go-ahead goal", "period": "P3", "on_ice": [13, 31, 74, 82, 90]}, {"type": "penalty", "player": 90, "t": 3528, "clip": "clips/penalty-90.mp4", "poster": "clips/penalty-90.jpg", "note": "Whistle as play comes into the LADA zone; 2-minute minor", "period": "P3", "on_ice": []}, {"type": "goal", "team": "for", "t": 3864, "clip": "clips/goal-4.mp4", "poster": "clips/goal-4.jpg", "note": "Rush to the net makes it 3-1", "period": "P3", "on_ice": [12, 14, 61, 74, 82, 89]}], "saves": [], "shot_map": [], "shot_map_for": [], "goal": {"goalies": [{"num": 58, "name": "Fisenko"}], "faced": 26, "ga": 1, "per": [{"label": "P1", "faced": 4, "ga": 0}, {"label": "P2", "faced": 9, "ga": 0}, {"label": "P3", "faced": 13, "ga": 1}], "goals": [{"hl": 1, "period": "P3", "clock": null, "note": "Scramble at the LADA net", "pk": false, "en": false}], "kills": 2, "kills_clean": 2, "shutout": null, "def": 0.3063}, "opponent": "SEA Otters", "team": "LADA Turbo Kings", "stoppages": [[0, 7], [267, 290], [396, 424], [757, 771], [771, 801], [893, 921], [1084, 1108], [1179, 1219], [1300, 1341], [1367, 1383], [1531, 1560], [1702, 1728], [1728, 1770], [1770, 1803], [1803, 1835], [1851, 1878], [1978, 2023], [2150, 2186], [2372, 2397], [2397, 2421], [2451, 2466], [2522, 2551], [2572, 2602], [2757, 2789], [2973, 3012], [3012, 3043], [3043, 3075], [3185, 3217], [3318, 3341], [3392, 3448], [3471, 3488], [3641, 3669], [3684, 3707], [3759, 3791], [3865, 3900]], "shifts": [{"player": 4, "period": "P1", "t0": 210.0, "t1": 377.0}, {"player": 4, "period": "P1", "t0": 535.0, "t1": 634.0}, {"player": 4, "period": "P1", "t0": 834.0, "t1": 969.0}, {"player": 12, "period": "P1", "t0": 107.0, "t1": 199.0}, {"player": 12, "period": "P1", "t0": 421.0, "t1": 482.0}, {"player": 12, "period": "P1", "t0": 636.0, "t1": 760.0}, {"player": 12, "period": "P1", "t0": 886.0, "t1": 1086.0}, {"player": 13, "period": "P1", "t0": 0.0, "t1": 105.0}, {"player": 13, "period": "P1", "t0": 228.0, "t1": 412.0}, {"player": 13, "period": "P1", "t0": 471.0, "t1": 636.0}, {"player": 13, "period": "P1", "t0": 754.0, "t1": 889.0}, {"player": 14, "period": "P1", "t0": 76.0, "t1": 184.0}, {"player": 14, "period": "P1", "t0": 274.0, "t1": 377.0}, {"player": 14, "period": "P1", "t0": 467.0, "t1": 542.0}, {"player": 14, "period": "P1", "t0": 701.0, "t1": 791.0}, {"player": 14, "period": "P1", "t0": 905.0, "t1": 1049.0}, {"player": 18, "period": "P1", "t0": 110.0, "t1": 230.0}, {"player": 18, "period": "P1", "t0": 536.0, "t1": 661.0}, {"player": 18, "period": "P1", "t0": 907.0, "t1": 1049.0}, {"player": 31, "period": "P1", "t0": 0.0, "t1": 111.0}, {"player": 31, "period": "P1", "t0": 369.0, "t1": 543.0}, {"player": 31, "period": "P1", "t0": 758.0, "t1": 912.0}, {"player": 61, "period": "P1", "t0": 105.0, "t1": 228.0}, {"player": 61, "period": "P1", "t0": 371.0, "t1": 473.0}, {"player": 61, "period": "P1", "t0": 634.0, "t1": 762.0}, {"player": 61, "period": "P1", "t0": 874.0, "t1": 1128.0}, {"player": 64, "period": "P1", "t0": 0.0, "t1": 103.0}, {"player": 64, "period": "P1", "t0": 369.0, "t1": 423.0}, {"player": 64, "period": "P1", "t0": 632.0, "t1": 705.0}, {"player": 64, "period": "P1", "t0": 967.0, "t1": 1101.0}, {"player": 74, "period": "P1", "t0": 0.0, "t1": 107.0}, {"player": 74, "period": "P1", "t0": 224.0, "t1": 352.0}, {"player": 74, "period": "P1", "t0": 469.0, "t1": 635.0}, {"player": 74, "period": "P1", "t0": 754.0, "t1": 881.0}, {"player": 74, "period": "P1", "t0": 1086.0, "t1": 1128.0}, {"player": 82, "period": "P1", "t0": 101.0, "t1": 224.0}, {"player": 82, "period": "P1", "t0": 410.0, "t1": 544.0}, {"player": 82, "period": "P1", "t0": 702.0, "t1": 841.0}, {"player": 82, "period": "P1", "t0": 1102.0, "t1": 1128.0}, {"player": 89, "period": "P1", "t0": 230.0, "t1": 377.0}, {"player": 89, "period": "P1", "t0": 661.0, "t1": 762.0}, {"player": 89, "period": "P1", "t0": 1041.0, "t1": 1128.0}, {"player": 90, "period": "P1", "t0": 0.0, "t1": 77.0}, {"player": 90, "period": "P1", "t0": 182.0, "t1": 275.0}, {"player": 90, "period": "P1", "t0": 349.0, "t1": 468.0}, {"player": 90, "period": "P1", "t0": 542.0, "t1": 710.0}, {"player": 90, "period": "P1", "t0": 785.0, "t1": 910.0}, {"player": 90, "period": "P1", "t0": 1041.0, "t1": 1128.0}, {"player": 4, "period": "P2", "t0": 1281.0, "t1": 1319.0}, {"player": 4, "period": "P2", "t0": 1712.0, "t1": 1863.0}, {"player": 4, "period": "P2", "t0": 2142.0, "t1": 2308.0}, {"player": 12, "period": "P2", "t0": 1307.0, "t1": 1479.0}, {"player": 12, "period": "P2", "t0": 1651.0, "t1": 1795.0}, {"player": 12, "period": "P2", "t0": 2027.0, "t1": 2165.0}, {"player": 13, "period": "P2", "t0": 1179.0, "t1": 1319.0}, {"player": 13, "period": "P2", "t0": 1488.0, "t1": 1649.0}, {"player": 13, "period": "P2", "t0": 1792.0, "t1": 2006.0}, {"player": 13, "period": "P2", "t0": 2172.0, "t1": 2318.0}, {"player": 14, "period": "P2", "t0": 1490.0, "t1": 1608.0}, {"player": 14, "period": "P2", "t0": 1797.0, "t1": 1983.0}, {"player": 14, "period": "P2", "t0": 2146.0, "t1": 2318.0}, {"player": 18, "period": "P2", "t0": 1317.0, "t1": 1488.0}, {"player": 18, "period": "P2", "t0": 1642.0, "t1": 1698.0}, {"player": 18, "period": "P2", "t0": 1983.0, "t1": 2117.0}, {"player": 31, "period": "P2", "t0": 1179.0, "t1": 1309.0}, {"player": 31, "period": "P2", "t0": 1523.0, "t1": 1641.0}, {"player": 31, "period": "P2", "t0": 1863.0, "t1": 1945.0}, {"player": 61, "period": "P2", "t0": 1317.0, "t1": 1489.0}, {"player": 61, "period": "P2", "t0": 1647.0, "t1": 1791.0}, {"player": 61, "period": "P2", "t0": 2028.0, "t1": 2172.0}, {"player": 61, "period": "P2", "t0": 2242.0, "t1": 2318.0}, {"player": 64, "period": "P2", "t0": 1517.0, "t1": 1577.0}, {"player": 64, "period": "P2", "t0": 1877.0, "t1": 1945.0}, {"player": 74, "period": "P2", "t0": 1179.0, "t1": 1319.0}, {"player": 74, "period": "P2", "t0": 1481.0, "t1": 1649.0}, {"player": 74, "period": "P2", "t0": 1790.0, "t1": 2027.0}, {"player": 74, "period": "P2", "t0": 2169.0, "t1": 2318.0}, {"player": 82, "period": "P2", "t0": 1179.0, "t1": 1309.0}, {"player": 82, "period": "P2", "t0": 1577.0, "t1": 1719.0}, {"player": 82, "period": "P2", "t0": 1945.0, "t1": 2144.0}, {"player": 89, "period": "P2", "t0": 1317.0, "t1": 1507.0}, {"player": 89, "period": "P2", "t0": 1719.0, "t1": 1788.0}, {"player": 89, "period": "P2", "t0": 2113.0, "t1": 2140.0}, {"player": 89, "period": "P2", "t0": 2172.0, "t1": 2234.0}, {"player": 90, "period": "P2", "t0": 1179.0, "t1": 1319.0}, {"player": 90, "period": "P2", "t0": 1608.0, "t1": 1858.0}, {"player": 90, "period": "P2", "t0": 1979.0, "t1": 2170.0}, {"player": 4, "period": "P3", "t0": 2588.0, "t1": 2674.0}, {"player": 4, "period": "P3", "t0": 2887.0, "t1": 2989.0}, {"player": 4, "period": "P3", "t0": 3208.0, "t1": 3325.0}, {"player": 4, "period": "P3", "t0": 3548.0, "t1": 3733.0}, {"player": 4, "period": "P3", "t0": 3885.0, "t1": 4013.0}, {"player": 12, "period": "P3", "t0": 2372.0, "t1": 2527.0}, {"player": 12, "period": "P3", "t0": 2670.0, "t1": 2785.0}, {"player": 12, "period": "P3", "t0": 2878.0, "t1": 3001.0}, {"player": 12, "period": "P3", "t0": 3209.0, "t1": 3327.0}, {"player": 12, "period": "P3", "t0": 3488.0, "t1": 3549.0}, {"player": 12, "period": "P3", "t0": 3776.0, "t1": 3892.0}, {"player": 13, "period": "P3", "t0": 2524.0, "t1": 2674.0}, {"player": 13, "period": "P3", "t0": 2780.0, "t1": 2889.0}, {"player": 13, "period": "P3", "t0": 2993.0, "t1": 3203.0}, {"player": 13, "period": "P3", "t0": 3326.0, "t1": 3482.0}, {"player": 13, "period": "P3", "t0": 3601.0, "t1": 3784.0}, {"player": 13, "period": "P3", "t0": 3879.0, "t1": 4013.0}, {"player": 14, "period": "P3", "t0": 2491.0, "t1": 2677.0}, {"player": 14, "period": "P3", "t0": 2771.0, "t1": 2872.0}, {"player": 14, "period": "P3", "t0": 2997.0, "t1": 3135.0}, {"player": 14, "period": "P3", "t0": 3205.0, "t1": 3326.0}, {"player": 14, "period": "P3", "t0": 3753.0, "t1": 3887.0}, {"player": 14, "period": "P3", "t0": 3972.0, "t1": 4013.0}, {"player": 18, "period": "P3", "t0": 2456.0, "t1": 2587.0}, {"player": 18, "period": "P3", "t0": 2780.0, "t1": 2878.0}, {"player": 18, "period": "P3", "t0": 3203.0, "t1": 3329.0}, {"player": 18, "period": "P3", "t0": 3649.0, "t1": 3781.0}, {"player": 31, "period": "P3", "t0": 2380.0, "t1": 2460.0}, {"player": 31, "period": "P3", "t0": 2674.0, "t1": 2773.0}, {"player": 31, "period": "P3", "t0": 3001.0, "t1": 3199.0}, {"player": 31, "period": "P3", "t0": 3484.0, "t1": 3647.0}, {"player": 31, "period": "P3", "t0": 3890.0, "t1": 4013.0}, {"player": 61, "period": "P3", "t0": 2372.0, "t1": 2539.0}, {"player": 61, "period": "P3", "t0": 2668.0, "t1": 2780.0}, {"player": 61, "period": "P3", "t0": 2874.0, "t1": 3001.0}, {"player": 61, "period": "P3", "t0": 3208.0, "t1": 3329.0}, {"player": 61, "period": "P3", "t0": 3464.0, "t1": 3598.0}, {"player": 61, "period": "P3", "t0": 3775.0, "t1": 3892.0}, {"player": 64, "period": "P3", "t0": 2377.0, "t1": 2496.0}, {"player": 64, "period": "P3", "t0": 2677.0, "t1": 2778.0}, {"player": 64, "period": "P3", "t0": 3001.0, "t1": 3144.0}, {"player": 64, "period": "P3", "t0": 3329.0, "t1": 3404.0}, {"player": 74, "period": "P3", "t0": 2534.0, "t1": 2669.0}, {"player": 74, "period": "P3", "t0": 2784.0, "t1": 2871.0}, {"player": 74, "period": "P3", "t0": 3001.0, "t1": 3209.0}, {"player": 74, "period": "P3", "t0": 3329.0, "t1": 3462.0}, {"player": 74, "period": "P3", "t0": 3548.0, "t1": 3782.0}, {"player": 74, "period": "P3", "t0": 3860.0, "t1": 4013.0}, {"player": 82, "period": "P3", "t0": 2488.0, "t1": 2588.0}, {"player": 82, "period": "P3", "t0": 2776.0, "t1": 2890.0}, {"player": 82, "period": "P3", "t0": 3131.0, "t1": 3194.0}, {"player": 82, "period": "P3", "t0": 3398.0, "t1": 3546.0}, {"player": 82, "period": "P3", "t0": 3739.0, "t1": 3885.0}, {"player": 89, "period": "P3", "t0": 2582.0, "t1": 2667.0}, {"player": 89, "period": "P3", "t0": 2887.0, "t1": 2996.0}, {"player": 89, "period": "P3", "t0": 3329.0, "t1": 3482.0}, {"player": 89, "period": "P3", "t0": 3775.0, "t1": 3865.0}, {"player": 90, "period": "P3", "t0": 2375.0, "t1": 2498.0}, {"player": 90, "period": "P3", "t0": 2664.0, "t1": 2774.0}, {"player": 90, "period": "P3", "t0": 2871.0, "t1": 2993.0}, {"player": 90, "period": "P3", "t0": 3127.0, "t1": 3203.0}, {"player": 90, "period": "P3", "t0": 3320.0, "t1": 3545.0}, {"player": 90, "period": "P3", "t0": 3887.0, "t1": 3973.0}], "video": "https://youtu.be/mUzkuUpb4n4", "fun": {"pairs": [{"a": 13, "b": 74, "sec": 2053}, {"a": 12, "b": 61, "sec": 1590}, {"a": 13, "b": 14, "sec": 1150}], "unit": {"players": [13, 14, 31, 64, 74], "sec": 272}, "periods": [{"label": "P1", "avg": 120.41666666666667, "n": 48}, {"label": "P2", "avg": 138.33333333333334, "n": 39}, {"label": "P3", "avg": 127.53968253968254, "n": 63}], "quickest": {"num": 64, "avg": 93.0}, "most": {"nums": [74, 90], "n": 15}, "pk": [{"period": "P2", "to": 338, "player": 4, "crew": [{"num": 89, "sec": 188}, {"num": 61, "sec": 170}, {"num": 18, "sec": 169}, {"num": 12, "sec": 160}, {"num": 74, "sec": 36}, {"num": 13, "sec": 29}, {"num": 14, "sec": 27}], "from": 140}, {"period": "P3", "to": 1381, "player": 90, "crew": [{"num": 74, "sec": 205}, {"num": 4, "sec": 185}, {"num": 13, "sec": 152}, {"num": 18, "sec": 104}, {"num": 31, "sec": 102}, {"num": 61, "sec": 53}, {"num": 82, "sec": 15}], "from": 1173}], "reads": [{"num": 13, "n": 564}, {"num": 31, "n": 489}, {"num": 90, "n": 299}, {"num": 61, "n": 170}, {"num": 89, "n": 161}, {"num": 18, "n": 135}, {"num": 64, "n": 104}, {"num": 14, "n": 85}, {"num": 74, "n": 62}, {"num": 12, "n": 48}, {"num": 4, "n": 23}, {"num": 82, "n": 21}, {"num": 33, "n": 3}], "pipeline": {"detections": 668963, "crops": 105311, "reads": 5716, "reviewed": 828}}, "shots": {"P1": [11, 4], "P2": [10, 9], "P3": [17, 13]}, "ice": null};
 const VIDEO = DATA.video;
 // a link to [t] seconds into the video; keeps watch?v= links' own query
 const at = t => { const u = new URL(VIDEO); u.searchParams.set("t", Math.max(0, t)); return u.href; };
@@ -287,6 +369,9 @@ const vlink = (t, inner) => VIDEO ? `<a href="${at(t)}" target="_blank" rel="noo
 const fmt = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const P = DATA.periods;
 
+// the team in a sentence: "LADA" for a LADA team (the user, Dec 15: the teams are LADA and the opponent, never "ours" and
+// "theirs"), else the team's own name
+const US = /^LADA\b/.test(DATA.team) ? "LADA" : DATA.team;
 const ORD = l => ({ P1: "1st", P2: "2nd", P3: "3rd", P4: "OT" })[l] || l;   // a period's short name; an overtime is P4
 
 // one selected player for the whole page (pick() below): the table, the ice map, the shift timeline, every mention of
@@ -330,13 +415,122 @@ const nsh = DATA.players.reduce((a, p) => a + p.shifts, 0);
     .map(([l, p, v]) => `<div class="card" data-pn="${p.num}" tabindex="0" role="button"><h3>${l}</h3><div class="who"><span><span class="n">${p.num}</span> ${p.name || ""}</span><span>${fmt(v)}</span></div></div>`).join("");
 })();
 
+// a shot map card (build_report.shot_map): where each shot was taken from and what became of it. M = {id, title, data,
+// kinds: [[outcome, its words]] in the legend's order, sum: [words, outcomes] for a line under the legend, fold, up,
+// who, aria}. Without `up` it is our zone with our net at the bottom (the blue line at y 25, the goal line at 89): the
+// shots on our goalie. With `up` it is their zone with their net at the top, the ice map's way round: our shots, and
+// with `who` each mark has its shooter (data-n) and the card a list of shooters. A shot from outside the zone sits on
+// the edge away from the net. `fold`: a card a phone starts closed
+const SHTOP = 21;
+const shShape = (k, x = 0, y = 0, a = "", big = false) => k === "goal"   // big: a mark wide enough for a number
+  ? `<g class="shm sh-goal" ${a}><circle class="ring" cx="${x}" cy="${y}" r="${big ? 3.1 : 3}"/><circle class="dot" cx="${x}" cy="${y}" r="${big ? 2.05 : 1.8}"/></g>`
+  : `<circle class="shm sh-${k}" cx="${x}" cy="${y}" r="${big ? 2.05 : 1.7}" ${a}/>`;
+// numbered marks that overlap are pushed apart until they just touch, 5 ft at most from where they were (the user,
+// Dec 15): less than what the camera's depth is good to. pts: [{x, y, r}], r 0 for a mark that stays put
+function shSpread(pts, y0, y1) {
+  const ms = pts.filter(p => p.r); ms.forEach(m => { m.x0 = m.x; m.y0 = m.y; });
+  for (let it = 0; it < 400; it++) {
+    for (let i = 0; i < ms.length; i++) for (let j = i + 1; j < ms.length; j++) { const a = ms[i], b = ms[j], min = a.r + b.r + .2; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d < min) { if (d < .01) { dx = .1 * (j - i); dy = .1; d = Math.hypot(dx, dy); } const p = (min - d) / 2; a.x -= dx / d * p; a.y -= dy / d * p; b.x += dx / d * p; b.y += dy / d * p; } }
+    ms.forEach(m => { const ex = m.x - m.x0, ey = m.y - m.y0, e = Math.hypot(ex, ey); if (e > 5) { m.x = m.x0 + ex / e * 5; m.y = m.y0 + ey / e * 5; }
+      m.x = Math.max(-39.5, Math.min(39.5, m.x)); m.y = Math.max(y0, Math.min(y1, m.y)); }); }
+  ms.forEach(m => { m.x = +m.x.toFixed(2); m.y = +m.y.toFixed(2); });
+}
+let shPaint = () => 0;   // redraws what the team's own shots card owes the selected player
+function shotCard(M) {
+  const SH = M.data, WORD = Object.fromEntries(M.kinds.map(([k, w]) => [k, w.toLowerCase()]));
+  if (!SH.length) return "";
+  const XY = SH.map(s => ({ x: s.h, y: M.up ? Math.min(-s.v, -SHTOP - 2.4) : Math.max(-s.v, SHTOP + 2.4), r: M.who && s.player != null ? (s.outcome === "goal" ? 3.1 : 2.05) : 0 }));
+  if (M.who) shSpread(XY, M.up ? -97 : SHTOP + 2.4, M.up ? -SHTOP - 2.4 : 97);
+  const mark = i => { const s = SH[i], { x, y } = XY[i];
+    const num = M.who && s.player != null;   // the shooter's number in the mark; this map has no "?" (the user, Dec 15), the tooltip says it
+    return `<g class="sh-m" data-p="${s.period}" data-o="${s.outcome}"${s.player != null ? ` data-n="${s.player}"` : ""}>${shShape(s.outcome, x, y, `data-i="${i}" tabindex="0" role="button" aria-label="${ORD(s.period)} ${s.clock}, ${num ? `#${s.player}, ` : ""}${WORD[s.outcome]}"`, num)}` +
+      (num ? `<text class="sh-num on-${s.outcome}" x="${x}" y="${+(y + .86).toFixed(2)}">${s.player}</text>`
+        : s.unsure && !M.who ? `<text class="sh-q${s.outcome === "controlled" ? " on-ring" : ""}" x="${x}" y="${y + 0.95}">?</text>` : "") + "</g>"; };
+  const over = ["unclear", "covered", "controlled", "loose", "goal"];   // drawn in this order: the goal on top
+  const body = `<div class="sh-grid">
+      <div class="chips sh-per" role="group" aria-label="Period"><button type="button" data-p="" aria-pressed="true">Game</button>${
+        P.filter(p => SH.some(s => s.period === p.label)).map(p => `<button type="button" data-p="${p.label}" aria-pressed="false">${ORD(p.label)}</button>`).join("")}</div>
+      <svg viewBox="-44 ${M.up ? -102 : SHTOP} 88 ${102 - SHTOP}" role="img" aria-label="${M.aria}">
+        <g${M.up ? ' transform="scale(1 -1)"' : ""}>
+        <defs><clipPath id="${M.id}-c"><rect x="-42.5" y="-100" width="85" height="200" rx="28"/></clipPath></defs>
+        <rect class="sh-rk" x="-42.5" y="-100" width="85" height="200" rx="28"/>
+        <g clip-path="url(#${M.id}-c)"><rect class="sh-blue" x="-42.5" y="24.5" width="85" height="1"/><rect class="sh-red" x="-42.5" y="88.85" width="85" height=".3"/></g>
+        <circle class="sh-redl" cx="-22" cy="69" r="15"/><circle class="sh-redl" cx="22" cy="69" r="15"/>
+        <circle class="sh-red" cx="-22" cy="69" r="1"/><circle class="sh-red" cx="22" cy="69" r="1"/>
+        <path class="sh-crease" d="M -6 89 A 6 6 0 0 1 6 89 Z"/><rect class="sh-net" x="-3" y="89" width="6" height="3.3"/>
+        <rect class="sh-edge" x="-42.5" y="-100" width="85" height="200" rx="28"/>
+        </g>
+        ${SH.map((s, i) => i).sort((a, b) => over.indexOf(SH[a].outcome) - over.indexOf(SH[b].outcome)).map(mark).join("")}
+      </svg>
+      <div class="sh-side"><ul class="sh-kinds">${M.kinds.filter(([k]) => SH.some(s => s.outcome === k)).map(([k, w]) =>
+        `<li data-o="${k}" role="button" tabindex="0" aria-pressed="false"><span class="sh-k"><svg viewBox="-3.4 -3.4 6.8 6.8" aria-hidden="true">${shShape(k)}</svg>${w}</span><span class="sh-n"></span></li>`).join("")}
+        ${M.sum ? `<li class="sh-sum" data-o="${M.sum[1].join(" ")}" role="button" tabindex="0" aria-pressed="false"><span>${M.sum[0]}</span><span class="sh-n"></span></li>` : ""}</ul>${M.who ? `<ul class="sh-who"></ul>` : ""}
+        <p>Marks show roughly where each shot was taken; tap one to see it, or a shot type to show only those.</p></div>
+    </div>`;
+  return M.fold ? `<details class="card shcard" id="${M.id}"><summary><h3>${M.title}</h3></summary>${body}</details>` : `<div class="card shcard" id="${M.id}">${body}</div>`;
+}
+function shotWire(M) {   // the card's period chips, counts and tooltip; returns what repaints it for the selected player
+  const card = document.getElementById(M.id), SH = M.data, WORD = Object.fromEntries(M.kinds.map(([k, w]) => [k, w.toLowerCase()]));
+  if (!card) return () => 0;
+  if (M.fold) {
+    const wide = matchMedia("(min-width: 700px)"), asked = () => location.hash === "#" + M.id;
+    card.open = wide.matches || asked();   // a phone starts with it closed, unless the link names it
+    wide.addEventListener("change", () => { if (wide.matches) card.open = true; });
+    addEventListener("hashchange", () => { if (asked()) card.open = true; });
+  }
+  const tp = document.createElement("div"); tp.className = "sh-tip"; tp.hidden = true; document.body.append(tp);
+  let pinned = null;   // a tapped mark keeps its tooltip, with a link into the video; it is drawn on top and the others fade
+  const ring = m => { card.querySelectorAll(".sh-m.pin").forEach(g => g.classList.remove("pin")); card.classList.toggle("pinned", !!m);
+    if (m) { const g = m.closest(".sh-m"); g.classList.add("pin"); g.parentNode.append(g); } };
+  const hide = () => { pinned = null; tp.hidden = true; ring(null); };
+  const fill = (m, pin) => { const s = SH[+m.dataset.i]; tp.textContent = `${ORD(s.period)} ${s.clock} · ${WORD[s.outcome]}: ${s.note}`; tp.classList.toggle("pin", pin);
+    if (s.unsure) { const q = document.createElement("div"), i = document.createElement("span"); q.className = "q"; i.className = "qi"; i.textContent = "?";
+      q.append(i, "Not sure which play was the shot."); tp.append(q); }
+    if (pin && VIDEO) { const a = document.createElement("a"); a.href = at(Math.floor(s.t) - 6); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Watch in the full video"; tp.append(a); } };
+  const place = (x, y) => { tp.hidden = false; tp.style.left = Math.max(8, Math.min(x + 12, innerWidth - tp.offsetWidth - 8)) + "px";
+    tp.style.top = Math.min(y + 14, innerHeight - tp.offsetHeight - 8) + "px"; };
+  const pin = m => { pinned = m; ring(m); fill(m, true); const r = m.getBoundingClientRect(); place(r.right, r.bottom); };
+  const mine = e => { const m = e.target.closest && e.target.closest(".shm[data-i]"); return m && card.contains(m) ? m : null; };
+  const who = card.querySelector(".sh-who"), kinds = card.querySelector(".sh-kinds");
+  // a period's marks and numbers together: the count, its share of the shots shown, the sum line, and who shot them
+  // The counts and their shares are of the period's shots whatever type is picked; the marks and the shooters follow the type.
+  let P = "", O = "";   // the period shown ("" the game) and the shot type shown ("" all; the sum line's is two, "covered controlled")
+  let full = true;   // every shot is shown
+  const per = p => { if (who && full) who.style.minHeight = who.getBoundingClientRect().height + "px"; P = p; const ms = [...card.querySelectorAll(".sh-m")], inP = ms.filter(m => !P || m.dataset.p === P), os = O.split(" ");
+    ms.forEach(m => m.toggleAttribute("hidden", !inP.includes(m) || !!O && !os.includes(m.dataset.o)));
+    const on = ms.filter(m => !m.hasAttribute("hidden")), n = o => inP.filter(m => o.includes(m.dataset.o)).length;
+    const put = (li, k) => { const el = li.querySelector(".sh-n"), i = document.createElement("i"); el.textContent = k; i.textContent = k ? Math.round(100 * k / inP.length) + "%" : ""; el.append(i); li.classList.toggle("zero", !k);
+      li.classList.toggle("sel", li.dataset.o === O); li.setAttribute("aria-pressed", String(li.dataset.o === O)); };
+    kinds.querySelectorAll("li").forEach(li => put(li, n(li.dataset.o.split(" ")))); kinds.classList.toggle("filt", !!O);
+    if (who) { const c = {}; on.forEach(m => { const k = m.dataset.n || "", v = c[k] = c[k] || [0, 0]; v[0]++; if (m.dataset.o === "goal") v[1]++; });
+      who.innerHTML = Object.keys(c).sort((a, b) => !a - !b || c[b][0] - c[a][0] || c[b][1] - c[a][1] || a - b).map(k =>
+        `<li><span>${k ? tok(+k) : "Shooter not named"}</span><span class="sh-n">${c[k][0]}<i>${c[k][1] ? `${c[k][1]} goal${c[k][1] > 1 ? "s" : ""}` : ""}</i></span></li>`).join("");
+      markPlayer(); }
+    // the shooters' list keeps the height it had with every shot shown, so a period or a type moves nothing below it
+    full = !P && !O; if (who && full) who.style.minHeight = "";
+    card.querySelectorAll(".sh-per button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === p))); hide(); };
+  per("");
+  card.querySelector(".sh-per").addEventListener("click", e => { const b = e.target.closest("button"); if (b) per(b.dataset.p); });
+  const kind = li => { O = O === li.dataset.o ? "" : li.dataset.o; per(P); };
+  kinds.addEventListener("click", e => { const li = e.target.closest("li"); if (li) kind(li); });
+  kinds.addEventListener("keydown", e => { const li = e.target.closest("li"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); kind(li); } });
+  card.addEventListener("mousemove", e => { if (pinned) return; const m = mine(e); if (m) { fill(m, false); place(e.clientX, e.clientY); } else tp.hidden = true; });
+  card.addEventListener("mouseleave", () => { if (!pinned) tp.hidden = true; });
+  document.addEventListener("click", e => { const m = mine(e); if (m) pin(m); else if (!e.target.closest(".sh-tip")) hide(); });
+  document.addEventListener("keydown", e => { const m = mine(e);
+    if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(m); } else if (e.key === "Escape") hide(); });
+  addEventListener("scroll", () => { if (pinned) hide(); }, { passive: true });
+  return () => card.querySelectorAll(".sh-m").forEach(m => m.classList.toggle("dim", selected !== null && m.dataset.n !== String(selected)));
+}
+
 // in goal: the goalie's game, from the game sheet's shots and score and the goals on video (build_report.in_goal)
 if (DATA.goal) (() => {
   const G = DATA.goal, saves = G.faced - G.ga, top = Math.max(1, ...G.per.map(p => p.faced));
   const pct = G.faced > 0 && G.ga <= G.faced ? (saves / G.faced).toFixed(3).replace(/^0/, "") : "–";
   const nums = [[saves, "saves"], [G.faced, "shots faced"], [pct, "save %"], [G.ga, "goals against"]]
     .concat(G.kills ? [[`${G.kills_clean} of ${G.kills}`, "penalty kills without a goal"]] : [])
-    .concat(G.def != null ? [[`${Math.round(G.def * 100)}%`, "of play in our end"]] : []);
+    .concat(G.def != null ? [[`${Math.round(G.def * 100)}%`, `of play in the ${US} end`]] : []);
   const split = G.per.every(p => p.ga != null);   // false: a goal against isn't on the video, so no saves per period
   const rows = G.per.map(p => `<div class="gper"><span>${ORD(p.label)}</span><div class="gbar"><i style="width:${((split ? p.faced - p.ga : p.faced) / top * 100).toFixed(1)}%"></i>` +
     (split ? `<i class="ga" style="width:${(1 / top * 100).toFixed(1)}%"></i>`.repeat(p.ga) : "") +
@@ -348,17 +542,33 @@ if (DATA.goal) (() => {
         <p>Every shot stopped, ${G.per.map(p => `${p.faced} in ${p.label === "P4" ? "overtime" : `the ${ORD(p.label)}`}`).join(", ")}: the team's ${G.shutout} shutout of the season.</p></div>`
     : `<div class="card"><h3>Goals against</h3><ul class="gas">${G.goals.map(x =>
         `<li><span class="gt">${ORD(x.period)}${x.clock ? ` · ${x.clock} left` : " period"}</span><span class="gh">${x.note}</span>
-          <span class="gs">${x.en ? "into our empty net · " : x.pk ? "on our penalty kill · " : ""}<a href="#hl-${x.hl}">watch</a></span></li>`).join("")}` +
+          <span class="gs">${x.en ? `into the empty ${US} net · ` : x.pk ? `on a ${US} penalty kill · ` : ""}<a href="#hl-${x.hl}">watch</a></span></li>`).join("")}` +
         (more > 0 ? `<li><span class="gs">${more} more ${more > 1 ? "aren't" : "isn't"} on the video.</span></li>` : "") + `</ul></div>`;
   const bs = CLIPS.map((h, i) => [h, i]).filter(([h]) => h.type === "save" && h.best);
   const best = bs.length ? `<div class="card svcard"><h3>Best saves</h3><ul class="gas">${bs.map(([h, i]) => { const c = cut(h);
     return `<li><span class="gt">${c.when}${/\d/.test(c.when.split("·")[1] || "") ? " left" : ""}</span><span class="gh">${c.text}</span><span class="gs"><a href="#hl-${i}">watch</a></span></li>`; }).join("")}</ul></div>` : "";
+  // the shot map: the shots on our net (shotCard below)
+  const SM = { id: "shot-map", title: "Shot map", data: DATA.shot_map || [], fold: true, aria: `Where the shots on the ${US} net were taken from`,
+    kinds: [["covered", "Covered"], ["controlled", "Controlled rebound"], ["loose", "Loose rebound"], ["goal", "Goal"], ["unclear", "Unclear"]],
+    sum: ["Covered or controlled", ["covered", "controlled"]] };
+  const shots = shotCard(SM);
   document.getElementById("goalie").innerHTML =
     (G.goalies.length || G.shutout ? `<div class="ghead">${G.goalies.map(x => `<span>${x.num != null ? `<b>${x.num}</b> ` : ""}${x.name || ""}</span>`).join("<i>·</i>")}${G.shutout ? "<em>Shutout</em>" : ""}</div>` : "") +
     `<div class="numbers">${nums.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
-    <div class="ggrid"><div class="card"><h3>${split ? "Saves" : "Shots faced"} by period</h3>${rows}</div>${right}${best}</div>`;
+    <div class="ggrid"><div class="card"><h3>${split ? "Saves" : "Shots faced"} by period</h3>${rows}</div>${right}${shots}${best}</div>`;
   document.getElementById("goalsec").hidden = false;
+  shotWire(SM);
 })();
+
+// the team's own shots on the other net (build_report.shot_map_for): the same card the other way up, with who shot
+if ((DATA.shot_map_for || []).length) {
+  const M = { id: "shots-for", data: DATA.shot_map_for, up: true, who: true, aria: `Where ${US}'s shots were taken from`,
+    kinds: [["goal", "Goal"], ["loose", "Loose rebound"], ["controlled", "Controlled rebound"], ["covered", "Covered"], ["unclear", "Unclear"]] };   // the goalie's words (the user, Dec 15)
+  document.getElementById("shotsh").textContent = `${US} shots`;
+  document.getElementById("shotsfor").innerHTML = shotCard(M);
+  document.getElementById("shotsec").hidden = false;
+  shPaint = shotWire(M);
+}
 
 // highlights: one player and its caption, chips for the kinds of clip, and the list; a row plays its clip in the
 // player, and the next one follows when it ends. hlPaint() redraws what depends on the selected player
@@ -447,7 +657,7 @@ let hlPaint = () => 0;
     cards.push(`<h3>Most readable jersey</h3><div class="big">${who(top.num)}</div><p>Name read ${top.n.toLocaleString()} times by the software. Hardest to read: ${who(low.num)}, ${low.n} times.</p>`);
   }
   if (F.pipeline) {
-    const P2 = F.pipeline, it = [[P2.detections, "player detections"], [P2.crops, "close-ups of our players"], [P2.reads, "number and name reads"], [P2.reviewed, "tracks checked by eye"]];
+    const P2 = F.pipeline, it = [[P2.detections, "player detections"], [P2.crops, `close-ups of ${US} players`], [P2.reads, "number and name reads"], [P2.reviewed, "tracks checked by eye"]];
     cards.push(`<div class="numbers">${it.filter(x => x[0]).map(([v, l]) => `<div><b>${v.toLocaleString()}</b><span>${l}</span></div>`).join("")}</div>`);
   }
   const box = document.getElementById("fun");
@@ -464,7 +674,11 @@ const t_ = s => (s == null ? "–" : fmt(s));
 const signed = x => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x);
 // D or F: where he played this game, from the tracking (game.json's positions); no tag where it was unclear
 const ROLE = { D: "Defence", F: "Forward" };
-const roleTag = p => p.role ? `<span class="sub role" title="${ROLE[p.role]} this game: one of our two deepest skaters ${Math.round(p.role_share * 100)}% of the time">${p.role}</span>` : "";
+const roleTag = p => p.role ? `<span class="sub role" title="${ROLE[p.role]} this game: one of ${US}'s two deepest skaters ${Math.round(p.role_share * 100)}% of the time">${p.role}</span>` : "";
+// The table and the shift timeline go by position, so that the players who change for each other sit together (a
+// team-mate's ask, Dec 15): defensemen, centres, left and right wings (a forward's `wing`), then whoever is unclear.
+const TLG = [["D", "Defense"], ["C", "Centers"], ["L", "Left wings"], ["R", "Right wings"], ["F", "Forwards"], ["", "Others"]];
+const tlg = p => p.role === "D" ? "D" : p.role === "F" ? p.wing || "F" : "", tlBy = DATA.players.some(p => p.role);
 const COLS = {
   game: [
     { k: "shifts", l: "Shifts", f: p => p.shifts },
@@ -507,9 +721,12 @@ function renderTable() {
     const x = val(a, sortKey), y = val(b, sortKey);
     return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir;
   });
-  rowsEl.innerHTML = rows.map(p => `<tr data-n="${p.num}" class="${selected === p.num ? "sel" : ""}">
+  const row = p => `<tr data-n="${p.num}" class="${selected === p.num ? "sel" : ""}">
     <td class="l num">${p.num}</td><td class="l name">${p.name || (NAMELESS ? "" : "<span style='color:var(--muted)'>(name?)</span>")}${p.sub ? "<span class='sub'>sub</span>" : ""}${roleTag(p)}</td>` +
-    COLS[view].map(c => `<td class="${c.first ? "gs" : ""}">${c.f(p)}</td>`).join("") + "</tr>").join("");
+    COLS[view].map(c => `<td class="${c.first ? "gs" : ""}">${c.f(p)}</td>`).join("") + "</tr>";
+  // by position, each group sorted by the chosen column
+  rowsEl.innerHTML = !tlBy ? rows.map(row).join("") : TLG.map(([k, w]) => { const g = rows.filter(p => tlg(p) === k);
+    return g.length ? `<tr class="gh"><th class="l" colspan="${2 + COLS[view].length}" scope="rowgroup">${w}</th></tr>` + g.map(row).join("") : ""; }).join("");
   tbl.querySelectorAll("th[data-k]").forEach(th => th.setAttribute("aria-sort", th.dataset.k === sortKey ? (sortDir < 0 ? "descending" : "ascending") : "none"));
 }
 function setView(v) {
@@ -521,18 +738,29 @@ function setView(v) {
 document.getElementById("v-game").addEventListener("click", () => setView("game"));
 document.getElementById("v-period").addEventListener("click", () => setView("period"));
 rowsEl.addEventListener("click", e => {
-  const tr = e.target.closest("tr"); if (tr) pick(+tr.dataset.n);
+  const tr = e.target.closest("tr[data-n]"); if (tr) pick(+tr.dataset.n);
 });
 
 // timeline: one lane per player, three period blocks side by side, shared seconds scale
 const svg = document.getElementById("tl");
-const order = [...DATA.players].sort((a, b) => a.num - b.num);
-const LW = 118, LANE = 22, TOP = 30, GAP = 18, W = 1060;
+// Lanes by position (TLG above), each group in the order its players first came on; a game without roles goes by number.
+const tlOn = n => Math.min(...DATA.shifts.filter(s => s.player === n).map(s => s.t0));
+const order = [...DATA.players].sort((a, b) => tlBy && (TLG.findIndex(g => g[0] === tlg(a)) - TLG.findIndex(g => g[0] === tlg(b)) || tlOn(a.num) - tlOn(b.num)) || a.num - b.num);
+// As wide as its box on a wide screen, never under 1060 (a narrower screen scrolls it); drawn again when the box's width changes.
+const tlBox = svg.parentNode;
+let tlW = 0;
+function drawTL() {
+const LW = 118, LANE = 22, TOP = 30, GAP = 18, W = Math.max(1060, Math.floor(tlBox.clientWidth) - 14);
+if (W === tlW) return; tlW = W;
 const totalLen = P.reduce((a, p) => a + (p.end - p.start), 0);
 const scale = (W - LW - GAP * (P.length - 1) - 28) / totalLen;
 const x0s = []; let acc = LW;
 P.forEach(p => { x0s.push(acc); acc += (p.end - p.start) * scale + GAP; });
-const H = TOP + order.length * LANE + 8;
+// each lane's top, with a heading row above a group's first lane
+const HEAD = 20, LY = [], heads = []; { let y = TOP;
+  order.forEach((p, r) => { if (tlBy && (!r || tlg(order[r - 1]) !== tlg(p))) { heads.push([y, TLG.find(g => g[0] === tlg(p))[1]]); y += HEAD; } LY.push(y); y += LANE; });
+  LY.end = y; }
+const H = LY.end + 8;
 svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
 let g = "";
 P.forEach((p, i) => {
@@ -550,17 +778,20 @@ P.forEach((p, i) => {
   const per = P[pi], x = x0s[pi] + (a - per.start) * scale, w = (Math.min(b, per.end) - a) * scale;
   g += `<rect x="${x.toFixed(1)}" y="${TOP - 4}" width="${Math.max(1, w).toFixed(1)}" height="${H - TOP - 2}" class="stop"/>`;
 });
+heads.forEach(([y, w]) => { g += `<text class="mut tlh" x="6" y="${y + 14}" font-size="11">${w.toUpperCase()}</text>`; });
 order.forEach((p, r) => {
-  const y = TOP + r * LANE;
+  const y = LY[r];
   g += `<text x="6" y="${y + 15}" font-size="14" data-pn="${p.num}" tabindex="0" role="button"><tspan font-weight="600" class="tnum">${p.num}</tspan> ${p.name || ""}</text>`;
 });
 DATA.shifts.forEach(s => {
   const r = order.findIndex(p => p.num === s.player), pi = P.findIndex(p => p.label === s.period);
   if (r < 0 || pi < 0) return;
   const per = P[pi], x = x0s[pi] + (s.t0 - per.start) * scale, w = Math.max(2, (s.t1 - s.t0) * scale);
-  g += vlink(Math.round(s.t0) - 3, `<rect class="bar" tabindex="0" data-n="${s.player}" data-tip="#${s.player} ${s.period} ${fmt(s.t0 - per.start)}–${fmt(s.t1 - per.start)} (${fmt(s.t1 - s.t0)})" x="${x.toFixed(1)}" y="${TOP + r * LANE + 3}" width="${w.toFixed(1)}" height="${LANE - 7}" rx="2"/>`);
+  g += vlink(Math.round(s.t0) - 3, `<rect class="bar" tabindex="0" data-n="${s.player}" data-tip="#${s.player} ${s.period} ${fmt(s.t0 - per.start)}–${fmt(s.t1 - per.start)} (${fmt(s.t1 - s.t0)})" x="${x.toFixed(1)}" y="${LY[r] + 3}" width="${w.toFixed(1)}" height="${LANE - 7}" rx="2"/>`);
 });
 svg.innerHTML = g;
+}
+drawTL();
 function highlight() {
   svg.classList.toggle("dim", selected !== null);
   svg.querySelectorAll(".bar").forEach(b => b.classList.toggle("hi", +b.dataset.n === selected));
@@ -573,6 +804,7 @@ svg.addEventListener("mousemove", e => {
   tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 14) + "px";
 });
 svg.addEventListener("mouseleave", () => tip.hidden = true);
+{ let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { const w = tlW; drawTL(); if (tlW !== w) { highlight(); markPlayer(); } }, 150); }); }
 
 // ice maps: the team's beside one player's, from game.json's "ice" (ice.py): 2 ft cells, our net at the bottom
 let iceShow = () => {};
@@ -659,7 +891,7 @@ function markPlayer() {
 const pill = document.getElementById("pick");
 function paint() {
   const p = DATA.players.find(x => x.num === selected), cnt = hlPaint();
-  markPlayer();
+  markPlayer(); shPaint();
   pill.hidden = !p;
   document.body.style.paddingBottom = p ? "64px" : "";   // room for the bar under the last section
   if (p) pill.innerHTML = `<span><b>#${p.num}</b> ${p.name || ""}</span><span class="st">${fmt(p.toi)} on the ice · ${p.shifts} shifts</span>` +

@@ -98,7 +98,7 @@
       ],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "2nd period, clock 15:48 (the sheet says 15:36): Shachak #92 again from Soubochev #9, on the power play with their goalie down, 2-0"
+      "note": "2nd period, clock 15:48 (the sheet says 15:36): Shachak #92 again from Soubochev #9, on the power play with the opponent's goalie down, 2-0"
     },
     {
       "type": "goal",
@@ -118,7 +118,7 @@
       "t": 2383,
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "2nd period, clock 0:02: Best Vibes' #8 Wang from the slot with our goalie down, 3-1"
+      "note": "2nd period, clock 0:02: Best Vibes' #8 Wang from the slot with the LADA goalie down, 3-1"
     },
     {
       "type": "penalty",
@@ -126,7 +126,7 @@
       "t": 1995,
       "clip": "clips/penalty-81.mp4",
       "poster": "clips/penalty-81.jpg",
-      "note": "2nd period, clock 4:50 (posted at 3:51): tripping; their #8 went down hurt. The board ran 3:00 from the faceoff, and the referees sent him back for 4 more seconds after it ran out"
+      "note": "2nd period, clock 4:50 (posted at 3:51): tripping; the opponent's #8 went down hurt. The board ran 3:00 from the faceoff, and the referees sent him back for 4 more seconds after it ran out"
     }
   ],
   "lada_game_id": 32966,

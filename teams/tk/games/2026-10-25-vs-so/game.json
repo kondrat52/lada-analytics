@@ -79,7 +79,7 @@
       ],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 13:13: Radutskiy jams it in at the crease with their goalie down, 1-0"
+      "note": "1st period, clock 13:13: Radutskiy jams it in at the crease with the opponent's goalie down, 1-0"
     },
     {
       "type": "goal",
@@ -89,7 +89,7 @@
       "assists": [],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "1st period, clock 12:08: a forward cuts in past the defence and jams it past our sprawled goalie, 1-1"
+      "note": "1st period, clock 12:08: a forward cuts in past the defence and jams it past the sprawled LADA goalie, 1-1"
     },
     {
       "type": "goal",
@@ -101,7 +101,7 @@
       ],
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "2nd period, clock 11:21: Belousenko out of a scramble at their net, 2-1"
+      "note": "2nd period, clock 11:21: Belousenko out of a scramble at the opponent's net, 2-1"
     },
     {
       "type": "penalty",
@@ -109,7 +109,7 @@
       "t": 2948,
       "clip": "clips/penalty-12.mp4",
       "poster": "clips/penalty-12.jpg",
-      "note": "3rd period, clock 10:41: interference, riding their puck carrier off the far boards toward our net; 2:00 served, no goal"
+      "note": "3rd period, clock 10:41: interference, riding the opponent's puck carrier off the far boards toward the LADA net; 2:00 served, no goal"
     },
     {
       "type": "goal",
@@ -119,7 +119,7 @@
       "assists": [],
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "3rd period, clock 0:49: Belov wins a battle on the far boards at their blue line and pokes it along the boards into the empty net (their goalie pulled for a sixth skater), 3-1"
+      "note": "3rd period, clock 0:49: Belov wins a battle on the far boards at the opponent's blue line and pokes it along the boards into the empty net (the opponent's goalie pulled for a sixth skater), 3-1"
     }
   ],
   "lada_game_id": 33016,

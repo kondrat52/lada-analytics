@@ -15,6 +15,17 @@ def teams():
     return sorted(t for t in os.listdir(f"{REPO}/teams") if os.path.exists(f"{REPO}/teams/{t}/roster.json"))
 
 
+def unlisted(slug):
+    """A team whose site is reachable only by its address: roster.json "unlisted" (a side job for another club, its
+    folder a random name). No index, team selector or search engine shows it."""
+    return bool(json.load(open(f"{REPO}/teams/{slug}/roster.json")).get("unlisted"))
+
+
+def listed():
+    """The teams the index and the team selector show."""
+    return [t for t in teams() if not unlisted(t)]
+
+
 def site_of(slug):
     """A team's display name and its site folder, docs/<slug>/."""
     return json.load(open(f"{REPO}/teams/{slug}/roster.json"))["team"], f"{REPO}/docs/{slug}"
@@ -27,6 +38,12 @@ TEAM_DIR = f"{REPO}/teams/{SLUG}"
 GAMES_DIR = f"{TEAM_DIR}/games"
 _r = json.load(open(f"{TEAM_DIR}/roster.json"))
 TEAM = _r["team"]                                           # short display name on the site
+# the team inside a sentence, on a page or in a note: "LADA" for a LADA team. The teams are "LADA" and "the opponent",
+# never "ours" and "theirs" (the user, Dec 15, 2026)
+US = "LADA" if TEAM.split()[0] == "LADA" else TEAM
+UNLISTED = bool(_r.get("unlisted"))                         # no index, selector or search engine shows its site
+NOINDEX = '<meta name="robots" content="noindex, nofollow">' if UNLISTED else ""   # for each of its pages' heads
+CLUB = "Game analytics" if UNLISTED else "LADA Seattle · Rec hockey"   # the eyebrow over its pages' titles
 TEAM_NAME = _r.get("team_name", TEAM)                       # official name in the LADA app
 TEAM_SHORT = _r.get("team_short", TEAM)
 LADA_TEAM_ID = _r.get("lada_team_id")

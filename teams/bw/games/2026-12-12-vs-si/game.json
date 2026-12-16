@@ -373,7 +373,7 @@
       ],
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "3rd period, clock 0:18: Tverskoy #44 from Shipachev #88, who wins it on the far boards; a long shot from our side of center into the empty net, 3-0"
+      "note": "3rd period, clock 0:18: Tverskoy #44 from Shipachev #88, who wins it on the far boards; a long shot from the LADA side of center into the empty net, 3-0"
     },
     {
       "type": "penalty",
@@ -397,7 +397,7 @@
       "t": 1289,
       "clip": "clips/penalty-36.mp4",
       "poster": "clips/penalty-36.jpg",
-      "note": "2nd period, clock 16:09: interference on their #14 Murawski in the neutral zone and his roughing in reply, coincident minors, both teams kept five skaters"
+      "note": "2nd period, clock 16:09: interference on the opponent's #14 Murawski in the neutral zone and his roughing in reply, coincident minors, both teams kept five skaters"
     },
     {
       "type": "penalty",
@@ -413,7 +413,7 @@
       "t": 1890,
       "clip": "clips/penalty-opp-83.mp4",
       "poster": "clips/penalty-opp-83.jpg",
-      "note": "2nd period, clock 7:02: Shaved Ice: Tiger's Blood's #83 Marois, tripping our #44 at their net, 3 minutes on the board, our power play without a goal"
+      "note": "2nd period, clock 7:02: Shaved Ice: Tiger's Blood's #83 Marois, tripping LADA #44 at the opponent's net, 3 minutes on the board, a LADA power play without a goal"
     },
     {
       "type": "penalty",
@@ -421,7 +421,7 @@
       "t": 2231,
       "clip": "clips/penalty-opp-16.mp4",
       "poster": "clips/penalty-opp-16.jpg",
-      "note": "2nd period, clock 1:30: Shaved Ice: Tiger's Blood's #16 Leong, hooking in a scrum in our zone, 3 minutes on the board, our power play ran into the 3rd"
+      "note": "2nd period, clock 1:30: Shaved Ice: Tiger's Blood's #16 Leong, hooking in a scrum in the LADA zone, 3 minutes on the board, a LADA power play ran into the 3rd"
     },
     {
       "type": "penalty",
@@ -429,7 +429,7 @@
       "t": 2425.5,
       "clip": "clips/penalty-opp-74.mp4",
       "poster": "clips/penalty-opp-74.jpg",
-      "note": "3rd period, clock 17:36: Shaved Ice: Tiger's Blood's #74 Armstrong, tripping by the far boards at center, 2 minutes, with #16 also in the box a 5 on 3 for us until 2536, no goal"
+      "note": "3rd period, clock 17:36: Shaved Ice: Tiger's Blood's #74 Armstrong, tripping by the far boards at center, 2 minutes, with #16 also in the box a 5 on 3 for LADA until 2536, no goal"
     },
     {
       "type": "penalty",
@@ -437,7 +437,7 @@
       "t": 3578.5,
       "clip": "clips/penalty-88-3578.mp4",
       "poster": "clips/penalty-88-3578.jpg",
-      "note": "3rd period, clock 2:41: tripping their #18 in our zone, 2 minutes, killed off"
+      "note": "3rd period, clock 2:41: tripping the opponent's #18 in the LADA zone, 2 minutes, killed off"
     }
   ],
   "shots": {

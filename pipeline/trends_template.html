@@ -172,7 +172,7 @@ table.pos { min-width:560px; }
     <p class="note small" id="fnote">Each rink is one forward's season, darker where he spends more of his time: the top on attack, the bottom on defence.</p>
     <div class="rinkbox" id="frinks"></div>
     <div class="tablebox"><table class="pos" id="ftable"><thead><tr></tr></thead><tbody></tbody></table></div>
-    <p class="note small">Depth: how far from our net he plays when we defend; high forward: how often he is our forward furthest back when we attack; back on rushes: how often he is already back when they rush our net.</p>
+    <p class="note small">Depth: how far from his own net he plays on defence; high forward: how often he is the forward furthest back on attack; back on rushes: how often he is already back when the opponent rushes.</p>
   </section>
 
 </div>
@@ -180,6 +180,8 @@ table.pos { min-width:560px; }
 
 <script>
 const DATA = __DATA__;
+// the team in a sentence: "LADA" for a LADA team (the teams are LADA and the opponent, never "ours" and "theirs")
+const US = /^LADA\b/.test("__TEAM__") ? "LADA" : "__TEAM__";
 const $ = s => document.querySelector(s);
 const SVGNS = "http://www.w3.org/2000/svg";
 // colours that are CSS variables go through style: some browsers ignore var() in SVG fill/stroke attributes
@@ -442,7 +444,7 @@ lineChart({
   lo: .1, hi: .6, step: .1, fmtTick: v => pct(v), fmtVal: v => pct(v),
   legend: [["Offence", "var(--s-for)", "line"], ["Defence", "var(--s-against)", "line"]].concat(nPx ? [["Measured on the picture", "var(--faint)", "hollow"]] : []),
   hollow: g => g.zone_basis === "px",
-  note: `Share of live play with the play past their blue line and behind ours` + (nPx
+  note: `Share of live play with the play past the opponent's blue line and behind ${US}'s` + (nPx
     ? `; rings are ${n(nPx, "game")} measured on the camera picture, which counts 4 to 8 points more in both ends.`
     : "."),
   extra: g => g.offence == null ? [] : [{ v: pct(1 - g.offence - g.defence), k: "middle of the ice" }, { v: g.rink, k: "rink" }]
@@ -569,7 +571,7 @@ renderPlayers();
   if (!R.length) return;
   $("#possec").hidden = false;
   $("#posnote").textContent = `Season averages for skaters with ${DATA.season_games} or more games in the role.`;
-  const none = (box, note, word) => { if (note) note.remove(); box.replaceWith(h("p", "note", `No skater has ${DATA.season_games} games as one of our ${word} yet.`)); };
+  const none = (box, note, word) => { if (note) note.remove(); box.replaceWith(h("p", "note", `No skater has ${DATA.season_games} games as one of ${US}'s ${word} yet.`)); };
 
   // a rink per skater, attacking up, most games first: each band or lane shaded by the share of his time there and
   // carrying its whole percent, the ones that tell teammates apart (key) larger. Where four or more rinks fit beside
@@ -628,8 +630,8 @@ renderPlayers();
   (() => {
     const D = rowsOf("D"), box = $("#drinks");
     if (!D.length) { none(box, $("#dnote"), "defensemen"); return; }
-    lay(box, labels([["On attack", 48, "cap", "padding-bottom:5px"], ["Deep", 48, "", "padding-top:10px"], ["At their blue line", 26], ["", 2],
-      ["Not in their zone", 30], ["", 2], ["On defence", 30, "cap", "padding-bottom:3px"], ["", 2], ["Left · right", 74, "", "justify-content:flex-start;padding-top:7px"]]), D.map(p => {
+    lay(box, labels([["On attack", 48, "cap", "padding-bottom:5px"], ["Deep", 48, "", "padding-top:10px"], ["At the blue line", 26], ["", 2],
+      ["Not in the zone", 30], ["", 2], ["On defence", 30, "cap", "padding-bottom:3px"], ["", 2], ["Left · right", 74, "", "justify-content:flex-start;padding-top:7px"]]), D.map(p => {
       const deep = p.inside == null ? null : pc(p.deep), out = p.inside == null ? null : pc(1 - p.inside);
       const line = deep == null ? null : Math.max(0, 1 - out - deep);
       const strong = pc(p.side_share);
@@ -639,8 +641,8 @@ renderPlayers();
       ours.append(part("half", left, p.side === "L"), part("half", right, p.side === "R"));
       const side = p.side === "L" ? `Left ${pct(left)}` : p.side === "R" ? `Right ${pct(right)}` : left == null ? null : "Both sides";
       const rows = [];
-      if (deep != null) rows.push({ v: pct(deep), k: "deep: 15 ft or more past their blue line" }, { v: pct(line), k: "at their blue line" });
-      if (out != null) rows.push({ v: pct(out), k: "not in their zone" });
+      if (deep != null) rows.push({ v: pct(deep), k: "deep: 15 ft or more past the opponent's blue line" }, { v: pct(line), k: "at the opponent's blue line" });
+      if (out != null) rows.push({ v: pct(out), k: "not in the opponent's zone" });
       if (side) rows.push({ v: side, k: "on defence" });
       return card(p, "defenseman", false, [goal(part("band deep", deep, true), "top"), part("band line", line), h("div", "blue"), part("band out", out),
         h("div", "red"), h("div", "band mid"), h("div", "blue"), goal(ours, "bottom")], rows);
@@ -655,7 +657,7 @@ renderPlayers();
     const F = rowsOf("F"), box = $("#frinks");
     if (!F.some(p => p.lane_left != null || p.low != null)) { box.remove(); $("#fnote").remove(); return; }
     lay(box, labels([["On attack", 48, "cap", "padding-bottom:5px"], ["Left · centre · right", 74, "", "justify-content:flex-end;padding-bottom:7px"], ["", 2],
-      ["On defence", 30, "cap", "padding-bottom:3px"], ["", 2], ["Not in our zone", 30], ["", 2], ["Top of our zone", 30], ["Low in our zone", 44, "", "padding-bottom:10px"]]), F.map(p => {
+      ["On defence", 30, "cap", "padding-bottom:3px"], ["", 2], ["Not in the zone", 30], ["", 2], ["Top of the zone", 30], ["Low in the zone", 44, "", "padding-bottom:10px"]]), F.map(p => {
       const l = p.lane_right == null ? null : pc(p.lane_left), r = l == null ? null : pc(p.lane_right), c = l == null ? null : Math.max(0, 1 - l - r);
       const wing = l == null ? null : l - r >= .0999 ? "L" : r - l >= .0999 ? "R" : null;
       const low = p.out == null ? null : pc(p.low), out = low == null ? null : pc(p.out), top = low == null ? null : Math.max(0, 1 - low - out);
@@ -663,8 +665,8 @@ renderPlayers();
       theirs.append(part("half", l, wing === "L"), part("half", c), part("half", r, wing === "R"));
       const rows = [];
       if (l != null) rows.push({ v: `${pct(l)} · ${pct(c)} · ${pct(r)}`, k: "left, centre and right lanes on attack" });
-      if (low != null) rows.push({ v: pct(out), k: "not in our zone" }, { v: pct(top), k: "top of our zone, above the circles" },
-        { v: pct(low), k: "low in our zone, from the tops of the circles down" });
+      if (low != null) rows.push({ v: pct(out), k: `not in the ${US} zone` }, { v: pct(top), k: `top of the ${US} zone, above the circles` },
+        { v: pct(low), k: `low in the ${US} zone, from the tops of the circles down` });
       return card(p, "forward", true, [goal(theirs, "top"), h("div", "blue"), h("div", "band mid"), h("div", "red"), part("band out", out),
         h("div", "blue"), part("band top", top), goal(part("band low", low, true), "bottom")], rows);
     }), 104);
@@ -673,8 +675,8 @@ renderPlayers();
   const ft = v => `${Math.round(v)} ft`;
   const TABLES = [
     { id: "#ftable", role: "F", word: "forwards", cols: [
-      { k: "depth", t: "Depth, our end", f: ft, s: "depth_sec", w: "with the play in our end" },
-      { k: "high", t: "High forward", f: pct, s: "high_sec", w: "with the play in their end" },
+      { k: "depth", t: `Depth, ${US} end`, f: ft, s: "depth_sec", w: `with the play in the ${US} end` },
+      { k: "high", t: "High forward", f: pct, s: "high_sec", w: "with the play in the opponent's end" },
       { k: "goal_side", t: "Back on rushes", f: pct, s: "goal_side_sec", w: "on rushes against" }] },
   ];
   TABLES.forEach(T => {

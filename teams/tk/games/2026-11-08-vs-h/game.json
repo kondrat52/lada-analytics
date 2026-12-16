@@ -367,7 +367,7 @@
       "assists": [],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 16:02: Sokolov pokes in the loose puck in a scramble at their crease, their goalie down, 1-0"
+      "note": "1st period, clock 16:02: Sokolov pokes in the loose puck in a scramble at the opponent's crease, the opponent's goalie down, 1-0"
     },
     {
       "type": "goal",
@@ -379,7 +379,7 @@
       ],
       "clip": "clips/goal-2.mp4",
       "poster": "clips/goal-2.jpg",
-      "note": "1st period, clock 13:48: jammed in from the side of a pile-up in our crease, 1-1"
+      "note": "1st period, clock 13:48: jammed in from the side of a pile-up in the LADA crease, 1-1"
     },
     {
       "type": "goal",
@@ -399,7 +399,7 @@
       "t": 3126,
       "clip": "clips/penalty-74-1.mp4",
       "poster": "clips/penalty-74-1.jpg",
-      "note": "3rd period, clock 8:56: roughing, 2 minutes; the infraction itself isn't on camera (the referee signals as they carry in along our bench boards, and Bronnikov comes off the bench to the box)"
+      "note": "3rd period, clock 8:56: roughing, 2 minutes; the infraction itself isn't on camera (the referee signals as they carry in along the LADA bench boards, and Bronnikov comes off the bench to the box)"
     },
     {
       "type": "penalty",
@@ -407,7 +407,7 @@
       "t": 3337,
       "clip": "clips/penalty-74-2.mp4",
       "poster": "clips/penalty-74-2.jpg",
-      "note": "3rd period, clock 6:47: unsportsmanlike conduct, 2 minutes, from our bench 8 s after the first penalty ended"
+      "note": "3rd period, clock 6:47: unsportsmanlike conduct, 2 minutes, from the LADA bench 8 s after the first penalty ended"
     }
   ],
   "shots": {

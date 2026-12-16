@@ -536,7 +536,7 @@
       ],
       "clip": "clips/goal-1.mp4",
       "poster": "clips/goal-1.jpg",
-      "note": "1st period, clock 7:25: Bekker #66 from Makhalov #36 and Bogdanov #10, a drive to the net with their goalie going down, 1-0"
+      "note": "1st period, clock 7:25: Bekker #66 from Makhalov #36 and Bogdanov #10, a drive to the net with the opponent's goalie going down, 1-0"
     },
     {
       "type": "penalty",
@@ -552,7 +552,7 @@
       "t": 1546,
       "clip": "clips/penalty-10.mp4",
       "poster": "clips/penalty-10.jpg",
-      "note": "2nd period, clock 11:58: tripping in a battle on the right-side boards, a delayed call until we touched the puck"
+      "note": "2nd period, clock 11:58: tripping in a battle on the right-side boards, a delayed call until LADA touched the puck"
     },
     {
       "type": "goal",
@@ -573,7 +573,7 @@
       "t": 2226,
       "clip": "clips/goal-3.mp4",
       "poster": "clips/goal-3.jpg",
-      "note": "2nd period, clock 0:50: Teamy McTeamface's #19 Zejdlik from #24 and #41 Wright, out of a scramble at our net, 2-1"
+      "note": "2nd period, clock 0:50: Teamy McTeamface's #19 Zejdlik from #24 and #41 Wright, out of a scramble at the LADA net, 2-1"
     },
     {
       "type": "goal",
@@ -581,7 +581,7 @@
       "t": 2426,
       "clip": "clips/goal-4.mp4",
       "poster": "clips/goal-4.jpg",
-      "note": "3rd period, clock 17:21: #19 Zejdlik from #41 Wright, jammed in at our net 35 s into the period, 2-2"
+      "note": "3rd period, clock 17:21: #19 Zejdlik from #41 Wright, jammed in at the LADA net 35 s into the period, 2-2"
     },
     {
       "type": "goal",
@@ -610,7 +610,7 @@
       "t": 3072,
       "clip": "clips/goal-7.mp4",
       "poster": "clips/goal-7.jpg",
-      "note": "3rd period, clock 10:53: #41 Wright, unassisted, off a rush and a scramble at our crease, 4-3"
+      "note": "3rd period, clock 10:53: #41 Wright, unassisted, off a rush and a scramble at the LADA crease, 4-3"
     },
     {
       "type": "goal",
@@ -619,7 +619,7 @@
       "scorer": 12,
       "clip": "clips/goal-8.mp4",
       "poster": "clips/goal-8.jpg",
-      "note": "3rd period, clock 7:44: Sergeev #12, unassisted, out of a scramble at their net, 5-3"
+      "note": "3rd period, clock 7:44: Sergeev #12, unassisted, out of a scramble at the opponent's net, 5-3"
     },
     {
       "type": "goal",
@@ -631,7 +631,7 @@
       ],
       "clip": "clips/goal-9.mp4",
       "poster": "clips/goal-9.jpg",
-      "note": "3rd period, clock 0:03: Shachak #92 from Soubochev #9, from the neutral zone into the empty net with their goalie pulled, just before the horn, 6-3"
+      "note": "3rd period, clock 0:03: Shachak #92 from Soubochev #9, from the neutral zone into the empty net with the opponent's goalie pulled, just before the horn, 6-3"
     }
   ],
   "shots": {
