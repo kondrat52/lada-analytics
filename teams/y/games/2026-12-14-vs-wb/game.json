@@ -1326,5 +1326,268 @@
       "note": "3rd period, clock 0:43: A high shot with an opponent waiting at the far post, and Hilfer gets his glove up to stop it",
       "best": 1
     }
+  ],
+  "shot_map_for": [
+    {
+      "t": 48.88,
+      "clock": "17:28",
+      "h": -13.6,
+      "v": 77.2,
+      "outcome": "controlled",
+      "note": "#70 carried in and jabbed at the goalie, who stayed on his feet; an opponent cleared it.",
+      "player": 70,
+      "unsure": true
+    },
+    {
+      "t": 79.38,
+      "clock": "16:58",
+      "h": -2.4,
+      "v": 74.9,
+      "outcome": "loose",
+      "note": "#70 poked at the puck by the fallen goalie and kept jabbing until an opponent cleared it.",
+      "player": 70,
+      "unsure": true
+    },
+    {
+      "t": 114.0,
+      "clock": "16:24",
+      "h": -13.0,
+      "v": 44.6,
+      "outcome": "controlled",
+      "note": "#37 shot on a rush; the goalie stopped it and an opponent took the rebound.",
+      "player": 37
+    },
+    {
+      "t": 240.25,
+      "clock": "14:17",
+      "h": -24.3,
+      "v": 36.4,
+      "outcome": "covered",
+      "note": "#89 shot on a rush and the goalie dropped and covered it.",
+      "player": 89
+    },
+    {
+      "t": 262.75,
+      "clock": "13:55",
+      "h": 11.0,
+      "v": 33.7,
+      "outcome": "loose",
+      "note": "#29 shot through a screen by #89; the goalie dropped and #89 battled for the rebound.",
+      "player": 29
+    },
+    {
+      "t": 780.38,
+      "clock": "5:18",
+      "h": 12.3,
+      "v": 62.0,
+      "outcome": "controlled",
+      "note": "#14 shot on the rush and followed it in; an opponent cleared the puck.",
+      "player": 14,
+      "unsure": true
+    },
+    {
+      "t": 1012.5,
+      "clock": "1:26",
+      "h": 41.5,
+      "v": 50.8,
+      "outcome": "loose",
+      "note": "A LADA player shot on the rush; the goalie dropped and a team-mate went for the rebound.",
+      "player": null,
+      "unsure": true
+    },
+    {
+      "t": 1093.75,
+      "clock": "0:12",
+      "h": -0.2,
+      "v": 41.0,
+      "outcome": "loose",
+      "note": "#82 shot while battling an opponent; the goalie dropped and #82 kept poking until he covered it.",
+      "player": 82
+    },
+    {
+      "t": 1114.25,
+      "clock": "0:06",
+      "h": 0.0,
+      "v": 74.6,
+      "outcome": "loose",
+      "note": "#89 drove the net and poked at the sprawled goalie, then kept at it until #70 arrived.",
+      "player": 89
+    },
+    {
+      "t": 1115.75,
+      "clock": "0:05",
+      "h": -0.8,
+      "v": 76.5,
+      "outcome": "loose",
+      "note": "#70 poked at the goalie and kept digging in the pile-up until the whistle.",
+      "player": 70
+    },
+    {
+      "t": 1530.88,
+      "clock": "12:52",
+      "h": 10.3,
+      "v": 37.4,
+      "outcome": "loose",
+      "note": "#8 shot along the ice; the goalie dropped and #89 poked at the rebound.",
+      "player": 8
+    },
+    {
+      "t": 1531.62,
+      "clock": "12:51",
+      "h": -3.7,
+      "v": 80.5,
+      "outcome": "loose",
+      "note": "#89 poked at the rebound; the goalie sprawled and #8 crashed in for another try.",
+      "player": 89
+    },
+    {
+      "t": 1608.62,
+      "clock": "11:34",
+      "h": -3.0,
+      "v": 80.8,
+      "outcome": "controlled",
+      "note": "#29 carried the puck in and tried to stuff it past the goalie, who dropped to stop it.",
+      "player": 29
+    },
+    {
+      "t": 1912.5,
+      "clock": "6:30",
+      "h": 1.4,
+      "v": 59.1,
+      "outcome": "controlled",
+      "note": "#70 shot on a rush with an opponent on him; the goalie dropped and the puck went to the corner.",
+      "player": 70
+    },
+    {
+      "t": 1988.62,
+      "clock": "5:14",
+      "h": -6.7,
+      "v": 55.9,
+      "outcome": "loose",
+      "note": "#82 shot through traffic; the goalie went down and #70 poked at the rebound.",
+      "player": 82
+    },
+    {
+      "t": 1989.62,
+      "clock": "5:13",
+      "h": 3.6,
+      "v": 71.0,
+      "outcome": "loose",
+      "note": "#70 poked at the rebound; the goalie stayed down and a LADA player kept jabbing before the whistle.",
+      "player": 70,
+      "unsure": true
+    },
+    {
+      "t": 2170.4,
+      "clock": "2:11",
+      "h": 3.0,
+      "v": 88.0,
+      "outcome": "goal",
+      "note": "#8 skated around a defender with the puck and scored.",
+      "player": 8
+    },
+    {
+      "t": 2431.62,
+      "clock": "17:28",
+      "h": -13.4,
+      "v": 51.1,
+      "outcome": "covered",
+      "note": "#89 drove to the net and shot; the goalie dropped and covered it.",
+      "player": 89
+    },
+    {
+      "t": 2458.62,
+      "clock": "17:14",
+      "h": -25.1,
+      "v": 56.7,
+      "outcome": "unclear",
+      "note": "#8 shot after winning the puck; the goalie went down and players crowded the net.",
+      "player": 8,
+      "unsure": true
+    },
+    {
+      "t": 2646.62,
+      "clock": "15:02",
+      "h": -17.7,
+      "v": 88.5,
+      "outcome": "loose",
+      "note": "#14 shot with an opponent on him; the goalie sprawled and #70 and #18 crashed the net.",
+      "player": 14,
+      "unsure": true
+    },
+    {
+      "t": 2700.5,
+      "clock": "14:26",
+      "h": 14.4,
+      "v": 88.5,
+      "outcome": "controlled",
+      "note": "#70 shot through traffic; the goalie dropped to stop it and an opponent cleared the puck.",
+      "player": 70
+    },
+    {
+      "t": 2735.5,
+      "clock": "13:51",
+      "h": -12.1,
+      "v": 72.7,
+      "outcome": "loose",
+      "note": "#70 poked at the puck in a scramble with the goalie down, and the scramble went on.",
+      "player": 70,
+      "unsure": true
+    },
+    {
+      "t": 2740.0,
+      "clock": "13:47",
+      "h": -18.2,
+      "v": 61.0,
+      "outcome": "loose",
+      "note": "#83 shot while cutting across; the goalie went down and LADA players kept pressing.",
+      "player": 83
+    },
+    {
+      "t": 3124.5,
+      "clock": "8:24",
+      "h": -2.8,
+      "v": 83.1,
+      "outcome": "loose",
+      "note": "#89 poked at the goalie and kept jabbing in a long scramble; the goalie stayed down until play stopped.",
+      "player": 89
+    },
+    {
+      "t": 3276.75,
+      "clock": "6:36",
+      "h": 29.9,
+      "v": 60.1,
+      "outcome": "loose",
+      "note": "#70 shot with an opponent on him; the goalie sprawled and LADA players jabbed at the rebound.",
+      "player": 70,
+      "unsure": true
+    },
+    {
+      "t": 3323.5,
+      "clock": "5:49",
+      "h": 17.2,
+      "v": 46.9,
+      "outcome": "controlled",
+      "note": "#70 shot with an opponent on him; the goalie made the save and an opponent took the puck.",
+      "player": 70
+    },
+    {
+      "t": 3600.25,
+      "clock": "3:08",
+      "h": -30.9,
+      "v": 32.5,
+      "outcome": "loose",
+      "note": "#12 shot through traffic; the goalie went down and #70 and #89 poked at the rebound until the whistle.",
+      "player": 12
+    },
+    {
+      "t": 3734.62,
+      "clock": "1:11",
+      "h": 28.0,
+      "v": 48.1,
+      "outcome": "unclear",
+      "note": "#32 shot through traffic with #70 screening; the goalie went down and #70 chased the loose puck.",
+      "player": 32
+    }
   ]
 }
