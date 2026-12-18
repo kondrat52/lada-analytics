@@ -124,6 +124,11 @@ ones.
   playing; without a sheet it flags a game with one of ours short in 15+ s windows over 15% of it, filled under 98%
   (only this game, 23% at 96.8%, among the 48 solved without spans). A player left out of a solve is named with why
   and his spans. The brief and answers are in that game's `green54/`.
+  Before tracing a skater the sheet doesn't mark playing, see which bench he changes at (two or three `frames` of both
+  benches at a line change): on Blue Wings' Nov 22 game a black #31 with light-blue stripes was taken for our sub
+  Sourov #31 on the reviewers' reads, seven tracers were launched and reviewers and checkers were given a note that
+  he was ours, and the first tracer back found him climbing into the Gnomies' bench (25 minutes and a misleading note
+  to take back). The first solve's sign was there: with him as ours it had 6 on the ice in two of his windows.
 - **Opponents with our numbers.** Night Owls wore white #11, #35 and #43 against our light blue; on Doofers' Nov 8
   Rainucks' navy #38 and #46 passed the white test, their #38 filled our #38's P3 card row, and the solver gave most
   of Tislenok's P3 shifts to others (a checker found them by his look, the only one of ours in long plain black

@@ -118,8 +118,12 @@ def camera_path(full, t0, t1, focus=None, max_w=MAX_W):
         w = np.clip(1.15 * spread + 6 * np.median(hs[m]), MIN_W, max_w)
         feet = np.median(ys[m])
         if callable(focus) and fx is not None:
+            # his own skates. The median of everyone within 250 px of his x took in whoever stood at that x nearer
+            # the camera: on Blue Wings' Nov 22 game the Gnomies' #78's clip dropped onto empty ice by the red line
+            # for a second, a referee below him
+            fy = focus(t, "fy")
             near = np.abs(xs - fx) < 250
-            feet = np.median(ys[near]) if near.any() else feet
+            feet = fy if fy is not None else np.median(ys[near]) if near.any() else feet
             rows.append((t, fx, feet, max(w, 1300)))
         else:
             rows.append((t, np.median(xs[m]) * 0.5 + peak * 0.5, feet, w))
@@ -410,13 +414,13 @@ def plan(argv, size):
         elif argv[8].startswith("track:"):
             path, tids = argv[8][len("track:"):].rsplit(":", 1)   # the path may hold a drive colon (C:\...)
             tr = read_tracks(full, path)
-            parts = [tr[tr.tid == int(x)].groupby("t").fx.first().sort_index() for x in tids.split(",")]
+            parts = [tr[tr.tid == int(x)].groupby("t")[["fx", "fy"]].first().sort_index() for x in tids.split(",")]
 
-            def focus(t):
+            def focus(t, col="fx"):
                 # tracks in priority order: use the first one that covers time t
                 for p in parts:
                     if len(p) and p.index.min() - 0.5 <= t <= p.index.max() + 0.5:
-                        return float(np.interp(t, p.index, p.values))
+                        return float(np.interp(t, p.index, p[col].values))
                 return None
         elif argv[8] != "-":
             focus = float(argv[8])

@@ -10,7 +10,7 @@ import os, sys, json, glob, html, subprocess
 
 if not os.environ.get("TEAM"):   # each team in its own process: roster.py holds one team's names
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from roster import REPO, teams, site_of, final_score
+    from roster import REPO, teams, listed, site_of, final_score
     for slug in teams():
         subprocess.run([sys.executable, os.path.abspath(__file__)], env=dict(os.environ, TEAM=slug), check=True)
     open(f"{REPO}/docs/.nojekyll", "w").write("")
@@ -19,15 +19,16 @@ if not os.environ.get("TEAM"):   # each team in its own process: roster.py holds
         r = [final_score(json.load(open(f, encoding="utf-8")), t)["result"]
              for f in glob.glob(f"{REPO}/teams/{t}/games/*/game.json")]
         return len(r), f"{r.count('W')}–{r.count('L')}" + (f"–{r.count('T')}" if r.count("T") else "")
-    played = sorted(((t, *record(t)) for t in teams()),
+    played = sorted(((t, *record(t)) for t in listed()),
                     key=lambda tn: (not tn[1], tn[0] != "tk", site_of(tn[0])[0]))   # Turbo Kings first, no games last
     links = "\n".join(f"<li><a href='{t}/'><span class='t'>{html.escape(site_of(t)[0])}</span>"
                       f"<span class='d'>{f'{n} game' + ('' if n == 1 else 's') + f' · {rec}' if n else 'No games yet'}"
                       f"</span></a></li>"
                       for t, n, rec in played)
-    open(f"{REPO}/docs/index.html", "w").write(f"""<!doctype html>
+    # the home page and the page a missing address gets (GitHub Pages and CloudFront both serve /404.html)
+    page = lambda title, body, robots="": (f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LADA Analytics</title>
+<title>{title}</title>{robots}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <style>
@@ -46,10 +47,15 @@ ul a:hover, ul a:focus-visible {{ border-color:var(--team); outline:none; }}
 .t {{ font:700 22px/1.1 var(--display); }} .d {{ font:500 15px/1.3 var(--data); letter-spacing:.04em; color:var(--muted); }}
 p.note {{ color:var(--muted); margin:0; max-width:70ch; }} header p.note {{ max-width:none; text-wrap:balance; }}
 </style></head><body><div class="wrap">
-<header><div class="eyebrow">LADA Seattle · Rec hockey</div><h1>Analytics</h1>
-<p class="note">Scores, ice time and shifts for every skater, measured from each week's wide-cut game video.</p></header>
-<ul>{links}</ul>
+{body}
 </div></body></html>""")
+    open(f"{REPO}/docs/index.html", "w").write(page("LADA Analytics", f"""<header><div class="eyebrow">LADA Seattle · Rec hockey</div><h1>Analytics</h1>
+<p class="note">Scores, ice time and shifts for every skater, measured from each week's wide-cut game video.</p></header>
+<ul>{links}</ul>"""))
+    open(f"{REPO}/docs/404.html", "w").write(page("Page not found · LADA Analytics", """<header><div class="eyebrow">LADA Seattle · Rec hockey</div><h1>Page not found</h1>
+<p class="note">Nothing lives at this address.</p></header>
+<ul><li><a href="/"><span class="t">LADA Analytics</span><span class="d">All teams</span></a></li></ul>""",
+                                               '<meta name="robots" content="noindex">'))
     sys.exit()
 
 import numpy as np, pandas as pd
@@ -57,8 +63,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_report import build
 from build_feed import season_table, game_doc, write_feed
 import build_trends
-from roster import (ALIASES, TEAM, SLUG, GAMES_DIR, SITE_DIR, opponent_name, guest_key, number_of, name_of, is_sub,
-                    final_score)
+from roster import (ALIASES, TEAM, SLUG, GAMES_DIR, SITE_DIR, NOINDEX, CLUB, opponent_name, guest_key, number_of, name_of,
+                    is_sub, final_score)
 
 fmt = lambda s: f"{int(round(s)) // 60}:{int(round(s)) % 60:02d}"
 
@@ -140,7 +146,7 @@ main = (f"""<section><h2>Games</h2><ul class="games">{cards}</ul>{unofficial}</s
 
 page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(TEAM)} Analytics</title>
+<title>{html.escape(TEAM)} Analytics</title>{NOINDEX}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
 <style>
@@ -183,7 +189,7 @@ p.note {{ color:var(--muted); margin:0; max-width:70ch; }} header p.note {{ max-
 .teams a[aria-current="page"] {{ background:var(--team); color:var(--board); }}
 .teams a:focus-visible {{ outline:2px solid var(--blueline); outline-offset:-2px; }}
 </style></head><body><div class="wrap">
-<header>{build_trends.team_nav("index.html")}<div class="eyebrow">LADA Seattle · Rec hockey{' · <a href="trends.html">Trends</a>' if games else ''}</div><h1><span>{html.escape(TEAM)}</span> analytics</h1>
+<header>{build_trends.team_nav("index.html")}<div class="eyebrow">{CLUB}{' · <a href="trends.html">Trends</a>' if games else ''}</div><h1><span>{html.escape(TEAM)}</span> analytics</h1>
 <p class="note">Scores, ice time and shifts for every skater, measured from each week's wide-cut game video.</p></header>
 {main}
 </div>

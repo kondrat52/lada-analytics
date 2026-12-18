@@ -3,6 +3,12 @@
   run_game.py title   URL                    the video's title from YouTube's oEmbed (no sign-in; it answers during
                                              the bot check) and what it says: the date, whose game, the opponent's
                                              code (or "new opponent") and the work folder's name
+  run_game.py ready   [--since UTC] [--all]  the games Igor's video pipeline has finished that we haven't published
+                                             (its ready list; URL and token in ~/.claude/lada-analytics/
+                                             games-ready.env): whose game, home or away, the video, the SportNinja
+                                             id, the work folder and the first commands
+  run_game.py analytics TEAM GAME [--dry-run]  once a game from that list is live on the site: send its page link to
+                                             Igor's pipeline, which puts it in the video's YouTube description
   run_game.py download URL W [--cookies BROWSER]   the video, its audio and title, before fetch (which then skips
                                              them); --cookies firefox: with that browser's YouTube cookies, for a
                                              video YouTube serves only to a signed-in browser (the user runs it)
@@ -130,7 +136,7 @@ def log(msg):
 
 # the arguments main() passes through norm_path: every command's work folder (clipsheet's --W too), frames', follow's
 # and clipsheet's OUT, clipsheet's MP4, publish's --notes-file, gaps --apply's files, clip --tracks's file
-PATH_ARGS = ("W", "out", "mp4", "notes_file", "apply", "tracks")
+PATH_ARGS = ("W", "out", "mp4", "notes_file", "apply", "tracks", "file")
 
 
 def norm_path(p):
@@ -314,10 +320,274 @@ def cmd_title(a):
     print("\n".join(lines))
 
 
-def download(url, W):
+# ---------------------------------------------------------------- the ready list (Igor's video pipeline)
+
+READY_ENV = os.path.join(os.path.expanduser("~"), ".claude", "lada-analytics", "games-ready.env")
+
+
+def ready_config():
+    """(base URL, token) of the ready list: GAMES_READY_URL and GAMES_READY_TOKEN from the environment, else from the
+    lines of ~/.claude/lada-analytics/games-ready.env. Never from the repo, which is public."""
+    cfg = {}
+    if os.path.exists(READY_ENV):
+        for line in open(READY_ENV, encoding="utf-8"):
+            k, eq, v = line.strip().partition("=")
+            if eq and not k.startswith("#"):
+                cfg[k.strip()] = v.strip()
+    url = (os.environ.get("GAMES_READY_URL") or cfg.get("GAMES_READY_URL") or "").rstrip("/")
+    tok = os.environ.get("GAMES_READY_TOKEN") or cfg.get("GAMES_READY_TOKEN") or ""
+    if not url or not tok:
+        sys.exit(f"the ready list isn't set up: put GAMES_READY_URL=https://... and GAMES_READY_TOKEN=... in {READY_ENV} "
+                 f"(Igor sends both to the user; never into the repo)")
+    return re.sub(r"/games/ready$", "", url), tok
+
+
+def ready_list(since=None):
+    """The games Igor's video pipeline has finished (uploaded to YouTube; whether the 4K stream is there is ours to
+    check, `wait_for_4k`), oldest first: GET <url>/games/ready[?since=<ISO-8601 UTC, Z form>], bearer token.
+    Each entry: event, timestamp_utc (when it was finished; a re-upload replaces the game's entry with a new video_id and a newer timestamp), video {video_id, url,
+    title, duration_seconds, resolution, source_width, source_height, playlists} and game {game_id (SportNinja's), home_team, away_team,
+    home_team_id, away_team_id, date, rink, scheduled_start}. The contract is IgorShakhov/hockey-video-pipeline#101."""
+    import urllib.request, urllib.parse, urllib.error
+    base, tok = ready_config()
+    q = f"{base}/games/ready" + ("?" + urllib.parse.urlencode({"since": since}) if since else "")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(q, headers={"Authorization": f"Bearer {tok}",
+                                                                      "Accept": "application/json"}), timeout=120) as r:
+            x = json.load(r)
+    except urllib.error.HTTPError as e:
+        why = {401: "the token in games-ready.env is wrong or was replaced", 400: "--since must be ISO-8601 with Z, "
+               "e.g. 2026-12-06T22:00:00Z", 503: "the service has no token configured, or is starting"}.get(e.code, "")
+        sys.exit(f"the ready list answered HTTP {e.code}" + (f": {why}" if why else ""))
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        sys.exit(f"the ready list is unreachable or unreadable ({getattr(e, 'reason', e)})")
+    games = x.get("games") if isinstance(x, dict) else None
+    if not isinstance(games, list):
+        sys.exit("the ready list's answer has no \"games\" list")
+    return [g for g in games if isinstance(g, dict)]
+
+
+def video_id(url):
+    m = re.search(r"(?:youtu\.be/|[?&]v=|/live/|/shorts/)([\w-]{6,})", url or "")
+    return m.group(1) if m else None
+
+
+def cmd_ready(a):
+    """What the ready list holds that we haven't published: per game and LADA team of ours its state (new, in a work
+    folder, published, or published from another video = a re-upload), and for the ones to do the folder and the
+    first commands. Nothing is kept between runs: a game is done when a game.json has its SportNinja id and video."""
+    from lada_ids import fold
+    if a.file:
+        x = json.load(open(a.file, encoding="utf-8"))
+        games = x.get("games", []) if isinstance(x, dict) else x
+    else:
+        games = ready_list(a.since)
+    published = {}                                    # (SportNinja id, slug) -> (our game id, video id)
+    for p in glob.glob(f"{ROOT}/teams/*/games/*/game.json"):
+        g = json.load(open(p, encoding="utf-8"))
+        if g.get("sportninja_id"):
+            slug = os.path.basename(os.path.dirname(os.path.dirname(os.path.dirname(p))))
+            published[(g["sportninja_id"], slug)] = (g.get("id"), video_id(g.get("video")))
+    work = os.path.expanduser("~/hockey-work")
+    folders = {}                                      # video id -> work folders fetched from it
+    for u in glob.glob(f"{work}/*/url.txt"):
+        folders.setdefault(video_id(open(u).read().strip()), []).append(os.path.basename(os.path.dirname(u)))
+    names = {}                                        # slug -> the team's names, folded
+    for slug in sorted(os.listdir(f"{ROOT}/teams")):
+        p = f"{ROOT}/teams/{slug}/roster.json"
+        if os.path.exists(p):
+            r = json.load(open(p, encoding="utf-8"))
+            names[slug] = {fold(r[k]) for k in ("team", "team_name") if r.get(k)}
+    is_team = lambda slug, text: any(re.search(rf"(^|\W){re.escape(n)}($|\W)", fold(text or "")) for n in names[slug])
+    n_new = n_done = n_other = 0
+    for e in games:
+        v, g = e.get("video") or {}, e.get("game") or {}
+        sn, vid, url = g.get("game_id"), v.get("video_id") or video_id(v.get("url")), v.get("url")
+        home, away = g.get("home_team") or "?", g.get("away_team") or "?"
+        ours = title_games(f"{g['date']} {home} vs {away}") if g.get("date") else title_games(v.get("title") or "")
+        rows = []
+        for t in ours:
+            done = published.get((sn, t["slug"])) if sn else None
+            if done and done[1] == vid:
+                state = f"published ({t['slug']}/games/{done[0]})"
+            elif done:
+                state = f"RE-UPLOAD: published as {t['slug']}/games/{done[0]} from another video ({done[1]})"
+            elif any(team_of_folder(f) == t["slug"] for f in folders.get(vid, [])):
+                state = "in a work folder: " + ", ".join(f for f in folders[vid] if team_of_folder(f) == t["slug"])
+            else:
+                state = "NEW"
+            rows.append((t, state))
+        todo = [r for r in rows if not r[1].startswith("published")]
+        n_done += len(rows) - len(todo); n_new += len(todo)
+        n_other += not ours
+        if not a.all and not todo:   # published, or no team of ours in it
+            continue
+        res = v.get("resolution") or "unknown"
+        print(f"{g.get('date') or '?'}  {home} vs {away}, {g.get('rink') or 'rink unknown'}"
+              f"{'' if not g.get('scheduled_start') else ', ' + str(g['scheduled_start'])[11:16]}")
+        sw, sh_ = v.get("source_width"), v.get("source_height")
+        now = None if a.file or not todo else widest_stream(url)
+        print(f"  video {url} (listed as {res}" + (f"; uploaded {sw or '?'}x{sh_ or '?'}" if sw or sh_ else "")
+              + ("" if a.file or not todo else f"; YouTube has {now[0]}x{now[1]} now" + ("" if is_4k(now) else
+                 ", no 4K stream yet: fetch waits for it") if now else
+                 "; YouTube's streams can't be listed now (the bot check?)")
+              + f"), SportNinja game {sn or 'unknown'}, finished {e.get('timestamp_utc') or '?'}")
+        if not ours:
+            print("  no LADA team of ours in it (teams/*/roster.json): skipped")
+        for t, state in (rows if a.all else todo):
+            side = "home" if is_team(t["slug"], home) else "away" if is_team(t["slug"], away) else None
+            opp = f"{t['code']} ({t['opp']})" if t["code"] and t["opp"] else f"new opponent: {t['opp']} (its initials are {t['initials']})"
+            print(f"  {t['team']} ({t['slug']}), {side or 'home or away unknown'}, vs {opp}: {state}")
+            for n in t["notes"]:
+                print(f"    {n}")
+            if state.startswith("published"):
+                continue
+            jersey = " --jersey white" if side == "home" else ""
+            print(f"    W=~/hockey-work/{t['folder']}")
+            if sn:
+                print(f"    $PY pipeline/run_game.py sheet $W --sn {sn}")
+            print(f"    $PY pipeline/run_game.py fetch \"{url}\" $W --team {t['slug']} --rink <class: references/rinks.md>{jersey}")
+    print(f"ready list: {len(games)} game(s){' since ' + a.since if a.since else ''}; {n_new} to do, {n_done} already "
+          f"published" + (f", {n_other} without a team of ours" if n_other else "")
+          + ("" if a.all or not (n_done or n_other) else " (--all lists them)"))
+
+
+def cmd_analytics(a):
+    """Send a published game's page link to Igor's video pipeline, which writes it into the video's YouTube
+    description ("Game Stats: <link>") and his Telegram cards: POST <url>/games/<SportNinja id>/analytics with
+    {"url": "<the page>"} and the ready list's bearer token (IgorShakhov/hockey-video-pipeline#106, his PR 129).
+    Only for a game whose video is the one his ready list has, and only once the page answers on the site, since a
+    link sent before Pages has deployed would be dead in the description. Sending the same link twice changes nothing
+    there. One link per game: for a game between two LADA teams the second team's link replaces the first."""
+    import urllib.request, urllib.error
+    p = f"{ROOT}/teams/{a.team}/games/{a.game}/game.json"
+    if not os.path.exists(p):
+        sys.exit(f"no {p}: publish the game first")
+    g = json.load(open(p, encoding="utf-8"))
+    sn, vid = g.get("sportninja_id"), video_id(g.get("video"))
+    if not sn:
+        sys.exit(f"{a.team}/games/{a.game} has no SportNinja id, which is the game's id in Igor's pipeline")
+    cname = f"{ROOT}/docs/CNAME"
+    site = (f"https://{open(cname).read().strip()}/{a.team}" if os.path.exists(cname) else
+            json.load(open(f"{ROOT}/teams/{a.team}/roster.json", encoding="utf-8"))["site_url"].rstrip("/"))
+    page = f"{site}/games/{a.game}/"
+    base, tok = ready_config()
+    theirs = [e for e in ready_list() if (e.get("game") or {}).get("game_id") == sn]
+    if not theirs:
+        sys.exit(f"SportNinja game {sn} isn't in the ready list: not a game of Igor's pipeline, nothing to send")
+    their_vid = (theirs[-1].get("video") or {}).get("video_id") or video_id((theirs[-1].get("video") or {}).get("url"))
+    if their_vid != vid and not a.force:
+        sys.exit(f"the ready list has video {their_vid} for this game and the page was made from {vid} (a re-upload?): "
+                 f"--force sends the link anyway")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(page, headers={"User-Agent": "lada-analytics"}), timeout=60) as r:
+            live = r.status == 200
+    except (urllib.error.URLError, OSError):
+        live = False
+    if not live:
+        sys.exit(f"{page} doesn't answer yet: push, wait for Pages (4 to 5 minutes), then run this again")
+    print(f"{page} -> POST /games/{sn}/analytics (video {their_vid})")
+    if a.dry_run:
+        print("dry run: nothing sent")
+        return
+    req = urllib.request.Request(f"{base}/games/{sn}/analytics", data=json.dumps({"url": page}).encode(), method="POST",
+                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json",
+                                          "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            print(f"sent: HTTP {r.status}")
+    except urllib.error.HTTPError as e:
+        why = {400: "the link or the game id was refused as malformed", 502: "YouTube or the network failed on his "
+               "side: try again in a minute",
+               401: "the token in games-ready.env is wrong or was replaced", 404: "his pipeline doesn't know the game, "
+               "or it has no YouTube video", 409: "the game is being updated right now or was cancelled: try again "
+               "in a minute", 422: "the link doesn't fit (the description is at YouTube's 5,000-byte limit, or the link was "
+               "refused)", 503: "the service has no token configured, or is starting"}.get(e.code, "")
+        sys.exit(f"the link was not taken: HTTP {e.code}" + (f": {why}" if why else ""))
+    except (urllib.error.URLError, OSError) as e:
+        sys.exit(f"the service is unreachable ({getattr(e, 'reason', e)})")
+
+
+def widest_stream(url):
+    """(width, height) of the largest video stream YouTube offers for the video right now, or None when yt-dlp can't
+    say (YouTube's bot check, no network)."""
+    try:
+        out = subprocess.run([PY, "-m", "yt_dlp", *COOKIES, "-q", "--no-warnings", "--skip-download", "-J", url],
+                             capture_output=True, text=True, timeout=180)
+        sizes = [(f.get("width") or 0, f.get("height") or 0) for f in json.loads(out.stdout).get("formats") or []
+                 if f.get("vcodec") not in (None, "none")]
+    except (subprocess.SubprocessError, ValueError, OSError):
+        return None
+    return max(sizes) if sizes else None
+
+
+def is_4k(size):
+    """Panoramic uploads (4096x2048, 4096x1638) come out 3840x1920 and 3840x1536, so the width counts too."""
+    return bool(size) and (size[0] >= 3840 or size[1] >= 2160)
+
+
+def ready_entry(url):
+    """The ready list's entry for this video, or None: not a game of Igor's pipeline, or the list isn't set up or
+    doesn't answer."""
+    try:
+        for e in reversed(ready_list()):
+            v = e.get("video") or {}
+            if (v.get("video_id") or video_id(v.get("url"))) == video_id(url):
+                return e
+    except SystemExit:
+        pass
+    return None
+
+
+def wait_for_4k(url, limit=7200, unknown_after=1800, every=300):
+    """Before a download: is YouTube's 4K stream there yet? Igor's pipeline lists a game once HD is processed (the
+    official API can't see 4K, and his cloud probe gets the bot check), and since Dec 7, 2026 this check is ours
+    (his issue #128). `download` takes the best stream there is and fit_size scales a smaller one up without a word,
+    so a too-early download gave a worse run and nothing said so.
+    A video outside the ready list: says what YouTube offers and goes on, as before (Doofers' Sep 19 topped out at
+    1440p). One in the list whose upload was 4K (source_width/source_height; an unknown side counts as maybe): looks
+    again every 5 minutes until 4K is there, and stops `limit` seconds after the game was listed, saying what there
+    is (--no-4k-wait takes it). When the streams can't be listed at all (the bot check here too), the listing's age
+    stands in: go on once it is `unknown_after` seconds old (his 30-minute soak)."""
+    import datetime
+    size = widest_stream(url)
+    if is_4k(size):
+        return log(f"YouTube offers {size[0]}x{size[1]}")
+    e = ready_entry(url)
+    have = lambda s: f"{s[0]}x{s[1]}" if s else "nothing yt-dlp could list (the bot check?)"
+    if not e:
+        return log(f"YouTube offers {have(size)}, no 4K stream; not a video of the ready list, so taking the best "
+                   f"there is")
+    v = e.get("video") or {}
+    sw, sh_ = v.get("source_width"), v.get("source_height")
+    if sw and sh_ and not is_4k((sw, sh_)):
+        return log(f"YouTube offers {have(size)}; the upload was {sw}x{sh_}, so there will be no 4K stream")
+    try:
+        listed = datetime.datetime.fromisoformat(str(e.get("timestamp_utc")).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        listed = time.time()
+    while True:
+        age = time.time() - listed
+        if is_4k(size):
+            return log(f"YouTube offers {size[0]}x{size[1]} now ({age / 60:.0f} min after the game was listed)")
+        if size is None and age >= unknown_after:
+            return log(f"YouTube's streams can't be listed from here (the bot check?) and the game was listed "
+                       f"{age / 60:.0f} min ago: going on; check the video's size in the fetch log")
+        if size is not None and age >= limit:
+            sys.exit(f"YouTube still offers only {have(size)} {age / 60:.0f} min after the game was listed (the upload "
+                     f"was {sw or '?'}x{sh_ or '?'}): run this again later, or with --no-4k-wait to take what there is")
+        log(f"YouTube offers {have(size)} {age / 60:.0f} min after the game was listed: waiting for the 4K stream, "
+            f"looking again in {every // 60} min")
+        time.sleep(every)
+        size = widest_stream(url)
+
+
+def download(url, W, wait=True):
     vid = f"{W}/video.webm"
     if os.path.exists(vid):
         return vid
+    if wait:
+        wait_for_4k(url)
     # 4K where there is one; Doofers' Sep 19 video topped out at 1440p (fit_size scales it up)
     sh(PY, "-m", "yt_dlp", *COOKIES, "-q", "--no-progress", "-f", "313/bestvideo[height=2160]/bestvideo[ext=webm]/bestvideo",
        "-o", vid, url)
@@ -733,7 +1003,7 @@ def cmd_fetch(a):
     set_config(W, team=a.team, rink=a.rink, jersey=a.jersey, bench=a.bench)
     video_info(a.url, W)
     update_lada_games()
-    vid = download(a.url, W)
+    vid = download(a.url, W, wait=not a.no_4k_wait)
     calibrate(vid, W)
     dy = framing_shift(W)
     fit_size(vid, W, dy)
@@ -781,7 +1051,7 @@ def cmd_download(a):
     open(f"{W}/url.txt", "w").write(a.url)
     COOKIES = ["--cookies-from-browser", a.cookies] if a.cookies else []
     video_info(a.url, W)
-    download(a.url, W)
+    download(a.url, W, wait=not a.no_4k_wait)
     download_audio(a.url, W)
     log(f"downloads done in {W}; now fetch as usual (it skips them)")
 
@@ -1155,7 +1425,9 @@ def _penalty_items(sheet_):
         x["parts"].append(f"{p['type']} ({p['minutes']} min; the sheet's {p['severity']} would be 4)"
                           if dbl and int(p["minutes"]) != 4 else f"{p['type']} ({p['severity']}, {p['minutes']} min)")
         if "misconduct" not in p["severity"].lower():
-            x.update(type=p["type"], minutes=max(x["minutes"], int(p["minutes"])), major=p["severity"] == "Major")
+            # whole minutes, but a youth game's 1:30 minor stays 1.5 (Sno-King Black Sheep's Dec 4)
+            m = int(p["minutes"]) if float(p["minutes"]) == int(float(p["minutes"])) else float(p["minutes"])
+            x.update(type=p["type"], minutes=max(x["minutes"], m), major=p["severity"] == "Major")
     return items
 
 
@@ -1185,7 +1457,7 @@ def penalty_kills(W, Ps, sheet_=None, clk=None):
         if x["e0"] is not None:
             x["runs"] = _clock_runs(clk, Ps, x["period"])
             x["board"] = RUNNING_MINOR if x["runs"] and x["minutes"] == 2 and not x["major"] else x["minutes"]
-        x["e1"] = None if x["e0"] is None else x["e0"] + 60 * x["board"]
+        x["e1"] = None if x["e0"] is None else x["e0"] + int(round(60 * x["board"]))
     for x in items:   # coincident: one of ours and one of theirs, same clock, same minutes
         if x["team"] == "ours" and x["minutes"] and x["pair"] is None and x["e0"] is not None:
             y = next((y for y in items if y["team"] == "theirs" and y["minutes"] == x["minutes"] and y["e0"] == x["e0"]
@@ -1353,7 +1625,8 @@ def _opp_look(jersey, opt):
         return opt["opp"].rstrip(".")
     if " vs " in jersey:
         return f"{jersey.split(' vs ', 1)[1].strip()} jerseys"
-    return "dark or red jerseys" if jersey.startswith("white") else "white or dark jerseys"
+    return ("dark or red jerseys" if jersey.startswith("white") else "white or light jerseys" if jersey.startswith("dark")
+            else "white or dark jerseys")
 
 
 def _net_side(R, x):
@@ -1378,6 +1651,7 @@ def _brief_context(W, P=None):
     return dict(
         W=W, PY=PY.replace("\\", "/"), ROOT=ROOT.replace("\\", "/"), team_desc=TEAM,
         jersey_desc=("WHITE jerseys with blue numbers and blue trim" if jersey.startswith("white")
+                     else "DARK jerseys with light numbers" if jersey.startswith("dark")
                      else "LIGHT-BLUE jerseys with white numbers"),
         opp_desc=_opp_look(jersey, opt),
         notes="".join(f" {n.rstrip('.')}." for n in opt.get("notes", [])),
@@ -1443,7 +1717,11 @@ def _goal_lines(sheet_, clk, Ps, items, lab, opp, opp_look="", only=None):
             continue
         c = _mmss(g["clock"]); vt = _sheet_t(clk, Ps, lab, c, L)
         names = lambda nums, nm: ", ".join(f"#{a} {b}" for a, b in zip(nums, nm)) or "unassisted"
-        if g["team"] == "for":
+        if g["team"] == "for" and g.get("scorer") is None:   # a game with no sheet: the goal is the board's
+            who = ("OURS, the scorer and the assists are NOT KNOWN (this game has no game sheet; the goal and its clock "
+                   "are the arena board's): find who put it in and give his number as `scorer_seen`, and name in `desc` "
+                   "the scorer and up to two of ours who passed it to him, by number only (\"#17 from #9 and #4\")")
+        elif g["team"] == "for":
             who = f"OURS, #{g['scorer']} {str(g['scorer_name']).upper()} (assists: {names(g['assists'], [str(x).upper() for x in g['assist_names']])})"
         else:
             who = (f"THEIRS ({opp}), #{g['scorer']} {g['scorer_name']} (assists: {names(g['assists'], g['assist_names'])})"
@@ -2458,7 +2736,13 @@ def _opp_track(W, name, spot, t0, t1, warns):
             tid = int(near.tid.iat[int(dist.values.argmin())])
             out = f"{W}/{CLIPS_DIR}/{name}.track.csv".replace(chr(92), "/")
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            tr[tr.tid == tid][["t", "tid", "fx", "fy", "h"]].to_csv(out, index=False)
+            q = tr[tr.tid == tid][["t", "tid", "fx", "fy", "h"]].sort_values("t")
+            if q.t.iat[0] > t0 + 1:      # a track that starts at the foul brings the camera there as it happens (LADA
+                import clip as clip_     # R's Dec 14, "switches to the penalty itself too late"): his skates before it,
+                wb = clip_.walk_back(f"{W}/full", t0 - 3, (q.t.iat[0], q.fx.iat[0], q.fy.iat[0]), q.h.iat[0], False)
+                wb = wb[wb.index < q.t.iat[0]].reset_index().assign(tid=tid)     # walked back along the detections
+                q = pd.concat([wb[["t", "tid", "fx", "fy", "h"]], q])
+            q.to_csv(out, index=False)
             return f"track:{out}:{tid}"
     warns.append(dict(check="spot-track", t=ts, msg=f"no detection within 200 px of the penalty's spot at {spot}: the "
                       f"camera follows the main group, weighted to x {sx:g}"))
@@ -3717,7 +4001,8 @@ def _review_prompts(W, opt):
     chunk = int(opt.get("chunk", 3))
     cfg = json.load(open(f"{W}/full/rink.json")) if os.path.exists(f"{W}/full/rink.json") else {}
     jersey = cfg.get("jersey", "light blue")
-    jersey_desc = "white jerseys with blue numbers and blue trim" if jersey.startswith("white") else "light-blue jerseys"
+    jersey_desc = ("white jerseys with blue numbers and blue trim" if jersey.startswith("white")
+                   else "dark jerseys with light numbers" if jersey.startswith("dark") else "light-blue jerseys")
     opp_desc = _opp_look(jersey, opt)
     tmpl = open(f"{HERE}/review_prompt.md", encoding="utf-8").read()
     roster = ", ".join(f"#{n} {_player_name(W, n)}" for n in sorted(SKATERS))   # as the checkers' briefs name them
@@ -5395,6 +5680,10 @@ def cmd_publish(a):
         # without the goal checker's shot, pass and on_ice (HL_WORK): the clips' and the lineup check's, not the page's
         game["highlights"] = [{k: v for k, v in h.items() if k not in HL_WORK}
                               for h in json.load(open(f"{W}/highlights.json", encoding="utf-8"))]
+    if os.path.exists(f"{W}/shot_map.json"):   # shotmap.py's marks, notes edited by hand: the folder's file is the record
+        game["shot_map"] = json.load(open(f"{W}/shot_map.json", encoding="utf-8"))
+    if os.path.exists(f"{W}/saves.json"):      # saves.py's clips of the goalie's best stops, notes edited by hand
+        game["saves"] = json.load(open(f"{W}/saves.json", encoding="utf-8"))
     if os.path.exists(f"{W}/shots.json") and json.load(open(f"{W}/shots.json")).get("checked"):
         game["shots"] = json.load(open(f"{W}/shots.json"))["periods"]   # shots.py, once checked against the board
         game["shots_source"] = "board"
@@ -5559,9 +5848,20 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("title").add_argument("url")
+    rd = sub.add_parser("ready"); rd.add_argument("--since", help="only games finished at or after this UTC time, "
+                                                  "ISO-8601 with Z (2026-12-06T22:00:00Z)")
+    rd.add_argument("--all", action="store_true", help="also list the games already published")
+    rd.add_argument("--file", help="read a saved answer ({\"games\": [...]}) instead of asking the service")
+    an = sub.add_parser("analytics"); an.add_argument("team", help="the team's slug (tk, bw, ...)")
+    an.add_argument("game", help="the published game's id, <YYYY-MM-DD>-vs-<opp>")
+    an.add_argument("--dry-run", action="store_true", help="check the game, the ready list and the page; send nothing")
+    an.add_argument("--force", action="store_true", help="send even if the ready list has another video for the game")
     dl = sub.add_parser("download"); dl.add_argument("url"); dl.add_argument("W")
     dl.add_argument("--cookies", metavar="BROWSER", help="yt-dlp's --cookies-from-browser, e.g. firefox (the user runs this)")
+    dl.add_argument("--no-4k-wait", action="store_true", help="take the best stream YouTube has now (see fetch)")
     f = sub.add_parser("fetch"); f.add_argument("url"); f.add_argument("W"); f.add_argument("--limit", type=float)
+    f.add_argument("--no-4k-wait", action="store_true", help="a game of the ready list whose 4K stream isn't on "
+                   "YouTube yet: take the best there is instead of waiting for it")
     f.add_argument("--team", help="whose game: a folder in teams/ (tk, bw, bt, df, y, r); default the work folder's, else tk")
     f.add_argument("--rink", help="camera geometry (see rink.py); default renton")
     f.add_argument("--jersey", help="our jersey that game (rink.JERSEYS); default light blue")
@@ -5699,4 +5999,5 @@ if __name__ == "__main__":
      "archive": cmd_archive, "jersey": cmd_jersey, "absent": cmd_absent, "review": cmd_review, "check": cmd_check,
      "schedule": cmd_schedule, "sheet": cmd_sheet, "scores": cmd_scores, "gaps": cmd_gaps, "download": cmd_download,
      "span": cmd_span, "follow": cmd_follow, "pk": cmd_pk, "highlights": cmd_highlights, "clips": cmd_clips,
-     "clipsheet": cmd_clipsheet, "title": cmd_title, "trace": cmd_trace}[a.cmd](a)
+     "clipsheet": cmd_clipsheet, "title": cmd_title, "trace": cmd_trace, "ready": cmd_ready,
+     "analytics": cmd_analytics}[a.cmd](a)

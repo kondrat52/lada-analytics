@@ -9,7 +9,8 @@ import os, sys, json, glob
 from html import escape
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from roster import ALIASES, TEAM, SLUG, REPO, GAMES_DIR, SITE_DIR, teams, site_of, opponent_name, guest_key, number_of, name_of, is_sub
+from roster import (ALIASES, TEAM, SLUG, REPO, GAMES_DIR, SITE_DIR, UNLISTED, NOINDEX, listed, site_of, opponent_name, guest_key,
+                    number_of, name_of, is_sub)
 from roster import final_score
 from build_feed import trends_doc, season_positions
 from build_report import in_goal, highlights
@@ -86,7 +87,9 @@ def game_rows(gd):
 def team_nav(page):
     """The team selector at the top of a team's index.html or trends.html: every team, each linking to the same page
     of its own site (its index.html while it has no trends.html: no games yet). Empty while there is only one team."""
-    sites = [(t, *site_of(t)) for t in teams()]
+    if UNLISTED:   # its pages name no other team, and no other team's pages name it
+        return ""
+    sites = [(t, *site_of(t)) for t in listed()]
     sites.sort(key=lambda s: s[0] != "tk")   # Turbo Kings first
     if len(sites) < 2:
         return ""
@@ -116,7 +119,7 @@ def build(games_dir=GAMES_DIR, site_dir=SITE_DIR):
         html = open(f"{HERE}/trends_template.html").read()
         data = dict(team=team, players=players, positioning=positioning_rows([g for g, _, _ in rows]),
                     season_games=SEASON_GAMES)
-        html = html.replace("__NAV__", team_nav("trends.html")).replace("__TEAM__", TEAM).replace("__DATA__", json.dumps(data, separators=(",", ":")))
+        html = html.replace("</title>", "</title>" + NOINDEX, 1).replace("__NAV__", team_nav("trends.html")).replace("__TEAM__", TEAM).replace("__DATA__", json.dumps(data, separators=(",", ":")))
         open(f"{site_dir}/trends.html", "w").write(html)
     os.makedirs(f"{site_dir}/api", exist_ok=True)
     json.dump(trends_doc(rows), open(f"{site_dir}/api/trends.json", "w"), ensure_ascii=False, separators=(",", ":"))

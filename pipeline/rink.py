@@ -463,6 +463,10 @@ RINKS = {"renton": Renton, "snoqualmie": Snoqualmie, "snoqualmie2": Snoqualmie2,
 # stripes (a Sea Otter's) are 25-60% white but 30-50% red; ours are under 10% red.
 JERSEYS = {
     "light blue": dict(ours=lambda c: c["blue"] >= 0.3, crop=lambda c: c["blue"] >= 0.12),
+    # a dark jersey (Sno-King Black Sheep's navy, Dec 4, against Spokane's white and red): mostly dark torso pixels.
+    # The referees' stripes are half dark and their sleeves and pants black, so some of them pass
+    "dark": dict(ours=lambda c: (c["dark"] >= 0.45) & (c["red"] < 0.08),
+                 crop=lambda c: (c["dark"] >= 0.3) & (c["red"] < 0.12)),
     "white": dict(ours=lambda c: (c["red"] < 0.1) & (((c["white"] >= 0.35) & (c["dark"] < 0.3)) |
                                                     ((c["white"] >= 0.25) & (c["dark"] < 0.2) & (c["red"] < 0.05))),
                   crop=lambda c: (c["white"] >= 0.25) & (c["dark"] < 0.35) & (c["red"] < 0.1)),

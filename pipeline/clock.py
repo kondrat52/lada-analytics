@@ -371,7 +371,19 @@ def video_t(clk, label, clock_s):
     return ks[-1][0]
 
 
+def set_period(W):
+    """A game whose periods aren't 18:00 says so in W/full/rink.json, "period_len" in seconds (a youth game's 13:00,
+    Sno-King Black Sheep's of Dec 4): the fit then takes that as the value operators set, and a period starts at it."""
+    global PERIOD, SET
+    p = f"{W}/full/rink.json"
+    L = json.load(open(p)).get("period_len") if os.path.exists(p) else None
+    if L:
+        PERIOD = int(L)
+        SET = (PERIOD,) + INTERMISSIONS
+
+
 def load(W):
+    set_period(W)
     p = f"{W}/clock.json"
     return json.load(open(p)) if os.path.exists(p) else None
 
@@ -379,6 +391,7 @@ def load(W):
 def run(W, a=None):
     """Read (cached in W/clock_reads.json), fit, write W/clock.json and W/clock_check.jpg; returns clock.json's dict."""
     R = rink(f"{W}/full")
+    set_period(W)
     cache = f"{W}/clock_reads.json"
     c = json.load(open(cache)) if os.path.exists(cache) else None
     if not c or (c.get("reader"), c.get("box"), c.get("tilt")) != (READER, list(R.clock_box), R.clock_tilt):

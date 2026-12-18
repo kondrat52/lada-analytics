@@ -17,6 +17,7 @@ template in `pipeline/*_prompt.md`: edit the template, never a generated brief. 
 | `references/highlights.md` | penalty-kill exceptions, `highlights.json`, clip situations and their flags |
 | `references/lada.md` | LADA's API, SportNinja game sheets, player ids, `roster.json`, a game between two LADA teams |
 | `references/ice.md` | the ice maps, time in offence and defence, roles and positioning publish adds; calibrating a camera that has none |
+| `references/shotmap.md` | the shot map in "In goal": the board's shot counter, the shot checkers, `shot_map.json`; the goalie's save clips |
 | `RUNBOOK.md` (repo root) | the same pipeline step by step, for running pieces by hand |
 
 Teams: `tk` LADA Turbo Kings (LADA team 24), `bw` Blue Wings (10), `bt` Beerteam (5), `df` Doofers (17), `y` LADA Y
@@ -45,8 +46,8 @@ took 20 to 79 (median two rounds). `run_game.py` keeps Windows awake. On the Mac
 background shell jobs stop after 2 hours, so run fetch again when one does. Keep the user posted with one line per
 stage.
 
-The user often leaves during a run. Only two points need them: confirming the score and highlights before
-publish, and the push itself. Everything else runs to "ready to publish" on sensible assumptions, with each
+The user often leaves during a run. Only two points need them: confirming the highlights before
+publish, and the push itself. The score is the game sheet's and isn't asked about (the user, Dec 6). Everything else runs to "ready to publish" on sensible assumptions, with each
 assumption written down for the summary. Don't stop to ask about a new player, a sub, a spelling or a penalty.
 
 Keep the main session small. A median game is 142 M tokens: lineup checkers 28%, reviewers 27%, the main session
@@ -72,10 +73,16 @@ while idle, waiting on the user after "ready to publish": write the notes file a
 ## 0. Inputs (one message, then start)
 
 ```sh
+$PY pipeline/run_game.py ready                      # no link given: what Igor's video pipeline has finished and we haven't published
 $PY pipeline/run_game.py title "<url>"              # the video's title: date, team, opponent's code, W's name, LADA game
 $PY pipeline/run_game.py schedule --team <slug>     # LADA's view: date, time, opponent, home/away, rink, id, planned lines
 $PY pipeline/run_game.py sheet $W                   # the game sheet: score, shots, goals with scorers, penalties, who played
 ```
+
+`ready` asks Igor's pipeline (it uploads Turbo Kings' and Y's games, and any other he processes by hand) and prints,
+per game we haven't published, whose it is, home or away, the video, the SportNinja id, the folder and the `sheet` and
+`fetch` lines; `references/lada.md` has the rest. Start a game it lists without asking and run it to "ready to
+publish" (the user, Dec 8: asking first cost six hours overnight); tell them it has started, one game at a time.
 
 `sheet` reads SportNinja's public API (the folder's name gives the team and the date; `--lada <id>` or `--sn <id>`
 once when LADA's cache doesn't have the game, `references/lada.md` has where to find one, and `sheet.json` keeps both)
@@ -101,9 +108,10 @@ jersey at Renton and Snoqualmie (Renton: light blue left, white right; Snoqualmi
 archived game) and keeps Kirkland's usual right bench with a line to check it; `--bench` overrides.
 
 Start it with Bash `run_in_background` (you are told when it exits) and one Monitor on
-`tail -F $W.fetch.log | grep -E --line-buffered "bench:|jersey and bench|framing|OCR: the|WARNING|Traceback|Error|fetch done"`
+`tail -F $W.fetch.log | grep -E --line-buffered "YouTube|bench:|jersey and bench|framing|OCR: the|WARNING|Traceback|Error|fetch done"`
 at its longest timeout (30 minutes), armed again if it expires and stopped when fetch exits; no foreground polling or
-`sleep` (sessions lost 24 minutes that way). The `OCR: the last of 6 workers ended ...` line (on the Mac `OCR: the 4
+`sleep` (sessions lost 24 minutes that way). A game of the ready list whose 4K stream isn't on YouTube yet makes
+fetch wait before the download, a `YouTube offers ...` line every 5 minutes (`references/lada.md`). The `OCR: the last of 6 workers ended ...` line (on the Mac `OCR: the 4
 workers done ...`) gives OCR's end; no need to read `full/ocr_log_*.txt`. Fetch resumes after an interruption: run
 it again (a `periods.json` you have edited stays; its new proposal goes to `periods.proposed.json`). Nothing heavy
 meanwhile.
@@ -339,7 +347,36 @@ what it lists under NO KIND (an answer without a kind). `--only` takes commas or
 A clip that fails doesn't stop the others: `clips` exits 1 and prints the `--only` line that retries those.
 Show the user nothing until it has answered: the user complained about a clip in 8 of 15 games (the session's own
 look had passed it; on Nov 14 the checker had caught it, filed as credit). That is "ready to publish": write
-`$W/notes.txt` (step 8) and the summary, then tell the user the score and the highlights and ask them to confirm.
+`$W/notes.txt` (step 8) and the summary, then tell the user the score and the highlights and ask them to confirm the highlights (not the score: it is the sheet's).
+
+## 7a. The shot map
+
+```sh
+$PY pipeline/shotmap.py board $W                    # with step 2's checkers: one checker reads the board's shots number
+$PY pipeline/shotmap.py ocr $W                      # in its place on a board that is always lit (Snoqualmie): after shots.py
+$PY pipeline/shotmap.py brief $W                    # once the reviewers are back: a checker per brief finds each shot
+$PY pipeline/shotmap.py apply $W                    # after highlights --write: W/shot_map.json, which publish copies
+```
+
+Every new game gets a shot map on its page (the user, Dec 15): one mark per shot on our net, where the shooter stood
+and what became of it. It runs beside the review and the lineup loop and never holds up "ready to publish": a board
+that can't be read means no map and a line in the summary. `references/shotmap.md` has when to launch each checker,
+their models, and the by-hand pass over the notes before publish (one sentence each, nothing about where on the ice).
+
+## 7b. The goalie's saves
+
+```sh
+$PY pipeline/saves.py brief $W                      # after shotmap.py apply: one checker rates the best-reading stops
+$PY pipeline/saves.py apply $W <game-id>            # the answers: clips/save-<k>.mp4, a sheet each, W/saves.json
+```
+
+Every new game gets save clips (the user, Dec 15): the goalie's three to six best stops, in Highlights' "Saves" and as
+"Best saves" in "In goal", on the game page only. They come from the shot map, so no map means no saves and a line in
+the summary. One general-purpose subagent (`model: "opus"`, `effort: "high"`) on the brief, beside the clip checker;
+it never holds up "ready to publish". `apply` cuts the stops rated 4 or 5 (filled to three with 3s), each with a
+zoomed replay like a goal's, and marks the top three as best. Look at each sheet once (the save in the frame, live and
+in the replay), read the notes in `$W/saves.json` (one sentence each) and publish, which copies the file; send the
+user the clips with the goals'. `references/shotmap.md` ("The goalie's saves") has the picks and what it cost.
 
 ## 8. Publish
 
@@ -374,13 +411,6 @@ on the PC, so poll in a background Bash command (the domain is `docs/CNAME`'s; a
 until curl -sfL -o /dev/null "https://analytics.ladaseattle.com/<slug>/games/<id>/?v=$RANDOM"; do sleep 30; done
 ```
 
-## 9. Archive, and record what you learned
-
-```sh
-$PY pipeline/run_game.py archive $W                 # drops the video, crops and sheets (~5 GB), keeps the data (~100 MB)
-```
-
-Offer it once the user is happy. It keeps what a re-solve or a re-cut needs, `hand_spans.txt`, `clip_args.json`,
 Until analytics.ladaseattle.com is switched to AWS the site lives in two places, and a publish goes to both: after
 the push, also
 
@@ -397,6 +427,16 @@ go-ahead covers both and the push. It uploads all of
 The AWS side is `infra/site.yml` and `infra/api.yml` (the CLI profile `lada-deploy` holds the PC's upload-only key;
 never print it). A republished game (a corrected score, a new clip) is loaded the same way.
 
+A game that came from the ready list: once the page is live, `$PY pipeline/run_game.py analytics <slug> <id>` sends
+its link to Igor's pipeline for the video's YouTube description (`references/lada.md`).
+
+## 9. Archive, and record what you learned
+
+```sh
+$PY pipeline/run_game.py archive $W                 # drops the video, crops and sheets (~5 GB), keeps the data (~100 MB)
+```
+
+Offer it once the user is happy. It keeps what a re-solve or a re-cut needs, `hand_spans.txt`, `clip_args.json`,
 `clips_check.json` and the text files anywhere under `scratch/` (`.md`, `.json`, `.csv` and `.txt` up to 10 MB: the
 briefs and answers, traces, a hand-named folder's notes), and prints what it kept.
 Never `rm -rf` a work folder: `$PY pipeline/regress.py` re-solves every archived game and diffs each against its

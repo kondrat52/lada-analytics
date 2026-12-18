@@ -103,6 +103,50 @@ games that day (Doofers' Sep 13, 32947, between Blue Wings' 32945/32946 and Beer
 score and `boxscoreLink`. Once you have the id, `sheet $W --lada <id>` adds the game to `lada_games.json` (dated from
 the record's `dayTime`) and publish finds it by date.
 
+## The ready list (Igor's video pipeline)
+
+Igor Shakhov's pipeline downloads a game from LiveBarn, trims it and uploads the wide cut to YouTube (whether the 4K
+stream is there yet is ours to check, below). Since Dec 6, 2026 it lists those games at `GET <url>/games/ready` (bearer token; `?since=` a UTC
+time ending in Z, inclusive), oldest first, each with the video's id, URL and resolution and the game's SportNinja id,
+teams, date, rink and start; the contract is the private issue IgorShakhov/hockey-video-pipeline#101. It syncs Turbo
+Kings and Y by itself (LiveBarn's monthly quota) and takes any other game when Igor runs `/process <SportNinja id>`
+in his bot, so for a game it lacks give the user that id to pass on (`game/<LADA id>`'s `boxscoreLink`). A game is
+listed once YouTube has processed it in HD; a re-upload replaces its entry with a new `video_id` and a newer `timestamp_utc`; a
+video deleted only in YouTube Studio stays listed, and shows up here as a failed download (tell Igor on the issue).
+
+`run_game.py ready` reads it and compares it with what is published (`game.json`'s `sportninja_id` and `video`) and
+with the work folders' `url.txt`, so it keeps nothing between runs: NEW, in a work folder, published (hidden without
+`--all`), or RE-UPLOAD when a published game's video differs. Home is the white jersey, hence its `--jersey white`;
+the rink's camera class is still yours to pick. The URL and token live in `~/.claude/lada-analytics/games-ready.env`
+(`GAMES_READY_URL`, `GAMES_READY_TOKEN`), never in this repo, which is public. Titles from this pipeline read
+"<home> vs. <away> - 7-20PM PST - DEC 6, 2026 (Renton)"; `title` gets the team and date from them but not the
+opponent, so take those from `ready`.
+
+Once a game from the list is live on the site, `run_game.py analytics <slug> <game-id>` sends its page link back
+(`POST <url>/games/<SportNinja id>/analytics` with `{"url": ...}`, the same token; his issue #106, live since Dec 7,
+2026), and his pipeline writes a "Game Stats" line into the video's YouTube description. It refuses a game that isn't
+in the list, one whose listed video differs from the page's (`--force`), and a page that doesn't answer yet;
+`--dry-run` sends nothing. His side takes one link per game, so for a game between two LADA teams the second page's
+link would replace the first: hold it until the user says which page goes in (asked Dec 7, not answered).
+
+The first game taken from it (Blue Wings' Nov 22, processed Dec 6) taught three things. Its `resolution` said "2048p"
+for a video YouTube served at 3840x1920 minutes later (the pipeline hadn't waited for 4K; Igor took it as a bug), so
+check what YouTube offers whatever the list says. The trim is tight: the video opened at the opening faceoff and
+ended 45 s of clock before the final horn, right after a goal, so look at `video_end.jpg` and expect
+`--video-ends-early`. And its own start-of-game detection failed that day because the game began in LiveBarn's second
+file (Igor's words), so a game can take longer to appear than his usual 15 minutes.
+
+The second (Turbo Kings' Dec 6) was listed as "hd (yt-dlp probe unavailable after soak)" and was 3840x1536 on
+YouTube: his cloud probe gets YouTube's bot check, so since Dec 7 it waits 30 minutes after HD and lists the game
+without knowing. The check is ours since Dec 7, 2026 (the user's word; his issue #128), and he may list a game as
+soon as HD is processed: before downloading, fetch and `download` look at what YouTube offers (`wait_for_4k`; 4K is
+width 3840 or more, or height 2160 or more, since these panoramic uploads come out 3840x1536 and 3840x1920). For a
+video of the list whose upload was 4K (`video.source_width`, `source_height`) they look again every 5 minutes and
+stop 2 hours after the game was listed, saying what there is; `--no-4k-wait` takes it. When the streams can't be
+listed at all (the bot check on this PC too), they go on once the game has been listed for 30 minutes. A video that
+isn't in the list is taken as it is, with a line saying its size. `ready` prints the upload's size and what YouTube
+has now. Before this the download took the best stream there was and fetch scaled a smaller one up without a word.
+
 ## `roster.json`
 
 ```
@@ -174,3 +218,29 @@ Shikhanov #70 and Shachak #92 not playing, while their nameplates were read all 
    menus list it.
 4. Before its first game, check its jersey colour on a frame against `rink.JERSEYS`.
 5. The LADA app shows the team's games once its feed URL (`<site_url>api`) is in the app's `shiftSheetFeeds`.
+
+## A team that isn't LADA's, and a game without a sheet
+
+Sno-King Black Sheep (a youth team; a LADA player's son plays there), Dec 4, 2026, slug `mlhzpvuv`: the one so far.
+
+- `roster.json` with `"unlisted": true`, no `lada_team_id`, a random slug: the root page and every team menu leave
+  it out, its pages carry `noindex` and the eyebrow "Game analytics", and its link goes to no feed and never to
+  `analytics`. The repo is public, so its files are still visible there: say so to the user.
+- Numbers only: every roster name is `""` (the players are children); the page then shows no "(name?)". The
+  nameplates the reviewers read stay out of the repo, the notes and anything sent outside.
+- No sheet: write `$W/sheet.json` by hand from the arena board (`sb.jpg`, zooms at each change of score or penalty
+  panel): `score`, `shots` per period, `played`, `period_lengths`, each goal with its period and clock and
+  `"scorer": null`, each penalty with its clock, number and `"minutes"`. `goals --brief` then asks the goal checker
+  for `scorer_seen` and a numbers-only `desc`; copy its scorers and assists into `sheet.json` before
+  `highlights --write`. The board's penalty number can be wrong (it showed #13 for #72's): the penalty checker's
+  `sat` says who served, and `sheet.json` takes that number.
+- Youth periods: `"period_len"` in `$W/full/rink.json` (780 for 13:00), then `python pipeline/clock.py $W`; minors
+  of 1:30 are `"minutes": 1.5`.
+- `--jersey dark` passes the bench crowd, coaches and some referees: 404k crops, half the review rows "?", a first
+  solve with 41 windows, 17 after one round of checkers and 5 after two (166 spans). Budget three hours, not two.
+- A penalty checker's `desc` about a play after the horn is worth one zoom: it had ours "shoving their goalie" in
+  what was our own crease.
+- The user's review moved three things the checkers had passed: the 4-0 scorer (#4, picked because the huddle formed
+  around him, had come in last from the point; a second checker told to follow #4 and the scorer by eye settled on
+  #40 in 7 minutes), and two penalties whose infraction came 3 to 4 s before the whistle (a referee's arm already up
+  on the frames means the spot is earlier: tile the 5 s before it wide, then zoom).
