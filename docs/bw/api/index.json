@@ -6,11 +6,42 @@
   "lada_team_id": 10
  },
  "site_url": "https://analytics.ladaseattle.com/bw/",
- "updated": "2026-12-12",
+ "updated": "2026-12-20",
  "season_url": "https://analytics.ladaseattle.com/bw/api/season.json",
  "roster_url": "https://analytics.ladaseattle.com/bw/api/roster.json",
  "trends_url": "https://analytics.ladaseattle.com/bw/api/trends.json",
  "games": [
+  {
+   "id": "2026-12-20-vs-up",
+   "date": "2026-12-20",
+   "title": "LADA Blue Wings vs Ugly Pucklings, Dec 20",
+   "subtitle": "Sun Dec 20, 2026 · 4:30 PM · Snoqualmie A",
+   "time": "4:30 PM",
+   "rink": "Snoqualmie A",
+   "opponent": {
+    "code": "UP",
+    "name": "Ugly Pucklings"
+   },
+   "lada_game_id": 33054,
+   "goals_on_video": {
+    "for": 4,
+    "against": 2
+   },
+   "score": {
+    "for": 4,
+    "against": 2,
+    "result": "W",
+    "official": true,
+    "source": "sheet"
+   },
+   "shots": {
+    "for": 35,
+    "against": 30
+   },
+   "highlights": 8,
+   "page_url": "https://analytics.ladaseattle.com/bw/games/2026-12-20-vs-up/",
+   "json_url": "https://analytics.ladaseattle.com/bw/api/games/2026-12-20-vs-up.json"
+  },
   {
    "id": "2026-12-12-vs-si",
    "date": "2026-12-12",

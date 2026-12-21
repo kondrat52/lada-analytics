@@ -5,8 +5,9 @@
   "short_name": "LBW",
   "lada_team_id": 10
  },
- "updated": "2026-12-12",
+ "updated": "2026-12-20",
  "games": [
+  "2026-12-20-vs-up",
   "2026-12-12-vs-si",
   "2026-11-22-vs-gn",
   "2026-11-15-vs-no",
@@ -21,82 +22,58 @@
  ],
  "players": [
   {
-   "number": 74,
-   "name": "Bronnikov",
-   "lada_player_id": 20353,
-   "sub": true,
-   "games_played": 1,
-   "shifts": 16,
-   "toi": 1970,
-   "toi_per_game": 1970,
-   "play": 1388,
-   "avg_shift": 123.1,
-   "longest_shift": 277,
-   "shortest_shift": 40,
-   "plus_minus": 1,
-   "role": "D",
-   "role_share": 0.725,
-   "role_games": {
-    "D": 1,
-    "F": 0
-   },
-   "positioning": null,
-   "games": [
-    {
-     "id": "2026-09-27-vs-up",
-     "date": "2026-09-27",
-     "opponent": {
-      "code": "UP",
-      "name": "Ugly Pucklings"
-     },
-     "toi": 1970,
-     "shifts": 16,
-     "avg_shift": 123.1,
-     "play": 1388,
-     "plus_minus": 1
-    }
-   ]
-  },
-  {
    "number": 26,
    "name": "Babkin",
    "lada_player_id": 20354,
-   "games_played": 7,
-   "shifts": 102,
-   "toi": 13355,
-   "toi_per_game": 1907.9,
-   "play": 10072,
-   "avg_shift": 130.9,
-   "longest_shift": 270,
+   "games_played": 8,
+   "shifts": 112,
+   "toi": 16208,
+   "toi_per_game": 2026,
+   "play": 12392,
+   "avg_shift": 144.7,
+   "longest_shift": 547,
    "shortest_shift": 23,
-   "plus_minus": 9,
+   "plus_minus": 10,
    "role": "F",
-   "role_share": 0.178,
+   "role_share": 0.184,
    "role_games": {
     "D": 0,
-    "F": 6
+    "F": 7
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 6,
-     "depth": 43.2,
-     "depth_sec": 2141.5,
-     "high": 0.418,
-     "high_sec": 1752.4,
-     "goal_side": 0.451,
-     "goal_side_sec": 157.0,
-     "lane_left": 0.308,
-     "lane_left_sec": 2049.4,
-     "lane_right": 0.23,
-     "lane_right_sec": 2049.4,
-     "low": 0.362,
-     "low_sec": 2141.5,
-     "out": 0.164,
-     "out_sec": 2141.5
+     "games": 7,
+     "depth": 43.1,
+     "depth_sec": 2544.6,
+     "high": 0.424,
+     "high_sec": 2232.0,
+     "goal_side": 0.449,
+     "goal_side_sec": 205.4,
+     "lane_left": 0.302,
+     "lane_left_sec": 2691.2,
+     "lane_right": 0.239,
+     "lane_right_sec": 2691.2,
+     "low": 0.361,
+     "low_sec": 2544.6,
+     "out": 0.167,
+     "out_sec": 2544.6
     }
    },
    "games": [
+    {
+     "id": "2026-12-20-vs-up",
+     "date": "2026-12-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 2853,
+     "shifts": 10,
+     "avg_shift": 285.3,
+     "play": 2320,
+     "plus_minus": 1
+    },
     {
      "id": "2026-11-15-vs-no",
      "date": "2026-11-15",
@@ -191,39 +168,89 @@
    ]
   },
   {
+   "number": 74,
+   "name": "Bronnikov",
+   "lada_player_id": 20353,
+   "sub": true,
+   "games_played": 1,
+   "shifts": 16,
+   "toi": 1970,
+   "toi_per_game": 1970,
+   "play": 1388,
+   "avg_shift": 123.1,
+   "longest_shift": 277,
+   "shortest_shift": 40,
+   "plus_minus": 1,
+   "role": "D",
+   "role_share": 0.725,
+   "role_games": {
+    "D": 1,
+    "F": 0
+   },
+   "positioning": null,
+   "games": [
+    {
+     "id": "2026-09-27-vs-up",
+     "date": "2026-09-27",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 1970,
+     "shifts": 16,
+     "avg_shift": 123.1,
+     "play": 1388,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
    "number": 53,
    "name": "Gareev",
    "lada_player_id": 20406,
-   "games_played": 10,
-   "shifts": 146,
-   "toi": 18674,
-   "toi_per_game": 1867.4,
-   "play": 13689,
-   "avg_shift": 127.9,
-   "longest_shift": 323,
+   "games_played": 11,
+   "shifts": 155,
+   "toi": 21226,
+   "toi_per_game": 1929.6,
+   "play": 15729,
+   "avg_shift": 136.9,
+   "longest_shift": 366,
    "shortest_shift": 24,
-   "plus_minus": 13,
+   "plus_minus": 16,
    "role": "D",
    "role_share": 0.901,
    "role_games": {
-    "D": 9,
+    "D": 10,
     "F": 0
    },
    "positioning": {
     "D": {
-     "games": 9,
-     "left": 0.367,
-     "left_sec": 1597.2,
+     "games": 10,
+     "left": 0.386,
+     "left_sec": 1783.8,
      "side": "R",
-     "side_share": 0.633,
-     "inside": 0.335,
-     "inside_sec": 2765.0,
-     "deep": 0.079,
-     "deep_sec": 2765.0
+     "side_share": 0.614,
+     "inside": 0.334,
+     "inside_sec": 3220.9,
+     "deep": 0.078,
+     "deep_sec": 3220.9
     },
     "F": null
    },
    "games": [
+    {
+     "id": "2026-12-20-vs-up",
+     "date": "2026-12-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 2552,
+     "shifts": 9,
+     "avg_shift": 283.6,
+     "play": 2040,
+     "plus_minus": 3
+    },
     {
      "id": "2026-12-12-vs-si",
      "date": "2026-12-12",
@@ -357,6 +384,133 @@
    ]
   },
   {
+   "number": 88,
+   "name": "Shipachev",
+   "lada_player_id": 20344,
+   "games_played": 7,
+   "shifts": 97,
+   "toi": 13246,
+   "toi_per_game": 1892.3,
+   "play": 10149,
+   "avg_shift": 136.6,
+   "longest_shift": 404,
+   "shortest_shift": 20,
+   "plus_minus": 12,
+   "role": "D",
+   "role_share": 0.857,
+   "role_games": {
+    "D": 6,
+    "F": 0
+   },
+   "positioning": {
+    "D": {
+     "games": 6,
+     "left": 0.5,
+     "left_sec": 1088.2,
+     "side": "both",
+     "side_share": null,
+     "inside": 0.385,
+     "inside_sec": 2103.1,
+     "deep": 0.094,
+     "deep_sec": 2103.1
+    },
+    "F": null
+   },
+   "games": [
+    {
+     "id": "2026-12-20-vs-up",
+     "date": "2026-12-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 2311,
+     "shifts": 10,
+     "avg_shift": 231.1,
+     "play": 1806,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-12-12-vs-si",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "SI",
+      "name": "Shaved Ice: Tiger's Blood"
+     },
+     "toi": 1800,
+     "shifts": 13,
+     "avg_shift": 138.5,
+     "play": 1253,
+     "plus_minus": 3
+    },
+    {
+     "id": "2026-11-07-vs-db",
+     "date": "2026-11-07",
+     "opponent": {
+      "code": "DB",
+      "name": "Disco Bandoleros"
+     },
+     "toi": 1975,
+     "shifts": 14,
+     "avg_shift": 141.1,
+     "play": 1620,
+     "plus_minus": 4
+    },
+    {
+     "id": "2026-10-25-vs-gn",
+     "date": "2026-10-25",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1973,
+     "shifts": 17,
+     "avg_shift": 116.1,
+     "play": 1501,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-18-vs-si",
+     "date": "2026-10-18",
+     "opponent": {
+      "code": "SI",
+      "name": "Shaved Ice: Tiger's Blood"
+     },
+     "toi": 1941,
+     "shifts": 17,
+     "avg_shift": 114.2,
+     "play": 1471,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-20-vs-up",
+     "date": "2026-09-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 1631,
+     "shifts": 12,
+     "avg_shift": 135.9,
+     "play": 1235,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-13-vs-db",
+     "date": "2026-09-13",
+     "opponent": {
+      "code": "DB",
+      "name": "Disco Bandoleros"
+     },
+     "toi": 1615,
+     "shifts": 14,
+     "avg_shift": 115.4,
+     "play": 1263,
+     "plus_minus": 0
+    }
+   ]
+  },
+  {
    "number": 35,
    "name": "Trunov",
    "lada_player_id": 20424,
@@ -453,120 +607,6 @@
      "shifts": 14,
      "avg_shift": 130.4,
      "play": 1446,
-     "plus_minus": 0
-    }
-   ]
-  },
-  {
-   "number": 88,
-   "name": "Shipachev",
-   "lada_player_id": 20344,
-   "games_played": 6,
-   "shifts": 87,
-   "toi": 10935,
-   "toi_per_game": 1822.5,
-   "play": 8343,
-   "avg_shift": 125.7,
-   "longest_shift": 318,
-   "shortest_shift": 20,
-   "plus_minus": 11,
-   "role": "D",
-   "role_share": 0.852,
-   "role_games": {
-    "D": 5,
-    "F": 0
-   },
-   "positioning": {
-    "D": {
-     "games": 5,
-     "left": 0.495,
-     "left_sec": 930.4,
-     "side": "both",
-     "side_share": null,
-     "inside": 0.386,
-     "inside_sec": 1615.5,
-     "deep": 0.097,
-     "deep_sec": 1615.5
-    },
-    "F": null
-   },
-   "games": [
-    {
-     "id": "2026-12-12-vs-si",
-     "date": "2026-12-12",
-     "opponent": {
-      "code": "SI",
-      "name": "Shaved Ice: Tiger's Blood"
-     },
-     "toi": 1800,
-     "shifts": 13,
-     "avg_shift": 138.5,
-     "play": 1253,
-     "plus_minus": 3
-    },
-    {
-     "id": "2026-11-07-vs-db",
-     "date": "2026-11-07",
-     "opponent": {
-      "code": "DB",
-      "name": "Disco Bandoleros"
-     },
-     "toi": 1975,
-     "shifts": 14,
-     "avg_shift": 141.1,
-     "play": 1620,
-     "plus_minus": 4
-    },
-    {
-     "id": "2026-10-25-vs-gn",
-     "date": "2026-10-25",
-     "opponent": {
-      "code": "GN",
-      "name": "Gnomies"
-     },
-     "toi": 1973,
-     "shifts": 17,
-     "avg_shift": 116.1,
-     "play": 1501,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-18-vs-si",
-     "date": "2026-10-18",
-     "opponent": {
-      "code": "SI",
-      "name": "Shaved Ice: Tiger's Blood"
-     },
-     "toi": 1941,
-     "shifts": 17,
-     "avg_shift": 114.2,
-     "play": 1471,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-20-vs-up",
-     "date": "2026-09-20",
-     "opponent": {
-      "code": "UP",
-      "name": "Ugly Pucklings"
-     },
-     "toi": 1631,
-     "shifts": 12,
-     "avg_shift": 135.9,
-     "play": 1235,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-13-vs-db",
-     "date": "2026-09-13",
-     "opponent": {
-      "code": "DB",
-      "name": "Disco Bandoleros"
-     },
-     "toi": 1615,
-     "shifts": 14,
-     "avg_shift": 115.4,
-     "play": 1263,
      "plus_minus": 0
     }
    ]
@@ -686,6 +726,120 @@
    ]
   },
   {
+   "number": 15,
+   "name": "Potepalov",
+   "lada_player_id": 20404,
+   "games_played": 6,
+   "shifts": 73,
+   "toi": 10674,
+   "toi_per_game": 1779,
+   "play": 7758,
+   "avg_shift": 146.2,
+   "longest_shift": 274,
+   "shortest_shift": 20,
+   "plus_minus": 3,
+   "role": "D",
+   "role_share": 0.805,
+   "role_games": {
+    "D": 5,
+    "F": 0
+   },
+   "positioning": {
+    "D": {
+     "games": 5,
+     "left": 0.729,
+     "left_sec": 1232.5,
+     "side": "L",
+     "side_share": 0.729,
+     "inside": 0.427,
+     "inside_sec": 1560.0,
+     "deep": 0.276,
+     "deep_sec": 1560.0
+    },
+    "F": null
+   },
+   "games": [
+    {
+     "id": "2026-12-20-vs-up",
+     "date": "2026-12-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 2076,
+     "shifts": 12,
+     "avg_shift": 173,
+     "play": 1633,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-12-12-vs-si",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "SI",
+      "name": "Shaved Ice: Tiger's Blood"
+     },
+     "toi": 1665,
+     "shifts": 12,
+     "avg_shift": 138.8,
+     "play": 1111,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-11-22-vs-gn",
+     "date": "2026-11-22",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 2007,
+     "shifts": 14,
+     "avg_shift": 143.4,
+     "play": 1456,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-27-vs-up",
+     "date": "2026-09-27",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 2033,
+     "shifts": 15,
+     "avg_shift": 135.5,
+     "play": 1428,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-20-vs-up",
+     "date": "2026-09-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 1794,
+     "shifts": 12,
+     "avg_shift": 149.5,
+     "play": 1303,
+     "plus_minus": -1
+    },
+    {
+     "id": "2026-09-13-vs-db",
+     "date": "2026-09-13",
+     "opponent": {
+      "code": "DB",
+      "name": "Disco Bandoleros"
+     },
+     "toi": 1099,
+     "shifts": 8,
+     "avg_shift": 137.4,
+     "play": 827,
+     "plus_minus": 0
+    }
+   ]
+  },
+  {
    "number": 77,
    "name": "Horokh",
    "lada_player_id": 20343,
@@ -757,113 +911,6 @@
      "avg_shift": 151.8,
      "play": 1113,
      "plus_minus": 0
-    }
-   ]
-  },
-  {
-   "number": 50,
-   "name": "Dukhno",
-   "lada_player_id": 20408,
-   "games_played": 5,
-   "shifts": 68,
-   "toi": 8756,
-   "toi_per_game": 1751.2,
-   "play": 6456,
-   "avg_shift": 128.8,
-   "longest_shift": 254,
-   "shortest_shift": 33,
-   "plus_minus": 5,
-   "role": "F",
-   "role_share": 0.251,
-   "role_games": {
-    "D": 0,
-    "F": 5
-   },
-   "positioning": {
-    "D": null,
-    "F": {
-     "games": 5,
-     "depth": 44.1,
-     "depth_sec": 1496.4,
-     "high": 0.523,
-     "high_sec": 889.5,
-     "goal_side": 0.322,
-     "goal_side_sec": 109.8,
-     "lane_left": 0.143,
-     "lane_left_sec": 1128.0,
-     "lane_right": 0.36,
-     "lane_right_sec": 1128.0,
-     "low": 0.352,
-     "low_sec": 1496.4,
-     "out": 0.196,
-     "out_sec": 1496.4
-    }
-   },
-   "games": [
-    {
-     "id": "2026-12-12-vs-si",
-     "date": "2026-12-12",
-     "opponent": {
-      "code": "SI",
-      "name": "Shaved Ice: Tiger's Blood"
-     },
-     "toi": 1666,
-     "shifts": 13,
-     "avg_shift": 128.2,
-     "play": 1100,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-11-22-vs-gn",
-     "date": "2026-11-22",
-     "opponent": {
-      "code": "GN",
-      "name": "Gnomies"
-     },
-     "toi": 2068,
-     "shifts": 15,
-     "avg_shift": 137.9,
-     "play": 1595,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-10-18-vs-si",
-     "date": "2026-10-18",
-     "opponent": {
-      "code": "SI",
-      "name": "Shaved Ice: Tiger's Blood"
-     },
-     "toi": 1358,
-     "shifts": 14,
-     "avg_shift": 97,
-     "play": 1067,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-10-11-vs-gn",
-     "date": "2026-10-11",
-     "opponent": {
-      "code": "GN",
-      "name": "Gnomies"
-     },
-     "toi": 2078,
-     "shifts": 15,
-     "avg_shift": 138.5,
-     "play": 1599,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-09-20-vs-up",
-     "date": "2026-09-20",
-     "opponent": {
-      "code": "UP",
-      "name": "Ugly Pucklings"
-     },
-     "toi": 1586,
-     "shifts": 11,
-     "avg_shift": 144.2,
-     "play": 1095,
-     "plus_minus": 1
     }
    ]
   },
@@ -943,39 +990,58 @@
    ]
   },
   {
-   "number": 15,
-   "name": "Potepalov",
-   "lada_player_id": 20404,
-   "games_played": 5,
-   "shifts": 61,
-   "toi": 8598,
-   "toi_per_game": 1719.6,
-   "play": 6125,
-   "avg_shift": 141.0,
-   "longest_shift": 274,
-   "shortest_shift": 20,
-   "plus_minus": 2,
-   "role": "D",
-   "role_share": 0.82,
+   "number": 50,
+   "name": "Dukhno",
+   "lada_player_id": 20408,
+   "games_played": 6,
+   "shifts": 75,
+   "toi": 10213,
+   "toi_per_game": 1702.2,
+   "play": 7634,
+   "avg_shift": 136.2,
+   "longest_shift": 323,
+   "shortest_shift": 33,
+   "plus_minus": 4,
+   "role": "F",
+   "role_share": 0.246,
    "role_games": {
-    "D": 4,
-    "F": 0
+    "D": 0,
+    "F": 6
    },
    "positioning": {
-    "D": {
-     "games": 4,
-     "left": 0.745,
-     "left_sec": 933.2,
-     "side": "L",
-     "side_share": 0.745,
-     "inside": 0.428,
-     "inside_sec": 1078.4,
-     "deep": 0.292,
-     "deep_sec": 1078.4
-    },
-    "F": null
+    "D": null,
+    "F": {
+     "games": 6,
+     "depth": 44.9,
+     "depth_sec": 1677.5,
+     "high": 0.5,
+     "high_sec": 1059.8,
+     "goal_side": 0.29,
+     "goal_side_sec": 130.1,
+     "lane_left": 0.149,
+     "lane_left_sec": 1347.1,
+     "lane_right": 0.337,
+     "lane_right_sec": 1347.1,
+     "low": 0.339,
+     "low_sec": 1677.5,
+     "out": 0.21,
+     "out_sec": 1677.5
+    }
    },
    "games": [
+    {
+     "id": "2026-12-20-vs-up",
+     "date": "2026-12-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 1457,
+     "shifts": 7,
+     "avg_shift": 208.1,
+     "play": 1178,
+     "plus_minus": -1
+    },
     {
      "id": "2026-12-12-vs-si",
      "date": "2026-12-12",
@@ -983,11 +1049,11 @@
       "code": "SI",
       "name": "Shaved Ice: Tiger's Blood"
      },
-     "toi": 1665,
-     "shifts": 12,
-     "avg_shift": 138.8,
-     "play": 1111,
-     "plus_minus": 2
+     "toi": 1666,
+     "shifts": 13,
+     "avg_shift": 128.2,
+     "play": 1100,
+     "plus_minus": 1
     },
     {
      "id": "2026-11-22-vs-gn",
@@ -996,24 +1062,37 @@
       "code": "GN",
       "name": "Gnomies"
      },
-     "toi": 2007,
-     "shifts": 14,
-     "avg_shift": 143.4,
-     "play": 1456,
+     "toi": 2068,
+     "shifts": 15,
+     "avg_shift": 137.9,
+     "play": 1595,
      "plus_minus": 0
     },
     {
-     "id": "2026-09-27-vs-up",
-     "date": "2026-09-27",
+     "id": "2026-10-18-vs-si",
+     "date": "2026-10-18",
      "opponent": {
-      "code": "UP",
-      "name": "Ugly Pucklings"
+      "code": "SI",
+      "name": "Shaved Ice: Tiger's Blood"
      },
-     "toi": 2033,
-     "shifts": 15,
-     "avg_shift": 135.5,
-     "play": 1428,
+     "toi": 1358,
+     "shifts": 14,
+     "avg_shift": 97,
+     "play": 1067,
      "plus_minus": 1
+    },
+    {
+     "id": "2026-10-11-vs-gn",
+     "date": "2026-10-11",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 2078,
+     "shifts": 15,
+     "avg_shift": 138.5,
+     "play": 1599,
+     "plus_minus": 2
     },
     {
      "id": "2026-09-20-vs-up",
@@ -1022,24 +1101,11 @@
       "code": "UP",
       "name": "Ugly Pucklings"
      },
-     "toi": 1794,
-     "shifts": 12,
-     "avg_shift": 149.5,
-     "play": 1303,
-     "plus_minus": -1
-    },
-    {
-     "id": "2026-09-13-vs-db",
-     "date": "2026-09-13",
-     "opponent": {
-      "code": "DB",
-      "name": "Disco Bandoleros"
-     },
-     "toi": 1099,
-     "shifts": 8,
-     "avg_shift": 137.4,
-     "play": 827,
-     "plus_minus": 0
+     "toi": 1586,
+     "shifts": 11,
+     "avg_shift": 144.2,
+     "play": 1095,
+     "plus_minus": 1
     }
    ]
   },
@@ -1409,42 +1475,55 @@
    "number": 54,
    "name": "Semenov",
    "lada_player_id": 20407,
-   "games_played": 9,
-   "shifts": 128,
-   "toi": 14341,
-   "toi_per_game": 1593.4,
-   "play": 10520,
-   "avg_shift": 112.0,
-   "longest_shift": 268,
+   "games_played": 10,
+   "shifts": 139,
+   "toi": 16272,
+   "toi_per_game": 1627.2,
+   "play": 12039,
+   "avg_shift": 117.1,
+   "longest_shift": 298,
    "shortest_shift": 23,
-   "plus_minus": 4,
+   "plus_minus": 6,
    "role": "F",
-   "role_share": 0.29,
+   "role_share": 0.294,
    "role_games": {
     "D": 0,
-    "F": 8
+    "F": 9
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 8,
-     "depth": 38.9,
-     "depth_sec": 1681.6,
-     "high": 0.487,
-     "high_sec": 1506.9,
-     "goal_side": 0.491,
-     "goal_side_sec": 126.8,
-     "lane_left": 0.228,
-     "lane_left_sec": 1791.2,
-     "lane_right": 0.277,
-     "lane_right_sec": 1791.2,
-     "low": 0.438,
-     "low_sec": 1681.6,
+     "games": 9,
+     "depth": 38.5,
+     "depth_sec": 1899.6,
+     "high": 0.492,
+     "high_sec": 1740.5,
+     "goal_side": 0.498,
+     "goal_side_sec": 151.4,
+     "lane_left": 0.218,
+     "lane_left_sec": 2080.2,
+     "lane_right": 0.28,
+     "lane_right_sec": 2080.2,
+     "low": 0.444,
+     "low_sec": 1899.6,
      "out": 0.126,
-     "out_sec": 1681.6
+     "out_sec": 1899.6
     }
    },
    "games": [
+    {
+     "id": "2026-12-20-vs-up",
+     "date": "2026-12-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 1931,
+     "shifts": 11,
+     "avg_shift": 175.5,
+     "play": 1519,
+     "plus_minus": 2
+    },
     {
      "id": "2026-12-12-vs-si",
      "date": "2026-12-12",
@@ -1568,42 +1647,55 @@
    "number": 43,
    "name": "Miroshnichenko",
    "lada_player_id": 20405,
-   "games_played": 11,
-   "shifts": 155,
-   "toi": 17355,
-   "toi_per_game": 1577.7,
-   "play": 12487,
-   "avg_shift": 112.0,
-   "longest_shift": 281,
+   "games_played": 12,
+   "shifts": 167,
+   "toi": 19298,
+   "toi_per_game": 1608.2,
+   "play": 14002,
+   "avg_shift": 115.6,
+   "longest_shift": 290,
    "shortest_shift": 30,
-   "plus_minus": 0,
+   "plus_minus": 3,
    "role": "F",
-   "role_share": 0.095,
+   "role_share": 0.098,
    "role_games": {
     "D": 0,
-    "F": 10
+    "F": 11
    },
    "positioning": {
     "D": null,
     "F": {
-     "games": 10,
+     "games": 11,
      "depth": 52.6,
-     "depth_sec": 2828.6,
-     "high": 0.35,
-     "high_sec": 1856.0,
-     "goal_side": 0.081,
-     "goal_side_sec": 187.9,
-     "lane_left": 0.175,
-     "lane_left_sec": 2203.5,
-     "lane_right": 0.362,
-     "lane_right_sec": 2203.5,
-     "low": 0.228,
-     "low_sec": 2828.6,
-     "out": 0.316,
-     "out_sec": 2828.6
+     "depth_sec": 3189.9,
+     "high": 0.352,
+     "high_sec": 2091.8,
+     "goal_side": 0.084,
+     "goal_side_sec": 218.1,
+     "lane_left": 0.172,
+     "lane_left_sec": 2488.5,
+     "lane_right": 0.356,
+     "lane_right_sec": 2488.5,
+     "low": 0.23,
+     "low_sec": 3189.9,
+     "out": 0.315,
+     "out_sec": 3189.9
     }
    },
    "games": [
+    {
+     "id": "2026-12-20-vs-up",
+     "date": "2026-12-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 1943,
+     "shifts": 12,
+     "avg_shift": 161.9,
+     "play": 1515,
+     "plus_minus": 3
+    },
     {
      "id": "2026-12-12-vs-si",
      "date": "2026-12-12",
@@ -1750,6 +1842,139 @@
    ]
   },
   {
+   "number": 44,
+   "name": "Tverskoy",
+   "lada_player_id": 5814,
+   "games_played": 7,
+   "shifts": 85,
+   "toi": 11099,
+   "toi_per_game": 1585.6,
+   "play": 7884,
+   "avg_shift": 130.6,
+   "longest_shift": 305,
+   "shortest_shift": 29,
+   "plus_minus": 9,
+   "role": "F",
+   "role_share": 0.099,
+   "role_games": {
+    "D": 0,
+    "F": 7
+   },
+   "positioning": {
+    "D": null,
+    "F": {
+     "games": 7,
+     "depth": 51.7,
+     "depth_sec": 1728.5,
+     "high": 0.259,
+     "high_sec": 1487.2,
+     "goal_side": 0.178,
+     "goal_side_sec": 140.4,
+     "lane_left": 0.372,
+     "lane_left_sec": 1743.9,
+     "lane_right": 0.087,
+     "lane_right_sec": 1743.9,
+     "low": 0.175,
+     "low_sec": 1728.5,
+     "out": 0.285,
+     "out_sec": 1728.5
+    }
+   },
+   "games": [
+    {
+     "id": "2026-12-20-vs-up",
+     "date": "2026-12-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 2217,
+     "shifts": 14,
+     "avg_shift": 158.4,
+     "play": 1670,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-12-12-vs-si",
+     "date": "2026-12-12",
+     "opponent": {
+      "code": "SI",
+      "name": "Shaved Ice: Tiger's Blood"
+     },
+     "toi": 1385,
+     "shifts": 12,
+     "avg_shift": 115.4,
+     "play": 1059,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-25-vs-gn",
+     "date": "2026-10-25",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 1195,
+     "shifts": 11,
+     "avg_shift": 108.6,
+     "play": 886,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-11-vs-gn",
+     "date": "2026-10-11",
+     "opponent": {
+      "code": "GN",
+      "name": "Gnomies"
+     },
+     "toi": 2081,
+     "shifts": 15,
+     "avg_shift": 138.7,
+     "play": 1459,
+     "plus_minus": 2
+    },
+    {
+     "id": "2026-10-03-vs-no",
+     "date": "2026-10-03",
+     "opponent": {
+      "code": "NO",
+      "name": "Night Owls"
+     },
+     "toi": 1097,
+     "shifts": 11,
+     "avg_shift": 99.7,
+     "play": 777,
+     "plus_minus": 1
+    },
+    {
+     "id": "2026-09-27-vs-up",
+     "date": "2026-09-27",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 1644,
+     "shifts": 12,
+     "avg_shift": 137,
+     "play": 1077,
+     "plus_minus": 0
+    },
+    {
+     "id": "2026-09-20-vs-up",
+     "date": "2026-09-20",
+     "opponent": {
+      "code": "UP",
+      "name": "Ugly Pucklings"
+     },
+     "toi": 1480,
+     "shifts": 10,
+     "avg_shift": 148,
+     "play": 956,
+     "plus_minus": 1
+    }
+   ]
+  },
+  {
    "number": 55,
    "name": "Lisenko",
    "lada_player_id": 11123,
@@ -1892,126 +2117,6 @@
      "avg_shift": 110.8,
      "play": 1212,
      "plus_minus": 0
-    }
-   ]
-  },
-  {
-   "number": 44,
-   "name": "Tverskoy",
-   "lada_player_id": 5814,
-   "games_played": 6,
-   "shifts": 71,
-   "toi": 8882,
-   "toi_per_game": 1480.3,
-   "play": 6214,
-   "avg_shift": 125.1,
-   "longest_shift": 305,
-   "shortest_shift": 29,
-   "plus_minus": 8,
-   "role": "F",
-   "role_share": 0.1,
-   "role_games": {
-    "D": 0,
-    "F": 6
-   },
-   "positioning": {
-    "D": null,
-    "F": {
-     "games": 6,
-     "depth": 51.5,
-     "depth_sec": 1460.8,
-     "high": 0.266,
-     "high_sec": 1135.0,
-     "goal_side": 0.197,
-     "goal_side_sec": 105.9,
-     "lane_left": 0.38,
-     "lane_left_sec": 1293.4,
-     "lane_right": 0.086,
-     "lane_right_sec": 1293.4,
-     "low": 0.164,
-     "low_sec": 1460.8,
-     "out": 0.278,
-     "out_sec": 1460.8
-    }
-   },
-   "games": [
-    {
-     "id": "2026-12-12-vs-si",
-     "date": "2026-12-12",
-     "opponent": {
-      "code": "SI",
-      "name": "Shaved Ice: Tiger's Blood"
-     },
-     "toi": 1385,
-     "shifts": 12,
-     "avg_shift": 115.4,
-     "play": 1059,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-25-vs-gn",
-     "date": "2026-10-25",
-     "opponent": {
-      "code": "GN",
-      "name": "Gnomies"
-     },
-     "toi": 1195,
-     "shifts": 11,
-     "avg_shift": 108.6,
-     "play": 886,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-11-vs-gn",
-     "date": "2026-10-11",
-     "opponent": {
-      "code": "GN",
-      "name": "Gnomies"
-     },
-     "toi": 2081,
-     "shifts": 15,
-     "avg_shift": 138.7,
-     "play": 1459,
-     "plus_minus": 2
-    },
-    {
-     "id": "2026-10-03-vs-no",
-     "date": "2026-10-03",
-     "opponent": {
-      "code": "NO",
-      "name": "Night Owls"
-     },
-     "toi": 1097,
-     "shifts": 11,
-     "avg_shift": 99.7,
-     "play": 777,
-     "plus_minus": 1
-    },
-    {
-     "id": "2026-09-27-vs-up",
-     "date": "2026-09-27",
-     "opponent": {
-      "code": "UP",
-      "name": "Ugly Pucklings"
-     },
-     "toi": 1644,
-     "shifts": 12,
-     "avg_shift": 137,
-     "play": 1077,
-     "plus_minus": 0
-    },
-    {
-     "id": "2026-09-20-vs-up",
-     "date": "2026-09-20",
-     "opponent": {
-      "code": "UP",
-      "name": "Ugly Pucklings"
-     },
-     "toi": 1480,
-     "shifts": 10,
-     "avg_shift": 148,
-     "play": 956,
-     "plus_minus": 1
     }
    ]
   },
