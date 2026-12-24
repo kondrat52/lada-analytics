@@ -103,12 +103,18 @@ def sync_people(table, rosters, overrides=None):
     person, never joined to anyone. Jerseys of the teams given that no row backs any more go; persons stay.
     overrides: {"same_person": [[[team, number], ...], ...], "first_names": {"<team>/<number>": "Name"}}."""
     overrides = overrides or {}
-    stored = {p["id"]: p for p in table.query(PERSONS_PK)}
+    stored = {p["id"]: p for p in table.query(PERSONS_PK, consistent=True)}
     people = {pid: {**p, "jerseys": {(j["team"], j["number"]): dict(j) for j in p.get("jerseys") or []}}
               for pid, p in stored.items()}
     rows = {(r["team"], r["number"]): r for t in sorted(rosters) for r in roster_rows(t, rosters[t])}
     listed_team = {t: not r.get("unlisted") for t, r in rosters.items()}
     report = []
+    # a team unlisted after it was loaded: its persons and games carry names here, and which of them stay (someone may
+    # play for another team too) isn't in the roster
+    named = sorted({k[0] for p in people.values() if p.get("listed", True) for k in p["jerseys"] if not listed_team.get(k[0], True)})
+    if named:
+        raise LoadError(f"{', '.join(named)} is unlisted in its roster.json, and persons with names hold its jerseys in the table: "
+                        "nothing written; settle those persons and its games' items by hand first")
     for p in people.values():
         p["jerseys"] = {k: j for k, j in p["jerseys"].items() if k[0] not in rosters or k in rows}
     holder = {k: pid for pid, p in people.items() for k in p["jerseys"]}
@@ -350,7 +356,7 @@ def game_items(feed_game, game_json, team, roster, people, previous=None):
 def update_team(table, team, roster):
     """Write the team item: names and `listed` from the roster, games / record / updated from its game items."""
     k = store.game_key(team, "")
-    games = table.query(k["pk"], sk_prefix=k["sk"])
+    games = table.query(k["pk"], sk_prefix=k["sk"], consistent=True)   # the game just written among them
     results = collections.Counter((g.get("score") or {}).get("result") for g in games)
     item = {**store.team_key(team), "kind": "team", "team": team,
             "name": roster.get("team_name") or roster["team"], "short_name": roster.get("team_short") or roster["team"],
@@ -370,9 +376,11 @@ def load_game(table, repo, team, game, sync=True):
     feed = _read(repo, "docs", team, "api", "games", f"{game}.json")
     gj = _read(repo, "teams", team, "games", game, "game.json")
     report = sync_people(table, read_rosters(repo)) if sync else []
-    old = table.query(store.game_pk(team, game))
+    # consistent reads: a person sync_people made a moment ago and an ordinary read missed would be made again, with
+    # a second id that is then permanent
+    old = table.query(store.game_pk(team, game), consistent=True)
     previous = {(i["number"], i["name"]): i["person"] for i in old if i.get("kind") == "player_game"}
-    items, new = game_items(feed, gj, team, roster, table.query(PERSONS_PK), previous)
+    items, new = game_items(feed, gj, team, roster, table.query(PERSONS_PK, consistent=True), previous)
     stale = {(i["pk"], i["sk"]) for i in old}
     for h in old:
         if h.get("kind") == "highlight":
@@ -382,7 +390,10 @@ def load_game(table, repo, team, game, sync=True):
                     stale.add((k["pk"], k["sk"]))
     stale -= {(i["pk"], i["sk"]) for i in items}
     table.put_many(new)
-    table.delete_many([{"pk": pk, "sk": sk} for pk, sk in sorted(stale)])
+    # the person clips first: they are found through the game's old highlights, so with those gone a load cut off here
+    # would leave them behind for good
+    here = store.game_pk(team, game)
+    table.delete_many([{"pk": pk, "sk": sk} for pk, sk in sorted(stale, key=lambda k: (k[0] == here, k))])
     table.put_many([i for i in items if i["kind"] != "game"])
     table.put_many([i for i in items if i["kind"] == "game"])
     update_team(table, team, roster)
@@ -469,15 +480,11 @@ def main(argv=None):
         table = store.FakeTable()
         table.put_many(real.query(PERSONS_PK))
         stored = len(table.items)
-    if a.cmd == "people":
-        report = sync_people(table, read_rosters(ROOT), overrides)
-    elif a.cmd == "game":
-        try:
-            report = load_game(table, ROOT, a.team, a.game)
-        except LoadError as e:
-            sys.exit(f"{a.team}/{a.game}: {e}")
-    else:
-        report = load_all(table, ROOT, overrides)
+    try:
+        report = sync_people(table, read_rosters(ROOT), overrides) if a.cmd == "people" else \
+            load_game(table, ROOT, a.team, a.game) if a.cmd == "game" else load_all(table, ROOT, overrides)
+    except LoadError as e:
+        sys.exit(f"{a.team}/{a.game}: {e}" if a.cmd == "game" else str(e))
     for line in report:
         print(line)
     if a.dry_run:

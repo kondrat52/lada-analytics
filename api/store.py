@@ -162,11 +162,13 @@ class Table:
             raise
 
     def query(self, pk, sk_prefix=None, index=None, reverse=False, limit=None, sk_before=None, sk_from=None,
-              sk_to=None, fields=None):
+              sk_to=None, fields=None, consistent=False):
         """Every item with this partition key, in sort-key order (reverse: descending), following pages.
         sk_prefix: the sort key begins with it. sk_from / sk_to: an inclusive range instead of a prefix.
         sk_before: only keys strictly below it (a cursor for descending lists). limit: stop after that many.
-        fields: only these attributes of each item (a list over many big items is several times faster for it)."""
+        fields: only these attributes of each item (a list over many big items is several times faster for it).
+        consistent: a strongly consistent read, which sees every write that has succeeded; the table only, DynamoDB has
+        none on an index. The loader reads back what it has just written, so it asks for one every time."""
         from boto3.dynamodb.conditions import Key
         pk_name, sk_name = INDEXES[index] if index else ("pk", "sk")
         cond = Key(pk_name).eq(pk)
@@ -177,6 +179,8 @@ class Table:
             lo, hi = sk_prefix, sk_prefix + "￿"
         if sk_before is not None and (hi is None or sk_before <= hi):
             hi = _just_below(sk_before)
+        if lo and hi is not None and lo > hi:     # DynamoDB refuses a BETWEEN whose bounds are the wrong way round
+            return []
         if lo and hi is not None:
             cond &= Key(sk_name).between(lo, hi)
         elif lo:
@@ -186,6 +190,8 @@ class Table:
         kw = dict(KeyConditionExpression=cond, ScanIndexForward=not reverse)
         if index:
             kw["IndexName"] = INDEX_NAMES[index]
+        elif consistent:
+            kw["ConsistentRead"] = True
         if fields:
             names = {f"#f{n}": f for n, f in enumerate(fields)}
             kw.update(ProjectionExpression=", ".join(names), ExpressionAttributeNames=names)
@@ -247,7 +253,7 @@ class FakeTable:
         self.items[c] = from_db(to_db(row))
 
     def query(self, pk, sk_prefix=None, index=None, reverse=False, limit=None, sk_before=None, sk_from=None,
-              sk_to=None, fields=None):
+              sk_to=None, fields=None, consistent=False):
         pk_name, sk_name = INDEXES[index] if index else ("pk", "sk")
         rows = [i for i in self.items.values() if i.get(pk_name) == pk and sk_name in i]
         if sk_from is not None or sk_to is not None:

@@ -1,10 +1,12 @@
 """review_sheets.py OUTDIR REVDIR [ROWS_PER_SHEET]
 Pick segments needing visual review and render sheets: one row per segment, crops spread over its time span.
 Writes REVDIR/sheet_XXX.jpg and REVDIR/manifest.csv (sheet,row_id,seg_idx,tid,t0,t1,crop_times)."""
-import sys, os, subprocess, numpy as np, pandas as pd
+import sys, os, numpy as np, pandas as pd
+from concurrent.futures import ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 from rink import rink
+from sheet import draw
 out, rev = sys.argv[1], sys.argv[2]
 per_sheet = int(sys.argv[3]) if len(sys.argv) > 3 else 8
 NC = 10
@@ -36,7 +38,7 @@ for idx, s in cand.iterrows():
     if len(pick) < 2:
         continue
     rows.append((idx, s, pick))
-man = []
+man, sheets = [], []
 for k in range(0, len(rows), per_sheet):
     chunk = rows[k:k + per_sheet]
     sheet = f"sheet_{k // per_sheet:03d}.jpg"
@@ -46,7 +48,8 @@ for k in range(0, len(rows), per_sheet):
         items += [f"{out}/crops/{p.fn}::{rid} {p.t:.0f}s" for p in pick] + ["none::"] * (NC - len(pick))
         man.append(dict(sheet=sheet, row_id=rid, seg_idx=idx, tid=s.tid, t0=round(s.t0, 2), t1=round(s.t1, 2),
                         auto=s.plabel, crop_times=" ".join(f"{p.t:.0f}" for p in pick)))
-    subprocess.run([sys.executable, f"{here}/sheet.py", f"{rev}/{sheet}", "110", "180", str(NC)] + items,
-                   stderr=subprocess.DEVNULL)
+    sheets.append((f"{rev}/{sheet}", items))
+with ThreadPoolExecutor(3) as ex:   # OpenCV reads, scales and writes without holding the interpreter
+    list(ex.map(lambda s: draw(s[0], 110, 180, NC, s[1]), sheets))
 pd.DataFrame(man).to_csv(f"{rev}/manifest.csv", index=False)
 print(len(man), "rows in", (len(rows) + per_sheet - 1) // per_sheet, "sheets")

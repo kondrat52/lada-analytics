@@ -19,45 +19,42 @@ def load(path):
     return d
 
 def track(d, max_lost=24, gate=1.0):
+    """d with a `tid` per detection. The live tracks are parallel lists, oldest first; each frame matches all of them
+    against all its detections at once."""
     d = d.sort_values(["frame", "i"]).reset_index(drop=True)
     tid = np.full(len(d), -1); nxt = 0
-    tracks = {}  # id -> dict(x,y,h,vx,vy,lost)
-    for f, g in d.groupby("frame", sort=True):
-        ids = list(tracks.keys())
-        idx = g.index.values
-        if ids and len(idx):
-            C = np.full((len(ids), len(idx)), 1e6)
-            for a, k in enumerate(ids):
-                T = tracks[k]; dt = T["lost"] + 1
-                px, py = T["x"] + T["vx"] * dt, T["y"] + T["vy"] * dt
-                hh = 0.5 * (T["h"] + g.h.values)
-                dist = np.hypot(g.fx.values - px, (g.fy.values - py) * 1.5) / hh
-                lim = gate * (1 + 0.25 * min(T["lost"], 8))
-                hr = np.abs(np.log(g.h.values / T["h"]))
-                c = dist + 2 * hr
-                C[a] = np.where((dist < lim) & (hr < 0.5), c, 1e6)
-            r, c = linear_sum_assignment(C)
-            used = set()
-            for a, b in zip(r, c):
+    ids, x, y, h, vx, vy, lost = [], [], [], [], [], [], []
+    frame, FX, FY, FH = d.frame.values, d.fx.values, d.fy.values, d.h.values
+    edges = np.r_[0, np.flatnonzero(np.diff(frame)) + 1, len(d)] if len(d) else [0]
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        gx, gy, gh = FX[lo:hi], FY[lo:hi], FH[lo:hi]
+        used = set()
+        if ids:
+            H, L = np.array(h, float), np.array(lost)
+            dt = L + 1
+            px, py = np.array(x, float) + np.array(vx) * dt, np.array(y, float) + np.array(vy) * dt
+            hh = 0.5 * (H[:, None] + gh)
+            dist = np.hypot(gx - px[:, None], (gy - py[:, None]) * 1.5) / hh
+            lim = gate * (1 + 0.25 * np.minimum(L, 8))
+            hr = np.abs(np.log(gh / H[:, None]))
+            C = np.where((dist < lim[:, None]) & (hr < 0.5), dist + 2 * hr, 1e6)
+            hit = set()
+            for a, b in zip(*(q.tolist() for q in linear_sum_assignment(C))):
                 if C[a, b] >= 1e6: continue
-                k = ids[a]; T = tracks[k]; row = d.loc[idx[b]]; dt = T["lost"] + 1
-                vx, vy = (row.fx - T["x"]) / dt, (row.fy - T["y"]) / dt
-                T.update(vx=0.6 * vx + 0.4 * T["vx"], vy=0.6 * vy + 0.4 * T["vy"], x=row.fx, y=row.fy,
-                         h=0.7 * T["h"] + 0.3 * row.h, lost=0, n=T["n"] + 1)
-                tid[idx[b]] = k; used.add(b)
-            for a, k in enumerate(ids):
-                if a not in r or C[a, c[list(r).index(a)]] >= 1e6:
-                    tracks[k]["lost"] += 1
-        else:
-            used = set()
-            for k in ids: tracks[k]["lost"] += 1
-        for b, j in enumerate(idx):
+                n = lost[a] + 1; bx, by, bh = float(gx[b]), float(gy[b]), float(gh[b])
+                vx[a] = 0.6 * ((bx - x[a]) / n) + 0.4 * vx[a]; vy[a] = 0.6 * ((by - y[a]) / n) + 0.4 * vy[a]
+                x[a], y[a], h[a], lost[a] = bx, by, 0.7 * h[a] + 0.3 * bh, 0
+                tid[lo + b] = ids[a]; used.add(b); hit.add(a)
+            for a in range(len(ids)):
+                if a not in hit: lost[a] += 1
+        for b in range(hi - lo):
             if b in used: continue
-            row = d.loc[j]
-            tracks[nxt] = dict(x=row.fx, y=row.fy, h=row.h, vx=0.0, vy=0.0, lost=0, n=1)
-            tid[j] = nxt; nxt += 1
-        for k in [k for k, T in tracks.items() if T["lost"] > max_lost]:
-            del tracks[k]
+            ids.append(nxt); x.append(float(gx[b])); y.append(float(gy[b])); h.append(float(gh[b]))
+            vx.append(0.0); vy.append(0.0); lost.append(0)
+            tid[lo + b] = nxt; nxt += 1
+        if max(lost) > max_lost:
+            keep = [k for k, n in enumerate(lost) if n <= max_lost]
+            ids, x, y, h, vx, vy, lost = ([q[k] for k in keep] for q in (ids, x, y, h, vx, vy, lost))
     d["tid"] = tid
     return d
 

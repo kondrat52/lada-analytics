@@ -251,3 +251,68 @@ def test_no_endpoint_answers_403(table, lada):
             lada.default = answer
             auth._checked.clear()
             assert app.route(table, "/me", {}, header)[0] != 403
+
+
+# ---- made-up tokens, and what isn't LADA's answer ---------------------------------------------------------------------
+def raw(payload):
+    """A token around a payload given as text, for JSON that json.dumps would not write."""
+    part = lambda s: base64.urlsafe_b64encode(s.encode()).decode().rstrip("=")
+    return f"{part('{}')}.{part(payload)}.sig"
+
+
+@pytest.mark.parametrize("bad", [raw('{"sid": Infinity}'), raw('{"sid": ' + "[" * 3000 + "]" * 3000 + "}"),
+                                 token(claims()) + "\n", "a\nb.c.d", "é.é.é", token(claims(), sig="ß")])
+def test_a_made_up_token_is_refused_not_an_error(bad):
+    with pytest.raises(auth.Refused):
+        auth.read_claims(bad)
+
+
+def test_claims_no_number_can_be_read_from_are_left_out():
+    assert auth.read_claims(token(claims(cts="24,²,9")))["captain_of"] == [24, 9]
+    assert auth.read_claims(raw('{"sid": "1", "tpd": "{\\"24\\": Infinity, \\"20\\": 5}"}'))["teams"] == [(20, 5)]
+
+
+@pytest.fixture
+def fake_lada(monkeypatch):
+    """A LADA of our own on localhost: /ok answers JSON, /page a web page, /moved a redirect to /other, which would say
+    200 to anyone. The requests that came in are kept."""
+    import http.server
+    import threading
+    seen = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            kind = self.path.split("/")[1]
+            seen.append(kind)
+            self.send_response(302 if kind == "moved" else 200)
+            if kind == "moved":
+                self.send_header("Location", "/other")
+            self.send_header("Content-Type", "text/html" if kind == "page" else "application/json; charset=utf-8")
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, *a):
+            pass
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield lambda kind: monkeypatch.setattr(auth, "LADA_API", f"http://127.0.0.1:{server.server_port}/{kind}"), seen
+    server.shutdown()
+    server.server_close()
+
+
+def test_lada_status_follows_no_redirect(fake_lada):
+    use, seen = fake_lada
+    use("ok")
+    assert auth.lada_status("t", 24, 1) == 200
+    use("moved")
+    assert auth.lada_status("t", 24, 1) == 302 and "other" not in seen      # the token went nowhere else
+    with pytest.raises(auth.Unavailable):
+        auth.identify(token(claims()), now=lambda: NOW)
+
+
+def test_a_200_that_is_a_web_page_signs_nobody_in(fake_lada):
+    fake_lada[0]("page")
+    with pytest.raises(auth.Unavailable):
+        auth.identify(token(claims()), now=lambda: NOW)

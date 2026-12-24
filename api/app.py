@@ -61,6 +61,7 @@ TEAMS_PK = store.team_key("")["pk"]
 PERSONS_PK = store.person_key("")["pk"]
 PERSON_GAMES = _head(store.person_games_sk(_CUT, "", ""))                # g1sk of a person's player-games
 PERSON_CLIPS = _head(store.person_clip_key("", _CUT, "", "", 0)["sk"])   # sk of a person's clips
+HIGHLIGHTS = store.highlight_key("", "", 0)["sk"].rstrip("0")            # sk of a game's highlights: "H#"
 
 
 class Problem(Exception):
@@ -85,6 +86,7 @@ def _error(code, message):
 
 # ---- query parameters -------------------------------------------------------------------------------------------
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_CURSOR = re.compile(_DATE.pattern + r"(#[a-z0-9-]*)*")                  # <date>#<slug>#<game>#<nn>
 
 
 def _arg(query, name):
@@ -131,9 +133,9 @@ def _season(query):
 
 
 def _cursor(query):
-    """`before`: a `next` from an earlier /clips answer, a CLIPS sort key, which starts with a date."""
+    """`before`: a `next` from an earlier /clips answer, a CLIPS sort key (store.by_date), or a date alone."""
     v = _arg(query, "before")
-    if v is not None and not _DATE.match(v):
+    if v is not None and not _CURSOR.fullmatch(v):
         raise _bad("before", f"{v!r} is not a next from an earlier answer")
     return v
 
@@ -466,7 +468,7 @@ def opponent(table, query, code):
     results = [_result(g) for g in games]
     goals = []
     for g in games:                                          # newest first, and so is each game's list
-        hs = [h for h in table.query(store.game_pk(slug, g["id"])) if h.get("kind") == "highlight"]
+        hs = table.query(store.game_pk(slug, g["id"]), sk_prefix=HIGHLIGHTS)
         goals += sorted((h for h in hs if h.get("type") == "goal"), key=lambda h: h["sk"], reverse=True)
     counts = _votes_by_clip(table, slug) if goals else {}
     return {"team": _serve(item), "opponent": games[0].get("opponent"),
@@ -547,8 +549,8 @@ def _votable(table, slug, game_id, clip):
     the team is listed: a clip of an unlisted team takes no vote."""
     item = table.get(**store.team_key(slug))
     if item and item.get("listed"):
-        rows = table.query(store.game_pk(slug, game_id), fields=("kind", "clip_url"))
-        if any(r.get("kind") == "highlight" and clip_of(r.get("clip_url")) == clip for r in rows):
+        rows = table.query(store.game_pk(slug, game_id), sk_prefix=HIGHLIGHTS, fields=("clip_url",))
+        if any(clip_of(r.get("clip_url")) == clip for r in rows):
             return
     raise _not_found(f"no clip {clip!r} in {slug}/{game_id}")
 
@@ -696,8 +698,12 @@ def route(table, path, query, authorization=None, method="GET", body=None):
 # ---- Lambda -----------------------------------------------------------------------------------------------------
 @functools.cache
 def _table():
-    """The table, made at the first request of a container (so importing this file needs no AWS) and kept."""
+    """The table, made once per container and kept."""
     return store.Table(os.environ["TABLE_NAME"])
+
+
+if os.environ.get("TABLE_NAME"):   # in Lambda: boto3 loads while the container starts, not inside its first request
+    _table()                       # (0.8 s of the 1.3 s the first call took on Dec 23, 2026); the tests set no name
 
 
 def _response(status, body, head=False, headers=None, private=False):

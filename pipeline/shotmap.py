@@ -8,14 +8,16 @@ game.json's "shot_map" (apply writes W/shot_map.json, publish copies it; build_r
   shotmap.py board W [--us home|guest]   W/scratch/shots/board_<P>_<n>.jpg and prompt_board.md: one checker, who writes board.json
   shotmap.py ocr W [--us home|guest]     instead of board, on a board shots.py reads cleanly: board.json from W/shots.json's series, and sheets to check
   shotmap.py boardsheet W OUT.jpg T0 T1 [STEP]   the board's shots corner every STEP s (default 1) from T0 to T1
-  shotmap.py brief W                     from board.json: prompt_g<n>.md, up to 8 shots each; a checker each, who writes answers_g<n>.json
+  shotmap.py brief W                     from board.json: prompt_g<n>.md, up to 8 shots each, with every shot's scan sheet made
+                                         (scan_<id>.jpg); a checker each, who writes answers_g<n>.json
+  shotmap.py look W ID:T,T,T,T[@X0,X1,Y0,Y1] ID:T0-T1/STEP ...   the checkers' tool: sheets for many shots in one call, lettered
+                                         tiles at up to 4 times, or a scan without letters (up to 12; it takes a crop too), at that shot's end
   shotmap.py tiles W OUT.jpg --crop X0 X1 Y0 Y1 t ... | --range T0 T1 STEP   up to 4 tiles with everyone on the ice boxed and lettered
   shotmap.py apply W [--force]           the answers -> W/shot_map.json, and what to look at before publishing
 
 Every command takes --ours: the same for our shots on their net (our shots number on the board, the other end, a brief
 that asks for our shooter), in W/scratch/shots_for, to W/shot_map_for.json, each mark with `player`, the shooter's
-number: the number the checker read, else the labeled track at the spot. A draft since Dec 15, 2026 (TK vs
-Roadrunners, Dec 13): `publish` does not copy it yet.
+number: the number the checker read, else the labeled track at the spot (first: TK vs Roadrunners, Dec 13, 2026).
 
 What it can and cannot say (TK vs Roadrunners, Dec 13, 2026, the first one): side to side a mark is good; its distance
 from the net is good to 5 to 10 ft at best (10 px of the picture is 4 to 5 ft of depth at the nets, and a box's foot
@@ -30,6 +32,7 @@ PY = sys.executable.replace("\\", "/")
 LETTERS = string.ascii_uppercase
 OURS = False       # --ours: our shots on their net (scratch/shots_for, W/shot_map_for.json) in place of theirs on ours
 GOAL_V = -89.0     # our goal line on the map (ice.py's V: our net at -100's end)
+SCAN_S = 84        # the ready-made scans' longest stretch, a tile a second
 OUTCOMES = ("goal", "covered", "controlled", "loose", "unclear")
 ORD = {"P1": "1st", "P2": "2nd", "P3": "3rd", "P4": "overtime"}
 WHERE = re.compile(r"\b(our|ours|their|theirs|we|us|slot|point|circle|crease|doorstep|jam\w*|hash marks?|blue line|goal line|top of|close in|in close|from (?:the |a )?(?:near|far|left|right|corner|boards|half)\w*|\d+ ?(?:ft|feet|px|s|seconds?)|white|blue)\b", re.I)
@@ -277,13 +280,12 @@ def draw_tiles(W, out, crop, times, D=None, quiet=False):
     FF = imageio_ffmpeg.get_ffmpeg_exe()
     tile_w = 1000; sc = tile_w / (x1 - x0)
     tiles, lines = [], []
-    for t in times[:4]:
-        tt, d = at(D, t)
-        r = subprocess.run([FF, "-nostdin", "-loglevel", "error", "-ss", str(tt), "-i", f"{W}/video.webm", "-frames:v", "1", "-vf",
-                            f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True)
-        if len(r.stdout) != (y1 - y0) * (x1 - x0) * 3:
+    from run_game import grab_frames
+    found = [at(D, t) for t in times[:4]]
+    for (tt, d), raw in zip(found, grab_frames(FF, f"{W}/video.webm", [q[0] for q in found], (x0, x1, y0, y1))):
+        if len(raw) != (y1 - y0) * (x1 - x0) * 3:
             sys.exit(f"no frame at {tt} (crop x {x0}-{x1}, y {y0}-{y1})")
-        im = np.frombuffer(r.stdout, np.uint8).reshape(y1 - y0, x1 - x0, 3)
+        im = np.frombuffer(raw, np.uint8).reshape(y1 - y0, x1 - x0, 3)
         im = cv2.resize(im, (tile_w, int(tile_w * (y1 - y0) / (x1 - x0))), interpolation=cv2.INTER_CUBIC).copy()
         H = im.shape[0]
         for gx in range((x0 // 100 + 1) * 100, x1, 100):            # frame-pixel ticks, for a shooter without a box
@@ -325,6 +327,92 @@ def tiles(a_):
     draw_tiles(W, a_.out, a_.crop, times)
 
 
+def draw_scan(W, out, crop, times):
+    """Up to 12 moments of a crop (a shot's end of the rink) on a sheet, each with its second, no letters."""
+    import imageio_ffmpeg
+    from rink import rink
+    from run_game import grab_frames
+    fw, fh = rink(f"{W}/full").size
+    x0, x1, y0, y1 = crop
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(fw, x1), min(fh, y1)
+    x0, y0 = x0 - x0 % 2, y0 - y0 % 2; x1, y1 = x1 - (x1 - x0) % 2, y1 - (y1 - y0) % 2
+    tw, tiles = min(660, int(480 * (x1 - x0) / (y1 - y0))), []         # four rows of it stay under 2,000 px
+    times = [round(float(t), 3) for t in times][:12]
+    for t, raw in zip(times, grab_frames(imageio_ffmpeg.get_ffmpeg_exe(), f"{W}/video.webm", times, (x0, x1, y0, y1))):
+        if len(raw) != (y1 - y0) * (x1 - x0) * 3:
+            continue                                   # past the end of the video
+        im = np.frombuffer(raw, np.uint8).reshape(y1 - y0, x1 - x0, 3)
+        im = cv2.resize(im, (tw, int(tw * (y1 - y0) / (x1 - x0))), interpolation=cv2.INTER_AREA).copy()
+        cv2.rectangle(im, (0, 0), (118, 30), (0, 0, 0), -1)
+        cv2.putText(im, f"{t:g}", (6, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2)
+        tiles.append(im)
+    if not tiles:
+        return False
+    tiles += [np.full_like(tiles[0], 255)] * (-len(tiles) % 3)
+    cv2.imwrite(out, np.vstack([np.hstack(tiles[i:i + 3]) for i in range(0, len(tiles), 3)]), [cv2.IMWRITE_JPEG_QUALITY, 88])
+    return True
+
+
+def look(a_):
+    """The checkers' tool: a sheet per spec, three at a time; what each spec asks for is in the brief."""
+    from concurrent.futures import ThreadPoolExecutor
+    W, out = folder(a_.W)
+    items = {it["id"]: it for it in json.load(open(f"{out}/items.json", encoding="utf-8"))}
+    jobs, taken = [], set(os.listdir(out))
+    for s in a_.specs:
+        m = re.fullmatch(r"(\d+):(?:([\d.]+)-([\d.]+)(?:/([\d.]+))?|([\d.,]+))(?:@(\d+),(\d+),(\d+),(\d+))?", s)
+        if not m or int(m.group(1)) not in items:
+            print(f"!! {s}: " + ("no shot with that id" if m else "not ID:T,T,T,T or ID:T0-T1/STEP, either with @X0,X1,Y0,Y1 after it")); continue
+        k, n = m.group(1), 1
+        while f"s{k}_{n}.jpg" in taken:
+            n += 1
+        taken.add(f"s{k}_{n}.jpg")
+        if m.group(2):
+            step = float(m.group(4) or 1)
+            if step < 0.03:
+                print(f"!! {s}: a step of 0.03 s at least (a frame)"); continue
+            T = list(np.arange(float(m.group(2)), float(m.group(3)) + 1e-6, step))
+        else:
+            T = [float(t) for t in m.group(5).split(",") if t]
+        jobs.append((s, items[int(k)], f"{out}/s{k}_{n}.jpg", T, m))
+    D = opponents(W) if any(not m.group(2) for *_, m in jobs) else None
+
+    def make(job):
+        s, it, f, T, m = job
+        crop = [int(v) for v in m.groups()[5:9]] if m.group(6) else None
+        if crop and (crop[1] - crop[0] < 50 or crop[3] - crop[2] < 50):
+            return [f"!! {s}: the crop is X0,X1,Y0,Y1, at least 50 px each way"]
+        if m.group(2):
+            ok = draw_scan(W, f, crop or it["crop"], T)
+            return [f"{s} -> {f}" + ("" if ok else ": no frame there") + (f"  (the first 12 of {len(T)} times)" if len(T) > 12 else "")]
+        try:
+            lines = draw_tiles(W, f, crop or it["crop"], T, D, quiet=True)
+        except SystemExit as e:                        # past the end of the video: the other sheets are made all the same
+            return [f"!! {s}: {e}"]
+        return [f"{s} -> {f}" + (f"  (the first 4 of {len(T)} times)" if len(T) > 4 else "")] + ["  " + x for x in lines]
+    with ThreadPoolExecutor(3) as ex:
+        for lines in ex.map(make, jobs):
+            print("\n".join(lines), flush=True)
+
+
+def scans(W, out, items):
+    """Every shot's scan, made before its checker starts: a tile a second from 10 s before the board's old number to its
+    new one, up to seven sheets of 12 (a stretch with the board dark is longer). {shot id: its sheets}; the shots of one
+    jump share theirs."""
+    from concurrent.futures import ThreadPoolExecutor
+    first, jobs = {}, []
+    for it in items:
+        k = (it["period"], it["t0"], it["t1"])
+        if k not in first:
+            T = np.arange(int(it["t0"]) - 10, int(np.ceil(it["t1"])) + 0.5, 1.0)[:SCAN_S]
+            first[k] = [(f"{out}/scan_{it['id']}{LETTERS[i // 12].lower() if len(T) > 12 else ''}.jpg", it["crop"], T[i:i + 12])
+                        for i in range(0, len(T), 12)]
+            jobs += first[k]
+    with ThreadPoolExecutor(3) as ex:
+        ok = dict(zip([j[0] for j in jobs], ex.map(lambda j: draw_scan(W, j[0], j[1], j[2]), jobs)))
+    return {it["id"]: [f for f, _, _ in first[(it["period"], it["t0"], it["t1"])] if ok[f]] for it in items}
+
+
 # ---- the briefs -----------------------------------------------------------------------------------------------------
 
 _DETS = {}
@@ -348,8 +436,10 @@ def net_of(W, P):
         y = int(d.fy.median()) if len(d) else R.size[1] // 2
     fw, fh = R.size
     x0 = max(0, x - (300 if end == "left" else 900)); x1 = min(fw, x0 + 1200); x0 = x1 - 1200
-    y0 = max(0, min(fh - 680, y - 330))
-    return end, (x, y), (x0, x1, y0, y0 + 680)
+    # up the far boards and well down toward the camera: from y - 330 to y + 350, as it was, every sixth shooter stood
+    # outside it, and his shot went to whoever was at the net (TK's Dec 13, done twice)
+    y0 = max(0, y - 450)
+    return end, (x, y), (x0, x1, y0, min(fh, y0 + 1020))
 
 
 def goals_against(W, scorers=False):
@@ -398,6 +488,21 @@ def shooter(W, label, t, uv):
     return n if n > 0 else None
 
 
+def clock_of(W):
+    """The board's clock at a video second of a period, "9:35", from clock.json's knots; None in a period without them
+    or in a game without the file (27 archived games, from before clock.py)."""
+    f = f"{W}/clock.json"
+    C = json.load(open(f))["periods"] if os.path.exists(f) else []
+    K = {p["label"]: np.array(p["knots"], float) for p in C if p.get("knots")}
+
+    def clock(label, t):
+        if label not in K:
+            return None
+        c = float(np.interp(t, K[label][:, 0], K[label][:, 1]))
+        return f"{int(c) // 60}:{int(c) % 60:02d}"
+    return clock
+
+
 NOTE_THEIRS = """7. `note`: one short sentence for our goalie (it is the mark's tooltip), 20 words at most, like "#23 shot off a pass
    with the goalie already down; he covered it and play stopped." or "#78 shot through a screen; the goalie dropped
    and another opponent poked at him." Name the shooter by number only ("#23"; "an opponent" when you can't read it; no
@@ -443,7 +548,21 @@ def brief(a_):
             for c in range(int(b["from"]) + 1, int(b["to"]) + 1):
                 items.append(dict(id=len(items) + 1, period=P["label"], count=c, end=end, net=list(net), crop=list(crop),
                                   t0=b["last_old_t"], t1=b["first_new_t"], together=int(b["to"]) - int(b["from"])))
-    json.dump(items, open(f"{out}/items.json", "w", encoding="utf-8"), indent=1)
+    # answers go by a shot's number here: with other shots numbered (a count of the board corrected), the earlier ones
+    # belong to other shots, and `apply` would read them (Y's Dec 14 less one count: a shot lost, another twice)
+    f = f"{out}/items.json"
+    spots = lambda I: [(it["id"], it["period"], it["count"], it["t0"], it["t1"]) for it in I]
+    before = sorted(glob.glob(f"{out}/answers_g*.json"))
+    if before and (not os.path.exists(f) or spots(json.load(open(f, encoding="utf-8"))) != spots(items)):
+        n = 1
+        while os.path.exists(f"{out}/before_{n}"):
+            n += 1
+        os.makedirs(f"{out}/before_{n}")
+        for g in before:
+            os.replace(g, f"{out}/before_{n}/{os.path.basename(g)}")
+        print(f"the shots are numbered differently now: {len(before)} earlier answer file(s) moved to {out}/before_{n}")
+    json.dump(items, open(f, "w", encoding="utf-8"), indent=1)
+    scan = scans(W, out, items)
     groups = []
     for P in periods(W):   # up to 8 a brief, a period's shots split evenly, and never a jump's shots apart
         its = [it for it in items if it["period"] == P["label"]]
@@ -465,9 +584,10 @@ def brief(a_):
                   for t, n in GA if it["t0"] - 25 <= t <= it["t1"] + 2]
             L.append(f"""### Shot id {it['id']}  ({it['period']}, the board's shot {it['count']}; {'their' if O else 'our'} net is at the {it['end']} end, about frame pixel ({it['net'][0]}, {it['net'][1]}))
 - The board still showed the old number at {it['t0']} s and the new one by {it['t1']} s{': its lamps were dark in between, so the shot can be anywhere from about ' + str(int(it['t0']) - 10) + ' s on' if dark else ''}.{more}{(' Note: ' + '; '.join(ga) + '.') if ga else ''}
-- Look for it from about {int(it['t0']) - 10} s to {int(it['t1'])} s. A crop of this end: `{' '.join(map(str, it['crop']))}`.
+- Look for it from about {int(it['t0']) - 10} s to {int(it['t1'])} s. Its scan, a tile a second: {', '.join(f'`{f}`' for f in scan[it['id']])}{f" (to {int(it['t0']) - 11 + SCAN_S} s: make the rest with a scan of your own)" if it['t1'] - it['t0'] + 10 > SCAN_S else ''}
 """)
         from roster import US
+        it0, crop0 = int(G[0]["t0"]), G[0]["crop"]
         NOTE = (NOTE_OURS.replace("{nums}", nums) if O else NOTE_THEIRS).replace("{us}", US)
         text = f"""# Shot map: shots {G[0]['id']} to {G[-1]['id']}
 
@@ -477,36 +597,56 @@ stands in the net named for each shot. The arena scoreboard counted each of thes
 button 2 to 6 s after a shot (sometimes later), and that is how we know roughly when each happened. You do not measure
 positions: you point at the shooter by a letter and the tracker supplies his spot.
 
-Work folder `W = {W}`. Write nothing outside `{out}`. Change nothing in the repo. Use only the two tools below (and the
+Work folder `W = {W}`. Write nothing outside `{out}`. Change nothing in the repo. Use only the tools below (and the
 Read tool to look at the sheets); no other programs, no installs.
 
 ## The tools
 
-A scan, to find the play: up to 12 moments of one end on a sheet, no letters.
+The scan of each shot is made already: a sheet of that end, a tile a second, each with its second (named under the
+shot). For a closer look, one command makes the sheets of as many shots as you like and prints their paths:
 
 ```sh
-"{PY}" -X utf8 "{HERE}/run_game.py" frames "{W}" "{out}/g{g}_<name>.jpg" --view {G[0]['end']}-net T [T ...]
+"{PY}" -X utf8 "{HERE}/shotmap.py" look "{W}"{' --ours' if O else ''} SPEC [SPEC ...]
 ```
 
-(`--view rink` shows the whole rink, for where a rush or a long shot came from.) Then the close look, with letters:
+- `{G[0]['id']}:{it0 - 4}.5,{it0 - 4}.75,{it0 - 3},{it0 - 3}.25` is shot {G[0]['id']}'s end at those moments (up to **4**), close, with letters.
+- `{G[0]['id']}:{it0 - 4}.5,{it0 - 4}.75,{it0 - 3},{it0 - 3}.25@{crop0[0] + 200},{crop0[0] + 800},{crop0[2] + 150},{crop0[2] + 500}` is the same on a crop of your own, X0,X1,Y0,Y1 in frame pixels.
+- `{G[0]['id']}:{it0 - 6}-{it0 - 1}/0.5` is a scan of that stretch without letters, every 0.5 s (up to 12 tiles); it takes a crop
+  the same way.
 
-```sh
-"{PY}" -X utf8 "{HERE}/shotmap.py" tiles "{W}" "{out}/g{g}_<name>.jpg" --crop X0 X1 Y0 Y1 T [T ...]
-```
+The lettered tiles are at every 1/8 s: a time between two is moved to the nearest, and a finer step repeats a tile.
 
-It draws up to **4** tiles (give 4 times, or `--range T0 T1 STEP` in place of the times), each a crop of the frame at
-one moment. Everyone the detector saw on the ice (their skaters, ours, the goalies, the referees) has a yellow box, a
+For where a rush or a long shot came from, the whole rink: `"{PY}" -X utf8 "{HERE}/run_game.py" frames "{W}"
+"{out}/g{g}_<name>.jpg" --view rink T [T ...]`.
+
+On the close tiles everyone the detector saw on the ice (their skaters, ours, the goalies, the referees) has a yellow box, a
 dot at his feet and a **letter** (lettered from the left of the whole frame at that moment, so a letter means one player
 in one tile only: letters change from tile to tile). Each tile's exact second is at its top left, and the tool prints
 each tile's letters with their foot points. {'Pick our player who shot: never an opponent, a goalie or a referee.' if O else 'Pick the opponent who shot: never one of ours, a goalie or a referee.'} Red ticks on the bottom and right edges are
 frame pixels, every 100. A crop about 800 to 1200 px wide reads best; narrower (500 to 700) for a scramble at the net.
 
+## Work in rounds, all the shots together
+
+Look at as many pictures as you need, but ask for them together: every message reads everything before it again, so
+one shot at a time takes four times as long.
+
+1. Read all the scans in one message (one Read each, side by side).
+2. One `look` with the close, lettered tiles of every shot, around the moment its scan points to; then Read all those
+   sheets in one message.
+3. Again for the shots still open (the release between two tiles, the wrong stretch, a number to read), again one
+   command and one message. Two to five rounds are normal; go on until each shot is as sure as the video lets it be.
+
 ## For each shot
 
-1. Scan the seconds given for it, every second (then every half second around what looks like the shot). The puck is
-   rarely visible: go by the shooter's motion, the goalie's move, where everyone looks and skates next.
+1. Find the play on its scan (then every half second around what looks like the shot, where a second is too coarse).
+   Go by the shooter's motion, the goalie's move, where everyone looks and skates next. The puck is a dark dot that
+   shows only in close tiles 1/8 s apart (a crop 200 to 400 px wide); a mark on the ice stays where it is from one
+   tile to the next, the puck doesn't.
 2. Find the **release**: the moment the shooter lets the puck go at the net (the stick swings through, the goalie
-   reacts a moment later). For a poke at the goalie from close in, the release is the first poke.
+   reacts a moment later). **Go back from the goalie's move to the stick that sent the puck**: start 3 to 5 s
+   before it, on the whole end, and follow whoever carries it. Long shots are easy to miss here, and whoever stands at the net when the goalie drops is as
+   often the screen or the rebound as the shooter. For a poke at the goalie from close in, with nobody further out
+   having sent the puck, the release is the first poke.
 3. With the lettered tool, in the tile at (or just before) the release, give the shooter's **letter** and that tile's
    exact `t`. Check that the box with that letter really is the shooter and that its dot is at his skates. If the
    shooter has no box of his own (two players in one box counts as no box), give instead `"from": [x, y]`, his skates
@@ -521,7 +661,8 @@ frame pixels, every 100. A crop about 800 to 1200 px wide reads best; narrower (
    - `unclear`: you cannot tell.
 5. `shot`: `"yes"` when you can see this was an attempt at the net; `"doubt"` when it may have been a pass, a dump-in
    or a bounce off the boards, or when two plays in the stretch could each be the counted one; `"no"` when you found
-   nothing like a shot in the stretch (then `t` and `letter` are null).
+   nothing like a shot in the stretch (then `t` and `letter` are null). When another play in the stretch could be the
+   counted one, say which in `alt`: `[its second, the shooter's number or null]`; else `"alt": null`.
 6. `sure`: how sure you are of the **shooter and the moment**: `"high"`, `"medium"` or `"low"`.
 {NOTE}
 
@@ -534,7 +675,7 @@ in your reply; don't add an entry.
 Write `{out}/answers_g{g}.json`, a list with one entry per shot id below, exactly these keys:
 
 ```json
-[{{"id": {G[0]['id']}, "t": 244.625, "letter": "C", "from": null, "outcome": "loose", "shot": "yes", "sure": "medium", {'"who": 13' if O else '"save": 3'}, "note": "#13 shot and kept poking; the goalie stayed down until the puck was cleared."}}]
+[{{"id": {G[0]['id']}, "t": 244.625, "letter": "C", "from": null, "outcome": "loose", "shot": "yes", "alt": null, "sure": "medium", {'"who": 13' if O else '"save": 3'}, "note": "#13 shot and kept poking; the goalie stayed down until the puck was cleared."}}]
 ```
 
 Then reply with one line per shot (id, t, letter, outcome, shot, sure) and, at the end, anything that would make this
@@ -562,16 +703,9 @@ def apply(a_):
     R = rink(full)
     unproject = rinkcam.camera(rink_name(full), np.load(f"{full}/boards_poly.npy"))
     if unproject is None:
-        sys.exit(f"the rink {rink_name(full)} has no camera calibration (references/ice.md): no shot map")
+        sys.exit(f"the rink {rink_name(full)} has no camera calibration (references/new-camera.md): no shot map")
     Ps = {p["label"]: p for p in periods(W)}
-    K = {p["label"]: np.array(p["knots"], float) for p in json.load(open(f"{W}/clock.json"))["periods"] if p.get("knots")}
-
-    def clock(label, t):
-        if label not in K:
-            return None
-        c = float(np.interp(t, K[label][:, 0], K[label][:, 1]))
-        return f"{int(c) // 60}:{int(c) % 60:02d}"
-
+    clock = clock_of(W)
     items = json.load(open(f"{out}/items.json", encoding="utf-8"))
     ans = {}
     for f in sorted(glob.glob(f"{out}/answers_g*.json")):
@@ -611,16 +745,19 @@ def apply(a_):
             e["h"], e["v"] = round(0 - e["h"], 1), round(0 - e["v"], 1)
             tr, eye = shooter(W, it["period"], float(x["t"]), uv), x.get("who") if isinstance(x.get("who"), int) and x.get("who") in played else None
             e["player"] = eye or tr    # the read first: on TK's Dec 13 the two differed on 3 of 16 and the read was right each time
-            if tr and eye and tr != eye:   # (a neighbour's track 51 px away, a track with the wrong label, a pile at the net)
+            if x.get("who") is not None and eye is None:
+                look.append(f"shot {it['id']} at {e['t']}: the checker read #{x.get('who')}, who is not one of ours who played; the track says {'#' + str(tr) if tr else 'nothing'}")
+            elif tr and eye and tr != eye:   # (a neighbour's track 51 px away, a track with the wrong label, a pile at the net)
                 look.append(f"shot {it['id']} at {e['t']}: the checker read #{eye} (taken), the track at the spot is #{tr}")
             elif tr and not eye:
                 look.append(f"shot {it['id']} at {e['t']}: #{tr} by the track alone (the checker read no number): look, and name him in the note")
             elif not (tr or eye):
                 look.append(f"shot {it['id']} at {e['t']}: nobody named (no labeled track at the spot, no number read)")
-            elif x.get("who") is not None and eye is None:
-                look.append(f"shot {it['id']} at {e['t']}: the checker read #{x.get('who')}, who is not one of ours who played; the track says {'#' + str(tr) if tr else 'nothing'}")
         if x.get("sure") == "low" or x.get("shot") == "doubt" or by_eye and x.get("sure") != "high":
             e["unsure"] = True
+        alt = x.get("alt")
+        if isinstance(alt, list) and len(alt) == 2 and isinstance(alt[0], (int, float)):
+            look.append(f"shot {it['id']} at {e['t']}: the counted shot may be the one at {alt[0]:g}" + (f" by #{alt[1]}" if alt[1] else "") + " instead: look at both")
         if WHERE.search(e["note"]):
             look.append(f"shot {it['id']}: the note says where, when or a colour ({', '.join(sorted({m.group(0).lower() for m in WHERE.finditer(e['note'])}))}): rewrite it: {e['note']}")
         S.append((it, e))
@@ -668,6 +805,7 @@ if __name__ == "__main__":
     p = sub.add_parser("boardsheet"); p.add_argument("W"); p.add_argument("out"); p.add_argument("t0", type=float); p.add_argument("t1", type=float)
     p.add_argument("step", type=float, nargs="?", default=1.0); p.add_argument("--us", choices=["home", "guest"])
     p = sub.add_parser("brief"); p.add_argument("W")
+    p = sub.add_parser("look"); p.add_argument("W"); p.add_argument("specs", nargs="+", metavar="SPEC")
     p = sub.add_parser("tiles"); p.add_argument("W"); p.add_argument("out")
     p.add_argument("--crop", nargs=4, type=int, metavar=("X0", "X1", "Y0", "Y1"), required=True)
     p.add_argument("--range", nargs=3, type=float, metavar=("T0", "T1", "STEP")); p.add_argument("times", nargs="*", type=float)
@@ -676,4 +814,4 @@ if __name__ == "__main__":
         q.add_argument("--ours", action="store_true", help="our shots on their net, in place of theirs on ours")
     a = ap.parse_args()
     OURS = a.ours
-    {"board": board, "ocr": ocr, "boardsheet": boardsheet, "brief": brief, "tiles": tiles, "apply": apply}[a.cmd](a)
+    {"board": board, "ocr": ocr, "boardsheet": boardsheet, "brief": brief, "look": look, "tiles": tiles, "apply": apply}[a.cmd](a)

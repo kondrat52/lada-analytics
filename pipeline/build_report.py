@@ -1,9 +1,10 @@
 """build_report.py GAMEDIR OUT.html : GAMEDIR/game.json + GAMEDIR/shifts.csv -> one game's report page."""
 import sys, os, json, re, glob
+from html import escape
 from itertools import combinations
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from roster import TEAM, NOINDEX, GAMES_DIR, opponent_name, guest_key, name_of, is_sub, final_score
+from roster import TEAM, UNLISTED, NOINDEX, SITE_URL, GAMES_DIR, opponent_name, guest_key, name_of, is_sub, final_score
 
 RESULT = {"W": "Win", "L": "Loss", "T": "Tie"}
 
@@ -204,18 +205,35 @@ def page_data(gamedir):
     return game, A, data
 
 
+def preview(game, title, data):
+    """The head's description and link preview (og:) for a chat or a search engine: the page's title, one sentence and
+    the poster of the team's first goal, else of the first clip. Nothing for an unlisted team, whose link isn't passed on."""
+    if UNLISTED:
+        return ""
+    sh, hl = (data["shots"] or {}).values(), data["highlights"]
+    clips = len(hl) + len(data["saves"])
+    text = (f"Shots {sum(s[0] for s in sh)}–{sum(s[1] for s in sh)}, ice" if sh else "Ice") + " time and shifts for every skater" + (
+        f", and {clips} clip{'s' if clips > 1 else ''}" if clips else "") + "."
+    tags = [("name", "description", text), ("property", "og:title", title), ("property", "og:description", text)]
+    pic = next((h for h in hl if h["type"] == "goal" and h["team"] == "for"), hl[0] if hl else None)
+    if pic and SITE_URL:   # the picture's address has to be a full one
+        tags.append(("property", "og:image", f"{SITE_URL.rstrip('/')}/games/{game['id']}/{pic['poster']}"))
+    return "".join(f'\n<meta {k}="{n}" content="{escape(v)}">' for k, n, v in tags)
+
+
 def build(gamedir, out):
     game, A, data = page_data(gamedir)
     html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "report_template.html")).read()
     if not game["video"]:   # no public video yet: the header names it without a link
         html = html.replace('<a href="__VIDEO__" target="_blank" rel="noopener">wide-cut game video</a>', "wide-cut game video")
     sc = final_score(game)
-    for k, v in {"__TITLE__": f"{game['title']} ({sc['gf']}–{sc['ga']})", "__FINAL__": scoreline(sc),
+    title = f"{game['title']} ({sc['gf']}–{sc['ga']})"
+    for k, v in {"__TITLE__": title, "__FINAL__": scoreline(sc),
                  "__SCORENOTE__": "" if sc["official"] else " The score is the goals on video: the game sheet has no final score yet.",
                  "__EYEBROW__": game["eyebrow"], "__TEAM__": TEAM,
                  "__OPP__": opponent_name(game), "__VIDEO__": game["video"]}.items():
         html = html.replace(k, v)
-    html = html.replace("__DATA__", json.dumps(data)).replace("</title>", "</title>" + NOINDEX, 1)
+    html = html.replace("__DATA__", json.dumps(data)).replace("</title>", "</title>" + NOINDEX + preview(game, title, data), 1)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(html)
     return game, A, data

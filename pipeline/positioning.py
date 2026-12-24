@@ -39,7 +39,7 @@ of frames (5 s for rushes, for each orientation's left and for each orientation'
     low        with the play in our end, the share of it from the tops of our circles down (V <= -54)
     out        the same frames, the share of it outside our blue line (V > -25). The top of our zone is the rest
 A single game's values don't repeat well enough to show (a 4-6 game mean's reliability is 0.66-0.83), so the pages
-show season numbers only, for a skater with 4+ games in that role. Measured and dropped (README's TODO): a
+show season numbers only, for a skater with 4+ games in that role. Measured and dropped (MEASURED.md): a
 defenseman's share in front of our net (track dropouts bias it), pinches per minute, the gap on rushes, pairs."""
 import json, os, sys
 import numpy as np, pandas as pd

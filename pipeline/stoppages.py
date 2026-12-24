@@ -34,7 +34,10 @@ def speed_per_second(full):
     """75th percentile skating speed (body-heights/s) of everyone on the ice, per second."""
     d = load(f"{full}/dets.csv")
     d = d[d.onice & (d.conf >= 0.3)]
-    fr = {f: g[["fx", "fy", "h"]].values for f, g in d.groupby("frame")}
+    d = d.sort_values("frame", kind="stable")   # one array cut at the frames' edges: a DataFrame per frame took 12 s
+    V, F = d[["fx", "fy", "h"]].values, d.frame.values
+    cut = np.flatnonzero(np.diff(F)) + 1
+    fr = dict(zip(F[np.r_[0, cut]].tolist(), np.split(V, cut))) if len(F) else {}
     rows = []
     def nearest(a, b):
         return np.hypot(a[:, None, 0] - b[None, :, 0], a[:, None, 1] - b[None, :, 1]).min(1)

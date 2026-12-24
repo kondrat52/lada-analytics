@@ -8,7 +8,7 @@ its own: votes. Key formats live in
 ## Words
 
 - **team**: a team's slug (`tk`, `bw`, `bt`, `df`, `y`, `r`). A team with `"unlisted": true` in its roster
-  (`mlhzpvuv`) is stored and served by direct address only: it is in no list, search or leaderboard, and its persons
+  (one so far) is stored and served by direct address only: it is in no list, search or leaderboard, and its persons
   have no names.
 - **game**: a game as one team filmed it, `<date>-vs-<opponent code>`, unique within its team. A game between two
   LADA teams is two games, one per team; they share `sportninja_id`.

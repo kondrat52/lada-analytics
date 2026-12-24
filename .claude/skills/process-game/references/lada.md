@@ -129,23 +129,12 @@ in the list, one whose listed video differs from the page's (`--force`), and a p
 `--dry-run` sends nothing. His side takes one link per game, so for a game between two LADA teams the second page's
 link would replace the first: hold it until the user says which page goes in (asked Dec 7, not answered).
 
-The first game taken from it (Blue Wings' Nov 22, processed Dec 6) taught three things. Its `resolution` said "2048p"
-for a video YouTube served at 3840x1920 minutes later (the pipeline hadn't waited for 4K; Igor took it as a bug), so
-check what YouTube offers whatever the list says. The trim is tight: the video opened at the opening faceoff and
-ended 45 s of clock before the final horn, right after a goal, so look at `video_end.jpg` and expect
-`--video-ends-early`. And its own start-of-game detection failed that day because the game began in LiveBarn's second
-file (Igor's words), so a game can take longer to appear than his usual 15 minutes.
-
-The second (Turbo Kings' Dec 6) was listed as "hd (yt-dlp probe unavailable after soak)" and was 3840x1536 on
-YouTube: his cloud probe gets YouTube's bot check, so since Dec 7 it waits 30 minutes after HD and lists the game
-without knowing. The check is ours since Dec 7, 2026 (the user's word; his issue #128), and he may list a game as
-soon as HD is processed: before downloading, fetch and `download` look at what YouTube offers (`wait_for_4k`; 4K is
-width 3840 or more, or height 2160 or more, since these panoramic uploads come out 3840x1536 and 3840x1920). For a
-video of the list whose upload was 4K (`video.source_width`, `source_height`) they look again every 5 minutes and
-stop 2 hours after the game was listed, saying what there is; `--no-4k-wait` takes it. When the streams can't be
-listed at all (the bot check on this PC too), they go on once the game has been listed for 30 minutes. A video that
-isn't in the list is taken as it is, with a line saying its size. `ready` prints the upload's size and what YouTube
-has now. Before this the download took the best stream there was and fetch scaled a smaller one up without a word.
+Fetch and `download` wait for the 4K upload of a video of the list (`wait_for_4k`; 4K is width 3840 or more, or height
+2160 or more): they look every 5 minutes, stop 2 hours after the game was listed and say what there is; `--no-4k-wait`
+takes what is there. When the streams can't be listed at all (the bot check), they go on once the game has been listed
+for 30 minutes. A video that isn't in the list is taken as it is, with a line saying its size. `ready` prints the
+upload's size and what YouTube has now; go by YouTube's, not the list's `resolution`. The trim is tight: look at
+`video_end.jpg` and expect `--video-ends-early`.
 
 ## `roster.json`
 
@@ -159,6 +148,7 @@ lada_player_ids                  number -> LADA player id
 lada_numbers                     jersey number -> LADA's number, where they differ
 aliases                          a player's second number -> his primary one, where he wears two (totals go
                                  under the primary number)
+unlisted                         true: numbers only, in no index, menu, feed list or search (below)
 ```
 
 A surname two players share (a father and son) counts as a name read for neither; only their numbers tell them
@@ -168,14 +158,13 @@ the same crops and tracks. New players go in before prepare (then prepare again)
 only the site. Players who didn't play a game are marked with `run_game.py absent`, never by editing this file.
 
 A sub can wear a roster player's number: on Doofers' Oct 18 game Vasyliev (Turbo Kings) wore #31, Sourov's, with
-VASYLIEV on the nameplate and the game sheet naming him. Solve him as that number (mark nobody absent for it; tell
-the reviewers with `review --note`), and after publish add `"guests": {"31": "Vasyliev"}` to the game's
-`game.json` (publish keeps it) and rebuild with `pipeline/build_site.py`. The game page and game file show #31
-Vasyliev, tagged sub; the season table, trends and feed give him his own row, off Sourov's totals. A guest carries a
-name only: Beerteam's Nov 14 `"guests": {"54": "Pfeifer"}` left his row's `lada_player_id` null, though LADA has him
-as 20433 (README's TODO). The sheet can
-also list a goalie under LADA's number with a digit added (#290 for Wheeler, roster #0 with LADA number 29), which
-`absent --suggest` then proposes as absent: keep him.
+VASYLIEV on the nameplate and the game sheet naming him. Solve him as that number (mark nobody absent for it; tell the
+reviewers with `review --note`), and after publish add `"guests": {"31": "Vasyliev"}` to the game's `game.json`
+(publish keeps it) and rebuild with `pipeline/build_site.py`. The game page and game file show #31 Vasyliev, tagged
+sub; the season table, trends and feed give him his own row, off Sourov's totals. A guest carries a name only:
+Beerteam's Nov 14 `"guests": {"54": "Pfeifer"}` left his row's `lada_player_id` null, though LADA has him as 20433
+(`MEASURED.md`, item 18). The sheet can also list a goalie under LADA's number with a digit added (#290 for Wheeler,
+roster #0 with LADA number 29), which `absent --suggest` then proposes as absent: keep him.
 
 `opponents.json` maps the opponent code to the full name. `lada_games.json` is the API cache above; commit it
 with the game.
@@ -221,7 +210,7 @@ Shikhanov #70 and Shachak #92 not playing, while their nameplates were read all 
 
 ## A team that isn't LADA's, and a game without a sheet
 
-Sno-King Black Sheep (a youth team; a LADA player's son plays there), Dec 4, 2026, slug `mlhzpvuv`: the one so far.
+One youth team, Dec 4, 2026: the one so far.
 
 - `roster.json` with `"unlisted": true`, no `lada_team_id`, a random slug: the root page and every team menu leave
   it out, its pages carry `noindex` and the eyebrow "Game analytics", and its link goes to no feed and never to

@@ -36,26 +36,16 @@ everyone detected on the ice, 6 or more, our net at V = -89), and publish makes 
   our penalty kills (our power plays included: the opponents' penalties are timed only in games published from Nov
   23) with 4+ of ours labeled, the share of frames in which he was one of our two deepest; D at 0.6+, F at 0.4 and
   under, null in between or under 10 s. The game page tags D or F after the name.
-- the parts of the season positioning numbers, in seconds, which no game page shows (a single game's don't repeat):
-  a D's `left` ([seconds on the left, seconds] with the play in our end, once with our net at the picture's left and
+- the parts of the season positioning numbers, in seconds, which no game page shows (a single game's don't repeat): a
+  D's `left` ([seconds on the left, seconds] with the play in our end, once with our net at the picture's left and
   once at its right), `inside` (inside their blue line with the play in their end) and `deep` (15 ft or more past
   their blue line, V > 40, in the same frames as `inside`); an F's `depth` ([median V, seconds] in our end), `high`
   (our highest forward in their end, 2+ forwards labeled), `goal_side` (on rushes against), `lane` ([seconds in the
-  left third, in the right third, seconds] with the play in their end, once for each end of the picture), `low`
-  (from the tops of our circles down, V <= -54, with the play in our end) and `out` (outside our blue line, the same
-  frames). The trends page's
-  Positioning section shows the average of his games in a role (each game's value from its parts, counting once), for
-  a skater with 4+ games in it. Each defenseman is a small rink attacking up, most games first, each band shaded by
-  the share of his time there and carrying its number: with the play in their end Deep (`deep`), At their blue line
-  (`inside - deep`) and Not in their zone (`1 - inside`); with the play in our end the left and right halves of our
-  zone (season.json's `side_share` for his `side`, larger type; the plain `left` for "both"). Each forward is a rink
-  too: with the play in their end the left, centre and right lanes (`lane_left`, the rest, `lane_right`; his wing
-  larger where one side leads by 10 points), with the play in our end Not in our zone (`out`), Top of our zone (the
-  rest) and Low in our zone (`low`). Every rink carries the ice's markings over its shading (the end circles and
-  dots, the center circle, the dots outside the blue lines, the creases), the end circles' tops on the edge of the
-  forwards' Low band; a number that a circle runs behind is haloed in its band's colour. Under them a plain sortable table of the forwards' depth, high forward and
-  back on rushes (it had range bars, a dot between the lowest and the highest, which were read as a place on the
-  ice).
+  left third, in the right third, seconds] with the play in their end, once for each end of the picture), `low` (from
+  the tops of our circles down, V <= -54, with the play in our end) and `out` (outside our blue line, the same
+  frames). The trends page's Positioning section shows the average of his games in a role (each game's value from its
+  parts, counting once), for a skater with 4+ games in it; how it draws them is in `MEASURED.md`, "The trends page's
+  positioning".
 
 To redo them for one game, or for every published game that still has its work folder (and, for every game, the
 stoppages moved after the goals, which needs no work folder), without republishing:
@@ -86,58 +76,12 @@ A camera's videos aren't all framed alike: Snoqualmie A's YouTube cuts sit 52 px
 new camera's LiveBarn cuts 266 and 62 px below its YouTube one (`cams/renton2band.json` and `renton2thin.json` just
 say `same_as: renton2`), and Renton's old camera was turned 0.2 degrees on Sep 13-14. `rinkcam.align` turns and shifts
 each game's pixels so its own far-boards curve (`boards_poly.npy`) falls on the calibration video's (kept in the
-camera file); a straight shift alone left the Sep 13-14 games' far end 7 ft out. Every rink LADA plays at so far
-is calibrated (Oct 29, 2026); a new camera or rink needs one before its games get maps, and so does a camera
-re-aimed so that its far-boards curve changes shape, not just position. Renton's on Nov 7 was one
-(`renton2nov`): a turn and a shift can't make that curve fit. A roll is not (Renton's Nov 14 and 15 games, about 1 degree:
-`rinks.md`, "A camera that moved"), since `align` turns each game's pixels anyway.
+camera file); a straight shift alone left the Sep 13-14 games' far end 7 ft out. Every rink LADA plays at so far is
+calibrated (Oct 29, 2026); a new camera or rink needs one before its games get maps, and so does a camera re-aimed so
+that its far-boards curve changes shape, not just position. Renton's on Nov 7 was one (`renton2nov`): a turn and a
+shift can't make that curve fit. A roll is not (Renton's Nov 14 and 15 games, about 1 degree: `new-camera.md`, "A
+camera that moved"), since `align` turns each game's pixels anyway.
 
 ## Calibrating a rink
 
-Needs one game's work folder at that rink with its video still in it (an archived folder has none: fetch it again,
-or wait for the next game there). About half an hour of session time, most of it the landmark reader.
-
-```sh
-D=~/hockey-work/cal-<rink>
-$PY pipeline/rinkcal.py frame $W $D            # the empty rink (median of 41 frames), enhanced, with gridded halves
-```
-
-Then one general-purpose subagent reads the painted markings into `$D/landmarks.json`, with this brief (fill in the
-frame's size and where things are from `$D/half.jpg`):
-
-> You are reading pixel positions of an ice rink's painted markings off one camera image, to calibrate a camera
-> model; aim for ±5 source px (±3 for dots). `$D/half.jpg` is the whole frame at half size with rulers in source
-> coordinates; `$D/left.jpg` and `$D/right.jpg` are its halves at 1:1 with a 50 px grid;
-> `$PY pipeline/rinkcal.py crop $D X0 X1 Y0 Y1 [ZOOM] [plain]` writes `$D/lm/crop_X0_Y0.jpg`, a zoomed crop with a
-> 10 px grid labeled in source px (`plain` crops the unenhanced median; the enhanced one exaggerates scuff marks).
-> Keep crops to about 900x500 source px at zoom 2. [Describe the view: where the camera is, where the far boards,
-> the nets, the center line, the blue lines and the near side are, with rough coordinates.] Write
-> `$D/landmarks.json`, each key a list of [x, y] points on the painted line's middle (boards: where the ice meets
-> them), an empty list if not visible: "center", "blue_left", "blue_right" (8-12 points each, spread along their
-> whole length), "goal_left", "goal_right" (as many as visible), "net_left", "net_right" (the goal mouth's middle on
-> the goal line), "dot_center", "dot_neutral_far_left/right", "dot_neutral_near_left/right",
-> "dot_end_far_left/right", "dot_end_near_left/right" (one point each), "boards_far" (10-14 points, straight stretch
-> only), "boards_near" (if the base is visible), "boards_end_left", "boards_end_right" (3-6 points behind each net),
-> "circle_center" (14-20 points all around, near half included), "circle_end_near_left/right",
-> "circle_end_far_left/right" (8-16 points of whatever arc is visible), "ref_crease" (the referee's 10 ft semicircle
-> at the near boards, if that's what the arc there is), "center_far_crossing", "center_near_crossing" (where the
-> center circle crosses the center line), and "notes" (anything uncertain). Left/right are the image's; far is away
-> from the camera. Reply with one line per key: the key and its number of points.
-
-The near side decides the fit: on rink A the first fit had nothing nearer than the neutral dots and put them 75 px
-off; the near end circles, the referee's crease and the center circle's near half fixed it. Where the paint is worn
-(Renton's new rink: no circles or dots, faint blue lines), the boards carry it: ask also for "boards_corner_*"
-(points around each rounded corner's base), "center_far_boards" / "blue_left_far_boards" / "blue_right_far_boards"
-(where the lines' marks on the kickplate meet the ice), and, for a low camera that can't see the near boards' base,
-"boards_near_top" (the near boards' top edge, matched 3.5 ft up). Check the referee's crease is a 10 ft semicircle
-against the near boards before using it: Renton's arc is a smaller D well out on the ice (key it "ref_crease_unused").
-
-```sh
-$PY pipeline/rinkcal.py fit $D $W pano         # or fisheye; writes pipeline/cams/<rink>.json and $D/check.jpg
-```
-
-`pano` suits a strip that the camera has already unrolled (lines curve gently, the far boards bow down at center);
-`fisheye` a whole fisheye frame (the far boards bow up at center, the roof fills the top half). Look at
-`$D/check.jpg` (every marking drawn back onto the frame: it should sit on the paint across the ice) and the printed
-checks: markings within about half a foot (median), their goalie at X +-82..88 in each period, under 0.2% of our
-on-ice track points off the ice. Then add the rink to the table above, run `ice.py` on the rink's games and rebuild.
+For a new camera or rink, or one re-aimed: `new-camera.md`, "Calibrating the ice maps".

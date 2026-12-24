@@ -65,21 +65,26 @@ def ignored():
 
 
 def sync(profile, bucket, dry, delete):
-    """The keys uploaded and the keys removed, from three `s3 sync` passes: pages, feed files, everything else.
+    """The keys uploaded and the keys removed, from three `s3 sync` passes: clips and the rest, feed files, pages. The
+    pages go last, so an upload that breaks off leaves no page live whose clips aren't; with --delete the same three
+    again, once every page that is live is a new one.
     The ignore patterns come last in each pass: the CLI lets a later filter win, and with --delete a file a filter
     excludes is left alone in the bucket too."""
     passes = [(["--exclude", "*", "--include", pat, "--content-type", ctype]) for pat, ctype in TYPED]
     rest = [x for pat, _ in TYPED for x in ("--exclude", pat)] + [x for name in SKIP for x in ("--exclude", name)]
     skip = [x for pat in ignored() for x in ("--exclude", pat)]
     up, gone = [], []
-    for extra in passes + [rest]:
-        args = ["s3", "sync", DOCS, f"s3://{bucket}/", "--no-progress", *extra, *skip]
-        args += ["--dryrun"] if dry else []
-        args += ["--delete"] if delete else []
-        for line in aws(profile, *args).splitlines():
-            m = LINE.match(line.strip())
-            if m:
-                (up if m.group(1) == "upload" else gone).append(m.group(2))
+    for remove in (False, True) if delete else (False,):
+        for extra in [rest] + passes[::-1]:
+            args = ["s3", "sync", DOCS, f"s3://{bucket}/", "--no-progress", *extra, *skip]
+            args += ["--dryrun"] if dry else []
+            args += ["--delete"] if remove else []
+            for line in aws(profile, *args).splitlines():
+                m = LINE.match(line.strip())
+                if m and m.group(1) == "upload" and m.group(2) not in up:   # a dry run lists them both times
+                    up.append(m.group(2))
+                elif m and m.group(1) != "upload":
+                    gone.append(m.group(2))
     return up, gone
 
 
@@ -130,12 +135,13 @@ def main():
         print(f"  ... and {len(up) + len(gone) - 40} more")
     if a.dry_run:
         return
-    if up or gone:
-        inv = json.loads(aws(a.profile, "cloudfront", "create-invalidation", "--distribution-id", out["DistributionId"],
-                             "--paths", "/*", "--output", "json"))["Invalidation"]["Id"]
-        print("refreshing CloudFront ...")
-        aws(a.profile, "cloudfront", "wait", "invalidation-completed", "--distribution-id", out["DistributionId"],
-            "--id", inv)
+    # with nothing to upload too: the files may have gone up in a run whose refresh then failed, and the API's cached
+    # answers go with it after a load that changed no page ("/*" counts as one path of the 1,000 free a month)
+    inv = json.loads(aws(a.profile, "cloudfront", "create-invalidation", "--distribution-id", out["DistributionId"],
+                         "--paths", "/*", "--output", "json"))["Invalidation"]["Id"]
+    print("refreshing CloudFront ...")
+    aws(a.profile, "cloudfront", "wait", "invalidation-completed", "--distribution-id", out["DistributionId"],
+        "--id", inv)
     paths = a.check
     if not paths:
         pages = [k for k in up if k.endswith("index.html")]

@@ -45,7 +45,7 @@
                                              and the nets (--force: prepare on nets the checks contradict)
   run_game.py review  W [--opp DESC] [--note TEXT] [--chunk N] [--batch N]   write one filled reviewer prompt per
                                              chunk of sheets (W/rev_pN/prompt_cNN.md); print the next batch of
-                                             prompts to launch (16, room for the goal and penalty checkers under the
+                                             prompts to launch (14, room for the goal, penalty and board checkers under the
                                              harness's 20 subagents; also W/review_todo.txt) and what the prompts say
                                              beyond the template
   run_game.py check   W [--wait [SECONDS]] [--quiet S]   which review rows are still missing or unreadable, per
@@ -87,12 +87,18 @@
                                              the user
   run_game.py clipsheet MP4 OUT.jpg [--W W] [--mark LABEL=SEC]   any rendered clip as one image of tiles
   run_game.py publish W GAME_ID --opponent RR [--eyebrow "Sun Sep 27, 2026 · 7:50 PM · Renton"] [--notes TEXT ...]
-                                             [--notes-file F] [--no-open | --open]: game.json + shifts.csv, every site
-                                             rebuilt, the game's table and fun stats printed, its page opened on a
-                                             first publish (--open: on a republish too)
+                                             [--notes-file F] [--no-open | --open] [--take page|folder]: game.json +
+                                             shifts.csv, every site rebuilt, the game's table and fun stats printed,
+                                             its page opened on a first publish (--open: on a republish too). A
+                                             highlight, mark or save that differs between W and the published page
+                                             with nothing to say which is newer stops it: --take page keeps the
+                                             published ones, --take folder W's
   run_game.py archive W                      after publishing: drop the video, crops and sheets (~5 GB), keep the
                                              game's data (detections, reads, tracks, reviews, and scratch/'s text:
                                              the checkers' briefs and answers, traces, notes; ~100 MB)
+
+Two more programs work on the same folder: shotmap.py (the shot maps, both ends) and saves.py (the goalie's save
+clips); publish copies what they write.
 
 W is the per-game work folder (outside the repo). Every step skips work that is already done, so re-running
 after an interruption continues where it stopped. W/full/rink.json records the team (fetch --team), and every
@@ -128,6 +134,31 @@ import setup_check   # bench, nets, period edges and the frame600 views: what fe
 def sh(*args, **kw):
     print("+", " ".join(map(str, args)), flush=True)
     return subprocess.run([str(a) for a in args], check=True, **kw)
+
+
+def sh_all(jobs, at_once=4):
+    """Several independent chains of commands at the same time. jobs: a list of chains, each a list of (args, kwargs)
+    run one after the other. Each chain's output is printed whole, in the order of `jobs`, so a log reads as if they
+    had run in turn. The first chain that fails stops the caller (CalledProcessError) once every chain has ended."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def chain(cmds):
+        out = []
+        for args, kw in cmds:
+            r = subprocess.run([str(a) for a in args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                               errors="replace", **kw)
+            out.append("+ " + " ".join(map(str, args)) + "\n" + r.stdout)
+            if r.returncode:
+                return "".join(out), subprocess.CalledProcessError(r.returncode, r.args)
+        return "".join(out), None
+
+    failed = None
+    with ThreadPoolExecutor(at_once) as ex:
+        for text, err in ex.map(chain, jobs):
+            print(text, end="", flush=True)
+            failed = failed or err
+    if failed:
+        raise failed
 
 
 def log(msg):
@@ -463,6 +494,8 @@ def cmd_analytics(a):
     p = f"{ROOT}/teams/{a.team}/games/{a.game}/game.json"
     if not os.path.exists(p):
         sys.exit(f"no {p}: publish the game first")
+    if json.load(open(f"{ROOT}/teams/{a.team}/roster.json", encoding="utf-8")).get("unlisted"):
+        sys.exit("an unlisted team's link is not passed on: nothing sent")   # it would go into a public description
     g = json.load(open(p, encoding="utf-8"))
     sn, vid = g.get("sportninja_id"), video_id(g.get("video"))
     if not sn:
@@ -1425,7 +1458,7 @@ def _penalty_items(sheet_):
         x["parts"].append(f"{p['type']} ({p['minutes']} min; the sheet's {p['severity']} would be 4)"
                           if dbl and int(p["minutes"]) != 4 else f"{p['type']} ({p['severity']}, {p['minutes']} min)")
         if "misconduct" not in p["severity"].lower():
-            # whole minutes, but a youth game's 1:30 minor stays 1.5 (Sno-King Black Sheep's Dec 4)
+            # whole minutes, but a youth game's 1:30 minor stays 1.5
             m = int(p["minutes"]) if float(p["minutes"]) == int(float(p["minutes"])) else float(p["minutes"])
             x.update(type=p["type"], minutes=max(x["minutes"], m), major=p["severity"] == "Major")
     return items
@@ -1574,9 +1607,10 @@ def cmd_pk(a):
     if not a.write:
         print(f"`run_game.py pk {a.W} --write` merges the kills into periods.json")
         return
-    pf = f"{W}/{GOAL_DIR}/pens/pens.json"
-    answered = {int(e["n"]): _kill_answer(e) for e in (_load_answers(pf) if os.path.exists(pf) else [])
-                if str(e.get("n", "")).isdigit()}
+    pf, said = f"{W}/{GOAL_DIR}/pens/pens.json", []
+    answered = {n: _kill_answer(e) for n, e in _pen_answers(W, items, said)[0].items()}
+    for s in said:
+        print("  !", s)
     added, cuts = 0, []
     applied = _load_applied(W)
     for x in items:
@@ -1875,9 +1909,9 @@ def goal_briefs(W, only=None):
         open(f"{gd}/prompt_{p}.md", "w", encoding="utf-8").write(text)
         # the sheet's goals as this brief numbers them, so that `highlights` finds each answer's goal by its period
         # and clock after a corrected sheet has renumbered them (_goal_match)
-        json.dump(dict(goals=[dict(n=n, period=g["period"], clock=g["clock"], team=g["team"])
-                              for n, g in enumerate(goals, 1) if g["period"] == lab and only in (None, n)]),
-                  open(f"{gd}/prompt_{p}.json", "w", encoding="utf-8"), indent=1)
+        _brief_record(f"{gd}/prompt_{p}.json", "goals", [dict(n=n, period=g["period"], clock=g["clock"], team=g["team"])
+                      for n, g in enumerate(goals, 1) if g["period"] == lab and only in (None, n)],
+                      f"{gd}/{p}/goals.json", lambda n, e, b: _goal_match(n, e, b, goals))
         plan.append(f"{lab}: {len(lines)} goal(s) -> {gd}/prompt_{p}.md (answers {gd}/{p}/goals.json)"
                     + (f"; `highlights` takes it over {gd}/{lab.lower()}/goals.json's entry for goal {only}"
                        if only is not None else ""))
@@ -1886,6 +1920,8 @@ def goal_briefs(W, only=None):
             **context(), **game, scratch=f"{gd}/pens", out_file=f"{gd}/pens/pens.json",
             clock_desc=" ".join(_clock_text(W, P) for P in Ps), pens="\n".join(_pen_brief_lines(items, clk, Ps, sheet_)))
         open(f"{gd}/prompt_pens.md", "w", encoding="utf-8").write(text)
+        _brief_record(f"{gd}/prompt_pens.json", "pens", [{k: x[k] for k in ("n", "team", "player", "period", "clock")} for x in items],
+                      f"{gd}/pens/pens.json", lambda n, e, b: _pen_match(n, e, b, items))
         plan.append(f"penalties: {len(items)} ({sum(x['team'] == 'ours' for x in items)} ours) -> {gd}/prompt_pens.md "
                     f"(answers {gd}/pens/pens.json)")
     print("\n".join(plan) or "the game sheet has no goals and no penalties: nothing to brief")
@@ -1894,6 +1930,38 @@ def goal_briefs(W, only=None):
               f"  'Read <brief> and do exactly what it says. Reply with one line per goal or penalty.'\n"
               + ("  All at once, beside prepare and the review. " if only is None else "  ")
               + f"Then `run_game.py highlights {W} --write`.")
+
+
+def _brief_record(bf, k, rows, f, match):
+    """Write bf: the sheet's goals or penalties ({k: rows}) as a brief numbers them, for `match` to find an answer's by.
+    Answers already in f are numbered as the last brief was; when a corrected sheet has changed that, they get the new
+    numbers first (the file as it was stays beside it), or they would be read as answers to this brief."""
+    try:
+        last = json.load(open(bf, encoding="utf-8"))[k]
+    except (OSError, ValueError, KeyError, TypeError):
+        last = None      # no record (a folder from before it was kept): by the answers' own period and clock
+    if last != rows and os.path.exists(f):
+        was, B, moved = {int(x["n"]): x for x in last or []}, [], []
+        for e in _load_answers(f):
+            if str(e.get("n", "")).isdigit():
+                n0 = int(e["n"]); n = match(n0, e, was.get(n0))
+                if n is None and last is None:
+                    n = n0
+                if n != n0:
+                    moved.append(f"{n0} is {n}" if n else f"{n0} is gone")
+                if n is None:
+                    continue
+                e = {**e, "n": n}
+            B.append(e)
+        if moved:
+            i = 1
+            while os.path.exists(f"{f[:-5]}.before_{i}.json"):
+                i += 1
+            os.replace(f, f"{f[:-5]}.before_{i}.json")
+            json.dump(B, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print(f"{f}: the sheet has changed since these answers, so {', '.join(moved)} now (as they were: "
+                  f"{os.path.basename(f)[:-5]}.before_{i}.json)")
+    json.dump({k: rows}, open(bf, "w", encoding="utf-8"), indent=1)
 
 
 def _load_answers(f):
@@ -1971,6 +2039,58 @@ def _goal_match(n, e, briefed, goals):
     if near and not exact:
         return near[0][2]
     return n if 1 <= n <= len(goals) and goals[n - 1]["period"] == per and not briefed else None
+
+
+def _pen_match(n, e, briefed, items):
+    """The sheet's penalty number (_penalty_items) a penalty checker's answer is for, as _goal_match finds a goal's:
+    by the period, clock and player its brief gave it (prompt_pens.json, `briefed`), else the answer's own. One penalty
+    more early in a corrected sheet moved every kill after it to the next player (a trial on Nov 22's game). None: the
+    sheet no longer has it."""
+    key, num = briefed or e, lambda v: str(v) if v is not None else None
+    per, c = key.get("period"), _mmss(key["clock"]) if key.get("clock") else None
+    if per is None or c is None:
+        return n if 1 <= n <= len(items) else None
+    here = [x for x in items if x["period"] == per and key.get("team") in (None, x["team"])]
+    his = sorted((abs(_mmss(x["clock"]) - c), x["n"] != n, x["n"]) for x in here if num(x["player"]) == num(key.get("player")))
+    if his and (his[0][0] <= GOAL_MATCH_S or len(his) == 1 and not briefed):   # the board's clock can be further off
+        return his[0][2]
+    same = [x["n"] for x in here if _mmss(x["clock"]) == c]   # the sheet gives it to another player since
+    return same[0] if len(same) == 1 else None
+
+
+def _pen_answers(W, items, say):
+    """({penalty number: the checker's answer}, {the brief's number: the sheet's now}) from pens.json."""
+    gd, out, moved, best = f"{W}/{GOAL_DIR}", {}, {}, {}
+    pf, bf = f"{gd}/pens/pens.json", f"{gd}/prompt_pens.json"
+    try:
+        briefed = {int(x["n"]): x for x in json.load(open(bf, encoding="utf-8"))["pens"]} if os.path.exists(bf) else {}
+    except (ValueError, KeyError, TypeError):
+        briefed = {}
+    for e in _load_answers(pf) if os.path.exists(pf) else []:
+        if not str(e.get("n", "")).isdigit():
+            continue
+        n0 = int(e["n"]); n = _pen_match(n0, e, briefed.get(n0), items)
+        if n is None:
+            say.append(f"pens.json answers penalty {n0} ({e.get('period')} {e.get('clock')} #{e.get('player')}), which the "
+                       f"game sheet no longer has: left out")
+            continue
+        x = next((x for x in items if x["n"] == n), None)
+        off = abs(_mmss(e["clock"]) - _mmss(x["clock"])) if x and e.get("clock") else 0
+        if n in out:   # two of one player within GOAL_MATCH_S, and the sheet has one of them now: the nearer clock's
+            far = n0 if off >= best[n][0] else best[n][1]
+            say.append(f"pens.json answers penalty {n} twice ({best[n][1]} and {n0} in the brief), and the game sheet has one "
+                       f"there now: {far} is left out")
+            if far == n0:
+                continue
+            moved.pop(best[n][1], None)
+        if n != n0:
+            moved[n0] = n
+        out[n], best[n] = e, (off, n0)
+    if moved:
+        say.append("the game sheet's penalties are numbered differently from the penalty brief (a corrected sheet?): the "
+                   "answers are taken by period, clock and player, penalty "
+                   + ", ".join(f"{a} as {b}" for a, b in sorted(moved.items())))
+    return out, moved
 
 
 def _build_highlights(W, Ps, sheet_, clk, items, gseen, pseen, say):
@@ -2077,12 +2197,12 @@ def _build_highlights(W, Ps, sheet_, clk, items, gseen, pseen, say):
         elif spot and abs(spot[0] - float(t)) > 15:
             say.append(f"{what}: spot at {spot[0]} is {spot[0] - float(t):+.1f} s from the infraction's t {_num(t)}")
         if ours:
-            h = dict(type="penalty", player=player, t=_num(t), sheet_n=x["n"])
+            h = dict(type="penalty", player=player, t=_num(t), sheet_n=x["n"], sheet_key=f"ours {_pen_key(x)}")
             stems.append(f"penalty-{player if player is not None else 'bench'}")
         else:
             # theirs: no `player` (that key holds our numbers, as a goal's `scorer` does); the note names him as the
             # sheet does ("Hosers' #12 Schmidt"), and the clip's name carries his number
-            h = dict(type="penalty", team="theirs", t=_num(t), sheet_n=x["n"])
+            h = dict(type="penalty", team="theirs", t=_num(t), sheet_n=x["n"], sheet_key=f"theirs {_pen_key(x)}")
             stems.append(f"penalty-opp-{x['player'] if x['player'] is not None else 'bench'}")
             if x["player"] is None or f"#{x['player']}" not in desc:
                 desc = ", ".join((_their_player(x, opp), desc))
@@ -2110,20 +2230,32 @@ def _merge_highlights(old, new, gen, say, renum=None):
     generated.json kept the numbers) an entry matches by its clip within 60 s (goals), else by team or player and
     time. A field the record holds takes the new value; one that differs from the record was edited by hand and
     stays, as does anything without a record. Clip names stay. Entries the checkers don't give (moments, a goal they
-    no longer find) stay as they are. A goal's record is found by its period and clock on the sheet (sheet_key)
-    where the record has them, else by its number as the goal briefs had it (renum: the briefs' numbers to the
-    sheet's now, after a corrected sheet added a goal)."""
+    no longer find) stay as they are. A record is found by its period and clock on the sheet (sheet_key; a penalty's
+    has its team and player too) where it has one, else by its number as the briefs had it (renum, by type: the
+    briefs' numbers to the sheet's now, after a corrected sheet added a goal or a penalty)."""
     out, used = [], set()
     gen, renum = gen or [], renum or {}
+    keys = {x.get("sheet_key") for x in gen}
+    here, there = {h.get("sheet_key") for h in new}, lambda k: str(k).rsplit(" #", 1)[0]
     def record(h):
+        if h["type"] == "penalty" and h.get("sheet_key") and h["sheet_key"] not in keys:
+            # the same penalty, which the corrected sheet gives to another player: the one of that team, period and
+            # clock that is new, where one went; two of them at one clock go by number
+            went = [x for x in gen if x.get("type") == "penalty" and x.get("sheet_key") and x["sheet_key"] not in here
+                    and there(x["sheet_key"]) == there(h["sheet_key"])]
+            came = [k for k in here - keys if k and there(k) == there(h["sheet_key"])]
+            x = went[0] if len(went) == len(came) == 1 else next((x for x in went if (renum.get("penalty") or {}).get(
+                x.get("sheet_n"), x.get("sheet_n")) == h.get("sheet_n")), None)
+            if x is not None:
+                return x
         for x in gen:
             if x.get("type") != h["type"]:
                 continue
-            if h["type"] == "goal" and x.get("sheet_key") and h.get("sheet_key"):
+            if x.get("sheet_key") and h.get("sheet_key"):
                 if x["sheet_key"] == h["sheet_key"]:
                     return x
             elif x.get("sheet_n") is not None and \
-                    (renum.get(x["sheet_n"], x["sheet_n"]) if h["type"] == "goal" else x["sheet_n"]) == h.get("sheet_n"):
+                    (renum.get(h["type"]) or {}).get(x["sheet_n"], x["sheet_n"]) == h.get("sheet_n"):
                 return x
         return None
     def match(h):
@@ -2345,10 +2477,10 @@ def cmd_highlights(a):
                       "answers are taken by period and clock, goal " + ", ".join(f"{a} as {b}" for a, b in renum.items())
                    + "; a goal no checker has answered is `goals --brief --only N`'s")
     pf = f"{gd}/pens/pens.json"
-    pseen = {int(e["n"]): e for e in (_load_answers(pf) if os.path.exists(pf) else []) if e.get("n") is not None}
     if not gseen and sheet_.get("goals"):
         say.append(f"no goal checker's answers in {gd}/p*/goals.json (`goals {a.W} --brief` writes the briefs)")
     items = penalty_kills(W, Ps, sheet_, clk)
+    pseen, renum_pens = _pen_answers(W, items, say)
     if _missing_periods(sheet_, Ps):
         say.append(_missing_periods(sheet_, Ps))
     if not os.path.exists(pf) and any(x["team"] == "ours" for x in items):
@@ -2358,7 +2490,7 @@ def cmd_highlights(a):
     if os.path.exists(hp):
         old = json.load(open(hp, encoding="utf-8"))
         hl = _merge_highlights(old, new, json.load(open(rec, encoding="utf-8")) if os.path.exists(rec) else None, say,
-                               renum)
+                               dict(goal=renum, penalty=renum_pens))
     else:
         hl = new
     applied = _load_applied(W)
@@ -2543,6 +2675,38 @@ def cmd_follow(a):
     print(a.out)
 
 
+def grab_frames(FF, vid, times, crop, at_once=4):
+    """The raw bgr24 bytes of `crop` (x0, x1, y0, y1) at each time, in order; short or empty where there is no frame.
+    Times up to 1.5 s apart are read in one pass (select takes the first frame at or after each, as a seek does: the
+    same frames, compared on two 4K videos on Dec 23), the others with a seek each, `at_once` of them side by side
+    with two decoder threads: a dozen checkers make sheets at the same moment. 12 tiles a second apart: 8 s one after
+    the other, 4 s in seeks side by side, 2 s in a pass."""
+    from concurrent.futures import ThreadPoolExecutor
+    x0, x1, y0, y1 = crop
+    if any(v % 2 for v in crop):   # ffmpeg would round it to even, and every frame after the first be cut in the wrong place
+        raise ValueError(f"grab_frames: the crop {crop} has an odd edge")
+    size, box = (x1 - x0) * (y1 - y0) * 3, f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0}"
+    runs = []
+    for t in sorted(set(times)):   # closer than 0.05 s can be the same frame, which a pass gives once only
+        if runs and 0.05 <= t - runs[-1][-1] <= 1.5:
+            runs[-1].append(t)
+        else:
+            runs.append([t])
+
+    def grab(ts):
+        pick = "+".join(f"eq(selected_n,{i})*gte(t,{t - ts[0] - 0.0004:.4f})" for i, t in enumerate(ts))
+        raw = subprocess.run([FF, "-nostdin", "-loglevel", "error", "-threads", "2" if len(ts) == 1 else "4", "-ss",
+                              str(ts[0]), "-i", vid]
+                             + (["-t", f"{ts[-1] - ts[0] + 1:.3f}", "-vf", f"select='{pick}',{box}", "-fps_mode",
+                                 "passthrough"] if len(ts) > 1 else ["-vf", box])
+                             + ["-frames:v", str(len(ts)), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                             capture_output=True).stdout
+        return {t: raw[i * size:(i + 1) * size] for i, t in enumerate(ts)}
+    with ThreadPoolExecutor(at_once) as ex:
+        got = {t: b for part in ex.map(grab, runs) for t, b in part.items()}
+    return [got[t] for t in times]
+
+
 def cmd_frames(a):
     import cv2, imageio_ffmpeg
     FF = imageio_ffmpeg.get_ffmpeg_exe(); vid = f"{a.W}/video.webm"
@@ -2573,13 +2737,10 @@ def cmd_frames(a):
     if not times:
         sys.exit("frames: no times given (list them, or --range T0 T1 STEP)")
     tiles = []
-    for t in times:
-        r = subprocess.run([FF, "-nostdin", "-loglevel", "error", "-ss", str(t), "-i", vid, "-frames:v", "1", "-vf",
-                            f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
-                           capture_output=True)
-        if len(r.stdout) != (y1 - y0) * (x1 - x0) * 3:
+    for t, raw in zip(times, grab_frames(FF, vid, times, (x0, x1, y0, y1))):
+        if len(raw) != (y1 - y0) * (x1 - x0) * 3:
             sys.exit(f"no frame at {t:.0f} s (past the end of the video?)")
-        im = np.frombuffer(r.stdout, np.uint8).reshape(y1 - y0, x1 - x0, 3)
+        im = np.frombuffer(raw, np.uint8).reshape(y1 - y0, x1 - x0, 3)
         im = cv2.resize(im, (tile_w, int(tile_w * (y1 - y0) / (x1 - x0))), interpolation=cv2.INTER_AREA).copy()
         if a.tracks:
             _draw_tracks(im, os.path.abspath(a.W), t, x0, y0, tile_w / (x1 - x0))
@@ -2708,14 +2869,13 @@ def _clip_label_warnings(sg, tr, num, group, adopted, anchor, tg, win, what):
 def _add_clip_warnings(W, name, warns, notes=()):
     """cmd_clip's own warnings into the clip's clips_check.json entry beside clip.py's (which wrote it), so that
     `clips` counts them and the checker's brief lists them; its label notes under "notes", for the brief only."""
-    p = f"{W}/clips_check.json"
-    allc = json.load(open(p)) if os.path.exists(p) else {}
-    if name not in allc:
-        return
-    have = {(w.get("check"), w.get("msg")) for w in allc[name].get("warnings", [])}
-    allc[name]["warnings"] = [w for w in warns if (w["check"], w["msg"]) not in have] + allc[name].get("warnings", [])
-    allc[name]["notes"] = list(notes)
-    json.dump(allc, open(p, "w"), indent=1)
+    from clip import checks_file
+    with checks_file(f"{W}/clips_check.json") as allc:
+        if name not in allc:
+            return
+        have = {(w.get("check"), w.get("msg")) for w in allc[name].get("warnings", [])}
+        allc[name]["warnings"] = [w for w in warns if (w["check"], w["msg"]) not in have] + allc[name].get("warnings", [])
+        allc[name]["notes"] = list(notes)
 
 
 def _opp_track(W, name, spot, t0, t1, warns):
@@ -2976,7 +3136,7 @@ def cmd_clips(a):
     at the end are clip.py's path checks and cmd_clip's own (the labels against the followed track, a spot without a
     track, a trace in scratch/ too big for archive to keep), all kept in clips_check.json."""
     from roster import SITE_DIR
-    from clip import contact_sheet, sheet_marks
+    from clip import contact_sheet, read_checks, sheet_marks
     W = os.path.abspath(a.W).replace("\\", "/")
     if getattr(a, "answers", False):
         return clip_answers(W, a.game_id, a.W)
@@ -3011,7 +3171,7 @@ def cmd_clips(a):
             print(f"clips: {name} failed ({type(e).__name__}: {e}); going on with the rest", flush=True); failed.append(name)
             continue
         done.append(name)
-    checks = json.load(open(f"{W}/clips_check.json")) if os.path.exists(f"{W}/clips_check.json") else {}
+    checks = read_checks(f"{W}/clips_check.json")
     if not a.dry_run:
         for name in list(done):
             try:
@@ -4093,7 +4253,7 @@ def _review_prompts(W, opt):
 # Reviewers listed per launch. The harness runs at most 20 subagents at once, and the goal and penalty checkers (up
 # to four: one per period with goals, one for the penalties) run beside the review: on Beerteam's Nov 14 game a batch
 # of 20 came on top of 3 running checkers and 3 reviewers were refused ("Concurrent subagent limit reached").
-REVIEW_BATCH, HARNESS_SUBAGENTS = 16, 20
+REVIEW_BATCH, HARNESS_SUBAGENTS = 14, 20
 # check --wait returns once no new answer has come for this long (from its start while none has come). The subagent
 # transcripts of Oct 20 to Nov 19 hold 1,355 reviewers in 153 launches: 1,301 on Opus 5.5 (129 s median, 438 max;
 # Beerteam's Nov 14 at medium effort 33-117 s), 51 on the session's Fable 5.1 at high effort (TK's Nov 1: 267 s
@@ -4106,10 +4266,10 @@ REVIEW_QUIET = 180
 
 def cmd_review(a):
     """Write the reviewer prompts (_review_prompts) and print the next launch: the prompts of the first --batch
-    chunks (REVIEW_BATCH, 16) with rows still to answer, one per line (also in W/review_todo.txt, which `check --wait`
+    chunks (REVIEW_BATCH, 14) with rows still to answer, one per line (also in W/review_todo.txt, which `check --wait`
     waits on; W/review_plan.txt has every chunk), then what the prompts say beyond the template, for a look before
     launching: the goalie line, empty card rows, --opp and --note. A batch bounds how many reviewers run at once:
-    16 leaves room under the harness's 20 for the goal and penalty checkers. A chunk launched before and still open
+    14 leaves room under the harness's 20 for the goal and penalty checkers and the shot maps' two board readers. A chunk launched before and still open
     comes first in the next batch, marked; one `check --wait` found unanswered after its quiet period
     (W/review_dead.txt) is marked to launch again."""
     from roster import ABSENT, ALL_SKATERS, GOALIE_NAMES
@@ -4137,8 +4297,8 @@ def cmd_review(a):
     open(tf, "w", encoding="utf-8").write("".join(c["prompt"] + "\n" for c in todo))
     if os.path.exists(df):   # read once: the next `review` treats them like any other chunk listed before
         os.remove(df)
-    why = (f"{batch} at a time: the harness runs at most {HARNESS_SUBAGENTS} subagents at once, and up to four goal "
-           f"and penalty checkers run beside the review (with none still running, --batch {HARNESS_SUBAGENTS})"
+    why = (f"{batch} at a time: the harness runs at most {HARNESS_SUBAGENTS} subagents at once, and up to six goal, "
+           f"penalty and board checkers run beside the review (with none still running, --batch {HARNESS_SUBAGENTS})"
            if batch == REVIEW_BATCH else f"{batch} at a time (--batch {batch}, kept in review.json)")
     print((f"{len(todo)} of {len(ready)} chunks to launch now; {more} more after these: run `review` again when "
            f"`check --wait` returns. {why}" if more else f"{len(todo)} chunk(s) to launch") +
@@ -4292,22 +4452,25 @@ def cmd_prepare(a):
     # stop on nets that go against both the bench rule and the opening faceoff while a period is still to prepare
     todo = [P for P in periods(W) if not os.path.exists(f"{W}/rev_{P['label'].lower()}/manifest.csv")]
     setup_check.check_nets(W, stop=bool(todo) and not a.force)
-    for P in periods(W):
+    jobs, made = [], []
+    for P in periods(W):   # the periods don't depend on each other: side by side
         p = P["label"].lower(); pd_ = f"{W}/{p}"; rv = f"{W}/rev_{p}"
         if os.path.exists(f"{rv}/manifest.csv"):
             log(f"{p}: already prepared (reviews are tied to this segmentation; not redoing)")
             continue
-        sh(PY, f"{HERE}/run_period.py", f"{W}/full", pd_, P["start"], P["end"], P["net"])
-        sh(PY, f"{HERE}/review_sheets.py", pd_, rv, 8)
-        sh(PY, f"{HERE}/roster_card.py", pd_, f"{rv}/roster_card.jpg", 8)
-        n = len(glob.glob(f"{rv}/sheet_*.jpg"))
-        log(f"{p}: {n} review sheets in {rv}")
+        jobs.append([((PY, f"{HERE}/run_period.py", f"{W}/full", pd_, P["start"], P["end"], P["net"]), {}),
+                     ((PY, f"{HERE}/review_sheets.py", pd_, rv, 8), {}),
+                     ((PY, f"{HERE}/roster_card.py", pd_, f"{rv}/roster_card.jpg", 8), {})])
+        made.append((p, rv))
+    sh_all(jobs)
+    for p, rv in made:
+        log(f"{p}: {len(glob.glob(f'{rv}/sheet_*.jpg'))} review sheets in {rv}")
 
 
 def cmd_solve(a):
     W = os.path.abspath(a.W)
     setup_check.bench_check(W)
-    labels = []
+    labels, solves, charts = [], [], []
     for P in periods(W):
         p = P["label"].lower()
         # off: a player seen off the ice by hand (his track ends mid-ice, so nothing ends his shift), 5 still on
@@ -4315,13 +4478,16 @@ def cmd_solve(a):
         tgt += [[k["start"], k["end"], 5, k["player"], "on"] for k in P.get("on", [])]   # seen on the ice, track lost
         tgt += [[k["start"], k["end"], 4, k.get("player")] for k in P.get("pk", [])]   # player: off, in the box
         tgt += [[k["start"], k["end"], 6] for k in P.get("extra", [])]   # our goalie pulled for an extra attacker
-        sh(PY, f"{HERE}/run2.py", f"{W}/{p}", f"{W}/rev_{p}", P["end"], json.dumps(live_spans(P)), json.dumps(tgt))
-        sh(PY, f"{HERE}/gantt.py", f"{W}/{p}/shifts_final.csv", f"{W}/{p}/segs_final.csv", f"{W}/gantt_{p}.png",
-           P["start"], P["end"])
+        solves.append([((PY, f"{HERE}/run2.py", f"{W}/{p}", f"{W}/rev_{p}", P["end"], json.dumps(live_spans(P)),
+                         json.dumps(tgt)), {})])
+        charts.append([((PY, f"{HERE}/gantt.py", f"{W}/{p}/shifts_final.csv", f"{W}/{p}/segs_final.csv",
+                         f"{W}/gantt_{p}.png", P["start"], P["end"]), {})])
         labels.append(f"{p}:{P['label']}")
-    sh(PY, f"{HERE}/final_stats.py", *labels, cwd=W)
-    # live play vs stoppages -> "play" column in shifts_all.csv + stoppages.json
-    sh(PY, f"{HERE}/stoppages.py", f"{W}/full", f"{W}/periods.json", f"{W}/shifts_all.csv")
+    # the periods don't depend on each other: solved side by side, then the charts beside the stats and the live play
+    # vs stoppages (the "play" column in shifts_all.csv, stoppages.json)
+    sh_all(solves)
+    sh_all(charts + [[((PY, f"{HERE}/final_stats.py", *labels), dict(cwd=W)),
+                      ((PY, f"{HERE}/stoppages.py", f"{W}/full", f"{W}/periods.json", f"{W}/shifts_all.csv"), {})]])
     A = pd.read_csv(f"{W}/shifts_all.csv")
     for P, have, want, length, pk, ex, ps in _fills(periods(W), A):
         print(f"{P['label']}: {have} s of shifts; 5 x {length - ps} s - {pk} s of penalty kill"
@@ -5410,6 +5576,13 @@ def cmd_sheet(a):
     known = set(ALL_SKATERS) | set(GOALIE_NAMES)
     out["not_marked_playing"] = sorted(n for n in SKATERS if n not in out["played"])
     out["playing_not_in_roster"] = sorted(x for x in out["played_names"] if int(x.split()[0][1:]) not in known)
+    if old.get("shots_as_on_sheet"):   # a split by hand, where the scorekeeper entered a period's shots under another
+        if old["shots_as_on_sheet"] == out["shots"]:   # (Blue Wings' Dec 20: 22-21 in the 2nd, 2-2 in the 3rd)
+            out["shots"], out["shots_as_on_sheet"] = old["shots"], old["shots_as_on_sheet"]
+            print("shots per period: the split made by hand stays (the game sheet's own, in shots_as_on_sheet, hasn't changed)")
+        else:
+            print(f"!! shots per period: the game sheet's have changed since they were split by hand, so the split is gone. "
+                  f"By hand: {old['shots']}; the sheet then: {old['shots_as_on_sheet']}; now: {out['shots']}")
     from roster import TEAM_DIR
     out["goalies"] = sheet_goalies(g, us, json.load(open(f"{TEAM_DIR}/roster.json", encoding="utf-8")))
     if W:
@@ -5613,6 +5786,77 @@ def print_game(gd):
         print("  " + ", ".join(f"{v:,} {t}" for v, t in it if v))
 
 
+PAGE_LISTS = {"highlights": "clip", "shot_map": "t", "shot_map_for": "t", "saves": "clip"}   # and what names an entry
+PUBLISHED = "published.json"   # in W: these lists as the last publish found them in the folder and left them on the page
+
+
+def _folder_lists(W):
+    """The folder's own highlights, shot maps and saves, as the page has them: without what only the pipeline reads
+    (HL_WORK, a save's candidate number)."""
+    out = {}
+    for k in PAGE_LISTS:
+        if os.path.exists(f"{W}/{k}.json"):
+            work = HL_WORK if k == "highlights" else ("n",) if k == "saves" else ()
+            out[k] = [{x: v for x, v in e.items() if x not in work} for e in json.load(open(f"{W}/{k}.json", encoding="utf-8"))]
+    return out
+
+
+def _page_lists(mine, page, was, take=None):
+    """The lists to publish, from the folder's (mine) and the page's (game.json), and the entries nobody can decide.
+    game.json is edited too: the Dec 15 wording went into every published game and into no folder, and a republish
+    would have put the old one back (252 entries of 57 games on Dec 23, one of them a scorer corrected by hand). An
+    entry only one side changed since the last publish (was: PUBLISHED) is taken from that side; one that differs and
+    that both changed, or that nothing is known of, is undecided. `take` ("folder" or "page") settles those and no
+    others, and one that only one side has stays: a new clip in the folder isn't lost to `page`, nor one made on the
+    page to `folder`."""
+    out, undecided = dict(mine), []
+    for k, m_list in mine.items():
+        p_list, key = page.get(k), PAGE_LISTS[k]
+        if not page or not p_list and k not in was or p_list == m_list:   # never published
+            continue
+        p_list = p_list or []                                             # (or emptied on the page since)
+        by = lambda es: {(e.get(key), sum(x.get(key) == e.get(key) for x in es[:i])): e for i, e in enumerate(es)}
+        M, P = by(m_list), by(p_list)
+        m0, p0 = (by((was.get(k) or {}).get(x) or []) if k in was else None for x in ("folder", "page"))
+        got = []
+        for i in [*M, *(i for i in P if i not in M)]:
+            m, p = M.get(i), P.get(i)
+            if m == p or m0 is not None and m == m0.get(i):   # the folder's is as it was: the page's stands, edited or not
+                e = p
+            elif p0 is not None and p == p0.get(i):
+                e = m
+            elif take:
+                gone = any(x is None and (x0 or {}).get(i) is not None for x, x0 in ((m, m0), (p, p0)))   # deleted, known
+                e = (m if take == "folder" else p) if gone or m is not None and p is not None else m if p is None else p
+                if e is not None and (m is None or p is None):
+                    print(f"{k} {i[0]}: only {'on the page' if m is None else 'in the folder'}, published; if it was deleted "
+                          f"{'in the folder' if m is None else 'on the page'}, delete it from both and publish again")
+            else:
+                undecided.append((k, i[0], m, p)); e = p
+            if e is not None:
+                got.append(e)
+        if k != "highlights":
+            got.sort(key=lambda e: e["t"])
+        elif any(i not in M for i in P):   # the page's own come last: put them where _merge_highlights would
+            rank = {"goal": 0, "penalty": 1}
+            got.sort(key=lambda h: (rank.get(h.get("type"), 2), float(h["t"]) if h.get("type") in rank else 0))
+        out[k] = got
+    return out, undecided
+
+
+def _undecided_text(W, undecided):
+    """What publish says when it stops: each entry's fields that differ, the page's value first."""
+    L = [f"the page and the folder differ in {len(undecided)} entr{'y' if len(undecided) == 1 else 'ies'}, and nothing says "
+         f"which is newer; nothing was written:"]
+    for k, i, m, p in undecided[:12]:
+        L.append(f"  {k} {i}: " + ("only on the page" if m is None else "only in the folder" if p is None else "; ".join(
+            f"{x}: page {p.get(x)!r}, folder {m.get(x)!r}" for x in dict.fromkeys([*p, *m]) if p.get(x) != m.get(x))))
+    if len(undecided) > 12:
+        L.append(f"  ... and {len(undecided) - 12} more")
+    return "\n".join(L + [f"for these entries --take page keeps what is published, --take folder publishes {W}'s; for some "
+                          f"of each, edit the folder's file to match first"])
+
+
 def cmd_publish(a):
     W = os.path.abspath(a.W)
     from reads import load_reads
@@ -5624,6 +5868,14 @@ def cmd_publish(a):
     old = json.load(open(gj)) if os.path.exists(gj) else {}
     sheet_ = json.load(open(f"{W}/sheet.json", encoding="utf-8")) if os.path.exists(f"{W}/sheet.json") else {}
     notes = publish_notes(a)
+    mine = _folder_lists(W)
+    was = json.load(open(f"{W}/{PUBLISHED}", encoding="utf-8")) if os.path.exists(f"{W}/{PUBLISHED}") else {}
+    lists, undecided = _page_lists(mine, old, was, a.take)
+    if undecided:
+        sys.exit(_undecided_text(a.W, undecided))
+    kept = [k for k in lists if lists[k] != mine[k]]
+    if kept:
+        print(f"kept from the page, where they were edited since the last publish: entries of {', '.join(kept)}")
     # before anything is written (the eyebrow exits when nothing gives a time): LADA's id links the game to the LADA
     # app's schedule and scores, and its record names a new opponent and gives the start time and rink
     lada_id = old.get("lada_game_id") or sheet_.get("lada_game_id") or lada_game_id(date)
@@ -5633,7 +5885,6 @@ def cmd_publish(a):
         print(f"eyebrow: {eyebrow} (the earlier publish's; --eyebrow to change it)")
     add_opponent(a.opponent, rec, sheet_)
     os.makedirs(gd, exist_ok=True)
-    shutil.copy(f"{W}/shifts_all.csv", f"{gd}/shifts.csv")
     Ps = periods(W)
     from roster import TEAM, OPPONENTS
     reads, names = load_reads(f"{W}/full")
@@ -5676,14 +5927,9 @@ def cmd_publish(a):
     if raw is not None:
         game["stoppages"] = raw
         game["stoppages_raw"] = raw
-    if os.path.exists(f"{W}/highlights.json"):  # [{type, team|player, t, clip, poster, note}] from the clips step
-        # without the goal checker's shot, pass and on_ice (HL_WORK): the clips' and the lineup check's, not the page's
-        game["highlights"] = [{k: v for k, v in h.items() if k not in HL_WORK}
-                              for h in json.load(open(f"{W}/highlights.json", encoding="utf-8"))]
-    if os.path.exists(f"{W}/shot_map.json"):   # shotmap.py's marks, notes edited by hand: the folder's file is the record
-        game["shot_map"] = json.load(open(f"{W}/shot_map.json", encoding="utf-8"))
-    if os.path.exists(f"{W}/saves.json"):      # saves.py's clips of the goalie's best stops, notes edited by hand
-        game["saves"] = json.load(open(f"{W}/saves.json", encoding="utf-8"))
+    # highlights ([{type, team|player, t, clip, poster, note}] from the clips step), shotmap.py's marks (shot_map; the
+    # team's own shots, each with its shooter, in shot_map_for) and saves.py's clips, their notes edited by hand
+    game.update(lists)
     if os.path.exists(f"{W}/shots.json") and json.load(open(f"{W}/shots.json")).get("checked"):
         game["shots"] = json.load(open(f"{W}/shots.json"))["periods"]   # shots.py, once checked against the board
         game["shots_source"] = "board"
@@ -5698,17 +5944,24 @@ def cmd_publish(a):
     if os.path.exists(f"{W}/sheet.json"):   # the game sheet's final score is the site's (`scores` refreshes it)
         sheet_ = json.load(open(f"{W}/sheet.json", encoding="utf-8"))
         if sheet_.get("score"):
+            was_ = old.get("sheet_score")
+            if was_ and [was_["for"], was_["against"]] != list(sheet_["score"]):
+                print(f"!! the score: {was_['for']}-{was_['against']} on the page, {sheet_['score'][0]}-{sheet_['score'][1]} in "
+                      f"the folder's sheet.json, which is published; if the page had the sheet's correction (`scores`), run "
+                      f"`run_game.py sheet {a.W}` and publish again")
             game["sheet_score"] = {"for": sheet_["score"][0], "against": sheet_["score"][1]}
             game["sportninja_id"] = sheet_.get("sportninja_id")
         if sheet_.get("goalies") and game.get("goalies_source") != "hand":   # who was in goal, for the page's
             game["goalies"] = sheet_["goalies"]                                 # "In goal" (`scores` refreshes it too)
     import stoppages   # a goal inside an estimated stoppage moves its start to just after the goal: the published
     # stoppages, every shift's play time, time in offence and defence and the positioning numbers use the moved ones
+    new = {f"{gd}/shifts.csv": f"{gd}/shifts.csv.new", gj: f"{gj}.new"}   # put in place together at the end: new shifts
+    shutil.copy(f"{W}/shifts_all.csv", new[f"{gd}/shifts.csv"])           # beside an old game.json are a wrong page
     if game.get("stoppages_raw"):
         game["stoppages"] = stoppages.after_goals(game["stoppages_raw"], stoppages.goal_times(game.get("highlights")))
-        A = pd.read_csv(f"{gd}/shifts.csv")
+        A = pd.read_csv(new[f"{gd}/shifts.csv"])
         A["play"] = stoppages.play_column(A, game["periods"], game["stoppages"])
-        A.to_csv(f"{gd}/shifts.csv", index=False)
+        A.to_csv(new[f"{gd}/shifts.csv"], index=False)
     # where the play was every second, in feet on the ice (rinks with a calibration), from the detections: time in
     # offence / defence for the trends page (the picture's thirds without a calibration) and the positioning
     from zones import detections, play_position, zone_shares
@@ -5721,7 +5974,11 @@ def cmd_publish(a):
     game["ice"] = ice_maps(W, D) or game.get("ice")
     from positioning import game_positions   # each skater's role, and the parts of the season positioning numbers
     game["positions"] = game_positions(W, game, play, D) or game.get("positions")
-    json.dump(game, open(gj, "w"), indent=2, ensure_ascii=False)
+    with open(new[gj], "w", encoding="utf-8") as f:
+        json.dump(game, f, indent=2, ensure_ascii=False)
+    for p, q in new.items():
+        os.replace(q, p)
+    json.dump({k: dict(folder=mine[k], page=lists[k]) for k in lists}, open(f"{W}/{PUBLISHED}", "w", encoding="utf-8"))
     # every team, not just $TEAM: the root page counts each team's games, and each team's menu lists the teams with games
     sh(PY, f"{HERE}/build_site.py", env={k: v for k, v in os.environ.items() if k not in ("TEAM", "ROSTER_ABSENT")})
     where = "game.json only: the game page, the trends page and the feed don't show them"
@@ -5900,7 +6157,7 @@ if __name__ == "__main__":
     rv.add_argument("--note", action="append", help="a sentence for every reviewer, e.g. a player's look (repeatable)")
     rv.add_argument("--chunk", type=int, help="sheets per reviewer (3)")
     rv.add_argument("--batch", type=int, help=f"chunks listed per launch ({REVIEW_BATCH}: the harness's "
-                    f"{HARNESS_SUBAGENTS} subagents at once less up to four goal and penalty checkers), so that many "
+                    f"{HARNESS_SUBAGENTS} subagents at once less up to six goal, penalty and board checkers), so that many "
                     f"reviewers run at once; kept in W/review.json")
     ck = sub.add_parser("check"); ck.add_argument("W")
     ck.add_argument("--wait", type=int, nargs="?", const=540, metavar="SECONDS",
@@ -5956,6 +6213,8 @@ if __name__ == "__main__":
     p.add_argument("--notes", action="append", help="one of the game's notes (repeatable); with --notes-file they "
                    "replace game.json's notes, which nothing on the site shows")
     p.add_argument("--notes-file", help="a text file of notes, a blank line between them")
+    p.add_argument("--take", choices=("page", "folder"), help="where the published highlights, shot maps or saves differ from "
+                   "the folder's and it isn't known which is newer: whose to publish")
     p.add_argument("--no-open", action="store_true", help="don't open the game page in the browser (a first publish "
                    "opens it)")
     p.add_argument("--open", action="store_true", help="open the game page on a republish too")

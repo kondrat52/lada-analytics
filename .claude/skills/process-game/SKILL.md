@@ -5,20 +5,27 @@ description: Turn a LADA team's game video (Turbo Kings, Blue Wings, Beerteam, D
 
 # Process a LADA team's game
 
-One wide-cut game video becomes per-player shift stats, goals, penalties and shots on the team's GitHub Pages site
-in `docs/<slug>/`. `pipeline/run_game.py` does the work (its docstring lists the commands in run order); this file
-is the order of operations and the checks. Every by-eye job goes to a subagent whose brief the code writes from a
-template in `pipeline/*_prompt.md`: edit the template, never a generated brief. Read these when a step says so:
+One wide-cut game video becomes per-player shift stats, goals, penalties and shots on the team's site in
+`docs/<slug>/`. `pipeline/run_game.py` does the work (its docstring lists its commands in run order), with
+`shotmap.py` and `saves.py` beside it for the shot maps and the save clips; this file is the order of operations and
+the checks. Every by-eye job goes to a subagent whose brief the code writes: edit the template in
+`pipeline/*_prompt.md` (the shot and save briefs are text inside `shotmap.py` and `saves.py`), never a generated
+brief. Read these when a step says so, and no others:
 
 | File | When |
 |---|---|
-| `references/rinks.md` | the rink's camera, bench and clock; a camera that moved; a rink that isn't in `rink.py` |
+| `references/rinks.md` | the rink's camera, bench, clock and jersey tests |
+| `references/new-camera.md` | only when fetch's `framing` line names another class, a re-aim or "new framing", or the rink isn't in `rink.py` |
 | `references/review.md` | reviewers and gap checkers: relaunches, re-checks, `review_zfix.txt`, what went wrong before |
-| `references/highlights.md` | penalty-kill exceptions, `highlights.json`, clip situations and their flags |
+| `references/highlights.md` | penalty-kill exceptions, `highlights.json`, how the clips are cut and checked |
+| `references/clip-cases.md` | only for a dry-run warning, a clip to re-cut or a complaint about one: what to give `clip_args.json` |
 | `references/lada.md` | LADA's API, SportNinja game sheets, player ids, `roster.json`, a game between two LADA teams |
-| `references/ice.md` | the ice maps, time in offence and defence, roles and positioning publish adds; calibrating a camera that has none |
+| `references/ice.md` | the ice maps, time in offence and defence, roles and positioning publish adds |
 | `references/shotmap.md` | the shot map in "In goal": the board's shot counter, the shot checkers, `shot_map.json`; the goalie's save clips |
-| `RUNBOOK.md` (repo root) | the same pipeline step by step, for running pieces by hand |
+| `RUNBOOK.md` (repo root) | the same pipeline step by step, for running pieces by hand; redoing an archived game |
+
+`MEASURED.md` (repo root) has what was measured, tried and dropped: read it before changing the pipeline, not to
+process a game.
 
 Teams: `tk` LADA Turbo Kings (LADA team 24), `bw` Blue Wings (10), `bt` Beerteam (5), `df` Doofers (17), `y` LADA Y
 (20), `r` LADA R (2). Each has `teams/<slug>/` with `roster.json`, `opponents.json`, `games/` and `lada_games.json`,
@@ -33,42 +40,39 @@ PY=~/.venvs/hockey/Scripts/python.exe; [ -x $PY ] || PY=~/.venvs/hockey/bin/pyth
 W=~/hockey-work/<slug>-<YYYY-MM-DD>-vs-<opp>      # outside the repo, ~5 GB; all lower case; Turbo Kings' have no slug prefix
 ```
 
-Detection needs the local GPU, so none of this runs in the cloud. On the Windows PC (RTX 5090, `WINDOWS.md`) fetch
-took 24 to 38 minutes (median 29) on the 13 fetches from Nov 2 to 17: download 1.5 to 4, detection 12 to 17 with OCR
-beside it, and the scoreboard scan, which finished last, 5 to 12 minutes after detection. Since Nov 19 the scan runs
-on the GPU and ends well before detection, and OCR (six single-threaded workers) ended 1.7 to 2.7 minutes after it
-on TK's Nov 15 video (204k crops, among the most), which took 18.5 to 22 minutes after its download against 25.3
-before. A smaller video's scaling re-encode adds 5 to 7. A game
-has taken a median 109 minutes from start to "ready to publish" (65 to 149), 28 of them active and 77 waiting on
-background work (fetch 26, lineup checkers 26, the goal checker 12, reviewers 6, clips 4); the lineup loop alone
-took 20 to 79 (median two rounds). `run_game.py` keeps Windows awake. On the Mac fetch takes about 2 hours and needs
-`nohup caffeinate -dims -t 28800 >/dev/null 2>&1 &` first: a sleeping Mac stalls detection and kills reviewers; its
-background shell jobs stop after 2 hours, so run fetch again when one does. Keep the user posted with one line per
-stage.
+Detection needs the local GPU, so none of this runs in the cloud. Fetch takes about 15-20 min on the PC,
+where `run_game.py` keeps Windows awake. On the Mac it takes about 2 hours and needs `nohup caffeinate -dims
+-t 28800 >/dev/null 2>&1 &` first; the Mac's background shell jobs stop after 2 hours, so run fetch again
+when one does. Keep the user posted with one line per stage.
 
-The user often leaves during a run. Only two points need them: confirming the highlights before
-publish, and the push itself. The score is the game sheet's and isn't asked about (the user, Dec 6). Everything else runs to "ready to publish" on sensible assumptions, with each
-assumption written down for the summary. Don't stop to ask about a new player, a sub, a spelling or a penalty.
+The user often leaves during a run. Only two points need them: confirming the highlights before publish, and the push
+itself. The score is the game sheet's and isn't asked about (the user, Dec 6). Everything else runs to "ready to
+publish" on sensible assumptions, with each assumption written down for the summary. Don't stop to ask about a new
+player, a sub, a spelling or a penalty.
 
-Keep the main session small. A median game is 142 M tokens: lineup checkers 28%, reviewers 27%, the main session
-26%, goal and penalty checkers 16%. Every subagent's hand-back wakes the main session (reviewers did it 22 to 132
-times a game, 39% of its tokens; 4.6% on Beerteam's Nov 14, in two batches), so launch a whole batch in one
-message, then wait with one blocking command (`check --wait`) or Yield, with no status lines in between. Every
-frames job has a generated brief; delegate it. Read an image you need yourself once, cropped tight, and the Gantt
-charts only when the lineup check lists something.
+Keep the main session small. Launch a whole batch in one message, then wait with one blocking command (`check --wait`)
+or Yield, with no status lines in between: every hand-back wakes the main session. Every frames job has a generated
+brief; delegate it. Read an image you need yourself once, cropped tight, and the Gantt charts only when the lineup
+check lists something.
 
-**Subagent models (a trial since Nov 18, 2026).** Launch every reviewer (step 5) with `model: "opus"` and
-`effort: "medium"`, and every checker (the goal and penalty checkers of step 2, the lineup checkers of step 6, the clip
-checker of step 7) with `model: "opus"` and `effort: "high"`. Subagents were about 70% of a game's tokens on the
-session's own model. Reviewers have "?" to fall back on and the lineup check catches what they miss; a checker's
-answer goes into the sheet or a clip without a second look, hence the higher effort. Measured once, on Beerteam's
-Nov 14 game (README's TODO 13 has the rest): Opus at medium left 9.7% of 619 rows "?"; on three chunks reviewed
-twice it left 7 "?" against the session's model's 6, no confident number differing, at 0.62-0.74 M tokens a chunk
-against 1.04-1.62 M. The user decides whether reviewers move to `effort: "high"`.
+**Subagent models** (a trial since Nov 18, 2026; the user decides whether reviewers move to `effort: "high"`): every
+reviewer (step 5) with `model: "opus"` and `effort: "medium"`, every checker (all the others in the table below) with
+`model: "opus"` and `effort: "high"`, since a checker's answer goes into the sheet or a clip without a second look.
 
-**One game per session.** In the two sessions that processed several games, the fourth and fifth games ran at 432 k
-and 521 k tokens of context per call, against 195 k for a median game. Compaction (7 of 14 games) came each time
-while idle, waiting on the user after "ready to publish": write the notes file and the summary before you stop.
+**One game per session.** Write the notes file and the summary before you stop to wait for the user.
+
+**What to launch when.** The harness runs 20 subagents at once: count what is running before each launch, and when it
+would pass 20, hold shot briefs first.
+
+| When | Run | Launch |
+|---|---|---|
+| periods, nets and absent list set (steps 2, 4) | `goals --brief`; `shotmap.py board` and `board --ours` (a board that is always lit: `shots.py`, then `ocr` and `ocr --ours`) | 1-3 goal checkers, 1 penalty, 2 board |
+| prepare done (step 5) | `review`, `check --wait`, and again until nothing is listed | the reviewers it lists |
+| reviews in (step 6) | `solve`; `highlights --write`; `solve` again if the kills changed | tracers (up to 7), only for a skater of ours the tracker can't see |
+| then (steps 6, 7a) | `shotmap.py brief` and `brief --ours`; `gaps` | 8-13 shot checkers, 3-5 lineup |
+| each lineup round | `gaps --apply`, `solve`, `gaps` | lineup checkers |
+| after the last solve (steps 7 to 7b) | `clips`; `shotmap.py apply` and `apply --ours`; `saves.py brief` | 1 clip checker, 1 saves |
+| their answers in | `clips --answers`; `saves.py apply`; the notes and the summary | a fresh clip checker per re-cut |
 
 ## 0. Inputs (one message, then start)
 
@@ -90,11 +94,11 @@ and writes `$W/sheet.json`, which the later steps read. A scoresheet PDF from th
 name is the SportNinja id.
 
 Then ask, in one message, only for what's still missing: whose game if the link or title doesn't say (Blue Wings'
-titles name the team, Turbo Kings' start with LTK; "LADA R vs LADA Y" is both teams', `references/lada.md`), the
-opponent's short code (`opponents.json` has the known ones), and for each new player whether he is on the team or
-a sub (the schedule's "LADA ids not in roster.json" and the sheet's "marked playing but not in roster.json"). Don't
-ask about the score, goal times or penalties. Start fetch as soon as you know whose game it is (`--team`; home or
-away gives `--jersey`); the other answers matter from step 4.
+titles name the team, Turbo Kings' start with LTK; "LADA R vs LADA Y" is both teams', `references/lada.md`) and the
+opponent's short code (`opponents.json` has the known ones). Not about a new player (the schedule's "LADA ids not in
+roster.json", the sheet's "marked playing but not in roster.json"): step 4 puts him in and the summary names him; nor
+about the score, goal times or penalties. Start fetch as soon as you know whose game it is (`--team`; home or away
+gives `--jersey`).
 
 ## 1. Fetch (background)
 
@@ -117,29 +121,26 @@ it again (a `periods.json` you have edited stays; its new proposal goes to `peri
 meanwhile.
 
 As soon as the log names `frame600_small.jpg`, `bench_left.jpg` and `bench_right.jpg`, look: our jerseys sit at our
-bench. A wrong jersey seen that early is cheapest fixed by stopping fetch, moving `$W/full` aside and running the
-same fetch with `--jersey`; after detection (the sign: a handful of review rows and a nearly empty roster card),
+bench. A wrong jersey seen that early is cheapest fixed by stopping fetch, moving `$W/full` aside and running the same
+fetch with `--jersey`; after detection (the sign: a handful of review rows and a nearly empty roster card),
 `run_game.py jersey $W white` cuts and reads the missing crops without detecting again. A wrong bench: `--bench`, or
-`"bench"` in `$W/full/rink.json` before prepare. Framing: at Kirkland and Snoqualmie B a late upload under a black band
-is shifted into place; at Renton the `framing` line names the class that fits (stop fetch and run it again with that
-`--rink`), or the turn onto the class given: up to 1.5 degrees is a roll and runs as that class, more is a re-aim
-(`references/rinks.md`, "A camera that moved", has both). A "new framing" exit, or a rink not in `rink.py`: stop
-before detection (`references/rinks.md`).
+`"bench"` in `$W/full/rink.json` before prepare. Framing: at Kirkland and Snoqualmie B a late upload under a black
+band is shifted into place; at Renton the `framing` line names another class that fits, or the turn onto the class
+given: up to 1.5 degrees is a roll and runs as that class, more is a re-aim. For another class, a re-aim, a "new
+framing" exit, or a rink not in `rink.py`, stop fetch before detection and read `references/new-camera.md`.
 
-If YouTube answers "Sign in to confirm you're not a bot" (last on Nov 19, on Beerteam's Nov 14 video), give the user
-this line at once and don't wait it out; they run it with `!` (written with forward slashes and `~`, since `!` runs
-bash). It took 1.6 minutes on Nov 19. Reading the browser's cookies is theirs to run, not the session's. `title` and
-`sheet` work meanwhile; `download` prints what `title` does (and says so if the folder's name disagrees), and fetch
-skips the downloads afterwards.
+If YouTube answers "Sign in to confirm you're not a bot", give the user this line at once and don't wait it out; they
+run it with `!` (written with forward slashes and `~`, since `!` runs bash). Reading the browser's cookies is theirs
+to run, not the session's. `title` and `sheet` work meanwhile; `download` prints what `title` does (and says so if the
+folder's name disagrees), and fetch skips the downloads afterwards.
 
 ```sh
 ~/.venvs/hockey/Scripts/python.exe pipeline/run_game.py download "<url>" ~/hockey-work/<folder> --cookies firefox
 ```
 
-With the cookies the download can still fail on `n challenge solving failed` and `Only images are available`: yt-dlp
-is older than YouTube's player (on Nov 24 the Oct 26 build was). Update it, `uv pip install --python
-~/.venvs/hockey/Scripts/python.exe -U "yt-dlp[default]"`, and have the user run the same line again; the update alone
-doesn't get past the bot check.
+If it still fails, on `n challenge solving failed` and `Only images are available`, yt-dlp is older than YouTube's
+player: `uv pip install --python ~/.venvs/hockey/Scripts/python.exe -U "yt-dlp[default]"`, then the user runs the same
+line again (the update alone doesn't get past the bot check).
 
 ## 2. Periods and nets, then the goal and penalty checkers
 
@@ -169,30 +170,28 @@ our skaters crowd during our kill, the net where our score went up, a crease zoo
 out.jpg --view left-net <t> ...`). Fix the bench first if that is what's wrong; prepare stops on a net that goes
 against both the rule and the faceoff (`--force` once you have seen it is right).
 
-As soon as the periods and nets are set, brief the goal and penalty checkers and launch them all in one message;
-they need no tracks and run beside prepare and the review (a median 28 minutes: run after the review, they left the
-session idle 12 to 26 minutes in 11 of 14 games; beside it on Beerteam's Nov 14, idle 1 minute):
+As soon as the periods and nets are set, brief the goal and penalty checkers and the two shot board checkers (step 7a)
+and launch them all in one message; they need no tracks and run beside prepare and the review:
 
 ```sh
 $PY pipeline/run_game.py goals $W --brief           # W/scratch/goals/prompt_pN.md per period with goals, prompt_pens.md
 ```
 
-One general-purpose subagent per brief (`model: "opus"`, `effort: "high"`), whose whole prompt is "Read <brief> and
-do exactly what it says. Reply with one line per goal or penalty." Each writes a JSON answer that step 6 reads; don't
-wait for them, go on with step 3.
-The briefs name the players the sheet marks playing who aren't in `roster.json` yet, so they needn't wait for step 4.
-They do take the goalie and the roster line from the absent list: run step 4's `absent --suggest` and `absent` first
-(a minute; TK's Nov 22 briefs named Mayorov #1, the roster's first goalie, while Fisenko #58 played).
-A disallowed goal the team wants shown has no brief: hand-write one from `prompt_pN.md`, and look for a shot from the
-point before the skater in the crease (`references/highlights.md` has its clip).
-A goal added to a finished game (`sheet $W` first, for the corrected sheet), or one whose scorer must be found again:
-`goals $W --brief --only <n>`, n the sheet's goal number (`references/highlights.md`).
+One general-purpose subagent per brief (`model: "opus"`, `effort: "high"`), whose whole prompt is "Read <brief> and do
+exactly what it says. Reply with one line per goal or penalty." Each writes a JSON answer that step 6 reads; don't
+wait for them, go on with step 3. The briefs name the players the sheet marks playing who aren't in `roster.json` yet,
+so they needn't wait for step 4. They do take the goalie and the roster line from the absent list: run step 4's
+`absent --suggest` and `absent` first (a minute; TK's Nov 22 briefs named Mayorov #1, the roster's first goalie, while
+Fisenko #58 played). A disallowed goal the team wants shown has no brief: hand-write one from `prompt_pN.md`, and look
+for a shot from the point before the skater in the crease (`references/clip-cases.md` has its clip). A goal added to a
+finished game (`sheet $W` first, for the corrected sheet), or one whose scorer must be found again: `goals $W --brief
+--only <n>`, n the sheet's goal number (`references/highlights.md`).
 
-The score and shots come from the game sheet: publish copies its final score (`sheet_score`, what the site shows),
-its shots per period and who was in goal (`goalies`: the page's "In goal" section; `sheet` prints them, so check the
-line against what the video shows, and where the video knows better write `goalies` in `game.json` by hand with
-`"goalies_source": "hand"`). Scorekeepers correct sheets later: `$PY pipeline/run_game.py scores`, then `build_site.py`.
-`shots.py` only when the sheet has no shots (RUNBOOK §5).
+The score and shots come from the game sheet: publish copies its final score (`sheet_score`, what the site shows), its
+shots per period and who was in goal (`goalies`: the page's "In goal" section; `sheet` prints them, so check the line
+against what the video shows, and where the video knows better write `goalies` in `game.json` by hand with
+`"goalies_source": "hand"`). Scorekeepers correct sheets later: `$PY pipeline/run_game.py scores`, then
+`build_site.py`. `shots.py` only when the sheet has no shots (RUNBOOK §5), or before `shotmap.py ocr` (step 7a).
 
 ## 3. Penalty kills
 
@@ -200,13 +199,12 @@ line against what the video shows, and where the video knows better write `goali
 $PY pipeline/run_game.py pk $W --write              # our kills from the sheet and the clock, into periods.json
 ```
 
-Run it before the first solve; without `--write` it only prints. Each of our penalties starts at the second the
-clock showed its time; a 2-minute minor runs 3:00 where the clock runs through stoppages (the 1st and 2nd so far,
-starting 30 s before the sheet's time there); a power-play goal against ends it, an intermission splits it,
-coincident minors get none. On 16 archived games 32 of 36 kills started and 32 ended within 15 s of the published
-ones. A kill in a period without a board clock read is marked ROUGH and left to the penalty checker (`--rough` writes
-it anyway). The penalty checker's kills replace these at `highlights --write`, and `pk --write` skips a penalty the
-checker has answered, so running it again is harmless; where they part, `references/highlights.md` ("Penalties")
+Run it before the first solve; without `--write` it only prints. Each of our penalties starts at the second the clock
+showed its time; a 2-minute minor runs 3:00 where the clock runs through stoppages (the 1st and 2nd so far, starting
+30 s before the sheet's time there); a power-play goal against ends it, an intermission splits it, coincident minors
+get none. A kill in a period without a board clock read is marked ROUGH and left to the penalty checker (`--rough`
+writes it anyway). The penalty checker's kills replace these at `highlights --write`, and `pk --write` skips a penalty
+the checker has answered, so running it again is harmless; where they part, `references/highlights.md` ("Penalties")
 has the cases. A penalty shot against us and a pulled goalie are spans, each with a note on why:
 
 ```sh
@@ -243,9 +241,10 @@ $PY pipeline/run_game.py prepare $W                 # bench and nets checks, the
 
 Read one `roster_card.jpg`: each row should be one player with a consistent look. A player empty on every card most
 likely didn't play (mark absent, then prepare again); empty in one period only is a back turned to the camera. A
-change to the roster or the absent list after prepare: before the review starts, move `$W/p*` and `$W/rev_p*` aside
-and prepare again; once it has started (its rows point at prepare's segments), never prepare again, and solve alone
-picks the change up (an absent player gets no shifts; the pieces prepare labeled with his number count for nobody).
+change to the roster or the absent list after prepare: before the review starts, move `$W/p[0-9]*` and `$W/rev_p*`
+aside (never `$W/p*`: that takes `periods.json` too) and prepare again; once it has started (its rows point at
+prepare's segments), never prepare again, and solve alone picks the change up (an absent player gets no shifts; the
+pieces prepare labeled with his number count for nobody).
 
 ## 5. Visual review (subagents)
 
@@ -254,18 +253,19 @@ $PY pipeline/run_game.py review $W [--opp "white jerseys; they also wear #11 and
 $PY pipeline/run_game.py check $W --wait            # Bash timeout 600000: until answered, 180 s without an answer, or 540 s
 ```
 
-`review` writes one prompt per chunk of three sheets, lists up to 16 to launch now and prints what they say beyond
-the template: the goalie line, each period's empty card rows, `--opp` and `--note`. 16 leaves room under the
-harness's 20 subagents for up to four goal and penalty checkers; with another number running, `--batch` 20 less that
-number (`review.json` keeps it). Read those first; a note that contradicts
-them misleads every reviewer (change the note, kept in `$W/review.json`, or the absent list, and run `review` again).
-`--opp` gives the opponents' look and any of our numbers they wear. Launch every listed prompt in one message, one
-general-purpose subagent each (`model: "opus"`, `effort: "medium"`), whose whole prompt is "Read <prompt file> and do
-exactly what it says. Reply with one line: how many rows you wrote." Then `check --wait` once: it returns when the
-batch is answered, after 180 s with no new answer (`--quiet`), or at 540 s. A reviewer the harness refused
-("Concurrent subagent limit reached"): don't retry it; `check --wait` names it "not launched or dead" and the next
-`review` lists it marked to launch again. Repeat `review` and `check --wait` until `review` lists nothing, leaving out
-a prompt it marks "listed before" while that reviewer hasn't reported back.
+`review` writes one prompt per chunk of three sheets, lists the next batch to launch and prints what they say beyond
+the template: the goalie line, each period's empty card rows, `--opp` and `--note`. A batch is 14, which leaves room
+under the harness's 20 subagents for up to six goal, penalty and board checkers; with another number running, give
+`--batch` 20 less that number (`review.json` keeps it). Read those first; a note that contradicts them misleads every
+reviewer (change the note, kept in `$W/review.json`, or the absent list, and run `review` again). `--opp` gives the
+opponents' look, every kit they wear, and any of our numbers they wear; the shot, lineup and clip briefs take it from
+here too. Launch every listed prompt in one message, one general-purpose subagent each (`model: "opus"`, `effort:
+"medium"`), whose whole prompt is "Read <prompt file> and do exactly what it says. Reply with one line: how many rows
+you wrote." Then `check --wait` once: it returns when the batch is answered, after 180 s with no new answer
+(`--quiet`), or at 540 s. A reviewer the harness refused ("Concurrent subagent limit reached"): don't retry it; `check
+--wait` names it "not launched or dead" and the next `review` lists it marked to launch again. Repeat `review` and
+`check --wait` until `review` lists nothing, leaving out a prompt it marks "listed before" while that reviewer hasn't
+reported back.
 
 `check` also lists numbers reviewers gave that are off the roster (solve would take each as a new player of ours) or
 belong to absent players. Settle each: a sub to add to `roster.json`, a player who did play, or a misread kept out by
@@ -335,33 +335,40 @@ $PY pipeline/run_game.py clips $W <game-id> --answers   # the checker's answers:
 
 The clips frame the solver's tracks, so they come after the last solve; `<game-id>` is publish's,
 `<YYYY-MM-DD>-vs-<opp>`. The replay must show the player who put the puck in, taking his shot. That is the credited
-scorer, ours or theirs, unless he was positively seen somewhere else. Look at every dry-run warning before cutting
-and fix it or note why it stands (20 of the 221 approved clips warn): the times in `highlights.json`, or a clip's own
-arguments in `$W/clip_args.json` (`references/highlights.md` has the situations and flags). `clip note:` lines are
-not counted; they go to the clip checker. After the cut, one general-purpose subagent on the brief it names,
-`prompt.rN.md` (`model: "opus"`, `effort: "high"`), whose whole prompt is "Read <brief> and do exactly what it says.
-Reply with one line per clip." It writes `answers.rN.json`, so rounds don't overwrite each other. Then `clips $W
-<game-id> --answers`: re-cut what it lists under camera and time, using its `--only` line and a fresh checker, and
-put credit and can't-tell items in the summary; repeat until `--answers` lists nothing to re-cut. Sort by hand only
-what it lists under NO KIND (an answer without a kind). `--only` takes commas or spaces.
-A clip that fails doesn't stop the others: `clips` exits 1 and prints the `--only` line that retries those.
-Show the user nothing until it has answered: the user complained about a clip in 8 of 15 games (the session's own
-look had passed it; on Nov 14 the checker had caught it, filed as credit). That is "ready to publish": write
-`$W/notes.txt` (step 8) and the summary, then tell the user the score and the highlights and ask them to confirm the highlights (not the score: it is the sheet's).
+scorer, ours or theirs, unless he was positively seen somewhere else. Look at every dry-run warning before cutting and
+fix it or note why it stands: the times in `highlights.json`, or a clip's own arguments in `$W/clip_args.json`
+(`references/clip-cases.md` has the situations and what to give). `clip note:` lines are not counted; they go to the
+clip checker. After the cut, one general-purpose subagent on the brief it names, `prompt.rN.md` (`model: "opus"`,
+`effort: "high"`), whose whole prompt is "Read <brief> and do exactly what it says. Reply with one line per clip." It
+writes `answers.rN.json`, so rounds don't overwrite each other. Then `clips $W <game-id> --answers`: re-cut what it
+lists under camera and time, using its `--only` line and a fresh checker, and put credit and can't-tell items in the
+summary; repeat until `--answers` lists nothing to re-cut. Sort by hand only what it lists under NO KIND (an answer
+without a kind). `--only` takes commas or spaces. A clip that fails doesn't stop the others: `clips` exits 1 and
+prints the `--only` line that retries those. Show the user nothing until it has answered: the user has complained
+about clips the session's own look had passed.
+
+**Ready to publish** is when the clip checker is done: write `$W/notes.txt` (step 8) and the summary, then tell the
+user the score and the highlights and ask them to confirm the highlights (not the score: it is the sheet's). Maps or
+saves still out are named in the summary, and publish waits for them or is run again.
 
 ## 7a. The shot map
 
 ```sh
 $PY pipeline/shotmap.py board $W                    # with step 2's checkers: one checker reads the board's shots number
 $PY pipeline/shotmap.py ocr $W                      # in its place on a board that is always lit (Snoqualmie): after shots.py
-$PY pipeline/shotmap.py brief $W                    # once the reviewers are back: a checker per brief finds each shot
-$PY pipeline/shotmap.py apply $W                    # after highlights --write: W/shot_map.json, which publish copies
+$PY pipeline/shotmap.py brief $W                    # after the first solve and highlights --write: a checker per brief
+$PY pipeline/shotmap.py apply $W                    # after the last solve: W/shot_map.json, which publish copies
 ```
 
 Every new game gets a shot map on its page (the user, Dec 15): one mark per shot on our net, where the shooter stood
-and what became of it. It runs beside the review and the lineup loop and never holds up "ready to publish": a board
-that can't be read means no map and a line in the summary. `references/shotmap.md` has when to launch each checker,
-their models, and the by-hand pass over the notes before publish (one sentence each, nothing about where on the ice).
+and what became of it. A board that can't be read means no map and a line in the summary. `references/shotmap.md` has
+each step, and the by-hand pass over the notes before publish (one sentence each, nothing about where on the ice).
+
+Every new game also gets the team's own shots, the page's "LADA shots" under Players (the user, Dec 17): the same four
+commands with `--ours`, in `$W/scratch/shots_for`, giving `$W/shot_map_for.json` with the shooter's number on each
+mark, which publish copies too. Its checkers launch with the goalie's map's: one more board checker, 3 to 7 more shot
+briefs. `brief --ours` names who played and `apply --ours` the shooters from the solve, so never before one.
+`references/shotmap.md` ("The team's shots on the opponent's net") has what to look at.
 
 ## 7b. The goalie's saves
 
@@ -372,11 +379,11 @@ $PY pipeline/saves.py apply $W <game-id>            # the answers: clips/save-<k
 
 Every new game gets save clips (the user, Dec 15): the goalie's three to six best stops, in Highlights' "Saves" and as
 "Best saves" in "In goal", on the game page only. They come from the shot map, so no map means no saves and a line in
-the summary. One general-purpose subagent (`model: "opus"`, `effort: "high"`) on the brief, beside the clip checker;
-it never holds up "ready to publish". `apply` cuts the stops rated 4 or 5 (filled to three with 3s), each with a
-zoomed replay like a goal's, and marks the top three as best. Look at each sheet once (the save in the frame, live and
-in the replay), read the notes in `$W/saves.json` (one sentence each) and publish, which copies the file; send the
-user the clips with the goals'. `references/shotmap.md` ("The goalie's saves") has the picks and what it cost.
+the summary. One general-purpose subagent (`model: "opus"`, `effort: "high"`) on the brief, beside the clip checker.
+`apply` cuts the stops rated 4 or 5 (filled to four with the 3s in the checker's top five), each with a zoomed replay
+like a goal's, and marks the top three as best. Look at each sheet once (the save in the frame, live and in the
+replay), read the notes in `$W/saves.json` (one sentence each) and publish, which copies the file; the user gets the
+clips with the goals' when they are in by then. `references/shotmap.md` ("The goalie's saves") has the picks.
 
 ## 8. Publish
 
@@ -393,6 +400,11 @@ adds a new opponent to `opponents.json` in LADA's spelling (the user's spelling 
 file:///...`, and opens the page on a game's first publish (`--open` on a republish, `--no-open` never). Show the
 user the table and the notable stats.
 
+On a republish an entry of `highlights.json`, `shot_map.json`, `shot_map_for.json` or `saves.json` that only one side
+(the folder, or the published `game.json`) changed since the last publish is taken from that side. Where both did, or
+nothing says which is newer, publish stops and lists them: `--take page` keeps the published ones, `--take folder` the
+folder's.
+
 A goal inside an estimated stoppage moves that stoppage's start to just after the goal (`stoppages.after_goals`):
 publish does it from the highlights' goals, so fix a goal's time in `highlights.json` and publish again rather than
 editing play time by hand. The player table's D or F after a name is the skater's role that game (`references/ice.md`).
@@ -404,8 +416,9 @@ players, where the goal times came from, anything decided by hand, and what the 
 otherwise. They stay in `game.json` (no page and no feed shows them) and survive a republish. A new player needs a
 LADA id, which only the user can fetch: give them the `lada_ids.py` line for their own PowerShell (`references/lada.md`).
 
-Ask before committing and pushing: the site is public. Pages then takes 4 to 5 minutes, and `gh` isn't installed
-on the PC, so poll in a background Bash command (the domain is `docs/CNAME`'s; a new page answers 404 until live):
+Ask before committing and pushing: the site is public. Stage by path (`git status` first, then `git add teams/<slug>
+docs/<slug> docs/index.html`), never `git add -A`. Pages then takes 4 to 5 minutes: poll in a
+background Bash command (the domain is `docs/CNAME`'s; a new page answers 404 until live):
 
 ```sh
 until curl -sfL -o /dev/null "https://analytics.ladaseattle.com/<slug>/games/<id>/?v=$RANDOM"; do sleep 30; done
@@ -419,13 +432,13 @@ $PY pipeline/load_db.py game <slug> <id>              # the game into the API's 
 $PY pipeline/deploy.py --check <slug>/games/<id>/     # upload what changed, refresh CloudFront, compare the live page
 ```
 
-`load_db.py` first: the deploy's refresh also clears the API's cached answers. It prints the persons it made or
-changed (a new player, a renamed one: tell the user) and one line for the game, or why the game can't be loaded;
-`--dry-run` shows the same without writing. `deploy.py` ends with `deployed`, or says which page isn't live; the same
-go-ahead covers both and the push. It uploads all of
-`docs/` but what `infra/deploy-ignore.txt` lists: put a draft cut into a game's `clips/` there until it is approved.
-The AWS side is `infra/site.yml` and `infra/api.yml` (the CLI profile `lada-deploy` holds the PC's upload-only key;
-never print it). A republished game (a corrected score, a new clip) is loaded the same way.
+`load_db.py` first: `deploy.py` refreshes CloudFront on every real run, which also clears the API's cached answers.
+`load_db.py` prints the persons it made or changed (a new player, a renamed one: tell the user) and one line for the
+game, or why the game can't be loaded; `--dry-run` shows the same without writing. `deploy.py` ends with `deployed`,
+or says which page isn't live; the same go-ahead covers both and the push. It uploads all of `docs/`, committed or
+not, but what `infra/deploy-ignore.txt` lists (put a draft cut into a game's `clips/` there until it is approved). The AWS side is
+`infra/site.yml` and `infra/api.yml`, the name's DNS zone `pipeline/dns.py` (the CLI profile `lada-deploy` holds the
+PC's upload-only key; never print it). A republished game (a corrected score, a new clip) is loaded the same way.
 
 A game that came from the ready list: once the page is live, `$PY pipeline/run_game.py analytics <slug> <id>` sends
 its link to Igor's pipeline for the video's YouTube description (`references/lada.md`).
@@ -438,22 +451,12 @@ $PY pipeline/run_game.py archive $W                 # drops the video, crops and
 
 Offer it once the user is happy. It keeps what a re-solve or a re-cut needs, `hand_spans.txt`, `clip_args.json`,
 `clips_check.json` and the text files anywhere under `scratch/` (`.md`, `.json`, `.csv` and `.txt` up to 10 MB: the
-briefs and answers, traces, a hand-named folder's notes), and prints what it kept.
-Never `rm -rf` a work folder: `$PY pipeline/regress.py` re-solves every archived game and diffs each against its
-published `shifts.csv` (46 of 48 identical on Nov 19; Blue Wings' Sep 20 and Sep 27 predate the Oct 15 solver
-fixes). Run it after any change to `shifts.py`, `apply_review.py`, `solver.py`, `run2.py`, `final_stats.py` or
-`stoppages.py`, before rebuilding a site, and say in the commit what moved; `--strip-spans --keep` weighs a solver
-change against the checkers' spans. README's TODO lists what was measured. Anything this game taught about a rink,
-a jersey, the scoreboard or the checkers goes into the matching `references/*.md` now, not into memory: memory stays
-on one machine, the skill travels.
+briefs and answers, traces, a hand-named folder's notes), and prints what it kept. Never `rm -rf` a work folder: `$PY
+pipeline/regress.py` re-solves every archived game and diffs each against its published `shifts.csv` (only Blue Wings'
+Sep 20 and Sep 27, from before the Oct 15 solver fixes, may differ). Run it after any change to `shifts.py`,
+`apply_review.py`, `solver.py`, `run2.py`, `final_stats.py` or `stoppages.py`, before rebuilding a site, and say in
+the commit what moved; `--strip-spans --keep` weighs a solver change against the checkers' spans. `MEASURED.md` lists
+what was measured. Anything this game taught about a rink, a jersey, the scoreboard or the checkers goes into the
+matching `references/*.md` now, not into memory: memory stays on one machine, the skill travels.
 
-To redo an archived game (Y's Sep 21, published on the wrong bench, was redone on Nov 19), first run
-`regress.py --only <folder>` with `--out` in a scratch folder: it must come out identical. `download` brings the video
-back, and YouTube's bot check needs the user's `--cookies firefox` line from step 1. Scale it to the size `dets.csv`
-was detected at with `run_game.fit_size` (the old size is in `$W.fetch.log`), never with `fetch`, which goes on to
-detect, and check on one frame that a box from `dets.csv` sits on a player. Change `full/rink.json` through
-`set_config` (`set_config(W, bench=None)` sets the bench from the jersey as fetch does), never by `prepare`, then
-solve and run step 6's lineup loop. Publish with one `--notes-file` holding every old note unchanged plus one on what
-was redone and what moved: `--notes` and `--notes-file` replace the notes. On an old folder the gap briefs have no
-clock line (no `clock.json`), the first checker to run `scoreboard.py` scans the whole video (a few minutes), and
-publish recounts the name reads against today's `roster.json`, so `fun.name_reads` and `pipeline.reads` move a little.
+Redoing an archived game, or giving a finished one its shot maps: `RUNBOOK.md` §12.

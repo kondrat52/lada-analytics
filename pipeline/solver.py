@@ -12,20 +12,31 @@ BIG = 1e3
 
 
 def viterbi_all(on_cost, off_cost, trans):
-    """Two-state Viterbi for all players at once. on_cost/off_cost: (P,T), trans: (T,)."""
+    """Two-state Viterbi for all players at once. on_cost/off_cost: (P,T), trans: (T,), never negative.
+
+    solve() calls it 300 times a period, so the loop does the additions and comparisons and nothing else: rows of
+    (T,P) arrays, results written in place. The way back needs no loop: with trans >= 0 the two states can't both
+    have come from the other one at a bin, so a bin where one did fixes the state before it (on where "off" came
+    from "on", off where "on" came from "off"), and any other bin passes the later state back unchanged."""
     P, T = on_cost.shape
-    B = np.zeros((T, P, 2), bool)  # True = came from the other state
-    d0, d1 = off_cost[:, 0].copy(), on_cost[:, 0].copy()
+    on, off, tr = list(on_cost.T.copy()), list(off_cost.T.copy()), trans.tolist()
+    B0, B1 = np.zeros((T, P), bool), np.zeros((T, P), bool)   # came from the other state: into off, into on
+    r0, r1 = list(B0), list(B1)
+    d0, d1 = off[0].copy(), on[0].copy()
+    sw0, sw1 = np.empty(P), np.empty(P)
+    add, less, least = np.add, np.less, np.minimum
     for b in range(1, T):
-        sw0, sw1 = d1 + trans[b], d0 + trans[b]
-        B[b, :, 0] = sw0 < d0; B[b, :, 1] = sw1 < d1
-        d0, d1 = np.minimum(d0, sw0) + off_cost[:, b], np.minimum(d1, sw1) + on_cost[:, b]
-    st = np.zeros((P, T), np.int8); cur = (d1 < d0).astype(np.int8); st[:, -1] = cur
-    ar = np.arange(P)
-    for b in range(T - 1, 0, -1):
-        cur = np.where(B[b, ar, cur], 1 - cur, cur).astype(np.int8)
-        st[:, b - 1] = cur
-    return st
+        t = tr[b]
+        add(d1, t, sw0); add(d0, t, sw1)
+        less(sw0, d0, r0[b]); less(sw1, d1, r1[b])
+        least(d0, sw0, d0); add(d0, off[b], d0)
+        least(d1, sw1, d1); add(d1, on[b], d1)
+    # the state at bin b is set by the first bin after b that fixes one, else by the cheaper end state
+    fixed = np.zeros((T, P), np.int8); fixed[:-1] = B0[1:]; fixed[-1] = d1 < d0
+    known = np.ones((T, P), bool); known[:-1] = B0[1:] | B1[1:]
+    nxt = np.where(known, np.arange(T)[:, None], T)
+    nxt = np.minimum.accumulate(nxt[::-1], axis=0)[::-1]
+    return np.take_along_axis(fixed, nxt, axis=0).T
 
 
 def solve(S, players, T, bench_events, target=None, iters=300, active=None, boxed=(), kept=(),
@@ -64,6 +75,14 @@ def solve(S, players, T, bench_events, target=None, iters=300, active=None, boxe
         on_c[:, ~active] += BIG  # nobody on ice during breaks
         trans[~active] = 0.0
         target = np.where(active, target, 0)
+    # the bins before the period (video seconds, so most of a 3rd period's) hold nobody and cost nothing: leave them
+    # out of the iterations, but for one that starts every player off the ice
+    skip = 0
+    if active is not None and active.any():
+        busy = np.flatnonzero(active | off_c.any(0) | (on_c != BIG).any(0))
+        skip = max(int(busy[0]) - 1, 0)
+        on_c, off_c, trans, target = on_c[:, skip:], off_c[:, skip:], trans[skip:], target[skip:]
+        T -= skip
     lam = np.zeros(T); best = None
     for it in range(iters):
         st = viterbi_all(on_c + lam, off_c, trans)
@@ -76,7 +95,7 @@ def solve(S, players, T, bench_events, target=None, iters=300, active=None, boxe
             break
         step = 1.0 / (1 + it / 30)
         lam += step * np.sign(err) * 0.5
-    return best[1], best[0]
+    return np.hstack([np.zeros((P, skip), np.int8), best[1]]), best[0]
 
 
 def to_shifts(st, players, active=None):

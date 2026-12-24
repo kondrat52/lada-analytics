@@ -79,8 +79,8 @@ once those versions are gone; don't use the old URLs.
 `time` and `rink` (e.g. `"7:50 PM"`, `"Renton"`) are also on each game file. `goals_on_video` counts the goals found in the recording. It isn't the official score: the recording can end
 before the final horn (`video_ends_early` in the game file). `score` is the final score: from the SportNinja game sheet
 (`source: "sheet"`), else as LADA posted it (`"lada"`), both `official: true`; or the goals on video until either
-has one (`source: "video"`, `official: false`). `result` is `"W"`, `"L"` or `"T"` from it. Each game file and each `trends.json` game has the same `score`. `shots` is shots on goal as the arena scoreboard counted
-them (`for` = us), or `null` for a game whose board wasn't read.
+has one (`source: "video"`, `official: false`). `result` is `"W"`, `"L"` or `"T"` from it. Each game file and each `trends.json` game has the same `score`. `shots` is shots on goal (`for` = us) from the game sheet,
+or from the arena scoreboard where that was checked by hand, or `null` for a game with neither.
 
 ## `games/<id>.json`
 
@@ -88,10 +88,10 @@ them (`for` = us), or `null` for a game whose board wasn't read.
 |---|---|
 | `periods[]` | `{label: "P1", start, end, length}` in video seconds |
 | `penalty_kills[]` | `{period, start, end, player}`: our skater in the box; 4 skaters on the ice for the window |
-| `shots` | Shots on goal from the arena scoreboard: `{for, against, periods[]}`, `periods[]` with `{label, for, against}`; `null` when not read. Read at the end of each period, so a shot counted late by the scorekeeper lands in the next one |
+| `shots` | Shots on goal: `{for, against, periods[]}`, `periods[]` with `{label, for, against}`; `null` when there are none. From the game sheet, or from the arena scoreboard where that was checked by hand: read at the end of each period, so there a shot counted late by the scorekeeper lands in the next one |
 | `players[]` | Sorted by ice time: `shifts, toi, play, avg_shift, median_shift, longest_shift, shortest_shift`, `plus_minus` (goals for minus goals against while on the ice, from the goals on video, as in `trends.json`), `role` and `role_share` (below), and `periods[]` with `{label, shifts, toi, avg_shift}` |
 | `shifts[]` | Every shift: `{number, period, start, end, duration, play, start_in_period}` |
-| `highlights[]` | `{type: "goal" \| "penalty" \| "moment", team: "for" \| "against" (goals), "theirs" (an opponents' penalty), title (moments), player (our penalties), t, period, t_in_period, clip_url, poster_url, note, on_ice[]}`. Clips are 1280×720 H.264 MP4 without audio, about 5 MB. `on_ice` lists our skaters on the ice for a goal or a moment (a play worth a clip that isn't a goal or a penalty). A penalty of ours has `team: null` and its `player`; an opponents' penalty (games published from Nov 23, 2026) has `team: "theirs"` and `player: null`, and its `note` names the player as the game sheet does |
+| `highlights[]` | `{type: "goal" \| "penalty" \| "moment", team: "for" \| "against" (goals), "theirs" (an opponents' penalty), title (moments), player (our penalties), t, period, t_in_period, clip_url, poster_url, note, on_ice[]}`. Clips are 1280×720 H.264 MP4 with the recording's sound where it has any, about 5 MB. `on_ice` lists our skaters on the ice for a goal or a moment (a play worth a clip that isn't a goal or a penalty). A penalty of ours has `team: null` and its `player`; an opponents' penalty (games published from Nov 23, 2026) has `team: "theirs"` and `player: null`, and its `note` names the player as the game sheet does |
 | `stoppages[]` | `[start, end]` pairs: estimated stoppages (whistle to puck drop), one with a goal inside it starting just after the goal |
 | `ice` | Where our skaters were on the ice during their shifts: the team's map and each player's (below), or `null` for a game without maps |
 | `video_url`, `page_url` | The full game on YouTube; the game's analytics page |
@@ -192,7 +192,7 @@ earlier" comparisons are left to the reader.
 | `id`, `date`, `rink`, `opponent`, `lada_game_id`, `video_ends_early` | As in `index.json` and the game file |
 | `goals_on_video`, `result` | Goals found in the recording, and `"W"`, `"L"` or `"T"` from them |
 | `score` | As in `index.json`: the final score (the game sheet's, else LADA's, else the goals on video), its `result` and `source` |
-| `shots` | As in the game file: `{for, against, periods[]}`, or `null` when the board wasn't read |
+| `shots` | As in the game file: `{for, against, periods[]}`, or `null` when the game has none |
 | `zones` | `{offence, defence, basis}`: share of live play (0–1) with the play past their blue line and behind ours; the rest is the middle of the ice. `null` when not measured. `basis` says how: `"ft"`, where the play was in feet on the ice (the median position of everyone detected on it, through the rink's camera calibration), or `"px"`, the camera picture's thirds between the nets, which reach past the blue lines and count about 4 to 8 points more time in both ends. Since Nov 24, 2026 every game with its tracking data kept, at a rink with a camera calibration, is `"ft"`; the few early games without it stay `"px"`. Before that every game was `"px"` (see Conventions) |
 | `skaters` | Skaters who dressed for us |
 | `avg_shift` | The team's average shift (seconds) |

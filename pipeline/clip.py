@@ -8,7 +8,8 @@ spread out: a source x in px (rink.py nets, e.g. 540 = Renton's left net), or "t
 scoring net, Y a fallback for its height) makes it a goal clip: the camera closes in on that net around POSTER_T,
 the goal (`goal_path`), and the clip ends with a zoomed half-speed replay of the goal, from REPLAY_FROM seconds
 before it ("-" for the default: 4, or from 1.5 s before SHOT, 2 s before PASS, 1.5 s before START, whichever is
-earliest). SHOT "T,X,Y" is the scorer's last touch (his release, deflection or jam) and where his skates were then:
+earliest); "FROM:TO" also ends it TO seconds after it (1.5), for a save that goes on ("-:4": the default start).
+SHOT "T,X,Y" is the scorer's last touch (his release, deflection or jam) and where his skates were then:
 the camera follows him up to it and the puck from it to the net (`goal_path`); "-" for none. PASS "T,X,Y" is the
 same for the pass that set it up: the passer (FOCUS's second player) stays in the frame until it, and the replay
 starts PASS_LEAD (2 s) before it; "-" for none. START "T,X,Y" is where the scoring sequence begins when that is
@@ -21,7 +22,7 @@ A TRACKS.csv can also be a skater's positions traced by hand (columns t, x, y), 
 Every cut first computes the camera's path and checks it (`check`): the warnings are printed and saved with the
 clip's times in FULLDIR/../clips_check.json. --dry-run stops there, with a summary of the path (`summary`), and
 needs neither the video nor the audio. `contact_sheet` tiles a rendered clip (run_game.py clips, clipsheet)."""
-import json, os, sys, subprocess
+import contextlib, json, os, sys, subprocess, time
 import numpy as np, pandas as pd, cv2, imageio_ffmpeg
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from track import load
@@ -430,14 +431,17 @@ def plan(argv, size):
     net = tuple(float(v) for v in argv[9].split(",")) if len(argv) > 9 else None
     spot = lambda k: tuple(float(v) for v in argv[k].split(",")) if len(argv) > k and argv[k] != "-" else None
     shot, pas, start = spot(11), spot(12), spot(13)
-    if len(argv) > 10 and argv[10] != "-":
-        replay = (-float(argv[10]), REPLAY[1])
+    r_from, _, r_to = (argv[10] if len(argv) > 10 else "-").partition(":")
+    if r_from != "-":
+        replay = (-float(r_from), REPLAY[1])
     else:
         replay = (min(REPLAY[0], shot[0] - tp - 1.5), REPLAY[1]) if shot else REPLAY
         if pas:
             replay = (min(replay[0], pas[0] - tp - PASS_LEAD), replay[1])
         if start:
             replay = (min(replay[0], start[0] - tp - START_LEAD), replay[1])
+    if r_to:   # never past the live part: the camera's path ends there
+        replay = (replay[0], min(float(r_to), t1 - tp))
     trace = {}
     P = goal_path(full, P0, t0, t1, tp, net, players, W, max_w, shot=shot, pas=pas, trace=trace,
                   start=start) if net or players else P0
@@ -447,7 +451,7 @@ def plan(argv, size):
         # it he only widened the close-up at the net)
         rp = players[:1] + ([players[1][players[1].index <= pas[0] + PASS_HOLD]] if pas and len(players) > 1 else [])
         R = goal_path(full, P0, t0, t1, tp, net, rp, W, max_w, REPLAY_ZOOM,
-                      (min(replay[0], LOCK[0]), LOCK[1]), shot, REPLAY_ZOOM[1] * W, pas, start=start)
+                      (min(replay[0], LOCK[0]), max(replay[1], LOCK[1])), shot, REPLAY_ZOOM[1] * W, pas, start=start)
     return dict(argv=argv, full=full, out=argv[4], name=os.path.splitext(os.path.basename(argv[4]))[0],
                 t0=t0, t1=t1, tp=tp, focus=focus, players=players, net=net, shot=shot, pas=pas, start=start,
                 replay=replay, ra=tp + replay[0], rb=tp + replay[1], W=W, H=H, max_w=max_w, P0=P0, P=P, R=R,
@@ -661,6 +665,51 @@ def check(pl):
     return out
 
 
+def read_checks(p):
+    """clips_check.json as it is, {} without one; Windows refuses a read while another cut is replacing the file."""
+    for i in range(20):
+        try:
+            return json.load(open(p)) if os.path.exists(p) else {}
+        except (PermissionError, FileNotFoundError):
+            if i == 19:
+                raise
+            time.sleep(0.05)
+
+
+@contextlib.contextmanager
+def checks_file(p):
+    """clips_check.json's dict to change, written back at the end: one process at a time (P.lock; one older than 20 s
+    was left by a run that died) and in one step. The goals' clips and the saves' are cut side by side, and each cut
+    reads and rewrites the whole file: without this one could drop the other's entry or read half a file."""
+    lock, end = p + ".lock", time.time() + 30
+    while True:
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL)); break
+        except OSError:   # there already (or, on Windows, just being removed)
+            try:
+                if time.time() - os.path.getmtime(lock) > 20:
+                    os.remove(lock)
+            except OSError:
+                pass
+            if time.time() > end:
+                raise
+            time.sleep(0.05)
+    try:
+        allc = json.load(open(p)) if os.path.exists(p) else {}
+        yield allc
+        with open(p + ".new", "w") as f:
+            json.dump(allc, f, indent=1)
+        for i in range(40):
+            try:
+                os.replace(p + ".new", p); break
+            except PermissionError:   # someone is reading it
+                if i == 39:
+                    raise
+                time.sleep(0.05)
+    finally:
+        os.remove(lock)
+
+
 def record(pl, warns, dry):
     """The clip's times, its marks in clip seconds and the warnings, into W/clips_check.json (W = FULLDIR/..),
     one entry per clip: run_game.py clips reads them for the contact sheets and the checker's brief."""
@@ -677,9 +726,8 @@ def record(pl, warns, dry):
                live_s=pl["t1"] - pl["t0"], length_s=pl["t1"] - pl["t0"] + (2 * (pl["rb"] - pl["ra"]) if pl["net"] else 0),
                marks=marks, warnings=warns)
     p = os.path.join(os.path.dirname(os.path.abspath(pl["full"])), "clips_check.json")
-    allc = json.load(open(p)) if os.path.exists(p) else {}
-    allc[pl["name"]] = rec
-    json.dump(allc, open(p, "w"), indent=1)
+    with checks_file(p) as allc:
+        allc[pl["name"]] = rec
     return p
 
 

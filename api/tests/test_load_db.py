@@ -111,6 +111,17 @@ def test_a_person_on_two_teams_is_one_person(rosters):
         assert {k: p[k] for k in ("pk", "sk")} == store.person_key(p["id"])
 
 
+def test_a_team_unlisted_after_its_load_stops_the_sync(rosters):
+    """Its persons carry names in the table: nothing is written until they are settled by hand."""
+    t = store.FakeTable()
+    load_db.sync_people(t, rosters)
+    team = next(team for team, r in rosters.items() if not r.get("unlisted"))
+    before = persons(t)
+    with pytest.raises(load_db.LoadError, match="unlisted"):
+        load_db.sync_people(t, {**rosters, team: {**rosters[team], "unlisted": True}})
+    assert persons(t) == before
+
+
 def test_unlisted_team_persons_are_nameless_unlisted_and_unjoined(rosters):
     t = synced(rosters)
     by_id = {p["id"]: p for p in persons(t)}
@@ -414,3 +425,47 @@ def test_dry_run_writes_nothing(monkeypatch, capsys, rosters):
     assert real.items == before
     assert "dry run, nothing written" in out and f"player_game: {len(feed(*Y_GAME)['players'])}" in out
     assert f"person: {len(persons(real))}" in out
+
+
+class Lagging(store.FakeTable):
+    """DynamoDB as it may behave: a read that isn't strongly consistent misses everything written since `lag()`."""
+
+    def lag(self):
+        self.seen = set(self.items)
+
+    def query(self, *a, consistent=False, **kw):
+        rows = super().query(*a, consistent=consistent, **kw)
+        return rows if consistent or not hasattr(self, "seen") else [r for r in rows if (r.get("pk"), r.get("sk")) in self.seen]
+
+
+def test_a_load_that_reads_back_its_own_writes_makes_nobody_twice():
+    t = Lagging()
+    t.lag()                                       # every write of this load is invisible to an ordinary read
+    load_db.load_game(t, ROOT, *Y_GAME)
+    jerseys = [(j["team"], j["number"]) for p in t.items.values() if p.get("kind") == "person" for j in p["jerseys"]]
+    assert len(jerseys) == len(set(jerseys))
+    held = set(jerseys)
+    alone = [p for p in t.items.values() if p.get("kind") == "person" and not p["jerseys"]]
+    assert len(alone) == len(game_json(*Y_GAME).get("guests") or {}) and held
+    assert t.get(**store.team_key(Y_GAME[0]))["games"] == 1
+
+
+def test_a_load_cut_off_while_removing_leaves_no_clip_behind():
+    team, game = Y_GAME
+    t = loaded(Y_GAME)
+    before = copy.deepcopy(t.items)
+    pid = next(p["id"] for p in persons(t))
+    t.put_many([{**store.highlight_key(team, game, 9), "kind": "highlight", "date": "2026-12-07", "n": 9, "scorer": None,
+                 "player": None, "assists": [], "on_ice": [{"id": pid, "number": 1, "name": ""}]},
+                {**store.person_clip_key(pid, "2026-12-07", team, game, 9), "kind": "person_clip", "parts": ["on_ice"]}])
+    whole = t.delete_many
+
+    def cut_off(keys):
+        whole(keys[:1])
+        raise OSError("the line dropped")
+    t.delete_many = cut_off
+    with pytest.raises(OSError):
+        load_db.load_game(t, ROOT, team, game)
+    t.delete_many = whole
+    load_db.load_game(t, ROOT, team, game)
+    assert t.items == before

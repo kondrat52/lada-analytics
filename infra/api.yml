@@ -174,13 +174,14 @@ Resources:
       com.aws.cloudformation.Context:
         why: >-
           The throttle is the spending cap: the address is public and unauthenticated, and CloudFront's
-          cache absorbs ordinary traffic before it gets here.
+          cache absorbs ordinary traffic before it gets here. The burst is for a page that asks for several
+          things at once; the rate is what someone who keeps asking could cost.
     Properties:
       ApiId: !Ref Api
       StageName: $default
       AutoDeploy: true
       DefaultRouteSettings:
-        ThrottlingRateLimit: 20
+        ThrottlingRateLimit: 5
         ThrottlingBurstLimit: 40
 
   InvokePermission:

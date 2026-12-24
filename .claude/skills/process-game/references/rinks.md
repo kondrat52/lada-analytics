@@ -84,38 +84,11 @@ right once each in light blue; Doofers were LADA's away team there on Sep 27 and
   sat 53 to 70 px low); elsewhere it is logged (Snoqualmie A's 52 px lower framing is tolerated, and its `clock_box`
   is found anyway). A fetch that already detected on a misframed video stops with a message to move `full/` aside.
 
-## A camera that moved (Renton)
+## A camera that moved, or a rink that isn't in `rink.py`
 
-Where the far boards sit more than 20 px (median) off the usual curve of the Renton class fetch was given, its
-`framing` line names another class whose curve fits within 25 px, or prints the turn and shift onto the given class's
-ice-map camera (`rinkcam.align`). A smaller offset prints nothing, whatever the curve's shape.
-
-A class that fits: fetch starts the board scan seconds after that line under the class it was given, so stop fetch,
-move `$W/scoreboard.npy` and `$W/clock_reads.json` aside if they exist (the clock's reads are cached by `clock_box`,
-which most Renton classes share), and run the same fetch with that `--rink`. Detection and OCR carry on (the classes
-share `crop_top`); the board is scanned and read again and the periods and nets proposed again (into `periods.json`
-unless you have edited it, else into `periods.proposed.json`).
-
-A turn of up to 1.5 degrees is a roll: run as the given class if the nets, the bench and the board crop hold on
-`frame600.png`, and the ice maps correct it. Beerteam's Nov 14 game (-0.90 degrees) and Turbo Kings', Blue Wings' and Doofers' Nov 15 games were such a roll
-against `renton2nov` (-0.96 degrees, a 19 px drop, residuals 3 px across the middle; the center line leans about 30 px over the frame's height) and ran as `renton2nov`.
-
-A larger turn, with the center line upright, is a re-aim: TK's Nov 8 game against `renton2` (-2.62 degrees; the curve
-55 px higher at the left end and 108 px lower at the right, everything about 65 px left). Measure a new class off
-`frame600.png` before the scoreboard scan runs: the board, nets, box posts, near boards and center line, each with a
-ruler crop (`renton2nov`'s values in `rink.py` are an example), then calibrate the ice maps (`references/ice.md`).
-Under the wrong class the board crop catches only the board's edge, and the clock, the periods and `sb.jpg` with it.
-
-The third case, a large turn with the center line leaning (LADA Y's Nov 30 game against `renton2nov`: -4.23 degrees,
-the curve [847, 372, 288, 504, 1156], 32 px off across the middle and 132 at the ends after the turn), also needs a
-class of its own: `renton2nov30`, measured in about 25 minutes while the download sat finished. Fetch goes on into
-detection after the `framing` line, so stop it there. What that class needed beyond new numbers: `crop_top` (the far
-boards 85 px higher put the heads of players there above 220), `board_band` (the curve's top above the old band), a
-net height per net (`NETS_Y`, `net_y`: the roll put the nets 185 px apart in y, and the crease box and the clips' net
-point use it), `clock_tilt` 35, and the ICE polygon traced off the near boards' blue cap and yellow stripe on the
-median frame (`rinkcal.py frame`, which serves the ice-map calibration too; its landmark reader ran beside detection
-and the fit came out at 0.24 ft). Draw the class back on `frame600.png` (curve, ICE, benches, crease boxes, board
-crop) before fetching again, and move the aborted `full/` aside.
+No `framing` line in the fetch log: nothing to do. A turn of up to 1.5 degrees is a roll and runs as the given class,
+if the nets, the bench and the board crop hold on `frame600.png`. Another class named, a re-aim, "new framing", or a
+rink no class fits: stop fetch and read `new-camera.md`.
 
 ## Renton
 
@@ -141,9 +114,9 @@ off when it ends, with his number readable on the way.
   `renton2nov`: `left-net` 40-1240 × 480-1080, `right-net` 2540-3740 × 470-1070.
   `renton2nov30`: `rink` 0-3840 × 140-1920; `left-net` 20-1220 × 345-945, `right-net` 2540-3740 × 520-1120.
 - **The same camera framed lower.** LiveBarn's cuts: `renton2band` (a black band and logo over the top 264 rows,
-  everything 266 px lower; the scoreboard crop under `renton2` showed the ceiling) and `renton2thin` (a thin band,
-  62 px; no error under `renton2`, since the size matches: compare `full/boards_poly.npy` with a `renton2` game's).
-  Any other shift is another class like them. Switching to one is in "A camera that moved" above.
+  everything 266 px lower; the scoreboard crop under `renton2` showed the ceiling) and `renton2thin` (a thin band, 62
+  px; no error under `renton2`, since the size matches: compare `full/boards_poly.npy` with a `renton2` game's). Any
+  other shift is another class like them. Switching to one is in `new-camera.md`.
 
 ## Snoqualmie A (`snoqualmie`)
 
@@ -240,24 +213,3 @@ they also wear our #66 and #39, whose reads were mixed).
 To measure a new test before prepare (no detection rerun: the "ours" test applies at prepare), join `dets.csv` (row
 order within a frame = the crop's `_NN`) with the OCR reads, compare the colour fractions of crops read as our numbers
 against crops read as theirs, and leave out numbers both teams wear.
-
-## A rink that isn't in `rink.py`
-
-Stop before detection. You don't have to wait for the download to look at it:
-
-```sh
-U=$($PY -m yt_dlp -g -f 313 "<url>"); $FF -loglevel error -ss 600 -i "$U" -frames:v 1 $W/frame600.png   # FF: imageio_ffmpeg's ffmpeg
-```
-
-Add a class: `crop_top` above the heads of players at the far boards (a wrong crop silently loses them), the board
-band, the ice polygon, the benches (with `bench_where`, `box_where` and `bench_view` for the briefs, and
-`bench_by_jersey` once a few games show a rule), `brief`, the nets, `scoreboard` (x, y, w, h, all even: ffmpeg rounds
-an odd crop of yuv420 video down, every raw frame read then drifts a row, and the scan shows two half boards and runs
-short of the video), `clock_box` (the period clock's four digit cells inside that crop, x0, y0, x1, y1, as a level
-rectangle) with `clock_tilt` (degrees it is turned to lie on the digits, positive when they slope down to the right;
-31 at Renton's new camera), `shots_boxes`, `views`, `ref_boards`, and `board_lowest` if there's yellow lettering above
-the boards. Run `boards.py` on the frame and draw its curve over it to the frame edges. Then YOLO on a few frames and
-the jersey test under that lighting, and only then detection. Register the class in `RINKS`. Once the board is
-scanned, `clock.py $W` prints the box's offset (a few px is normal; tens of px means it was measured on another
-framing) and writes `clock_check.jpg`: each row should show 18:00, 18:00, 17:59 and the period's last seconds to
-00.0. Then calibrate the ice maps (`references/ice.md`).

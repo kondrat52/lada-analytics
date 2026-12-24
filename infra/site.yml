@@ -44,7 +44,8 @@ Resources:
     Metadata:
       com.aws.cloudformation.Context:
         why: >-
-          The only copy of the published site outside the PC that built it; clips are not in git any more.
+          The only copy of the published site outside the PC that built it once the clips leave git (they are
+          still tracked: the move off GitHub Pages comes first).
         must:
           - Stay private; CloudFront is the only reader.
           - Keep versioning on; it is the protection against a bad upload or delete.
@@ -135,6 +136,8 @@ Resources:
           }
           var last = uri.substring(uri.lastIndexOf('/') + 1);
           if (last.indexOf('.') === -1) {
+            // "//example.org/x" as a Location is another site's address: one slash in front, always
+            uri = '/' + uri.replace(/^[\/\\]+/, '');
             var parts = [];
             var qs = request.querystring;
             for (var key in qs) {
@@ -212,6 +215,36 @@ Resources:
             CookieBehavior: none
           QueryStringsConfig:
             QueryStringBehavior: all
+
+  ApiHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          The API says itself how long an answer may be kept. What API Gateway answers in its place (429 over the
+          throttle, 5xx) says nothing, and with the site's policy a browser would keep that for 10 minutes.
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${AWS::StackName}-api"
+        Comment: Open CORS, nosniff, HSTS; no cache time
+        CorsConfig:
+          AccessControlAllowCredentials: false
+          AccessControlAllowHeaders:
+            Items: ["*"]
+          AccessControlAllowMethods:
+            Items: [GET, HEAD, OPTIONS]
+          AccessControlAllowOrigins:
+            Items: ["*"]
+          AccessControlMaxAgeSec: 86400
+          OriginOverride: true
+        SecurityHeadersConfig:
+          ContentTypeOptions:
+            Override: true
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 2592000
+            IncludeSubdomains: false
+            Preload: false
+            Override: false
 
   PrivateHeaders:
     Type: AWS::CloudFront::ResponseHeadersPolicy
@@ -312,7 +345,7 @@ Resources:
               CachedMethods: [GET, HEAD]
               Compress: true
               CachePolicyId: !Ref ApiCache
-              ResponseHeadersPolicyId: !Ref ResponseHeaders
+              ResponseHeadersPolicyId: !Ref ApiHeaders
           - !Ref "AWS::NoValue"
         DefaultCacheBehavior:
           TargetOriginId: site

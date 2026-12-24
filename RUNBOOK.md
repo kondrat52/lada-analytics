@@ -53,9 +53,9 @@ scales a smaller video of the same view up to it (`run_game.fit_size`, nvenc's p
 The original stays as `video_<W>x<H>.webm`. Before that encode, fetch calibrates the far boards on a frame scaled to
 the rink's size and compares the curve with the rink's usual one (`ref_boards` in `rink.py`): at Kirkland and
 Snoqualmie B (`reframe`) a late upload sitting low under a black band is shifted into place in the same encode;
-elsewhere the offset is logged, and at Renton the log names the class that fits or the turn onto the class given
-(`references/rinks.md`, "A camera that moved"). A fetch run again keeps a `periods.json` you have edited and writes
-its proposal to `periods.proposed.json`.
+elsewhere the offset is logged, and at Renton the log names the class that fits or the turn onto the class given (the
+skill's `references/new-camera.md`, "A camera that moved"). A fetch run again keeps a `periods.json` you have edited
+and writes its proposal to `periods.proposed.json`.
 
 ## 2. Calibrate the far boards (1 min)
 
@@ -201,11 +201,11 @@ $PY pipeline/run_game.py check $W --wait   # until the batch is answered, 180 s 
 
 `review` fills `pipeline/review_prompt.md` once per chunk of 3 sheets into `$W/rev_pN/prompt_cNN.md` (roster minus
 absent players, jersey, goalie, empty roster-card rows, the opponents' look, your notes) and lists up to 16 to launch
-(`$W/review_todo.txt`; `--batch`: the harness runs 20 subagents at once, and up to four goal and penalty checkers may
-be running). `check --wait` returns when the launch is answered, after 180 s with no new answer or zoom crop
-(`--quiet`), or at 540 s, and names the prompts that never answered (`$W/review_dead.txt`), which the next `review`
-lists marked to launch again. Each is one general-purpose subagent told to read its prompt file and do what it says; all of
-a batch at once. Each reviewer writes one `review_sNNN.txt` per sheet, CSV with the header
+(`$W/review_todo.txt`, 14 of them: the harness runs 20 subagents at once, and up to six goal, penalty and board
+checkers may be running). `check --wait` returns when the launch is answered, after 180 s with no new answer or zoom
+crop (`--quiet`), or at 540 s, and names the prompts that never answered (`$W/review_dead.txt`), which the next
+`review` lists marked to launch again. Each is one general-purpose subagent told to read its prompt file and do what
+it says; all of a batch at once. Each reviewer writes one `review_sNNN.txt` per sheet, CSV with the header
 `row_id,player,confidence,switch_time,player2,confidence2,note`. `check` also lists numbers reviewers gave that are
 off the roster or absent. The skill's `references/review.md` has the relaunch and re-check protocol and
 `review_zfix.txt`, your own labels, which override the reviewers'.
@@ -252,7 +252,8 @@ renders frames (`--tracks` draws our tracked boxes); `follow` crops one tracked 
 
 ```sh
 $PY pipeline/run_game.py publish $W <date>-vs-<opp> --opponent <OPP> --notes-file $W/notes.txt
-git add -A && git commit -m "Add <date> vs <opp>" && git push
+git status      # the working tree usually holds other unfinished work: stage by path, never git add -A
+git add teams/<slug> docs/<slug> docs/index.html && git commit -m "Add <date> vs <opp>" && git push
 ```
 
 Publish copies `$W/shifts_all.csv` to `teams/$TEAM/games/<date>-vs-<opp>/shifts.csv` and writes its `game.json`:
@@ -265,8 +266,27 @@ the notes (in `game.json` only). A republish keeps the hand-written fields. Then
 on a first publish (`--open` on a republish, `--no-open` never). Don't make a `game.json` by copying another game's:
 its score, ids, highlights, shots and ice maps would come along, and the site shows the copied score.
 
+Publish also copies `$W/shot_map.json`, `shot_map_for.json` and `saves.json`: the shot maps (`shotmap.py`) and the
+save clips (`saves.py`) are the skill's steps 7a and 7b. A republish stops where an entry of those files or of
+`highlights.json` differs from the published `game.json` and neither is known to be newer: `--take page` keeps the
+published entries, `--take folder` the folder's. Until the name is switched to AWS a publish goes there too, with
+`load_db.py` and then `deploy.py` (the skill's step 8).
+
 GitHub Pages redeploys in 4 to 5 minutes. Then `run_game.py archive $W` drops the video, crops and sheets and keeps
 the game's data (~100 MB, the scoreboard frames as JPEGs, the hand spans, the clips' arguments and the text files
 under `scratch/`, briefs, answers and traces, among it), so it can be re-solved later. Keep every game's archive: `pipeline/regress.py`
 re-solves all of them and diffs each against its published `shifts.csv`, which is how a change to the solve is
 checked before any site is rebuilt.
+
+## 12. Redoing an archived game
+
+To redo an archived game (Y's Sep 21, published on the wrong bench, was redone on Nov 19), first run `regress.py
+--only <folder>` with `--out` in a scratch folder: it must come out identical. `download` brings the video back, and
+YouTube's bot check needs the user's `--cookies firefox` line from §1. Scale it to the size `dets.csv` was detected at
+with `run_game.fit_size` (the old size is in `$W.fetch.log`), never with `fetch`, which goes on to detect, and check
+on one frame that a box from `dets.csv` sits on a player. Change `full/rink.json` through `set_config` (`set_config(W,
+bench=None)` sets the bench from the jersey as fetch does), never by `prepare`, then solve and run §9's lineup loop.
+Publish with one `--notes-file` holding every old note unchanged plus one on what was redone and what moved: `--notes`
+and `--notes-file` replace the notes. On an old folder the gap briefs have no clock line (no `clock.json`), the first
+checker to run `scoreboard.py` scans the whole video (a few minutes), and publish recounts the name reads against
+today's `roster.json`, so `fun.name_reads` and `pipeline.reads` move a little.

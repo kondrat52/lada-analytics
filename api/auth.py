@@ -12,6 +12,7 @@ container's memory, by its hash, for a few minutes.
 import base64
 import hashlib
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -21,6 +22,7 @@ TEAMS_TRIED = 3          # a player dropped from one team may still be in an old
 TIMEOUT = 3              # seconds per call to LADA; three of them fit in the function's own time
 KEEP = 600               # seconds a checked token is remembered
 MAX_TOKEN = 8192
+_TOKEN = re.compile(r"[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+")   # a JWT: three base64url parts, nothing else
 _checked = {}            # sha256(token) -> (until, identity)
 
 
@@ -43,16 +45,20 @@ def token_of(header):
 def read_claims(token):
     """The token's claims, UNVERIFIED: {sid, gid, teams: [(team id, player id)], captain_of: [team id], exp}.
     Raises Refused for anything that isn't a well-formed LADA player token; the message never quotes the token."""
-    parts = token.split(".")
-    if len(token) > MAX_TOKEN or len(parts) != 3:
+    if len(token) > MAX_TOKEN or not _TOKEN.fullmatch(token):
         raise Refused("not a LADA token")
     try:
-        payload = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
-    except (ValueError, UnicodeDecodeError):
-        raise Refused("not a LADA token") from None
-    if not isinstance(payload, dict):
-        raise Refused("not a LADA token")
+        body = token.split(".")[1]
+        payload = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+        if isinstance(payload, dict):
+            return _claims(payload)
+    except (ValueError, OverflowError, RecursionError):   # a made-up token: broken base64 or JSON, Infinity for an
+        pass                                              # id, brackets nested a thousand deep
+    raise Refused("not a LADA token")
 
+
+def _claims(payload):
+    """read_claims' answer from the token's payload."""
     sid = payload.get("sid")
     if isinstance(sid, bool) or not isinstance(sid, (str, int, float)) or sid == "":
         sid = None
@@ -72,11 +78,11 @@ def read_claims(token):
     for team, player in (tpd.items() if isinstance(tpd, dict) else ()):
         try:
             teams.append((int(team), int(player)))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             pass
     captain_of = []
     for part in (payload["cts"].split(",") if isinstance(payload.get("cts"), str) else ()):
-        if part.strip().isdigit():
+        if re.fullmatch(r"[0-9]+", part.strip()):              # not isdigit(), which "²" passes and int() refuses
             captain_of.append(int(part))
     exp = payload.get("exp")
     if isinstance(exp, bool) or not isinstance(exp, (int, float)) or not 0 < exp < 1e11:
@@ -84,14 +90,26 @@ def read_claims(token):
     return {"sid": sid, "gid": gid, "teams": teams, "captain_of": captain_of, "exp": exp}
 
 
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    """A redirect is an answer, not an address to go on to: following one would hand the token to whatever host it
+    names, and take that host's 200 for LADA's word."""
+
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+_open = urllib.request.build_opener(_NoRedirects).open
+
+
 def lada_status(token, team_id, player_id):
-    """The HTTP status LADA gives this token for one team player; raises OSError when LADA can't be reached."""
+    """The HTTP status LADA gives this token for one team player; raises OSError when LADA can't be reached. A 200
+    that isn't JSON (a maintenance page, a hotspot's sign-in page) is not LADA's yes: 0, which confirms nothing."""
     req = urllib.request.Request(f"{LADA_API}/Team/{int(team_id)}/Player/{int(player_id)}",
                                  headers={"Authorization": token, "Accept": "application/json",   # raw, no "Bearer"
                                           "User-Agent": "lada-analytics-api"})
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            return r.status
+        with _open(req, timeout=TIMEOUT) as r:
+            return r.status if r.status != 200 or "json" in (r.headers.get("Content-Type") or "").lower() else 0
     except urllib.error.HTTPError as e:
         return e.code
 

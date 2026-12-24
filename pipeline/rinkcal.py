@@ -1,6 +1,6 @@
 """rinkcal.py : calibrate a rink's camera for the ice maps (rinkcam.py -> pipeline/cams/<rink>.json, used by ice.py).
 One calibration serves every game at that rink and camera (a video framed higher or lower is shifted by its own
-boards curve). The steps, with the landmark brief, are in the process-game skill's references/ice.md:
+boards curve). The steps, with the landmark brief, are in the process-game skill's references/new-camera.md:
 
   rinkcal.py frame W DIR                     an empty rink: the median of 41 frames of W's video -> DIR/median.png,
                                              DIR/enh.png (contrast-enhanced), DIR/half.jpg (half size, rulers) and

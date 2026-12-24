@@ -18,13 +18,13 @@ ones: the selection isn't padding, so don't trim it to save reviewers.
 minus absent players, our jersey, the goalie line ("G" for any goalie's row, ours or theirs, which the solve drops),
 each period's empty card rows (a pointer to another period's card, or "probably did not play" under 30 reads, "may
 have played" above, unless the nameplates read with the number are someone else's: then whose, an opponent's or a
-teammate's), the opponents' look (`--opp`, default by our jersey), the notes (`--note`, repeatable; both kept
-in `$W/review.json`, so a note is removed there), a private scratch folder per reviewer, and the `zoom.py` command
-for a closer look. The roster names a number the sheet gives another surname as the briefs do ("#54 PFEIFER
-(roster.json: SEMENOV)"). It lists at most 16 chunks per call (`--batch`): the harness runs 20 subagents at once,
-and up to four goal and penalty checkers may still be running (on Beerteam's Nov 14 game 3 of 20 reviewers were
-refused). It prints what the prompts say beyond the template. Three sheets per reviewer and one CSV per sheet,
-written as soon as that sheet is decided, are deliberate: bigger chunks stalled before writing anything.
+teammate's), the opponents' look (`--opp`, default by our jersey), the notes (`--note`, repeatable; both kept in
+`$W/review.json`, so a note is removed there), a private scratch folder per reviewer, and the `zoom.py` command for a
+closer look. The roster names a number the sheet gives another surname as the briefs do ("#54 PFEIFER (roster.json:
+SEMENOV)"). It lists at most 14 chunks per call, since the harness runs 20
+subagents at once and up to six goal, penalty and board checkers may still be running (on Beerteam's Nov 14 game 3 of
+20 reviewers were refused). It prints what the prompts say beyond the template. Three sheets per reviewer and one CSV
+per sheet, written as soon as that sheet is decided, are deliberate: bigger chunks stalled before writing anything.
 
 `check $W` parses every `review_*.txt` exactly as solve does and lists the rows without an answer, the files whose
 notes mention a failed image read, and the numbers reviewers gave that are off the roster or absent. `--wait` blocks
@@ -78,11 +78,6 @@ skip what was settled (a window answered "ok" only while its seconds and its cou
 A window that the sheet's cleaning of hand-made spans explains (an `on` span under the 20 s minimum shift dropped, an
 `off` rest under 15 s joined) is reported as settled, not briefed.
 
-The Nov 1 additions found real errors (14 of 15 goal items, 10 of 10 long shifts, 39 of 81 bench pieces led to
-spans) without cutting spans or rounds. A checker's cost is per item (a median 12.6 minutes and 35 images), and spans
-under 5 s are 22% of the spans but 2.5% of the seconds moved, so nothing is gained by asking checkers to skip short
-ones.
-
 ## What went wrong before
 
 ### Roster, numbers and goalies (before and during the review)
@@ -108,36 +103,24 @@ ones.
 - **A number that rarely faces the camera.** Prozhogin #61 (TK: black shorts, banded socks, red gloves) and Kleiman
   #69 (Beerteam: KLEIMAN nameplate, black helmet). Gear plus who else is accounted for settles most "?" rows: Prozhogin
   was labeled by hand in ten stretches because no other defenceman was out with his partner.
-- **A skater of ours in another colour.** Beerteam's Nov 14: Pfeifer #54 skated in a dark green jersey that fails the
-  light-blue test (torso blue 0.01, dark 0.28, the same as a referee), so he had no tracks, crops or review rows. Count
-  our skaters on `frame600_small.jpg`: four in our colour and a fifth in another is the sign. The first solve still
-  filled 95-97% by stretching the other ten over his minutes: 18 of its 20 short-handed windows touched his shifts, but
-  they covered 12 of his 15 shifts and 731 of his 2,026 s, so the lineup checkers alone would have found a third of him. Colour can't trace him from the video (dark green reads as black at
-  the far boards; a count of dark figures on the ice was too noisy). What worked: seven by-eye tracers (halves of the
-  1st and 2nd, thirds of the 3rd; Opus at high, 11.7 to 17.1 minutes each, 33.7 M tokens in all, cumulative) on a
-  brief asking for every step through the bench door, a `--note` for the reviewers and checkers, and a line to the
-  goal and penalty checkers already running. The lineup loop then ended in one round. Now `run_game.py trace $W <n>
-  --look "..."` writes those briefs (`pipeline/trace_prompt.md`, parts of at most 600 s, `--part`) and `trace --apply`
-  adds the `on` spans; the solve holds such a player off outside them (`run2.py`), so no `off` spans (that game
-  needed 17 by hand: without them the solver had him on 96 s too long). The seven answers fed to `trace --apply` give
-  the same 15 shifts and the published solve. The lineup check names him at the first solve when the sheet marks him
-  playing; without a sheet it flags a game with one of ours short in 15+ s windows over 15% of it, filled under 98%
-  (only this game, 23% at 96.8%, among the 48 solved without spans). A player left out of a solve is named with why
-  and his spans. The brief and answers are in that game's `green54/`.
-  Before tracing a skater the sheet doesn't mark playing, see which bench he changes at (two or three `frames` of both
-  benches at a line change): on Blue Wings' Nov 22 game a black #31 with light-blue stripes was taken for our sub
-  Sourov #31 on the reviewers' reads, seven tracers were launched and reviewers and checkers were given a note that
-  he was ours, and the first tracer back found him climbing into the Gnomies' bench (25 minutes and a misleading note
-  to take back). The first solve's sign was there: with him as ours it had 6 on the ice in two of his windows.
+- **A skater of ours in another colour.** A jersey that fails our colour test leaves him without tracks, crops or
+  review rows (Beerteam's Nov 14, #54 in dark green). Count our skaters on `frame600_small.jpg`: four in our colour
+  and a fifth in another is the sign. The lineup check names him at the first solve when the sheet marks him playing;
+  without a sheet it flags a game with one of ours short in 15+ s windows over 15% of it, filled under 98%. First
+  check which bench he changes at (two or three `frames` of both benches at a line change): on Blue Wings' Nov 22 a
+  black #31 taken for our sub was the Gnomies'. Then `run_game.py trace $W <n> --look "..."` writes the by-eye
+  tracers' briefs (`pipeline/trace_prompt.md`, parts of at most 600 s, `--part`), one Opus subagent at high effort
+  each; add a `--note` for the reviewers and checkers and tell the goal and penalty checkers already running. `trace
+  --apply` adds the `on` spans; the solve holds him off outside them, so no `off` spans.
 - **Opponents with our numbers.** Night Owls wore white #11, #35 and #43 against our light blue; on Doofers' Nov 8
   Rainucks' navy #38 and #46 passed the white test, their #38 filled our #38's P3 card row, and the solver gave most
   of Tislenok's P3 shifts to others (a checker found them by his look, the only one of ours in long plain black
   pants). The template now treats a card row in the opponents' colours as theirs, and a collapse window catches the
   dropped player. Put their shared numbers in `--opp`.
-- **An opponent who passes our jersey test triples the review.** LADA R's Oct 19: Teamy McTeamface's navy with sky-blue
-  panels passed the white test on 89% of crops and the first prepare made 295 sheets (80-120 is usual). Measure a test
-  that separates them (`rinks.md`, "Jersey tests"), set `jersey` in `full/rink.json`, move `p*` and `rev_p*` aside and
-  prepare again (222 sheets).
+- **An opponent who passes our jersey test triples the review.** LADA R's Oct 19: Teamy McTeamface's navy with
+  sky-blue panels passed the white test on 89% of crops and the first prepare made 295 sheets (80-120 is usual).
+  Measure a test that separates them (`rinks.md`, "Jersey tests"), set `jersey` in `full/rink.json`, move `p[0-9]*`
+  and `rev_p*` aside (never `p*`: that takes `periods.json` too) and prepare again (222 sheets).
 - **Goalies.** Mark every goalie who didn't play absent, and a sub who played goal absent too (he isn't a skater):
   the goalie line then says ours is not on the card, and a `--note` gives his look. Cases: Doofers' Sep 19 (Wheeler in
   goal, #1 and #20 absent), Sep 27 (Pfeifer #54 from `subs` in a red jersey), LADA R's Sep 21 and Oct 5 (Perry #99
@@ -174,6 +157,6 @@ ones.
 
 Seated players are the biggest by-eye cost at Snoqualmie: on the 33 archived games of Nov 1, 27 spans a game at rink A
 and 48 at rink B, and 173 of the 328 `off` spans covered seconds where the player's own track stood at the bench.
-Counting such seconds as off in the solver was measured and dropped (README's TODO): a player standing at the door
-reads the same as a seated one. Renton's re-aimed camera has needed a median 27.5 spans a game since Nov 7, with
-about 10 bench pieces a game.
+Counting such seconds as off in the solver was measured and dropped (`MEASURED.md`): a player standing at the door
+reads the same as a seated one. Renton's re-aimed camera has needed a median 27.5 spans a game since Nov 7, with about
+10 bench pieces a game.
