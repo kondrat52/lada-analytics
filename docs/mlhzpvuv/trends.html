@@ -10,7 +10,7 @@
   --ice:#f2f6fc; --board:#ffffff; --ink:#0b2452; --muted:#566a8c; --faint:#8493ad; --rule:#d2deef; --grid:#e3ebf6;
   --team:#2466b8; --redline:#c8323c; --blueline:#1f4fa3; --fade-top:#4a88d8; --fade-bottom:#174f9f;
   --s-for:#2466b8; --s-against:#c8323c; --spark:#9aa8b8;
-  --good:#0a8a0a; --bad:#c43333; --good-bg:#e5f4e5; --bad-bg:#fbe8e8; --tie-bg:#eceff3;
+  --good:#077507; --bad:#c43333; --good-bg:#e5f4e5; --bad-bg:#fbe8e8; --tie-bg:#eceff3;
   --display:"Big Shoulders Display","Arial Narrow",sans-serif;
   --body:"Barlow","Helvetica Neue",Arial,sans-serif;
   --data:"Barlow Condensed","Arial Narrow",sans-serif;
@@ -86,8 +86,14 @@ th:focus-visible { outline:2px solid var(--team); outline-offset:2px; }
 td { font:500 16px/1.2 var(--data); } .l { text-align:left; }
 td.num { font:800 20px/1 var(--display); color:var(--team); width:3em; } td.name { font:500 16px/1.2 var(--body); }
 .subtag { font:600 11px/1 var(--data); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-left:6px; }
+/* where a table scrolls sideways, the number and the name stay (as on the game page) */
+@media (max-width:920px) {
+  .tablebox tr > .l { position:sticky; left:0; z-index:1; background:var(--board); background-clip:padding-box; }
+  .tablebox tr > .l:nth-child(2) { left:38px; } .tablebox tr > .l:nth-child(2)::before { content:""; position:absolute; top:0; right:0; bottom:-1px; width:1px; background:var(--rule); }
+  .tablebox td.num { width:44px; min-width:44px; padding-right:4px; }
+}
 td .spark { vertical-align:middle; margin-right:8px; }
-td .dim { color:var(--faint); }
+td .dim { color:var(--muted); }
 .chg { font:600 15px/1 var(--data); } .chg.faster, .chg.slower { color:var(--ink); }
 [hidden] { display:none !important; }   /* section sets display: grid, which would show a hidden one */
 p.note.small { font-size:14px; }
@@ -250,7 +256,8 @@ $("#intro").textContent = `${n(games.length, "tracked game")}, ${span}`;
 function deltaInfo(vals, goodDir, fmt) {
   const v = vals.filter(x => x != null);
   if (v.length < 3) return null;
-  const last = v[v.length - 1], before = mean(v.slice(0, -1)), d = last - before;
+  const last = v[v.length - 1], before = mean(v.slice(0, -1));
+  let d = last - before; if (!/[1-9]/.test(fmt(d))) d = 0;   // a change that rounds to nothing is none
   const cls = Math.abs(d) < 1e-9 || goodDir === 0 ? "flat" : ((d > 0) === (goodDir > 0) ? "good" : "bad");
   return { d, cls, text: `${d > 0 ? "▲" : d < 0 ? "▼" : "■"} ${fmt(d)} vs earlier` };
 }

@@ -1246,78 +1246,76 @@
   ],
   "shot_map_for": [
     {
-      "t": 433.75,
+      "t": 434.0,
       "clock": "10:53",
-      "h": 4.6,
-      "v": 73.9,
-      "outcome": "loose",
-      "note": "#89 poked at the goalie with an opponent on him; #33 kept poking until the goalie froze it.",
+      "h": 6.7,
+      "v": 75.0,
+      "outcome": "covered",
+      "note": "#89 carried the puck across the goalie with an opponent on him and shot; the goalie covered it.",
       "player": 89
     },
     {
-      "t": 620.25,
-      "clock": "7:46",
-      "h": -2.2,
-      "v": 82.3,
+      "t": 620.0,
+      "clock": "7:47",
+      "h": -39.9,
+      "v": 55.7,
       "outcome": "loose",
-      "note": "#90 poked at the goalie with an opponent on him; the goalie went down and #90 kept poking.",
-      "player": 90,
-      "unsure": true
+      "note": "#31 shot through a #90 screen; the goalie dropped and #90 went for the rebound.",
+      "player": 31
     },
     {
-      "t": 876.0,
-      "clock": "3:31",
-      "h": -0.6,
-      "v": 87.8,
-      "outcome": "loose",
-      "note": "#33 poked at the goalie in a crowd; LADA kept poking before an opponent cleared it.",
-      "player": 33,
-      "unsure": true
+      "t": 873.5,
+      "clock": "3:33",
+      "h": 13.5,
+      "v": 61.0,
+      "outcome": "controlled",
+      "note": "#89 went to the net on a rush with an opponent close behind, and the puck slid wide.",
+      "player": 89
     },
     {
-      "t": 1033.5,
-      "clock": "0:54",
-      "h": 23.0,
-      "v": 45.0,
+      "t": 1039.62,
+      "clock": "0:48",
+      "h": 11.0,
+      "v": 37.6,
       "outcome": "loose",
-      "note": "#90 carried it in and shot; the goalie went down and #13 and #4 crowded the rebound.",
-      "player": 90
+      "note": "#61 shot with #4 in front of the goalie, then went after the rebound.",
+      "player": 61
     },
     {
-      "t": 1084.5,
+      "t": 1083.5,
       "clock": "0:30",
-      "h": -16.0,
-      "v": 85.9,
-      "outcome": "loose",
-      "note": "#33 shot with an opponent on him and followed it to the goalie.",
-      "player": 33
+      "h": -41.5,
+      "v": 38.1,
+      "outcome": "controlled",
+      "note": "#61 shot through traffic, #33 reached for a tip with an opponent close, and the goalie kept it out.",
+      "player": 61
     },
     {
-      "t": 1215.38,
-      "clock": "17:56",
-      "h": -19.5,
-      "v": 13.9,
+      "t": 1218.25,
+      "clock": "17:53",
+      "h": -10.4,
+      "v": 19.2,
       "outcome": "controlled",
-      "note": "#89 stole the puck and shot; the goalie made the save and played it away.",
+      "note": "#89 shot on the rush; the goalie dropped to stop it and the rebound went to the boards.",
       "player": 89
     },
     {
-      "t": 1290.75,
-      "clock": "16:41",
-      "h": -6.1,
-      "v": 63.2,
+      "t": 1293.62,
+      "clock": "16:38",
+      "h": -41.5,
+      "v": 39.8,
       "outcome": "controlled",
-      "note": "#89 drove the net on a rush with #82 and poked at the goalie; the opponents cleared it.",
-      "player": 89
-    },
-    {
-      "t": 1595.75,
-      "clock": "11:36",
-      "h": -15.9,
-      "v": 46.7,
-      "outcome": "loose",
-      "note": "#82 carried the puck to the net; the goalie stopped it and #89 poked at the rebound.",
+      "note": "#82 turned with the puck and shot; the goalie went down and steered it away with his stick.",
       "player": 82
+    },
+    {
+      "t": 1594.88,
+      "clock": "11:37",
+      "h": 31.2,
+      "v": 37.1,
+      "outcome": "covered",
+      "note": "#31 shot on the rush with #82 and #89 driving the net; the goalie dropped and held it.",
+      "player": 31
     },
     {
       "t": 1647.0,
@@ -1329,14 +1327,13 @@
       "player": 13
     },
     {
-      "t": 2103.0,
-      "clock": "3:09",
-      "h": -30.9,
-      "v": 58.9,
-      "outcome": "loose",
-      "note": "#89 sent the puck at the net; the goalie went down and the rebound stayed loose.",
-      "player": 89,
-      "unsure": true
+      "t": 2106.38,
+      "clock": "3:05",
+      "h": -9.4,
+      "v": 58.8,
+      "outcome": "controlled",
+      "note": "#74 jumped on a loose puck and shot through traffic; it went off to the corner.",
+      "player": 74
     },
     {
       "t": 2560.38,
@@ -1354,45 +1351,45 @@
       "v": 57.1,
       "outcome": "loose",
       "note": "#90 drove in with the puck and shot; the goalie stopped it and #82 poked at the rebound.",
-      "player": 90
-    },
-    {
-      "t": 2902.5,
-      "clock": "11:45",
-      "h": 16.5,
-      "v": 60.1,
-      "outcome": "loose",
-      "note": "#64 drove to the net on his own and kept poking until the goalie held on.",
-      "player": 64
-    },
-    {
-      "t": 3069.75,
-      "clock": "9:59",
-      "h": 4.9,
-      "v": 88.5,
-      "outcome": "loose",
-      "note": "#33 poked at the goalie in a scramble after #4's drive; the puck stayed loose.",
-      "player": 33,
+      "player": 90,
       "unsure": true
     },
     {
-      "t": 3099.0,
-      "clock": "9:30",
-      "h": 3.8,
-      "v": 70.7,
-      "outcome": "loose",
-      "note": "#4 cut in with an opponent on him and kept poking; the goalie went down to stop it.",
-      "player": 4,
-      "unsure": true
+      "t": 2901.12,
+      "clock": "11:46",
+      "h": -12.6,
+      "v": 53.5,
+      "outcome": "controlled",
+      "note": "#13 shot with an opponent reaching in; the goalie went down and stopped it as #64 drove the net.",
+      "player": 13
     },
     {
-      "t": 3123.5,
-      "clock": "9:05",
-      "h": 11.9,
-      "v": 62.1,
+      "t": 3076.5,
+      "clock": "9:52",
+      "h": 40.1,
+      "v": 35.2,
       "outcome": "loose",
-      "note": "#64 carried the puck in and kept poking; the goalie went down and held.",
-      "player": 64
+      "note": "#78 shot with #4 in front of the goalie, who stopped it; #4 poked at the rebound.",
+      "player": 78
+    },
+    {
+      "t": 3099.12,
+      "clock": "9:29",
+      "h": -18.9,
+      "v": 52.8,
+      "outcome": "controlled",
+      "note": "#89 shot with #4 in front of the goalie, who went down and stopped it.",
+      "player": 89
+    },
+    {
+      "t": 3123.0,
+      "clock": "9:06",
+      "h": 12.6,
+      "v": 55.2,
+      "outcome": "controlled",
+      "note": "#64 took a pass from #90 and drove the net; the goalie dropped and stopped the shot.",
+      "player": 64,
+      "unsure": true
     },
     {
       "t": 3278.5,
@@ -1400,18 +1397,17 @@
       "h": 1.5,
       "v": 68.8,
       "outcome": "loose",
-      "note": "#33 carried the puck in and shot; the goalie sprawled and #33 kept poking.",
+      "note": "#33 shot alone on a rush; the goalie made the pad save and #33 kept poking.",
       "player": 33
     },
     {
-      "t": 3281.25,
-      "clock": "6:27",
-      "h": -3.6,
-      "v": 80.7,
+      "t": 3280.88,
+      "clock": "6:28",
+      "h": -0.2,
+      "v": 76.4,
       "outcome": "loose",
-      "note": "#82 poked at the sprawled goalie in a scramble; #33 scored moments later.",
-      "player": 82,
-      "unsure": true
+      "note": "#82 poked at the rebound of #33's shot; the goalie kept it out but the puck stayed loose.",
+      "player": 82
     },
     {
       "t": 3284.0,
@@ -1423,51 +1419,50 @@
       "player": 33
     },
     {
-      "t": 3359.0,
-      "clock": "5:58",
-      "h": 20.2,
-      "v": 50.1,
-      "outcome": "loose",
-      "note": "#78 cut across on the goalie and kept poking; #90 joined the scramble.",
+      "t": 3359.38,
+      "clock": "5:57",
+      "h": 17.1,
+      "v": 58.1,
+      "outcome": "controlled",
+      "note": "#78 carried the puck in past an opponent and shot while cutting across; the goalie stopped it.",
       "player": 78
     },
     {
-      "t": 3382.0,
-      "clock": "5:51",
-      "h": 34.4,
-      "v": 37.7,
+      "t": 3382.12,
+      "clock": "5:50",
+      "h": 34.0,
+      "v": 38.6,
       "outcome": "loose",
-      "note": "#78 shot off a pass; #4 crashed the goalie and poked at the rebound.",
+      "note": "#78 shot with #4 reaching for a tip; the goalie went down and #4 kept digging for the rebound.",
       "player": 78
     },
     {
-      "t": 3399.0,
-      "clock": "5:34",
-      "h": 21.0,
-      "v": 48.1,
-      "outcome": "loose",
-      "note": "#90 drove at the goalie and shot; the goalie went down and #4 joined a scramble at the net.",
-      "player": 90
+      "t": 3399.62,
+      "clock": "5:33",
+      "h": -27.9,
+      "v": 79.8,
+      "outcome": "controlled",
+      "note": "#78 shot past an opponent on the rush; the goalie dropped and the puck went through to #90.",
+      "player": 78
     },
     {
-      "t": 3425.12,
-      "clock": "5:07",
-      "h": 23.1,
-      "v": 73.9,
-      "outcome": "unclear",
-      "note": "#90 fought off an opponent and got it toward the goalie, who dropped to seal the post.",
+      "t": 3427.0,
+      "clock": "5:06",
+      "h": 14.4,
+      "v": 77.2,
+      "outcome": "loose",
+      "note": "#90 got free of an opponent and poked at the goalie; a LADA player followed up on the loose puck.",
       "player": 90,
       "unsure": true
     },
     {
-      "t": 3541.0,
-      "clock": "3:39",
-      "h": -1.4,
-      "v": 78.0,
-      "outcome": "unclear",
-      "note": "#64 jabbed at the goalie, who stayed down, and the puck squirted out.",
-      "player": 64,
-      "unsure": true
+      "t": 3539.88,
+      "clock": "3:40",
+      "h": -33.1,
+      "v": 34.6,
+      "outcome": "controlled",
+      "note": "#61 shot through a screen by #33 and #64; the goalie went down and stopped it with his pads.",
+      "player": 61
     }
   ]
 }

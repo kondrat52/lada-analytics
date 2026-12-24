@@ -35,6 +35,12 @@ th[aria-sort="descending"]::after { content:" ▼"; } th[aria-sort="ascending"]:
 th:focus-visible { outline:2px solid var(--team); outline-offset:2px; }
 td { font:500 16px/1.2 var(--data); } .l { text-align:left; } td.num { font:800 20px/1 var(--display); color:var(--team); width:3.2em; } td.name { font:500 16px/1.2 var(--body); }
 .sub { font:600 11px/1 var(--data); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-left:6px; }
+/* where the table scrolls sideways, the number and the name stay (as on the game page) */
+@media (max-width:780px) {
+  #season tr > .l { position:sticky; left:0; z-index:1; background:var(--board); background-clip:padding-box; }
+  #season tr > .l:nth-child(2) { left:38px; } #season tr > .l:nth-child(2)::before { content:""; position:absolute; top:0; right:0; bottom:-1px; width:1px; background:var(--rule); }
+  #season td.num { width:44px; min-width:44px; padding-right:4px; }
+}
 p.note { color:var(--muted); margin:0; max-width:70ch; } header p.note { max-width:none; text-wrap:balance; }
 .eyebrow a { color:var(--blueline); }
 .teams { display:inline-flex; flex-wrap:wrap; justify-self:start; max-width:100%; margin-bottom:10px; border:1px solid var(--rule); border-radius:4px; overflow:hidden; background:var(--board); }

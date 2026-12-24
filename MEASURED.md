@@ -38,10 +38,10 @@ in four briefs, against the published answers (Opus 5.5, Dec 15):
 | Tokens, all four | 42.7 M | 15.5 M |
 | The same, cache reads counted at a tenth | 6.2 M | 4.4 M |
 
-- On 13 of the 24 the shooter was another player (a goal keeps the sheet's scorer). Eleven of those were looked up by
-  eye: on two the puck is seen leaving the new answer's stick (the 4th, #61's, and the 14th, #78's; the published marks
-  had #90 and #33 at the net), the other nine can't be settled that way. The tracker's own label at the new spot is another
-  number on 2 of the 24.
+- On 13 of the 24 the shooter was another player (a goal keeps the sheet's scorer). Looked up on the video before they went
+  on the page: 12 stand, and on eight of those the puck is seen on the new shooter's stick or coming from it (the published
+  marks mostly had someone at the net); one went back to the published #90, with a "?". The tracker's own label at the new
+  spot is another number on 2 of the 24.
 - Two of the briefs were done once more by fresh checkers (14 shots, 6.9 and 11.0 min, 4.5 M and 5.6 M tokens): the
   same shooters as the first time on 11, the published ones on 5 or 6. The three that differ are a stretch with two
   real tries and one count, a pile at the net, and a goal the sheet decides. So most marks can be

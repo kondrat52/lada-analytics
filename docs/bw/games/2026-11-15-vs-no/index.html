@@ -3,6 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LADA Blue Wings vs Night Owls, Nov 15 (5–2)</title>
+<meta name="description" content="Shots 24–28, ice time and shifts for every skater, and 7 clips.">
+<meta property="og:title" content="LADA Blue Wings vs Night Owls, Nov 15 (5–2)">
+<meta property="og:description" content="Shots 24–28, ice time and shifts for every skater, and 7 clips.">
+<meta property="og:image" content="https://analytics.ladaseattle.com/bw/games/2026-11-15-vs-no/clips/goal-1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap">
@@ -89,7 +93,8 @@ section { display: grid; gap: 12px; min-width: 0; }
 table { border-collapse: collapse; width: 100%; min-width: 760px; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--rule); }
 th { font: 600 12px/1.2 var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--board); }
-th:focus-visible, .bar:focus-visible { outline: 2px solid var(--team); outline-offset: 2px; }
+th:focus-visible { outline: 2px solid var(--team); outline-offset: 2px; }
+#tl a:focus-visible { outline: none; } #tl a:focus-visible .bar { outline: 2px solid var(--team); outline-offset: 2px; }
 th[aria-sort="descending"]::after { content: " ▼"; } th[aria-sort="ascending"]::after { content: " ▲"; }
 th.l, td.l { text-align: left; }
 td { font: 500 16px/1.2 var(--data); }
@@ -101,8 +106,17 @@ td.per { color: var(--muted); }
 td .bar-in { display: inline-block; height: 8px; background: var(--team); border-radius: 2px; vertical-align: middle; margin-left: 8px; }
 tr.sel td { background: var(--team-soft); }
 tbody tr { cursor: pointer; }
-tbody tr.gh { cursor: default; } tbody tr.gh th { position: static; cursor: default; padding-top: 14px; font: 600 11px/1 var(--data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: none; }
+tbody tr.gh { cursor: default; } tbody tr.gh span { display: inline-block; position: sticky; left: 10px; } tbody tr.gh th { position: static; cursor: default; padding-top: 14px; font: 600 11px/1 var(--data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: none; }
 .group { border-left: 1px solid var(--rule); }
+/* where the table scrolls sideways, the number and the name stay: the name stops beside the number, over its cell's empty
+   right part, with a line at its edge; a period's label stays clear of them. padding-box: Firefox would paint a stuck cell
+   over the row's line */
+@media (max-width: 820px) {
+  #tbl tr:not(.gh) > :is(:first-child, .l) { position: sticky; left: 0; z-index: 1; background: var(--board); background-clip: padding-box; }
+  #tbl tr > .l:nth-child(2) { left: 38px; } #tbl tr > .l:nth-child(2)::before { content: ""; position: absolute; top: 0; right: 0; bottom: -1px; width: 1px; background: var(--rule); }
+  #tbl th.grp span { display: inline-block; position: sticky; left: 200px; right: 10px; }
+  #tbl td.num { width: 44px; min-width: 44px; padding-right: 4px; } #tbl tr.sel > td.l { background-color: var(--team-soft); }
+}
 .sechead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--board); }
 .seg button { font: 600 13px/1 var(--data); letter-spacing: .08em; text-transform: uppercase; padding: 9px 14px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
@@ -110,7 +124,8 @@ tbody tr.gh { cursor: default; } tbody tr.gh th { position: static; cursor: defa
 .seg button:focus-visible { outline: 2px solid var(--blueline); outline-offset: -2px; }
 th.grp { text-align: center; border-left: 1px solid var(--rule); cursor: default; }
 td.gs, th.gs { border-left: 1px solid var(--rule); }
-.tl { overflow-x: auto; background: var(--board); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 6px 6px; }
+.tl { overflow-x: auto; background: var(--board); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 6px 6px 0; display: flex; }
+.tl svg { flex: none; } #tln { position: sticky; left: 0; z-index: 1; background: var(--board); }   /* the names stay while the shifts scroll */
 svg text { fill: var(--ink); font-family: var(--data); }
 svg .mut { fill: var(--muted); } svg .tlh { letter-spacing: .08em; font-weight: 600; }
 svg .tnum { fill: var(--team); }
@@ -148,9 +163,9 @@ a { color: var(--blueline); }
 .pp { background: none; border: 0; padding: 0 3px; margin: 0 -3px; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; border-radius: 3px; text-align: inherit; }
 .pp:hover { background: var(--team-soft); }
 .pp.psel { background: var(--team-soft); box-shadow: inset 0 -2px 0 var(--team); color: var(--ink); }
-.leaders .card[data-pn], #tl text[data-pn] { cursor: pointer; }
+.leaders .card[data-pn], #tln text[data-pn] { cursor: pointer; }
 .leaders .card.psel { border-color: var(--team); box-shadow: inset 3px 0 0 var(--team); }
-#tl text.psel { fill: var(--team); font-weight: 600; }
+#tln text.psel { fill: var(--team); font-weight: 600; }
 .hint { margin: -4px 0 0; font-size: 14px; color: var(--muted); }
 .pick { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 10px; padding: 7px 7px 7px 16px; border-radius: 999px; background: var(--ink); color: var(--board); font: 600 15px/1 var(--data); letter-spacing: .04em; box-shadow: 0 6px 22px rgba(0, 0, 0, .28); max-width: calc(100vw - 20px); white-space: nowrap; }
 .pick b { font: 800 19px/1 var(--display); letter-spacing: .01em; }
@@ -320,7 +335,7 @@ a { color: var(--blueline); }
         <button type="button" id="v-period" role="tab" aria-selected="false">By period</button>
       </div>
     </div>
-    <p class="hint">Tap a player anywhere on this page to follow them through the table, the ice map, the clips and the shift timeline.</p>
+    <p class="hint">Tap a player anywhere on this page to follow them through the table, <span id="icehint" hidden>the ice map, </span>the clips and the shift timeline.</p>
     <div class="tablebox"><table id="tbl"><thead></thead><tbody></tbody></table></div>
   </section>
 
@@ -352,7 +367,7 @@ a { color: var(--blueline); }
 
   <section>
     <h2>Shift timeline</h2>
-    <div class="tl"><svg id="tl" role="img" aria-label="Shift timeline by player and period"></svg></div>
+    <div class="tl"><svg id="tln" role="group" aria-label="Players"></svg><svg id="tl" role="group" aria-label="Shift timeline by player and period"></svg></div>
   </section>
 
 </div>
@@ -364,8 +379,8 @@ const DATA = {"periods": [{"label": "P1", "start": 1, "end": 1096}, {"label": "P
 const VIDEO = DATA.video;
 // a link to [t] seconds into the video; keeps watch?v= links' own query
 const at = t => { const u = new URL(VIDEO); u.searchParams.set("t", Math.max(0, t)); return u.href; };
-// with no public video (a local recording) the times stay plain text
-const vlink = (t, inner) => VIDEO ? `<a href="${at(t)}" target="_blank" rel="noopener">${inner}</a>` : inner;
+// with no public video (a local recording) the times stay plain text. label: the link's name where its inside has no text
+const vlink = (t, inner, label) => VIDEO ? `<a href="${at(t)}" target="_blank" rel="noopener"${label ? ` aria-label="${label}"` : ""}>${inner}</a>` : inner;
 const fmt = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const P = DATA.periods;
 
@@ -417,10 +432,11 @@ const nsh = DATA.players.reduce((a, p) => a + p.shifts, 0);
 
 // a shot map card (build_report.shot_map): where each shot was taken from and what became of it. M = {id, title, data,
 // kinds: [[outcome, its words]] in the legend's order, sum: [words, outcomes] for a line under the legend, fold, up,
-// who, aria}. Without `up` it is our zone with our net at the bottom (the blue line at y 25, the goal line at 89): the
-// shots on our goalie. With `up` it is their zone with their net at the top, the ice map's way round: our shots, and
-// with `who` each mark has its shooter (data-n) and the card a list of shooters. A shot from outside the zone sits on
-// the edge away from the net. `fold`: a card a phone starts closed
+// who, aria, total: the shots the page counts, told in a line when some of them have no mark}. Without `up` it is our
+// zone with our net at the bottom (the blue line at y 25, the goal line at 89): the shots on our goalie. With `up` it is
+// their zone with their net at the top, the ice map's way round: our shots, and with `who` each mark has its shooter
+// (data-n) and the card a list of shooters. A shot from outside the zone sits on the edge away from the net. `fold`: a
+// card a phone starts closed
 const SHTOP = 21;
 const shShape = (k, x = 0, y = 0, a = "", big = false) => k === "goal"   // big: a mark wide enough for a number
   ? `<g class="shm sh-goal" ${a}><circle class="ring" cx="${x}" cy="${y}" r="${big ? 3.1 : 3}"/><circle class="dot" cx="${x}" cy="${y}" r="${big ? 2.05 : 1.8}"/></g>`
@@ -436,6 +452,7 @@ function shSpread(pts, y0, y1) {
       m.x = Math.max(-39.5, Math.min(39.5, m.x)); m.y = Math.max(y0, Math.min(y1, m.y)); }); }
   ms.forEach(m => { m.x = +m.x.toFixed(2); m.y = +m.y.toFixed(2); });
 }
+const shWhen = s => [ORD(s.period), s.clock].filter(Boolean).join(" ");   // "2nd 10:43", or the period alone where the clock wasn't read
 let shPaint = () => 0;   // redraws what the team's own shots card owes the selected player
 function shotCard(M) {
   const SH = M.data, WORD = Object.fromEntries(M.kinds.map(([k, w]) => [k, w.toLowerCase()]));
@@ -444,7 +461,7 @@ function shotCard(M) {
   if (M.who) shSpread(XY, M.up ? -97 : SHTOP + 2.4, M.up ? -SHTOP - 2.4 : 97);
   const mark = i => { const s = SH[i], { x, y } = XY[i];
     const num = M.who && s.player != null;   // the shooter's number in the mark; this map has no "?" (the user, Dec 15), the tooltip says it
-    return `<g class="sh-m" data-p="${s.period}" data-o="${s.outcome}"${s.player != null ? ` data-n="${s.player}"` : ""}>${shShape(s.outcome, x, y, `data-i="${i}" tabindex="0" role="button" aria-label="${ORD(s.period)} ${s.clock}, ${num ? `#${s.player}, ` : ""}${WORD[s.outcome]}"`, num)}` +
+    return `<g class="sh-m" data-p="${s.period}" data-o="${s.outcome}"${s.player != null ? ` data-n="${s.player}"` : ""}>${shShape(s.outcome, x, y, `data-i="${i}" tabindex="0" role="button" aria-label="${shWhen(s)}, ${num ? `#${s.player}, ` : ""}${WORD[s.outcome]}"`, num)}` +
       (num ? `<text class="sh-num on-${s.outcome}" x="${x}" y="${+(y + .86).toFixed(2)}">${s.player}</text>`
         : s.unsure && !M.who ? `<text class="sh-q${s.outcome === "controlled" ? " on-ring" : ""}" x="${x}" y="${y + 0.95}">?</text>` : "") + "</g>"; };
   const over = ["unclear", "covered", "controlled", "loose", "goal"];   // drawn in this order: the goal on top
@@ -463,7 +480,7 @@ function shotCard(M) {
         </g>
         ${SH.map((s, i) => i).sort((a, b) => over.indexOf(SH[a].outcome) - over.indexOf(SH[b].outcome)).map(mark).join("")}
       </svg>
-      <div class="sh-side"><ul class="sh-kinds">${M.kinds.filter(([k]) => SH.some(s => s.outcome === k)).map(([k, w]) =>
+      <div class="sh-side">${SH.length < M.total ? `<p>${SH.length} of the game's ${M.total} shots could be placed.</p>` : ""}<ul class="sh-kinds">${M.kinds.filter(([k]) => SH.some(s => s.outcome === k)).map(([k, w]) =>
         `<li data-o="${k}" role="button" tabindex="0" aria-pressed="false"><span class="sh-k"><svg viewBox="-3.4 -3.4 6.8 6.8" aria-hidden="true">${shShape(k)}</svg>${w}</span><span class="sh-n"></span></li>`).join("")}
         ${M.sum ? `<li class="sh-sum" data-o="${M.sum[1].join(" ")}" role="button" tabindex="0" aria-pressed="false"><span>${M.sum[0]}</span><span class="sh-n"></span></li>` : ""}</ul>${M.who ? `<ul class="sh-who"></ul>` : ""}
         <p>Marks show roughly where each shot was taken; tap one to see it, or a shot type to show only those.</p></div>
@@ -484,7 +501,7 @@ function shotWire(M) {   // the card's period chips, counts and tooltip; returns
   const ring = m => { card.querySelectorAll(".sh-m.pin").forEach(g => g.classList.remove("pin")); card.classList.toggle("pinned", !!m);
     if (m) { const g = m.closest(".sh-m"); g.classList.add("pin"); g.parentNode.append(g); } };
   const hide = () => { pinned = null; tp.hidden = true; ring(null); };
-  const fill = (m, pin) => { const s = SH[+m.dataset.i]; tp.textContent = `${ORD(s.period)} ${s.clock} · ${WORD[s.outcome]}: ${s.note}`; tp.classList.toggle("pin", pin);
+  const fill = (m, pin) => { const s = SH[+m.dataset.i]; tp.textContent = `${shWhen(s)} · ${WORD[s.outcome]}: ${s.note}`; tp.classList.toggle("pin", pin);
     if (s.unsure) { const q = document.createElement("div"), i = document.createElement("span"); q.className = "q"; i.className = "qi"; i.textContent = "?";
       q.append(i, "Not sure which play was the shot."); tp.append(q); }
     if (pin && VIDEO) { const a = document.createElement("a"); a.href = at(Math.floor(s.t) - 6); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Watch in the full video"; tp.append(a); } };
@@ -492,6 +509,13 @@ function shotWire(M) {   // the card's period chips, counts and tooltip; returns
     tp.style.top = Math.min(y + 14, innerHeight - tp.offsetHeight - 8) + "px"; };
   const pin = m => { pinned = m; ring(m); fill(m, true); const r = m.getBoundingClientRect(); place(r.right, r.bottom); };
   const mine = e => { const m = e.target.closest && e.target.closest(".shm[data-i]"); return m && card.contains(m) ? m : null; };
+  // a finger is wider than a mark: a tap on the rink takes the nearest mark within 20 px, a click the one under the pointer
+  const rink = card.querySelector(".sh-grid > svg"); let touch = false;
+  addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; }, true);
+  const near = e => { if (!touch || !rink.contains(e.target)) return mine(e);
+    let best = mine(e), d = 20;
+    card.querySelectorAll(".sh-m:not([hidden]) .shm").forEach(m => { const r = m.getBoundingClientRect(), k = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); if (k < d) { d = k; best = m; } });
+    return best; };
   const who = card.querySelector(".sh-who"), kinds = card.querySelector(".sh-kinds");
   // a period's marks and numbers together: the count, its share of the shots shown, the sum line, and who shot them
   // The counts and their shares are of the period's shots whatever type is picked; the marks and the shooters follow the type.
@@ -517,7 +541,7 @@ function shotWire(M) {   // the card's period chips, counts and tooltip; returns
   kinds.addEventListener("keydown", e => { const li = e.target.closest("li"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); kind(li); } });
   card.addEventListener("mousemove", e => { if (pinned) return; const m = mine(e); if (m) { fill(m, false); place(e.clientX, e.clientY); } else tp.hidden = true; });
   card.addEventListener("mouseleave", () => { if (!pinned) tp.hidden = true; });
-  document.addEventListener("click", e => { const m = mine(e); if (m) pin(m); else if (!e.target.closest(".sh-tip")) hide(); });
+  document.addEventListener("click", e => { const m = near(e); if (m) pin(m); else if (!e.target.closest(".sh-tip")) hide(); });
   document.addEventListener("keydown", e => { const m = mine(e);
     if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(m); } else if (e.key === "Escape") hide(); });
   addEventListener("scroll", () => { if (pinned) hide(); }, { passive: true });
@@ -548,7 +572,7 @@ if (DATA.goal) (() => {
   const best = bs.length ? `<div class="card svcard"><h3>Best saves</h3><ul class="gas">${bs.map(([h, i]) => { const c = cut(h);
     return `<li><span class="gt">${c.when}${/\d/.test(c.when.split("·")[1] || "") ? " left" : ""}</span><span class="gh">${c.text}</span><span class="gs"><a href="#hl-${i}">watch</a></span></li>`; }).join("")}</ul></div>` : "";
   // the shot map: the shots on our net (shotCard below)
-  const SM = { id: "shot-map", title: "Shot map", data: DATA.shot_map || [], fold: true, aria: `Where the shots on the ${US} net were taken from`,
+  const SM = { id: "shot-map", title: "Shot map", data: DATA.shot_map || [], total: G.faced, fold: true, aria: `Where the shots on the ${US} net were taken from`,
     kinds: [["covered", "Covered"], ["controlled", "Controlled rebound"], ["loose", "Loose rebound"], ["goal", "Goal"], ["unclear", "Unclear"]],
     sum: ["Covered or controlled", ["covered", "controlled"]] };
   const shots = shotCard(SM);
@@ -562,7 +586,7 @@ if (DATA.goal) (() => {
 
 // the team's own shots on the other net (build_report.shot_map_for): the same card the other way up, with who shot
 if ((DATA.shot_map_for || []).length) {
-  const M = { id: "shots-for", data: DATA.shot_map_for, up: true, who: true, aria: `Where ${US}'s shots were taken from`,
+  const M = { id: "shots-for", data: DATA.shot_map_for, total: Object.values(DATA.shots || {}).reduce((a, s) => a + s[0], 0), up: true, who: true, aria: `Where ${US}'s shots were taken from`,
     kinds: [["goal", "Goal"], ["loose", "Loose rebound"], ["controlled", "Controlled rebound"], ["covered", "Covered"], ["unclear", "Unclear"]] };   // the goalie's words (the user, Dec 15)
   document.getElementById("shotsh").textContent = `${US} shots`;
   document.getElementById("shotsfor").innerHTML = shotCard(M);
@@ -705,7 +729,7 @@ function renderHead() {
   const cols = COLS[view];
   let h = "";
   if (view === "period")
-    h += `<tr><th colspan="2"></th>${P.map(per => `<th class="grp" colspan="3">${per.label}</th>`).join("")}</tr>`;
+    h += `<tr><th colspan="2"></th>${P.map(per => `<th class="grp" colspan="3"><span>${per.label}</span></th>`).join("")}</tr>`;
   h += `<tr><th class="l" data-k="num" tabindex="0">#</th><th class="l" data-k="name" tabindex="0">Player</th>` +
     cols.map(c => `<th data-k="${c.k}" tabindex="0" class="${c.first ? "gs" : ""}"${c.t ? ` title="${c.t}"` : ""}>${c.l}</th>`).join("") + "</tr>";
   tbl.querySelector("thead").innerHTML = h;
@@ -726,7 +750,7 @@ function renderTable() {
     COLS[view].map(c => `<td class="${c.first ? "gs" : ""}">${c.f(p)}</td>`).join("") + "</tr>";
   // by position, each group sorted by the chosen column
   rowsEl.innerHTML = !tlBy ? rows.map(row).join("") : TLG.map(([k, w]) => { const g = rows.filter(p => tlg(p) === k);
-    return g.length ? `<tr class="gh"><th class="l" colspan="${2 + COLS[view].length}" scope="rowgroup">${w}</th></tr>` + g.map(row).join("") : ""; }).join("");
+    return g.length ? `<tr class="gh"><th class="l" colspan="${2 + COLS[view].length}" scope="rowgroup"><span>${w}</span></th></tr>` + g.map(row).join("") : ""; }).join("");
   tbl.querySelectorAll("th[data-k]").forEach(th => th.setAttribute("aria-sort", th.dataset.k === sortKey ? (sortDir < 0 ? "descending" : "ascending") : "none"));
 }
 function setView(v) {
@@ -741,28 +765,29 @@ rowsEl.addEventListener("click", e => {
   const tr = e.target.closest("tr[data-n]"); if (tr) pick(+tr.dataset.n);
 });
 
-// timeline: one lane per player, three period blocks side by side, shared seconds scale
-const svg = document.getElementById("tl");
+// timeline: one lane per player, three period blocks side by side, shared seconds scale; the names in a drawing of
+// their own at its left (#tln), which stays in sight when the shifts scroll sideways
+const svg = document.getElementById("tl"), names = document.getElementById("tln");
 // Lanes by position (TLG above), each group in the order its players first came on; a game without roles goes by number.
 const tlOn = n => Math.min(...DATA.shifts.filter(s => s.player === n).map(s => s.t0));
 const order = [...DATA.players].sort((a, b) => tlBy && (TLG.findIndex(g => g[0] === tlg(a)) - TLG.findIndex(g => g[0] === tlg(b)) || tlOn(a.num) - tlOn(b.num)) || a.num - b.num);
-// As wide as its box on a wide screen, never under 1060 (a narrower screen scrolls it); drawn again when the box's width changes.
+// As wide as its box on a wide screen, never under 1066 (a narrower screen scrolls it); drawn again when the box's width changes.
 const tlBox = svg.parentNode;
 let tlW = 0;
 function drawTL() {
-const LW = 118, LANE = 22, TOP = 30, GAP = 18, W = Math.max(1060, Math.floor(tlBox.clientWidth) - 14);
+const LW = 124, LANE = 22, TOP = 30, GAP = 18, W = Math.max(1066, Math.floor(tlBox.clientWidth) - 8);
 if (W === tlW) return; tlW = W;
 const totalLen = P.reduce((a, p) => a + (p.end - p.start), 0);
 const scale = (W - LW - GAP * (P.length - 1) - 28) / totalLen;
-const x0s = []; let acc = LW;
+const x0s = []; let acc = -.5;   // the first box's left edge is the line at the names' right
 P.forEach(p => { x0s.push(acc); acc += (p.end - p.start) * scale + GAP; });
 // each lane's top, with a heading row above a group's first lane
 const HEAD = 20, LY = [], heads = []; { let y = TOP;
   order.forEach((p, r) => { if (tlBy && (!r || tlg(order[r - 1]) !== tlg(p))) { heads.push([y, TLG.find(g => g[0] === tlg(p))[1]]); y += HEAD; } LY.push(y); y += LANE; });
   LY.end = y; }
 const H = LY.end + 8;
-svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
-let g = "";
+[[names, LW], [svg, W - LW]].forEach(([s, w]) => { s.setAttribute("viewBox", `0 0 ${w} ${H}`); s.setAttribute("width", w); s.setAttribute("height", H); });
+let g = "", who = `<line class="grid" x1="${LW - .5}" x2="${LW - .5}" y1="${TOP - 4}" y2="${H - 6}"/>`;
 P.forEach((p, i) => {
   const x = x0s[i], w = (p.end - p.start) * scale;
   g += `<text x="${x}" y="14" font-size="13" font-weight="600">${p.label} · ${fmt(p.end - p.start)}</text>`;
@@ -778,18 +803,19 @@ P.forEach((p, i) => {
   const per = P[pi], x = x0s[pi] + (a - per.start) * scale, w = (Math.min(b, per.end) - a) * scale;
   g += `<rect x="${x.toFixed(1)}" y="${TOP - 4}" width="${Math.max(1, w).toFixed(1)}" height="${H - TOP - 2}" class="stop"/>`;
 });
-heads.forEach(([y, w]) => { g += `<text class="mut tlh" x="6" y="${y + 14}" font-size="11">${w.toUpperCase()}</text>`; });
+heads.forEach(([y, w]) => { who += `<text class="mut tlh" x="12" y="${y + 14}" font-size="11">${w.toUpperCase()}</text>`; });
 order.forEach((p, r) => {
   const y = LY[r];
-  g += `<text x="6" y="${y + 15}" font-size="14" data-pn="${p.num}" tabindex="0" role="button"><tspan font-weight="600" class="tnum">${p.num}</tspan> ${p.name || ""}</text>`;
+  who += `<text x="12" y="${y + 15}" font-size="14" data-pn="${p.num}" tabindex="0" role="button"><tspan font-weight="600" class="tnum">${p.num}</tspan> ${p.name || ""}</text>`;
 });
 DATA.shifts.forEach(s => {
   const r = order.findIndex(p => p.num === s.player), pi = P.findIndex(p => p.label === s.period);
   if (r < 0 || pi < 0) return;
   const per = P[pi], x = x0s[pi] + (s.t0 - per.start) * scale, w = Math.max(2, (s.t1 - s.t0) * scale);
-  g += vlink(Math.round(s.t0) - 3, `<rect class="bar" tabindex="0" data-n="${s.player}" data-tip="#${s.player} ${s.period} ${fmt(s.t0 - per.start)}–${fmt(s.t1 - per.start)} (${fmt(s.t1 - s.t0)})" x="${x.toFixed(1)}" y="${LY[r] + 3}" width="${w.toFixed(1)}" height="${LANE - 7}" rx="2"/>`);
+  const name = `#${s.player} ${pname(s.player)}`.trim() + `, ${ORD(s.period)} ${fmt(s.t0 - per.start)} to ${fmt(s.t1 - per.start)}, ${fmt(s.t1 - s.t0)} long`;
+  g += vlink(Math.round(s.t0) - 3, `<rect class="bar" ${VIDEO ? "" : `role="img" aria-label="${name}" `}data-n="${s.player}" data-tip="#${s.player} ${s.period} ${fmt(s.t0 - per.start)}–${fmt(s.t1 - per.start)} (${fmt(s.t1 - s.t0)})" x="${x.toFixed(1)}" y="${LY[r] + 3}" width="${w.toFixed(1)}" height="${LANE - 7}" rx="2"/>`, name);
 });
-svg.innerHTML = g;
+svg.innerHTML = g; names.innerHTML = who;
 }
 drawTL();
 function highlight() {
@@ -814,6 +840,7 @@ if (DATA.ice) (() => {
     light: ["#fff1e6", "#fbd3b8", "#f5a578", "#eb6834", "#c4481a", "#8f300e", "#5e1f08"],
     dark: ["#33262a", "#5c3123", "#8a3f1f", "#b85224", "#dd6a32", "#f08f55", "#f7b688"] };
   const ZONES = ["Offence", "Neutral", "Defence"];
+  const ALL = `${US} skaters`;   // the team's map: where its skaters were, while "In goal" has the share of play in its end
   const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const color = (ramp, t) => {
@@ -856,8 +883,8 @@ if (DATA.ice) (() => {
     const m = n === null ? I.team : I.players[n], el = document.getElementById(`ice${i}`), p = player(n);
     el.setAttribute("viewBox", "-44 -102 88 204");
     el.innerHTML = rink(`ice${i}`, m);
-    if (i === 0) document.getElementById("icecap0").textContent = "Team";   // the other map's caption is the player picker
-    el.setAttribute("aria-label", `Ice map, ${n === null ? "team" : `#${n} ${p.name}`}: ` + m.zones.map((v, k) => `${ZONES[k].toLowerCase()} ${Math.round(v * 100)}%`).join(", "));
+    if (i === 0) document.getElementById("icecap0").textContent = ALL;   // the other map's caption is the player picker
+    el.setAttribute("aria-label", `Ice map, ${n === null ? ALL : `#${n} ${p.name}`}: ` + m.zones.map((v, k) => `${ZONES[k].toLowerCase()} ${Math.round(v * 100)}%`).join(", "));
   };
   const sel = document.getElementById("icesel");
   const ranked = Object.keys(I.players).map(Number).sort((a, b) => player(b).toi - player(a).toi);
@@ -873,14 +900,14 @@ if (DATA.ice) (() => {
       const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM().inverse()), V = -pt.y;
       if (Math.abs(V) > 100 || Math.abs(pt.x) > 42.5) { tip.hidden = true; return; }
       const z = V > 25 ? 0 : V >= -25 ? 1 : 2, m = shown[i] === null ? I.team : I.players[shown[i]];
-      tip.textContent = `${shown[i] === null ? "Team" : `#${shown[i]} ${player(shown[i]).name}`} · ${ZONES[z]} ${Math.round(m.zones[z] * 100)}% · ${fmt(m.sec * m.zones[z])}`;
+      tip.textContent = `${shown[i] === null ? ALL : `#${shown[i]} ${player(shown[i]).name}`} · ${ZONES[z]} ${Math.round(m.zones[z] * 100)}% · ${fmt(m.sec * m.zones[z])}`;
       tip.hidden = false;
       tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 14) + "px";
     });
     el.addEventListener("mouseleave", () => tip.hidden = true);
   });
   draw(0, null); draw(1, ranked[0]); legend();
-  document.getElementById("icesec").hidden = false;
+  document.getElementById("icesec").hidden = document.getElementById("icehint").hidden = false;
 })();
 renderHead(); renderTable();
 
